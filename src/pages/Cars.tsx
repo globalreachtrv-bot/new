@@ -25,7 +25,7 @@ const Cars = () => {
           description: "Mercedes-Benz V-Class or similar",
           price: "Starting from €90/day",
           features: "Automatic, 8 Seats, GPS, WiFi, Child Seats Available",
-          image: "https://images.unsplash.com/photo-1649972904349-6e44c42644a7?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/b6de10e1-075b-4684-8b81-a59a556e6a5b.png"
         },
         {
           title: "Car Rental in Europe",
@@ -52,7 +52,7 @@ const Cars = () => {
           description: "مرسيدس بنز V-Class أو مماثل",
           price: "تبدأ من 340 ريال/يوم",
           features: "أوتوماتيك، 8 مقاعد، GPS، واي فاي، مقاعد أطفال متوفرة",
-          image: "https://images.unsplash.com/photo-1649972904349-6e44c42644a7?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/b6de10e1-075b-4684-8b81-a59a556e6a5b.png"
         },
         {
           title: "تأجير سيارات في أوروبا",
