@@ -17,19 +17,22 @@ const Cars = () => {
           title: "Luxury SUV",
           description: "Toyota Land Cruiser or similar",
           price: "Starting from $100/day",
-          features: "Automatic, 7 Seats, GPS"
+          features: "Automatic, 7 Seats, GPS",
+          image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "Family Van in Germany",
           description: "Mercedes-Benz V-Class or similar",
           price: "Starting from €90/day",
-          features: "Automatic, 8 Seats, GPS, WiFi, Child Seats Available"
+          features: "Automatic, 8 Seats, GPS, WiFi, Child Seats Available",
+          image: "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "Premium Sedan",
           description: "BMW 5 Series or similar",
           price: "Starting from $80/day",
-          features: "Automatic, 5 Seats, Full Options"
+          features: "Automatic, 5 Seats, Full Options",
+          image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80"
         }
       ]
     },
@@ -41,19 +44,22 @@ const Cars = () => {
           title: "سيارة دفع رباعي فاخرة",
           description: "تويوتا لاندكروزر أو مماثل",
           price: "تبدأ من 375 ريال/يوم",
-          features: "أوتوماتيك، 7 مقاعد، GPS"
+          features: "أوتوماتيك، 7 مقاعد، GPS",
+          image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "فان عائلي في ألمانيا",
           description: "مرسيدس بنز V-Class أو مماثل",
           price: "تبدأ من 340 ريال/يوم",
-          features: "أوتوماتيك، 8 مقاعد، GPS، واي فاي، مقاعد أطفال متوفرة"
+          features: "أوتوماتيك، 8 مقاعد، GPS، واي فاي، مقاعد أطفال متوفرة",
+          image: "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "سيدان فاخرة",
           description: "بي إم دبليو الفئة الخامسة أو مماثل",
           price: "تبدأ من 300 ريال/يوم",
-          features: "أوتوماتيك، 5 مقاعد، مواصفات كاملة"
+          features: "أوتوماتيك، 5 مقاعد، مواصفات كاملة",
+          image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80"
         }
       ]
     }
@@ -89,6 +95,11 @@ const Cars = () => {
               transition={{ delay: index * 0.1 }}
             >
               <Card className="hover:shadow-lg transition-shadow">
+                <img 
+                  src={deal.image} 
+                  alt={deal.title}
+                  className="w-full h-48 object-cover rounded-t-lg"
+                />
                 <CardHeader>
                   <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mb-4">
                     <Car className="w-6 h-6 text-accent" />
