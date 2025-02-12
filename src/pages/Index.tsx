@@ -1,6 +1,7 @@
+
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
-import { Hotel, Plane, FileText, Car, Package, Star, Heart, MessageCircle } from "lucide-react";
+import { Hotel, Plane, FileText, Car, Package, Star, Heart, MessageCircle, Instagram, Twitter } from "lucide-react";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,7 @@ const Index = () => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
 
-  const whatsappNumber = "966535199242"; // تم تحديث رقم الواتساب
+  const whatsappNumber = "966535199242";
   const whatsappLink = `https://wa.me/${whatsappNumber}`;
 
   const content = {
@@ -423,6 +424,30 @@ const Index = () => {
             </div>
           </div>
         </section>
+
+        {/* Social Media Icons */}
+        <footer className="fixed bottom-0 left-0 right-0 py-6 bg-gradient-to-t from-black/80 to-transparent">
+          <div className="container mx-auto">
+            <div className="flex justify-center gap-6">
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
+              >
+                <Instagram className="w-6 h-6 text-white" />
+              </a>
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
+              >
+                <Twitter className="w-6 h-6 text-white" />
+              </a>
+            </div>
+          </div>
+        </footer>
       </div>
     </div>
   );
