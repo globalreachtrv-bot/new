@@ -45,7 +45,7 @@ const Visas = () => {
           description: "Tourist and business visas for Russia",
           price: "Starting from $90",
           duration: "Processing time: 8-10 working days",
-          image: "https://images.unsplash.com/photo-1562461661-6051ac34295e?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/274ede50-29ee-4c7a-a8a6-76e180fda31b.png"
         },
         {
           title: "China Visa",
@@ -156,7 +156,7 @@ const Visas = () => {
           description: "تأشيرات سياحية وتجارية لروسيا",
           price: "تبدأ من 340 ريال",
           duration: "وقت المعالجة: 8-10 أيام عمل",
-          image: "https://images.unsplash.com/photo-1562461661-6051ac34295e?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/274ede50-29ee-4c7a-a8a6-76e180fda31b.png"
         },
         {
           title: "تأشيرة الصين",
