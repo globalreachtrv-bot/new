@@ -1,7 +1,7 @@
 
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
-import { Hotel, Plane, FileText, Car, Package, Star, Heart, MessageCircle, Instagram, Twitter } from "lucide-react";
+import { Hotel, Plane, FileText, Car, Package, Star, Heart, MessageCircle, Instagram, X } from "lucide-react";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -443,7 +443,7 @@ const Index = () => {
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
               >
-                <Twitter className="w-6 h-6 text-white" />
+                <X className="w-6 h-6 text-white" />
               </a>
             </div>
           </div>
