@@ -48,12 +48,11 @@ export const Navbar = ({ isEnglish, setIsEnglish }: NavbarProps) => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <div className="flex-shrink-0 flex items-center gap-3">
-            {/* Automatic Logo */}
-            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-              <span className="text-xl font-bold text-white font-tajawal">
-                {isEnglish ? 'F' : 'ف'}
-              </span>
-            </div>
+            <img 
+              src="/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png" 
+              alt="Fursan Najd Logo" 
+              className="h-12 w-auto"
+            />
             <h1 className="text-2xl font-tajawal font-bold text-primary">{text.logo}</h1>
           </div>
           
