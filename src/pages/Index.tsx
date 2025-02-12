@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
-import { Hotel, Plane, FileText, Car, Package, Star, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
+import { Hotel, Plane, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -328,23 +328,9 @@ const Index = () => {
         <section className="py-24 px-4 bg-gradient-to-b from-transparent via-black/30 to-transparent backdrop-blur-sm">
           <div className="container mx-auto">
             <div className="flex items-center justify-center gap-6 mb-16">
-              <motion.div
-                initial={{ rotate: 0 }}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              >
-                <Star className="w-16 h-16 text-yellow-400" />
-              </motion.div>
               <h2 className="text-4xl font-tajawal font-bold text-white text-center">
                 {text.hotDeals.title}
               </h2>
-              <motion.div
-                initial={{ rotate: 0 }}
-                animate={{ rotate: -360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              >
-                <Star className="w-16 h-16 text-yellow-400" />
-              </motion.div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
               {text.hotDeals.packages.map((deal, index) => (
@@ -383,15 +369,6 @@ const Index = () => {
         <section className="py-24 px-4 bg-gradient-to-b from-transparent via-black/30 to-transparent backdrop-blur-sm">
           <div className="container mx-auto">
             <div className="flex flex-col items-center justify-center mb-16">
-              <motion.div
-                initial={{ scale: 1 }}
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="relative mb-8"
-              >
-                <Star className="w-32 h-32 text-yellow-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
-                <Heart className="w-16 h-16 text-pink-500 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
-              </motion.div>
               <h2 className="text-5xl font-tajawal font-bold text-white text-center mb-6">
                 {text.honeymoon.title}
               </h2>
@@ -456,40 +433,9 @@ const Index = () => {
         {/* Timeline Section */}
         <section className="py-24 px-4 bg-black/30 backdrop-blur-sm">
           <div className="container mx-auto">
-            {/* Burning Star */}
-            <motion.div 
-              className="flex flex-col items-center justify-center mb-16"
-              animate={{ 
-                scale: [1, 1.2, 1],
-                rotate: [0, 180, 360],
-              }}
-              transition={{ 
-                duration: 3,
-                repeat: Infinity,
-                ease: "linear"
-              }}
-            >
-              <div className="relative mb-8">
-                <Star className="w-32 h-32 text-yellow-400 absolute" />
-                <motion.div
-                  className="absolute inset-0"
-                  animate={{
-                    opacity: [0.5, 1, 0.5],
-                    scale: [0.8, 1.1, 0.8],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                >
-                  <Star className="w-32 h-32 text-orange-500 blur-sm" />
-                </motion.div>
-              </div>
-              <h2 className="text-4xl font-tajawal font-bold text-white text-center mt-8">
-                باقات أوروبا
-              </h2>
-            </motion.div>
+            <h2 className="text-5xl font-tajawal font-bold text-white text-center mb-16">
+              باقات أوروبا
+            </h2>
 
             {/* Destinations Grid */}
             <div className="space-y-16">
