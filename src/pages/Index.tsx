@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
-import { Hotel, Plane, FileText, Car, Package, Star, Heart, WhatsApp } from "lucide-react";
+import { Hotel, Plane, FileText, Car, Package, Star, Heart, MessageCircle } from "lucide-react";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -417,7 +417,7 @@ const Index = () => {
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 bg-[#25D366] hover:bg-[#20BA56] text-white font-tajawal font-medium text-xl px-12 py-6 rounded-xl transition-colors"
               >
-                <WhatsApp className="w-6 h-6" />
+                <MessageCircle className="w-6 h-6" />
                 <span>{text.contact.whatsapp}</span>
               </a>
             </div>
