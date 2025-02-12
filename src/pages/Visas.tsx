@@ -1,11 +1,13 @@
-import { useState } from "react";
+
+import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Ticket } from "lucide-react";
+import { LanguageContext } from "../App";
 
 const Visas = () => {
-  const [isEnglish, setIsEnglish] = useState(false);
+  const { isEnglish } = useContext(LanguageContext);
 
   const content = {
     en: {
@@ -237,7 +239,7 @@ const Visas = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Navbar isEnglish={isEnglish} setIsEnglish={setIsEnglish} />
+      <Navbar />
       
       <main className="container mx-auto px-4 pt-24 pb-12">
         <motion.div
