@@ -41,7 +41,7 @@ const Index = () => {
         }
       },
       hotDeals: {
-        title: "Hot Deals",
+        title: "Deal Of Month",
         packages: [
           {
             title: "Dubai Adventure",
@@ -98,7 +98,7 @@ const Index = () => {
         }
       },
       hotDeals: {
-        title: "عروض ساخنة",
+        title: "عرض الشهر",
         packages: [
           {
             title: "مغامرة دبي",
