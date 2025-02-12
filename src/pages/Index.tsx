@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
-import { Hotel, Plane, FileText, Car, Package, Star } from "lucide-react";
+import { Hotel, Plane, FileText, Car, Package, Star, Heart } from "lucide-react";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -63,6 +63,33 @@ const Index = () => {
           }
         ]
       },
+      honeymoon: {
+        title: "Honeymoon Paradise",
+        subtitle: "Begin your forever with an unforgettable journey",
+        packages: [
+          {
+            title: "Maldives Dream",
+            price: "$2499",
+            duration: "7 days",
+            description: "Crystal clear waters, private villa, romantic dinners",
+            image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05"
+          },
+          {
+            title: "Santorini Romance",
+            price: "$2199",
+            duration: "6 days",
+            description: "Sunset views, luxury spa, wine tasting",
+            image: "https://images.unsplash.com/photo-1472396961693-142e6e269027"
+          },
+          {
+            title: "Bali Bliss",
+            price: "$1999",
+            duration: "8 days",
+            description: "Private beach, cultural tours, couples massage",
+            image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+          }
+        ]
+      },
       contact: {
         title: "Contact Us",
         subtitle: "We're here to help you plan your next trip",
@@ -117,6 +144,33 @@ const Index = () => {
             price: "$999",
             description: "6 أيام في اسطنبول",
             image: "https://images.unsplash.com/photo-1527838832700-5059252407fa"
+          }
+        ]
+      },
+      honeymoon: {
+        title: "جنة شهر العسل",
+        subtitle: "ابدأ حياتكم معاً برحلة لا تُنسى",
+        packages: [
+          {
+            title: "حلم المالديف",
+            price: "$2499",
+            duration: "7 أيام",
+            description: "مياه صافية، فيلا خاصة، عشاء رومانسي",
+            image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05"
+          },
+          {
+            title: "رومانسية سانتوريني",
+            price: "$2199",
+            duration: "6 أيام",
+            description: "مناظر الغروب، سبا فاخر، تذوق النبيذ",
+            image: "https://images.unsplash.com/photo-1472396961693-142e6e269027"
+          },
+          {
+            title: "نعيم بالي",
+            price: "$1999",
+            duration: "8 أيام",
+            description: "شاطئ خاص، جولات ثقافية، مساج للزوجين",
+            image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb"
           }
         ]
       },
@@ -245,6 +299,78 @@ const Index = () => {
                   >
                     {isEnglish ? "Book Now" : "احجز الآن"}
                   </Button>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Honeymoon Packages Section */}
+        <section className="py-20 px-4 bg-transparent backdrop-blur-sm">
+          <div className="container mx-auto">
+            <div className="flex flex-col items-center justify-center mb-12">
+              <motion.div
+                initial={{ scale: 1 }}
+                animate={{ scale: [1, 1.2, 1] }}
+                transition={{ duration: 2, repeat: Infinity }}
+                className="relative mb-6"
+              >
+                <Star className="w-24 h-24 text-yellow-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+                <Heart className="w-12 h-12 text-pink-500 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+              </motion.div>
+              <h2 className="text-4xl font-tajawal font-bold text-white text-center mb-4">
+                {text.honeymoon.title}
+              </h2>
+              <p className="text-xl text-gray-200 font-tajawal max-w-2xl text-center">
+                {text.honeymoon.subtitle}
+              </p>
+            </div>
+
+            <div className="relative">
+              <div className="absolute top-0 bottom-0 left-1/2 w-0.5 bg-accent/30" />
+              
+              {text.honeymoon.packages.map((package_, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.2 }}
+                  className={`relative grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 ${
+                    index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
+                  }`}
+                >
+                  <div 
+                    className={`relative h-64 rounded-lg overflow-hidden ${
+                      index % 2 === 0 ? 'md:mr-8' : 'md:ml-8'
+                    }`}
+                  >
+                    <div 
+                      className="absolute inset-0 bg-cover bg-center transform transition-transform duration-500 hover:scale-110"
+                      style={{ backgroundImage: `url(${package_.image})` }}
+                    />
+                  </div>
+                  <div className={`flex flex-col justify-center ${
+                    index % 2 === 0 ? 'md:text-left' : 'md:text-right'
+                  }`}>
+                    <h3 className="text-2xl font-tajawal font-bold text-white mb-2">
+                      {package_.title}
+                    </h3>
+                    <p className="text-gray-200 font-tajawal mb-2">
+                      {package_.duration}
+                    </p>
+                    <p className="text-gray-200 font-tajawal mb-4">
+                      {package_.description}
+                    </p>
+                    <p className="text-3xl font-bold text-accent mb-4">
+                      {package_.price}
+                    </p>
+                    <Button 
+                      onClick={() => navigate('/contact')}
+                      className="bg-accent text-white font-tajawal font-medium hover:bg-accent/90 transition-colors"
+                    >
+                      {isEnglish ? "Book Your Honeymoon" : "احجز شهر العسل"}
+                    </Button>
+                  </div>
                 </motion.div>
               ))}
             </div>
