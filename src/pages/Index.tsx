@@ -8,7 +8,7 @@ const Index = () => {
     <div 
       className="min-h-screen relative"
       style={{
-        backgroundImage: "url('https://images.unsplash.com/photo-1487887235947-a955ef187fcc')",
+        backgroundImage: "url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05')",
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundAttachment: 'fixed'
