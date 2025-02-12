@@ -1,7 +1,6 @@
-
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
-import { Hotel, Plane, FileText, Car, Package, Star, Heart, MessageCircle, Instagram, X } from "lucide-react";
+import { Hotel, Plane, FileText, Car, Package, Star, Heart, MessageCircle, Instagram, X, MapPin } from "lucide-react";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -190,6 +189,15 @@ const Index = () => {
 
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
+
+  const timelineItems = [
+    { country: "Poland", date: "10 May" },
+    { country: "Austria", date: "15 May" },
+    { country: "Italy", date: "20 May" },
+    { country: "Switzerland", date: "25 May" },
+    { country: "Spain", date: "30 May" },
+    { country: "Germany", date: "5 June" },
+  ];
 
   return (
     <div 
@@ -391,6 +399,92 @@ const Index = () => {
                   </div>
                 </motion.div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Timeline Section */}
+        <section className="py-24 px-4 bg-black/30 backdrop-blur-sm">
+          <div className="container mx-auto">
+            {/* Burning Star */}
+            <motion.div 
+              className="flex justify-center mb-16"
+              animate={{ 
+                scale: [1, 1.2, 1],
+                rotate: [0, 180, 360],
+              }}
+              transition={{ 
+                duration: 3,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+            >
+              <div className="relative">
+                <Star className="w-32 h-32 text-yellow-400 absolute" />
+                <motion.div
+                  className="absolute inset-0"
+                  animate={{
+                    opacity: [0.5, 1, 0.5],
+                    scale: [0.8, 1.1, 0.8],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                >
+                  <Star className="w-32 h-32 text-orange-500 blur-sm" />
+                </motion.div>
+              </div>
+            </motion.div>
+
+            {/* Timeline */}
+            <div className="relative">
+              {/* Timeline Line */}
+              <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-white/20" />
+              
+              {/* Timeline Items */}
+              <div className="space-y-24">
+                {timelineItems.map((item, index) => (
+                  <motion.div
+                    key={item.country}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.2 }}
+                    className={`flex items-center ${index % 2 === 0 ? 'flex-row-reverse' : ''}`}
+                  >
+                    {/* Content */}
+                    <div className={`w-5/12 ${index % 2 === 0 ? 'text-right pr-8' : 'pl-8'}`}>
+                      <motion.div
+                        whileHover={{ scale: 1.05 }}
+                        className="bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20"
+                      >
+                        <div className="flex items-center gap-3 justify-center mb-4">
+                          <MapPin className="w-6 h-6 text-accent" />
+                          <h3 className="text-2xl font-tajawal font-bold text-white">
+                            {item.country}
+                          </h3>
+                        </div>
+                        <p className="text-gray-200 font-tajawal">{item.date}</p>
+                        <div className="mt-4 flex justify-center">
+                          <Package className="w-12 h-12 text-accent" />
+                        </div>
+                      </motion.div>
+                    </div>
+
+                    {/* Center Point */}
+                    <div className="w-2/12 flex justify-center">
+                      <motion.div 
+                        whileHover={{ scale: 1.2 }}
+                        className="w-6 h-6 bg-accent rounded-full relative z-10"
+                      />
+                    </div>
+
+                    {/* Empty Space for Alternate Layout */}
+                    <div className="w-5/12" />
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
