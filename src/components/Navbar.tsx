@@ -1,6 +1,7 @@
 
 import { Menu, Globe } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 interface NavbarProps {
   isEnglish: boolean;
@@ -48,20 +49,22 @@ export const Navbar = ({ isEnglish, setIsEnglish }: NavbarProps) => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <div className="flex-shrink-0 flex items-center gap-3">
-            <img 
-              src="/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png" 
-              alt="Fursan Najd Logo" 
-              className="h-12 w-auto"
-            />
+            <Link to="/">
+              <img 
+                src="/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png" 
+                alt="Fursan Najd Logo" 
+                className="h-12 w-auto"
+              />
+            </Link>
             <h1 className="text-2xl font-tajawal font-bold text-primary">{text.logo}</h1>
           </div>
           
           <div className={`hidden md:flex items-center ${isEnglish ? 'space-x-8' : 'space-x-8 space-x-reverse'}`}>
-            <a href="#" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.home}</a>
-            <a href="#hotels" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.hotels}</a>
-            <a href="#flights" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.flights}</a>
-            <a href="#visas" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.visas}</a>
-            <a href="#cars" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.cars}</a>
+            <Link to="/" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.home}</Link>
+            <Link to="/hotels" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.hotels}</Link>
+            <Link to="/flights" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.flights}</Link>
+            <Link to="/visas" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.visas}</Link>
+            <Link to="/cars" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.cars}</Link>
             
             {/* Language Toggle Button */}
             <button 
@@ -96,11 +99,11 @@ export const Navbar = ({ isEnglish, setIsEnglish }: NavbarProps) => {
         {isOpen && (
           <div className="md:hidden">
             <div className="flex flex-col space-y-4 pb-4">
-              <a href="#" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.home}</a>
-              <a href="#hotels" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.hotels}</a>
-              <a href="#flights" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.flights}</a>
-              <a href="#visas" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.visas}</a>
-              <a href="#cars" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.cars}</a>
+              <Link to="/" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.home}</Link>
+              <Link to="/hotels" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.hotels}</Link>
+              <Link to="/flights" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.flights}</Link>
+              <Link to="/visas" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.visas}</Link>
+              <Link to="/cars" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.cars}</Link>
             </div>
           </div>
         )}
