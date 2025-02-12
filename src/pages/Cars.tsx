@@ -95,11 +95,13 @@ const Cars = () => {
               transition={{ delay: index * 0.1 }}
             >
               <Card className="hover:shadow-lg transition-shadow">
-                <img 
-                  src={deal.image} 
-                  alt={deal.title}
-                  className="w-full h-48 object-cover rounded-t-lg"
-                />
+                <div className="bg-transparent">
+                  <img 
+                    src={deal.image} 
+                    alt={deal.title}
+                    className="w-full h-48 object-contain rounded-t-lg"
+                  />
+                </div>
                 <CardHeader>
                   <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mb-4">
                     <Car className="w-6 h-6 text-accent" />
