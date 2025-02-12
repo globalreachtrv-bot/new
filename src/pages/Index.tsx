@@ -191,12 +191,42 @@ const Index = () => {
   const text = content[currentLang];
 
   const timelineItems = [
-    { country: "Poland", date: "10 May" },
-    { country: "Austria", date: "15 May" },
-    { country: "Italy", date: "20 May" },
-    { country: "Switzerland", date: "25 May" },
-    { country: "Spain", date: "30 May" },
-    { country: "Germany", date: "5 June" },
+    { 
+      country: "Poland", 
+      date: "10 May",
+      color: "from-blue-500/20 to-purple-500/20",
+      description: "Experience the rich history and culture"
+    },
+    { 
+      country: "Austria", 
+      date: "15 May",
+      color: "from-red-500/20 to-pink-500/20",
+      description: "Discover alpine beauty and classical music"
+    },
+    { 
+      country: "Italy", 
+      date: "20 May",
+      color: "from-green-500/20 to-emerald-500/20",
+      description: "Savor authentic cuisine and art"
+    },
+    { 
+      country: "Switzerland", 
+      date: "25 May",
+      color: "from-indigo-500/20 to-sky-500/20",
+      description: "Adventure in the Swiss Alps"
+    },
+    { 
+      country: "Spain", 
+      date: "30 May",
+      color: "from-amber-500/20 to-yellow-500/20",
+      description: "Immerse in vibrant culture"
+    },
+    { 
+      country: "Germany", 
+      date: "5 June",
+      color: "from-teal-500/20 to-cyan-500/20",
+      description: "Explore medieval castles"
+    },
   ];
 
   return (
@@ -457,17 +487,22 @@ const Index = () => {
                     <div className={`w-5/12 ${index % 2 === 0 ? 'text-right pr-8' : 'pl-8'}`}>
                       <motion.div
                         whileHover={{ scale: 1.05 }}
-                        className="bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20"
+                        className={`bg-gradient-to-br ${item.color} backdrop-blur-md p-8 rounded-2xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300`}
                       >
-                        <div className="flex items-center gap-3 justify-center mb-4">
-                          <MapPin className="w-6 h-6 text-accent" />
-                          <h3 className="text-2xl font-tajawal font-bold text-white">
+                        <div className="flex items-center gap-4 justify-center mb-6">
+                          <div className="bg-white/10 p-3 rounded-xl">
+                            <MapPin className="w-8 h-8 text-white" />
+                          </div>
+                          <h3 className="text-3xl font-tajawal font-bold text-white">
                             {item.country}
                           </h3>
                         </div>
-                        <p className="text-gray-200 font-tajawal">{item.date}</p>
+                        <p className="text-xl text-white/90 font-tajawal mb-4">{item.date}</p>
+                        <p className="text-lg text-white/80 font-tajawal mb-6">{item.description}</p>
                         <div className="mt-4 flex justify-center">
-                          <Package className="w-12 h-12 text-accent" />
+                          <div className="bg-white/10 p-4 rounded-xl transform rotate-12 hover:rotate-0 transition-transform duration-300">
+                            <Package className="w-12 h-12 text-white" />
+                          </div>
                         </div>
                       </motion.div>
                     </div>
@@ -476,7 +511,7 @@ const Index = () => {
                     <div className="w-2/12 flex justify-center">
                       <motion.div 
                         whileHover={{ scale: 1.2 }}
-                        className="w-6 h-6 bg-accent rounded-full relative z-10"
+                        className={`w-8 h-8 bg-gradient-to-br ${item.color} rounded-full relative z-10 border-2 border-white/20 shadow-lg`}
                       />
                     </div>
 
