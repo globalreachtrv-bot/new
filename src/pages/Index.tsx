@@ -195,37 +195,43 @@ const Index = () => {
       country: "Poland", 
       date: "10 May",
       color: "from-blue-500/20 to-purple-500/20",
-      description: "Experience the rich history and culture"
+      description: "Experience the rich history and culture",
+      image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e"
     },
     { 
       country: "Austria", 
       date: "15 May",
       color: "from-red-500/20 to-pink-500/20",
-      description: "Discover alpine beauty and classical music"
+      description: "Discover alpine beauty and classical music",
+      image: "https://images.unsplash.com/photo-1482938289607-e9573fc25ebb"
     },
     { 
       country: "Italy", 
       date: "20 May",
       color: "from-green-500/20 to-emerald-500/20",
-      description: "Savor authentic cuisine and art"
+      description: "Savor authentic cuisine and art",
+      image: "https://images.unsplash.com/photo-1472396961693-142e6e269027"
     },
     { 
       country: "Switzerland", 
       date: "25 May",
       color: "from-indigo-500/20 to-sky-500/20",
-      description: "Adventure in the Swiss Alps"
+      description: "Adventure in the Swiss Alps",
+      image: "https://images.unsplash.com/photo-1501854140801-50d01698950b"
     },
     { 
       country: "Spain", 
       date: "30 May",
       color: "from-amber-500/20 to-yellow-500/20",
-      description: "Immerse in vibrant culture"
+      description: "Immerse in vibrant culture",
+      image: "https://images.unsplash.com/photo-1426604966848-d7adac402bff"
     },
     { 
       country: "Germany", 
       date: "5 June",
       color: "from-teal-500/20 to-cyan-500/20",
-      description: "Explore medieval castles"
+      description: "Explore medieval castles",
+      image: "https://images.unsplash.com/photo-1501854140801-50d01698950b"
     },
   ];
 
@@ -487,21 +493,34 @@ const Index = () => {
                     <div className={`w-5/12 ${index % 2 === 0 ? 'text-right pr-8' : 'pl-8'}`}>
                       <motion.div
                         whileHover={{ scale: 1.05 }}
-                        className={`bg-gradient-to-br ${item.color} backdrop-blur-md p-8 rounded-2xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300`}
+                        className={`bg-gradient-to-br ${item.color} backdrop-blur-md rounded-2xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden`}
                       >
-                        <div className="flex items-center gap-4 justify-center mb-6">
-                          <div className="bg-white/10 p-3 rounded-xl">
-                            <MapPin className="w-8 h-8 text-white" />
-                          </div>
-                          <h3 className="text-3xl font-tajawal font-bold text-white">
-                            {item.country}
-                          </h3>
+                        {/* Image Section */}
+                        <div className="relative h-48 overflow-hidden">
+                          <motion.div
+                            className="absolute inset-0 bg-cover bg-center"
+                            whileHover={{ scale: 1.1 }}
+                            style={{ backgroundImage: `url(${item.image})` }}
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/50" />
                         </div>
-                        <p className="text-xl text-white/90 font-tajawal mb-4">{item.date}</p>
-                        <p className="text-lg text-white/80 font-tajawal mb-6">{item.description}</p>
-                        <div className="mt-4 flex justify-center">
-                          <div className="bg-white/10 p-4 rounded-xl transform rotate-12 hover:rotate-0 transition-transform duration-300">
-                            <Package className="w-12 h-12 text-white" />
+
+                        {/* Content Section */}
+                        <div className="p-8">
+                          <div className="flex items-center gap-4 justify-center mb-6">
+                            <div className="bg-white/10 p-3 rounded-xl">
+                              <MapPin className="w-8 h-8 text-white" />
+                            </div>
+                            <h3 className="text-3xl font-tajawal font-bold text-white">
+                              {item.country}
+                            </h3>
+                          </div>
+                          <p className="text-xl text-white/90 font-tajawal mb-4">{item.date}</p>
+                          <p className="text-lg text-white/80 font-tajawal mb-6">{item.description}</p>
+                          <div className="mt-4 flex justify-center">
+                            <div className="bg-white/10 p-4 rounded-xl transform rotate-12 hover:rotate-0 transition-transform duration-300">
+                              <Package className="w-12 h-12 text-white" />
+                            </div>
                           </div>
                         </div>
                       </motion.div>
