@@ -2,9 +2,36 @@
 import { Menu, Globe } from "lucide-react";
 import { useState } from "react";
 
-export const Navbar = () => {
+interface NavbarProps {
+  isEnglish: boolean;
+  setIsEnglish: (value: boolean) => void;
+}
+
+export const Navbar = ({ isEnglish, setIsEnglish }: NavbarProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isEnglish, setIsEnglish] = useState(false);
+
+  const content = {
+    en: {
+      logo: "Travels",
+      menu: {
+        home: "Home",
+        hotels: "Hotels",
+        flights: "Flights",
+        visas: "Visas",
+        cars: "Cars"
+      }
+    },
+    ar: {
+      logo: "رحلات",
+      menu: {
+        home: "الرئيسية",
+        hotels: "الفنادق",
+        flights: "الطيران",
+        visas: "التأشيرات",
+        cars: "السيارات"
+      }
+    }
+  };
 
   const toggleLanguage = () => {
     setIsEnglish(!isEnglish);
@@ -13,20 +40,23 @@ export const Navbar = () => {
     document.documentElement.lang = isEnglish ? 'ar' : 'en';
   };
 
+  const currentLang = isEnglish ? 'en' : 'ar';
+  const text = content[currentLang];
+
   return (
     <nav className="fixed top-0 right-0 left-0 z-50 bg-white/80 backdrop-blur-md shadow-sm">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <div className="flex-shrink-0">
-            <h1 className="text-2xl font-tajawal font-bold text-primary">رحلات</h1>
+            <h1 className="text-2xl font-tajawal font-bold text-primary">{text.logo}</h1>
           </div>
           
-          <div className="hidden md:flex items-center space-x-8 space-x-reverse">
-            <a href="#" className="font-tajawal text-gray-700 hover:text-accent transition-colors">الرئيسية</a>
-            <a href="#hotels" className="font-tajawal text-gray-700 hover:text-accent transition-colors">الفنادق</a>
-            <a href="#flights" className="font-tajawal text-gray-700 hover:text-accent transition-colors">الطيران</a>
-            <a href="#visas" className="font-tajawal text-gray-700 hover:text-accent transition-colors">التأشيرات</a>
-            <a href="#cars" className="font-tajawal text-gray-700 hover:text-accent transition-colors">السيارات</a>
+          <div className={`hidden md:flex items-center ${isEnglish ? 'space-x-8' : 'space-x-8 space-x-reverse'}`}>
+            <a href="#" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.home}</a>
+            <a href="#hotels" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.hotels}</a>
+            <a href="#flights" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.flights}</a>
+            <a href="#visas" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.visas}</a>
+            <a href="#cars" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.cars}</a>
             
             {/* Language Toggle Button */}
             <button 
@@ -61,11 +91,11 @@ export const Navbar = () => {
         {isOpen && (
           <div className="md:hidden">
             <div className="flex flex-col space-y-4 pb-4">
-              <a href="#" className="font-tajawal text-gray-700 hover:text-accent transition-colors">الرئيسية</a>
-              <a href="#hotels" className="font-tajawal text-gray-700 hover:text-accent transition-colors">الفنادق</a>
-              <a href="#flights" className="font-tajawal text-gray-700 hover:text-accent transition-colors">الطيران</a>
-              <a href="#visas" className="font-tajawal text-gray-700 hover:text-accent transition-colors">التأشيرات</a>
-              <a href="#cars" className="font-tajawal text-gray-700 hover:text-accent transition-colors">السيارات</a>
+              <a href="#" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.home}</a>
+              <a href="#hotels" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.hotels}</a>
+              <a href="#flights" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.flights}</a>
+              <a href="#visas" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.visas}</a>
+              <a href="#cars" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.cars}</a>
             </div>
           </div>
         )}
