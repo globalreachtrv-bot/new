@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Plane, FileText, Car, Package, Star, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
@@ -192,7 +193,7 @@ const Index = () => {
 
   const timelineItems = [
     { 
-      country: "Poland", 
+      country: "بولندا", 
       date: "10 May",
       color: "from-blue-500/20 to-purple-500/20",
       description: "Experience the rich history and culture",
@@ -200,7 +201,7 @@ const Index = () => {
       price: "899€"
     },
     { 
-      country: "Austria", 
+      country: "النمسا", 
       date: "15 May",
       color: "from-red-500/20 to-pink-500/20",
       description: "Discover alpine beauty and classical music",
@@ -208,7 +209,7 @@ const Index = () => {
       price: "1099€"
     },
     { 
-      country: "Italy", 
+      country: "إيطاليا", 
       date: "20 May",
       color: "from-green-500/20 to-emerald-500/20",
       description: "Savor authentic cuisine and art",
@@ -216,7 +217,7 @@ const Index = () => {
       price: "999€"
     },
     { 
-      country: "Switzerland", 
+      country: "سويسرا", 
       date: "25 May",
       color: "from-indigo-500/20 to-sky-500/20",
       description: "Adventure in the Swiss Alps",
@@ -224,7 +225,7 @@ const Index = () => {
       price: "1299€"
     },
     { 
-      country: "Spain", 
+      country: "إسبانيا", 
       date: "30 May",
       color: "from-amber-500/20 to-yellow-500/20",
       description: "Immerse in vibrant culture",
@@ -232,7 +233,7 @@ const Index = () => {
       price: "949€"
     },
     { 
-      country: "Germany", 
+      country: "ألمانيا", 
       date: "5 June",
       color: "from-teal-500/20 to-cyan-500/20",
       description: "Explore medieval castles",
