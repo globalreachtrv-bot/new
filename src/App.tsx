@@ -10,11 +10,11 @@ import Hotels from "./pages/Hotels";
 import Flights from "./pages/Flights";
 import Visas from "./pages/Visas";
 import Cars from "./pages/Cars";
+import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-// إنشاء سياق اللغة
 export const LanguageContext = createContext({
   isEnglish: false,
   setIsEnglish: (value: boolean) => {}
@@ -36,6 +36,7 @@ const App = () => {
               <Route path="/flights" element={<Flights />} />
               <Route path="/visas" element={<Visas />} />
               <Route path="/cars" element={<Cars />} />
+              <Route path="/contact" element={<Contact />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </TooltipProvider>
