@@ -1,17 +1,16 @@
-
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
-import { Hotel, Plane, FileText, Car, Package } from "lucide-react";
+import { Hotel, Plane, FileText, Car, Package, Star } from "lucide-react";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { LanguageContext } from "../App";
+import { motion } from "framer-motion";
 
 const Index = () => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
 
-  // Text content based on language
   const content = {
     en: {
       hero: {
@@ -40,6 +39,26 @@ const Index = () => {
           title: "Travel Packages",
           desc: "Complete travel packages including flights, hotels, and activities"
         }
+      },
+      hotDeals: {
+        title: "Hot Deals",
+        packages: [
+          {
+            title: "Dubai Adventure",
+            price: "$899",
+            description: "5 days in Dubai with desert safari"
+          },
+          {
+            title: "Paris Romance",
+            price: "$1299",
+            description: "7 days in the city of love"
+          },
+          {
+            title: "Turkish Delight",
+            price: "$999",
+            description: "6 days exploring Istanbul"
+          }
+        ]
       },
       contact: {
         title: "Contact Us",
@@ -74,6 +93,26 @@ const Index = () => {
           title: "الباقات السياحية",
           desc: "باقات سفر متكاملة تشمل الطيران والفنادق والأنشطة"
         }
+      },
+      hotDeals: {
+        title: "عروض ساخنة",
+        packages: [
+          {
+            title: "مغامرة دبي",
+            price: "$899",
+            description: "5 أيام في دبي مع سفاري الصحراء"
+          },
+          {
+            title: "رومانسية باريس",
+            price: "$1299",
+            description: "7 أيام في مدينة الحب"
+          },
+          {
+            title: "متعة تركيا",
+            price: "$999",
+            description: "6 أيام في اسطنبول"
+          }
+        ]
       },
       contact: {
         title: "تواصل معنا",
@@ -115,7 +154,7 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Services Section - Now with transparent background */}
+        {/* Services Section */}
         <section className="py-20 px-4 bg-transparent backdrop-blur-sm">
           <div className="container mx-auto">
             <h2 className="text-3xl font-tajawal font-bold text-white text-center mb-12">
@@ -147,6 +186,54 @@ const Index = () => {
                 description={text.services.package.desc}
                 icon={<Package className="w-6 h-6 text-accent" />}
               />
+            </div>
+          </div>
+        </section>
+
+        {/* Hot Deals Section */}
+        <section className="py-20 px-4 bg-transparent backdrop-blur-sm">
+          <div className="container mx-auto">
+            <div className="flex items-center justify-center gap-4 mb-12">
+              <motion.div
+                initial={{ rotate: 0 }}
+                animate={{ rotate: 360 }}
+                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              >
+                <Star className="w-12 h-12 text-yellow-400" />
+              </motion.div>
+              <h2 className="text-3xl font-tajawal font-bold text-white text-center">
+                {text.hotDeals.title}
+              </h2>
+              <motion.div
+                initial={{ rotate: 0 }}
+                animate={{ rotate: -360 }}
+                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              >
+                <Star className="w-12 h-12 text-yellow-400" />
+              </motion.div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {text.hotDeals.packages.map((deal, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.3 }}
+                  className="bg-white/10 backdrop-blur-sm p-6 rounded-lg shadow-lg hover:shadow-xl transition-all"
+                >
+                  <Package className="w-12 h-12 text-accent mx-auto mb-4" />
+                  <h3 className="text-2xl font-tajawal font-bold text-white mb-2">{deal.title}</h3>
+                  <p className="text-gray-200 font-tajawal mb-4">{deal.description}</p>
+                  <p className="text-3xl font-bold text-accent mb-4">{deal.price}</p>
+                  <Button 
+                    onClick={() => navigate('/contact')}
+                    className="w-full bg-accent text-white font-tajawal font-medium hover:bg-accent/90 transition-colors"
+                  >
+                    {isEnglish ? "Book Now" : "احجز الآن"}
+                  </Button>
+                </motion.div>
+              ))}
             </div>
           </div>
         </section>
