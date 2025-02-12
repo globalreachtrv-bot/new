@@ -433,9 +433,26 @@ const Index = () => {
         {/* Timeline Section */}
         <section className="py-24 px-4 bg-black/30 backdrop-blur-sm">
           <div className="container mx-auto">
-            <h2 className="text-5xl font-tajawal font-bold text-white text-center mb-16">
+            <motion.h2 
+              className="text-5xl font-tajawal font-bold text-center mb-16"
+              style={{
+                background: 'linear-gradient(to bottom, #F97316, #D946EF, #8B5CF6)',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
+                textShadow: '0 0 20px rgba(249, 115, 22, 0.5)'
+              }}
+              animate={{
+                backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+            >
               باقات أوروبا
-            </h2>
+            </motion.h2>
 
             {/* Destinations Grid */}
             <div className="space-y-16">
