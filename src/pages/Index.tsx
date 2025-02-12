@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Plane, FileText, Car, Package, Star, Heart, MessageCircle } from "lucide-react";
@@ -407,7 +406,7 @@ const Index = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
               <Button 
                 onClick={() => navigate('/contact')}
-                className="bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-xl px-12 py-6 rounded-xl transition-colors"
+                className="bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-xl px-12 py-6 h-[72px] min-w-[240px] rounded-xl transition-colors"
               >
                 {text.contact.button}
               </Button>
@@ -416,7 +415,7 @@ const Index = () => {
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 bg-[#25D366] hover:bg-[#20BA56] text-white font-tajawal font-medium text-xl px-12 py-6 rounded-xl transition-colors"
+                className="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20BA56] text-white font-tajawal font-medium text-xl px-12 py-6 h-[72px] min-w-[240px] rounded-xl transition-colors"
               >
                 <MessageCircle className="w-6 h-6" />
                 <span>{text.contact.whatsapp}</span>
