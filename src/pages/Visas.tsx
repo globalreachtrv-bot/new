@@ -17,7 +17,7 @@ const Visas = () => {
           description: "Tourist and business visas for the United States",
           price: "Starting from $160",
           duration: "Processing time: 3-5 working days",
-          image: "https://images.unsplash.com/photo-1508433957232-3107f5fd5995?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1510001618818-4f0fe6723483?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "Schengen Visa",
@@ -114,7 +114,7 @@ const Visas = () => {
           description: "تأشيرات سياحية وتجارية للولايات المتحدة",
           price: "تبدأ من 600 ريال",
           duration: "وقت المعالجة: 3-5 أيام عمل",
-          image: "https://images.unsplash.com/photo-1508433957232-3107f5fd5995?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1510001618818-4f0fe6723483?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "تأشيرة شنغن",
