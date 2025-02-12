@@ -1,4 +1,3 @@
-
 import { Menu, Globe } from "lucide-react";
 import { useState } from "react";
 
@@ -12,7 +11,7 @@ export const Navbar = ({ isEnglish, setIsEnglish }: NavbarProps) => {
 
   const content = {
     en: {
-      logo: "Travels",
+      logo: "Fursan Najd Travel & Tourism",
       menu: {
         home: "Home",
         hotels: "Hotels",
@@ -22,7 +21,7 @@ export const Navbar = ({ isEnglish, setIsEnglish }: NavbarProps) => {
       }
     },
     ar: {
-      logo: "رحلات",
+      logo: "فرسان نجد للسياحة والسفر",
       menu: {
         home: "الرئيسية",
         hotels: "الفنادق",
