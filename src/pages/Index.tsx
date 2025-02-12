@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Plane, FileText, Car, Package, Star, Heart, MessageCircle, Instagram, X, MapPin } from "lucide-react";
@@ -578,7 +579,7 @@ const Index = () => {
           <div className="container mx-auto">
             <div className="flex justify-center gap-6">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/fursanajd/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
