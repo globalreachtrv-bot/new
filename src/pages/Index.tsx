@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
-import { Hotel, Plane, FileText, Car, Package, Star, Heart } from "lucide-react";
+import { Hotel, Plane, FileText, Car, Package, Star, Heart, WhatsApp } from "lucide-react";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,9 @@ import { motion } from "framer-motion";
 const Index = () => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
+
+  const whatsappNumber = "+966500000000"; // قم بتغيير هذا الرقم إلى رقم الواتساب الخاص بكم
+  const whatsappLink = `https://wa.me/${whatsappNumber}`;
 
   const content = {
     en: {
@@ -93,7 +96,8 @@ const Index = () => {
       contact: {
         title: "Contact Us",
         subtitle: "We're here to help you plan your next trip",
-        button: "Contact Us"
+        button: "Contact Us",
+        whatsapp: "Chat with us on WhatsApp"
       }
     },
     ar: {
@@ -177,7 +181,8 @@ const Index = () => {
       contact: {
         title: "تواصل معنا",
         subtitle: "نحن هنا لمساعدتك في تخطيط رحلتك القادمة",
-        button: "اتصل بنا"
+        button: "اتصل بنا",
+        whatsapp: "راسلنا عبر الواتساب"
       }
     }
   };
@@ -398,12 +403,24 @@ const Index = () => {
             <p className="text-2xl text-gray-200 font-tajawal mb-12 max-w-2xl mx-auto">
               {text.contact.subtitle}
             </p>
-            <Button 
-              onClick={() => navigate('/contact')}
-              className="bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-xl px-12 py-6 rounded-xl transition-colors"
-            >
-              {text.contact.button}
-            </Button>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+              <Button 
+                onClick={() => navigate('/contact')}
+                className="bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-xl px-12 py-6 rounded-xl transition-colors"
+              >
+                {text.contact.button}
+              </Button>
+              
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 bg-[#25D366] hover:bg-[#20BA56] text-white font-tajawal font-medium text-xl px-12 py-6 rounded-xl transition-colors"
+              >
+                <WhatsApp className="w-6 h-6" />
+                <span>{text.contact.whatsapp}</span>
+              </a>
+            </div>
           </div>
         </section>
       </div>
