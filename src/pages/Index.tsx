@@ -64,7 +64,7 @@ const Index = () => {
         ]
       },
       honeymoon: {
-        title: "Honeymoon Paradise",
+        title: "Special Island Honeymoon Packages",
         subtitle: "Begin your forever with an unforgettable journey",
         packages: [
           {
@@ -148,7 +148,7 @@ const Index = () => {
         ]
       },
       honeymoon: {
-        title: "جنة شهر العسل",
+        title: "عروض خاصة شهر العسل جزر",
         subtitle: "ابدأ حياتكم معاً برحلة لا تُنسى",
         packages: [
           {
