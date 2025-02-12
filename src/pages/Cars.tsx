@@ -20,10 +20,10 @@ const Cars = () => {
           features: "Automatic, 7 Seats, GPS"
         },
         {
-          title: "Economy Car",
-          description: "Toyota Corolla or similar",
-          price: "Starting from $40/day",
-          features: "Automatic, 5 Seats, Bluetooth"
+          title: "Family Van in Germany",
+          description: "Mercedes-Benz V-Class or similar",
+          price: "Starting from €90/day",
+          features: "Automatic, 8 Seats, GPS, WiFi, Child Seats Available"
         },
         {
           title: "Premium Sedan",
@@ -44,10 +44,10 @@ const Cars = () => {
           features: "أوتوماتيك، 7 مقاعد، GPS"
         },
         {
-          title: "سيارة اقتصادية",
-          description: "تويوتا كورولا أو مماثل",
-          price: "تبدأ من 150 ريال/يوم",
-          features: "أوتوماتيك، 5 مقاعد، بلوتوث"
+          title: "فان عائلي في ألمانيا",
+          description: "مرسيدس بنز V-Class أو مماثل",
+          price: "تبدأ من 340 ريال/يوم",
+          features: "أوتوماتيك، 8 مقاعد، GPS، واي فاي، مقاعد أطفال متوفرة"
         },
         {
           title: "سيدان فاخرة",
