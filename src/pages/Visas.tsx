@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
@@ -96,6 +95,13 @@ const Visas = () => {
           price: "Starting from $25",
           duration: "Processing time: 3-5 working days",
           image: "https://images.unsplash.com/photo-1557750255-c76072a7aad1?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          title: "China Visa",
+          description: "Tourist and business visas for China",
+          price: "Starting from $140",
+          duration: "Processing time: 4-6 working days",
+          image: "https://images.unsplash.com/photo-1649972904349-6e44c42644a7?auto=format&fit=crop&w=800&q=80"
         }
       ]
     },
@@ -186,6 +192,13 @@ const Visas = () => {
           price: "تبدأ من 95 ريال",
           duration: "وقت المعالجة: 3-5 أيام عمل",
           image: "https://images.unsplash.com/photo-1557750255-c76072a7aad1?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          title: "تأشيرة الصين",
+          description: "تأشيرات سياحية وتجارية للصين",
+          price: "تبدأ من 525 ريال",
+          duration: "وقت المعالجة: 4-6 أيام عمل",
+          image: "https://images.unsplash.com/photo-1649972904349-6e44c42644a7?auto=format&fit=crop&w=800&q=80"
         }
       ]
     }
