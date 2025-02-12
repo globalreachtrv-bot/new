@@ -12,7 +12,8 @@ export const ServiceCard = ({ title, description, icon }: ServiceCardProps) => {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
+      whileHover={{ scale: 1.05 }}
+      transition={{ duration: 0.3 }}
       className="bg-white/80 backdrop-blur-sm p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow"
     >
       <div className="flex items-center justify-center w-12 h-12 bg-accent/10 rounded-full mb-4">
