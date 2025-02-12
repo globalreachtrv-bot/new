@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Plane, FileText, Car, Package, Star, Heart } from "lucide-react";
@@ -195,73 +196,83 @@ const Index = () => {
         backgroundAttachment: 'fixed'
       }}
     >
-      {/* Overlay to ensure text readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/50" />
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70" />
       
       {/* Content */}
       <div className="relative">
         <Navbar />
         
         {/* Hero Section */}
-        <section className="pt-32 pb-20 px-4">
+        <section className="pt-40 pb-32 px-4">
           <div className="container mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-tajawal font-bold text-white mb-6 animate-fade-up">
+            <motion.h1 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-5xl md:text-6xl font-tajawal font-bold text-white mb-8 leading-tight"
+            >
               {text.hero.title}
-            </h1>
-            <p className="text-xl text-gray-100 font-tajawal max-w-2xl mx-auto mb-12 animate-fade-up">
+            </motion.h1>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-xl md:text-2xl text-gray-100 font-tajawal max-w-3xl mx-auto mb-12 leading-relaxed"
+            >
               {text.hero.subtitle}
-            </p>
+            </motion.p>
           </div>
         </section>
 
         {/* Services Section */}
-        <section className="py-20 px-4 bg-transparent backdrop-blur-sm">
+        <section className="py-24 px-4 bg-white/5 backdrop-blur-md">
           <div className="container mx-auto">
-            <h2 className="text-3xl font-tajawal font-bold text-white text-center mb-12">
+            <h2 className="text-4xl font-tajawal font-bold text-white text-center mb-16">
               {text.services.title}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
               <ServiceCard
                 title={text.services.hotel.title}
                 description={text.services.hotel.desc}
-                icon={<Hotel className="w-6 h-6 text-accent" />}
+                icon={<Hotel className="w-8 h-8 text-accent" />}
               />
               <ServiceCard
                 title={text.services.flight.title}
                 description={text.services.flight.desc}
-                icon={<Plane className="w-6 h-6 text-accent" />}
+                icon={<Plane className="w-8 h-8 text-accent" />}
               />
               <ServiceCard
                 title={text.services.visa.title}
                 description={text.services.visa.desc}
-                icon={<FileText className="w-6 h-6 text-accent" />}
+                icon={<FileText className="w-8 h-8 text-accent" />}
               />
               <ServiceCard
                 title={text.services.car.title}
                 description={text.services.car.desc}
-                icon={<Car className="w-6 h-6 text-accent" />}
+                icon={<Car className="w-8 h-8 text-accent" />}
               />
               <ServiceCard
                 title={text.services.package.title}
                 description={text.services.package.desc}
-                icon={<Package className="w-6 h-6 text-accent" />}
+                icon={<Package className="w-8 h-8 text-accent" />}
               />
             </div>
           </div>
         </section>
 
-        {/* Hot Deals Section */}
-        <section className="py-20 px-4 bg-transparent backdrop-blur-sm">
+        {/* Deal of Month Section */}
+        <section className="py-24 px-4 bg-gradient-to-b from-transparent via-black/30 to-transparent backdrop-blur-sm">
           <div className="container mx-auto">
-            <div className="flex items-center justify-center gap-4 mb-12">
+            <div className="flex items-center justify-center gap-6 mb-16">
               <motion.div
                 initial={{ rotate: 0 }}
                 animate={{ rotate: 360 }}
                 transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
               >
-                <Star className="w-12 h-12 text-yellow-400" />
+                <Star className="w-16 h-16 text-yellow-400" />
               </motion.div>
-              <h2 className="text-3xl font-tajawal font-bold text-white text-center">
+              <h2 className="text-4xl font-tajawal font-bold text-white text-center">
                 {text.hotDeals.title}
               </h2>
               <motion.div
@@ -269,33 +280,33 @@ const Index = () => {
                 animate={{ rotate: -360 }}
                 transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
               >
-                <Star className="w-12 h-12 text-yellow-400" />
+                <Star className="w-16 h-16 text-yellow-400" />
               </motion.div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
               {text.hotDeals.packages.map((deal, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.3 }}
-                  className="bg-white/10 backdrop-blur-sm p-6 rounded-lg shadow-lg hover:shadow-xl transition-all overflow-hidden"
+                  whileHover={{ scale: 1.03 }}
+                  transition={{ duration: 0.4 }}
+                  className="bg-white/10 backdrop-blur-md p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all overflow-hidden border border-white/10"
                 >
                   <div 
-                    className="w-full h-48 mb-4 rounded-lg overflow-hidden"
+                    className="w-full h-56 mb-6 rounded-xl overflow-hidden"
                     style={{
                       backgroundImage: `url(${deal.image})`,
                       backgroundSize: 'cover',
                       backgroundPosition: 'center'
                     }}
                   />
-                  <h3 className="text-2xl font-tajawal font-bold text-white mb-2">{deal.title}</h3>
-                  <p className="text-gray-200 font-tajawal mb-4">{deal.description}</p>
-                  <p className="text-3xl font-bold text-accent mb-4">{deal.price}</p>
+                  <h3 className="text-3xl font-tajawal font-bold text-white mb-4">{deal.title}</h3>
+                  <p className="text-gray-200 font-tajawal mb-6 text-lg">{deal.description}</p>
+                  <p className="text-4xl font-bold text-accent mb-6">{deal.price}</p>
                   <Button 
                     onClick={() => navigate('/contact')}
-                    className="w-full bg-accent text-white font-tajawal font-medium hover:bg-accent/90 transition-colors"
+                    className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
                   >
                     {isEnglish ? "Book Now" : "احجز الآن"}
                   </Button>
@@ -305,68 +316,68 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Honeymoon Packages Section */}
-        <section className="py-20 px-4 bg-transparent backdrop-blur-sm">
+        {/* Honeymoon Section */}
+        <section className="py-24 px-4 bg-gradient-to-b from-transparent via-black/30 to-transparent backdrop-blur-sm">
           <div className="container mx-auto">
-            <div className="flex flex-col items-center justify-center mb-12">
+            <div className="flex flex-col items-center justify-center mb-16">
               <motion.div
                 initial={{ scale: 1 }}
                 animate={{ scale: [1, 1.2, 1] }}
                 transition={{ duration: 2, repeat: Infinity }}
-                className="relative mb-6"
+                className="relative mb-8"
               >
-                <Star className="w-24 h-24 text-yellow-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
-                <Heart className="w-12 h-12 text-pink-500 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+                <Star className="w-32 h-32 text-yellow-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+                <Heart className="w-16 h-16 text-pink-500 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
               </motion.div>
-              <h2 className="text-4xl font-tajawal font-bold text-white text-center mb-4">
+              <h2 className="text-5xl font-tajawal font-bold text-white text-center mb-6">
                 {text.honeymoon.title}
               </h2>
-              <p className="text-xl text-gray-200 font-tajawal max-w-2xl text-center">
+              <p className="text-2xl text-gray-200 font-tajawal max-w-3xl text-center leading-relaxed">
                 {text.honeymoon.subtitle}
               </p>
             </div>
 
             <div className="relative">
-              <div className="absolute top-0 bottom-0 left-1/2 w-0.5 bg-accent/30" />
+              <div className="absolute top-0 bottom-0 left-1/2 w-1 bg-accent/50" />
               
               {text.honeymoon.packages.map((package_, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.2 }}
-                  className={`relative grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 ${
+                  transition={{ duration: 0.6, delay: index * 0.3 }}
+                  className={`relative grid grid-cols-1 md:grid-cols-2 gap-12 mb-24 ${
                     index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
                   }`}
                 >
                   <div 
-                    className={`relative h-64 rounded-lg overflow-hidden ${
-                      index % 2 === 0 ? 'md:mr-8' : 'md:ml-8'
+                    className={`relative h-80 rounded-2xl overflow-hidden shadow-2xl ${
+                      index % 2 === 0 ? 'md:mr-12' : 'md:ml-12'
                     }`}
                   >
                     <div 
-                      className="absolute inset-0 bg-cover bg-center transform transition-transform duration-500 hover:scale-110"
+                      className="absolute inset-0 bg-cover bg-center transform transition-transform duration-700 hover:scale-110"
                       style={{ backgroundImage: `url(${package_.image})` }}
                     />
                   </div>
                   <div className={`flex flex-col justify-center ${
                     index % 2 === 0 ? 'md:text-left' : 'md:text-right'
                   }`}>
-                    <h3 className="text-2xl font-tajawal font-bold text-white mb-2">
+                    <h3 className="text-3xl font-tajawal font-bold text-white mb-4">
                       {package_.title}
                     </h3>
-                    <p className="text-gray-200 font-tajawal mb-2">
+                    <p className="text-xl text-accent font-tajawal mb-4">
                       {package_.duration}
                     </p>
-                    <p className="text-gray-200 font-tajawal mb-4">
+                    <p className="text-xl text-gray-200 font-tajawal mb-6 leading-relaxed">
                       {package_.description}
                     </p>
-                    <p className="text-3xl font-bold text-accent mb-4">
+                    <p className="text-4xl font-bold text-accent mb-8">
                       {package_.price}
                     </p>
                     <Button 
                       onClick={() => navigate('/contact')}
-                      className="bg-accent text-white font-tajawal font-medium hover:bg-accent/90 transition-colors"
+                      className="bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
                     >
                       {isEnglish ? "Book Your Honeymoon" : "احجز شهر العسل"}
                     </Button>
@@ -378,17 +389,17 @@ const Index = () => {
         </section>
 
         {/* Contact Section */}
-        <section className="py-20 px-4 bg-black/50">
+        <section className="py-24 px-4 bg-black/70">
           <div className="container mx-auto text-center">
-            <h2 className="text-3xl font-tajawal font-bold text-white mb-8">
+            <h2 className="text-4xl font-tajawal font-bold text-white mb-8">
               {text.contact.title}
             </h2>
-            <p className="text-xl text-gray-200 font-tajawal mb-8">
+            <p className="text-2xl text-gray-200 font-tajawal mb-12 max-w-2xl mx-auto">
               {text.contact.subtitle}
             </p>
             <Button 
               onClick={() => navigate('/contact')}
-              className="bg-accent text-white font-tajawal font-medium px-8 py-3 rounded-lg hover:bg-accent/90 transition-colors"
+              className="bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-xl px-12 py-6 rounded-xl transition-colors"
             >
               {text.contact.button}
             </Button>
