@@ -1,3 +1,4 @@
+
 import { Menu, Globe } from "lucide-react";
 import { useState } from "react";
 
@@ -46,7 +47,13 @@ export const Navbar = ({ isEnglish, setIsEnglish }: NavbarProps) => {
     <nav className="fixed top-0 right-0 left-0 z-50 bg-white/80 backdrop-blur-md shadow-sm">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
-          <div className="flex-shrink-0">
+          <div className="flex-shrink-0 flex items-center gap-3">
+            {/* Automatic Logo */}
+            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+              <span className="text-xl font-bold text-white font-tajawal">
+                {isEnglish ? 'F' : 'ف'}
+              </span>
+            </div>
             <h1 className="text-2xl font-tajawal font-bold text-primary">{text.logo}</h1>
           </div>
           
