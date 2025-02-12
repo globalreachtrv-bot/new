@@ -1,11 +1,14 @@
 
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
-import { Hotel, Plane, FileText, Car } from "lucide-react";
+import { Hotel, Plane, FileText, Car, Package } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 
 const Index = () => {
   const [isEnglish, setIsEnglish] = useState(false);
+  const navigate = useNavigate();
 
   // Text content based on language
   const content = {
@@ -31,6 +34,10 @@ const Index = () => {
         car: {
           title: "Car Rental",
           desc: "Rent your favorite car anywhere in the world"
+        },
+        package: {
+          title: "Travel Packages",
+          desc: "Complete travel packages including flights, hotels, and activities"
         }
       },
       contact: {
@@ -61,6 +68,10 @@ const Index = () => {
         car: {
           title: "تأجير السيارات",
           desc: "استأجر سيارتك المفضلة في أي مكان حول العالم"
+        },
+        package: {
+          title: "الباقات السياحية",
+          desc: "باقات سفر متكاملة تشمل الطيران والفنادق والأنشطة"
         }
       },
       contact: {
@@ -109,7 +120,7 @@ const Index = () => {
             <h2 className="text-3xl font-tajawal font-bold text-primary text-center mb-12">
               {text.services.title}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
               <ServiceCard
                 title={text.services.hotel.title}
                 description={text.services.hotel.desc}
@@ -130,6 +141,11 @@ const Index = () => {
                 description={text.services.car.desc}
                 icon={<Car className="w-6 h-6 text-accent" />}
               />
+              <ServiceCard
+                title={text.services.package.title}
+                description={text.services.package.desc}
+                icon={<Package className="w-6 h-6 text-accent" />}
+              />
             </div>
           </div>
         </section>
@@ -143,9 +159,12 @@ const Index = () => {
             <p className="text-xl text-gray-200 font-tajawal mb-8">
               {text.contact.subtitle}
             </p>
-            <button className="bg-accent text-white font-tajawal font-medium px-8 py-3 rounded-lg hover:bg-accent/90 transition-colors">
+            <Button 
+              onClick={() => navigate('/contact')}
+              className="bg-accent text-white font-tajawal font-medium px-8 py-3 rounded-lg hover:bg-accent/90 transition-colors"
+            >
               {text.contact.button}
-            </button>
+            </Button>
           </div>
         </section>
       </div>
