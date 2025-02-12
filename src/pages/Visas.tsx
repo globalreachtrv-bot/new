@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
@@ -103,6 +102,20 @@ const Visas = () => {
           price: "Starting from $25",
           duration: "Processing time: 3-5 working days",
           image: "https://images.unsplash.com/photo-1599384626164-dc4a0335442d?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          title: "Brazil Visa",
+          description: "Tourist and business visas for Brazil",
+          price: "Starting from $45",
+          duration: "Processing time: 5-7 working days",
+          image: "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          title: "Congo Visa",
+          description: "Tourist and business visas for Congo",
+          price: "Starting from $70",
+          duration: "Processing time: 7-10 working days",
+          image: "https://images.unsplash.com/photo-1501286353178-1ec881214838?auto=format&fit=crop&w=800&q=80"
         }
       ]
     },
@@ -200,6 +213,20 @@ const Visas = () => {
           price: "تبدأ من 95 ريال",
           duration: "وقت المعالجة: 3-5 أيام عمل",
           image: "https://images.unsplash.com/photo-1599384626164-dc4a033d5442d?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          title: "تأشيرة البرازيل",
+          description: "تأشيرات سياحية وتجارية للبرازيل",
+          price: "تبدأ من 170 ريال",
+          duration: "وقت المعالجة: 5-7 أيام عمل",
+          image: "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          title: "تأشيرة الكونغو",
+          description: "تأشيرات سياحية وتجارية للكونغو",
+          price: "تبدأ من 260 ريال",
+          duration: "وقت المعالجة: 7-10 أيام عمل",
+          image: "https://images.unsplash.com/photo-1501286353178-1ec881214838?auto=format&fit=crop&w=800&q=80"
         }
       ]
     }
