@@ -28,7 +28,7 @@ const Cars = () => {
           image: "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=800&q=80"
         },
         {
-          title: "Premium Sedan",
+          title: "Car Rental in Europe",
           description: "BMW 5 Series or similar",
           price: "Starting from $80/day",
           features: "Automatic, 5 Seats, Full Options",
@@ -55,7 +55,7 @@ const Cars = () => {
           image: "https://images.unsplash.com/photo-1559416523-140ddc3d238c?auto=format&fit=crop&w=800&q=80"
         },
         {
-          title: "سيدان فاخرة",
+          title: "تأجير سيارات في أوروبا",
           description: "بي إم دبليو الفئة الخامسة أو مماثل",
           price: "تبدأ من 300 ريال/يوم",
           features: "أوتوماتيك، 5 مقاعد، مواصفات كاملة",
