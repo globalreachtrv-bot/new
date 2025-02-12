@@ -115,10 +115,10 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Services Section */}
-        <section className="py-20 px-4 bg-white/90">
+        {/* Services Section - Now with transparent background */}
+        <section className="py-20 px-4 bg-transparent backdrop-blur-sm">
           <div className="container mx-auto">
-            <h2 className="text-3xl font-tajawal font-bold text-primary text-center mb-12">
+            <h2 className="text-3xl font-tajawal font-bold text-white text-center mb-12">
               {text.services.title}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
