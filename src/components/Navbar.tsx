@@ -1,15 +1,17 @@
 
 import { Menu, Globe } from "lucide-react";
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { Link } from "react-router-dom";
+import { LanguageContext } from "../App";
 
 interface NavbarProps {
   isEnglish: boolean;
   setIsEnglish: (value: boolean) => void;
 }
 
-export const Navbar = ({ isEnglish, setIsEnglish }: NavbarProps) => {
+export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { isEnglish, setIsEnglish } = useContext(LanguageContext);
 
   const content = {
     en: {

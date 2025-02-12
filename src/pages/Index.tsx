@@ -2,12 +2,13 @@
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Plane, FileText, Car, Package } from "lucide-react";
-import { useState } from "react";
+import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { LanguageContext } from "../App";
 
 const Index = () => {
-  const [isEnglish, setIsEnglish] = useState(false);
+  const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
 
   // Text content based on language
@@ -100,7 +101,7 @@ const Index = () => {
       
       {/* Content */}
       <div className="relative">
-        <Navbar isEnglish={isEnglish} setIsEnglish={setIsEnglish} />
+        <Navbar />
         
         {/* Hero Section */}
         <section className="pt-32 pb-20 px-4">
