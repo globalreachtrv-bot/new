@@ -1,11 +1,12 @@
 
-import { useState } from "react";
+import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { LanguageContext } from "../App";
 
 const Hotels = () => {
-  const [isEnglish, setIsEnglish] = useState(false);
+  const { isEnglish } = useContext(LanguageContext);
 
   const content = {
     en: {
