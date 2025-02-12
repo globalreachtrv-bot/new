@@ -12,6 +12,7 @@ import Visas from "./pages/Visas";
 import Cars from "./pages/Cars";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import VisaApplication from "./pages/VisaApplication";
 
 const queryClient = new QueryClient();
 
@@ -35,6 +36,7 @@ const App = () => {
               <Route path="/hotels" element={<Hotels />} />
               <Route path="/flights" element={<Flights />} />
               <Route path="/visas" element={<Visas />} />
+              <Route path="/visas/:visaType" element={<VisaApplication />} />
               <Route path="/cars" element={<Cars />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="*" element={<NotFound />} />
