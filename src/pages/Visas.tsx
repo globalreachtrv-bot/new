@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
@@ -17,70 +18,70 @@ const Visas = () => {
           description: "Tourist and business visas for the United States",
           price: "Starting from $160",
           duration: "Processing time: 3-5 working days",
-          image: "https://images.unsplash.com/photo-1510001618818-4f0fe6723483?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1656360136840-f5856e06cba4?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "Schengen Visa",
           description: "European Union Schengen visa for multiple countries",
           price: "Starting from $80",
           duration: "Processing time: 10-15 working days",
-          image: "https://images.unsplash.com/photo-1542379950-b3fc716c16f1?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1527866512907-a35a62a0f6c5?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "UK Visa",
           description: "United Kingdom visitor and business visas",
           price: "Starting from $120",
           duration: "Processing time: 5-7 working days",
-          image: "https://images.unsplash.com/photo-1543799382-9a0208331ef7?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1526659666037-96f63c2ed945?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "Canada Visa",
           description: "Tourist and business visas for Canada",
           price: "Starting from $100",
           duration: "Processing time: 10-12 working days",
-          image: "https://images.unsplash.com/photo-1533131723471-633b443f58a1?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1551801841-ecad875a5142?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "Japan Visa",
           description: "Tourist and cultural exchange visas for Japan",
           price: "Starting from $40",
           duration: "Processing time: 5-7 working days",
-          image: "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1513072064285-240f87fa81e8?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "Russia Visa",
           description: "Tourist and business visas for Russia",
           price: "Starting from $90",
           duration: "Processing time: 8-10 working days",
-          image: "https://images.unsplash.com/photo-1547448415-e9f5b28e570d?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1562461661-6051ac34295e?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "India Visa",
           description: "Tourist and e-visa services for India",
           price: "Starting from $25",
           duration: "Processing time: 3-4 working days",
-          image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "Ethiopia Visa",
           description: "Tourist and business visas for Ethiopia",
           price: "Starting from $52",
           duration: "Processing time: 3-5 working days",
-          image: "https://images.unsplash.com/photo-1576615278693-f8e095e37e01?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1607461510433-7d9fce9c5aef?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "Mongolia Visa",
           description: "Tourist and cultural visas for Mongolia",
           price: "Starting from $60",
           duration: "Processing time: 5-7 working days",
-          image: "https://images.unsplash.com/photo-1533294455009-a77b7557d2d1?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1545830790-68595959c491?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "Dubai Visa",
           description: "Resident visa services for Dubai",
           price: "Starting from $90",
           duration: "Processing time: 2-3 working days",
-          image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1548195667-1d329af0a472?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "Algeria Visa",
@@ -94,14 +95,14 @@ const Visas = () => {
           description: "Tourist and business visas for Vietnam",
           price: "Starting from $25",
           duration: "Processing time: 3-5 working days",
-          image: "https://images.unsplash.com/photo-1557750255-c76072a7aad1?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1599384626164-dc4a0335442d?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "China Visa",
           description: "Tourist and business visas for China",
           price: "Starting from $140",
           duration: "Processing time: 4-6 working days",
-          image: "https://images.unsplash.com/photo-1649972904349-6e44c42644a7?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1558627273-0af9fe36db54?auto=format&fit=crop&w=800&q=80"
         }
       ]
     },
@@ -114,70 +115,70 @@ const Visas = () => {
           description: "تأشيرات سياحية وتجارية للولايات المتحدة",
           price: "تبدأ من 600 ريال",
           duration: "وقت المعالجة: 3-5 أيام عمل",
-          image: "https://images.unsplash.com/photo-1510001618818-4f0fe6723483?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1656360136840-f5856e06cba4?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "تأشيرة شنغن",
           description: "تأشيرة شنغن الأوروبية لعدة دول",
           price: "تبدأ من 300 ريال",
           duration: "وقت المعالجة: 10-15 يوم عمل",
-          image: "https://images.unsplash.com/photo-1542379950-b3fc716c16f1?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1527866512907-a35a62a0f6c5?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "تأشيرة بريطانيا",
           description: "تأشيرات زيارة وأعمال للمملكة المتحدة",
           price: "تبدأ من 450 ريال",
           duration: "وقت المعالجة: 5-7 أيام عمل",
-          image: "https://images.unsplash.com/photo-1543799382-9a0208331ef7?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1526659666037-96f63c2ed945?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "تأشيرة كندا",
           description: "تأشيرات سياحية وتجارية لكندا",
           price: "تبدأ من 375 ريال",
           duration: "وقت المعالجة: 10-12 يوم عمل",
-          image: "https://images.unsplash.com/photo-1533131723471-633b443f58a1?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1551801841-ecad875a5142?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "تأشيرة اليابان",
           description: "تأشيرات سياحية وتبادل ثقافي لليابان",
           price: "تبدأ من 150 ريال",
           duration: "وقت المعالجة: 5-7 أيام عمل",
-          image: "https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1513072064285-240f87fa81e8?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "تأشيرة روسيا",
           description: "تأشيرات سياحية وتجارية لروسيا",
           price: "تبدأ من 340 ريال",
           duration: "وقت المعالجة: 8-10 أيام عمل",
-          image: "https://images.unsplash.com/photo-1547448415-e9f5b28e570d?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1562461661-6051ac34295e?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "تأشيرة الهند",
           description: "تأشيرات سياحية وإلكترونية للهند",
           price: "تبدأ من 95 ريال",
           duration: "وقت المعالجة: 3-4 أيام عمل",
-          image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "تأشيرة إثيوبيا",
           description: "تأشيرات سياحية وتجارية لإثيوبيا",
           price: "تبدأ من 195 ريال",
           duration: "وقت المعالجة: 3-5 أيام عمل",
-          image: "https://images.unsplash.com/photo-1576615278693-f8e095e37e01?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1607461510433-7d9fce9c5aef?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "تأشيرة منغوليا",
           description: "تأشيرات سياحية وثقافية لمنغوليا",
           price: "تبدأ من 225 ريال",
           duration: "وقت المعالجة: 5-7 أيام عمل",
-          image: "https://images.unsplash.com/photo-1533294455009-a77b7557d2d1?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1545830790-68595959c491?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "تأشيرة دبي",
           description: "خدمات تأشيرات الإقامة في دبي",
           price: "تبدأ من 340 ريال",
           duration: "وقت المعالجة: 2-3 أيام عمل",
-          image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1548195667-1d329af0a472?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "تأشيرة الجزائر",
@@ -191,14 +192,14 @@ const Visas = () => {
           description: "تأشيرات سياحية وتجارية لفيتنام",
           price: "تبدأ من 95 ريال",
           duration: "وقت المعالجة: 3-5 أيام عمل",
-          image: "https://images.unsplash.com/photo-1557750255-c76072a7aad1?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1599384626164-dc4a033d5442d?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "تأشيرة الصين",
           description: "تأشيرات سياحية وتجارية للصين",
           price: "تبدأ من 525 ريال",
           duration: "وقت المعالجة: 4-6 أيام عمل",
-          image: "https://images.unsplash.com/photo-1649972904349-6e44c42644a7?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1558627273-0af9fe36db54?auto=format&fit=crop&w=800&q=80"
         }
       ]
     }
