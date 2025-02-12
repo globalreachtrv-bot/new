@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { format } from "date-fns";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon, Upload } from "lucide-react";
 import { LanguageContext } from "../App";
 
 const VisaApplication = () => {
@@ -29,7 +29,13 @@ const VisaApplication = () => {
       nationality: "Nationality",
       submit: "Submit Application",
       selectDate: "Select date",
-      selectNationality: "Select nationality"
+      selectNationality: "Select nationality",
+      numberOfTravellers: "Number of Travellers",
+      passportPhoto: "Upload Passport Photo",
+      phoneNumber: "Phone Number",
+      emailAddress: "Email Address",
+      uploadInstructions: "Click to upload or drag and drop",
+      uploadFormat: "PNG, JPG or PDF up to 5MB"
     },
     ar: {
       title: "طلب تأشيرة",
@@ -39,7 +45,13 @@ const VisaApplication = () => {
       nationality: "الجنسية",
       submit: "تقديم الطلب",
       selectDate: "اختر التاريخ",
-      selectNationality: "اختر الجنسية"
+      selectNationality: "اختر الجنسية",
+      numberOfTravellers: "عدد المسافرين",
+      passportPhoto: "تحميل صورة جواز السفر",
+      phoneNumber: "رقم الهاتف",
+      emailAddress: "البريد الإلكتروني",
+      uploadInstructions: "انقر للتحميل أو اسحب وأفلت",
+      uploadFormat: "PNG أو JPG أو PDF حتى 5 ميجابايت"
     }
   };
 
@@ -97,6 +109,17 @@ const VisaApplication = () => {
             </div>
 
             <div className="space-y-2">
+              <Label htmlFor="numberOfTravellers">{text.numberOfTravellers}</Label>
+              <Input 
+                id="numberOfTravellers" 
+                type="number" 
+                min="1" 
+                className="font-tajawal" 
+                required 
+              />
+            </div>
+
+            <div className="space-y-2">
               <Label>{text.travelDate}</Label>
               <Popover>
                 <PopoverTrigger asChild>
@@ -137,6 +160,52 @@ const VisaApplication = () => {
                   ))}
                 </SelectContent>
               </Select>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="phone">{text.phoneNumber}</Label>
+              <Input 
+                id="phone" 
+                type="tel" 
+                className="font-tajawal" 
+                required 
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="email">{text.emailAddress}</Label>
+              <Input 
+                id="email" 
+                type="email" 
+                className="font-tajawal" 
+                required 
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="passportPhoto">{text.passportPhoto}</Label>
+              <div className="mt-2 flex justify-center rounded-lg border border-dashed border-gray-300 px-6 py-10">
+                <div className="text-center">
+                  <Upload className="mx-auto h-12 w-12 text-gray-400" />
+                  <div className="mt-4 flex text-sm leading-6 text-gray-600">
+                    <label
+                      htmlFor="passport-upload"
+                      className="relative cursor-pointer rounded-md bg-white font-semibold text-primary focus-within:outline-none focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 hover:text-primary/80"
+                    >
+                      <span>{text.uploadInstructions}</span>
+                      <Input
+                        id="passport-upload"
+                        name="passport-upload"
+                        type="file"
+                        className="sr-only"
+                        accept="image/*,.pdf"
+                        required
+                      />
+                    </label>
+                  </div>
+                  <p className="text-xs leading-5 text-gray-600">{text.uploadFormat}</p>
+                </div>
+              </div>
             </div>
 
             <Button type="submit" className="w-full font-tajawal">
