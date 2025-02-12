@@ -1,7 +1,6 @@
-
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
-import { Hotel, Plane, FileText, Car, Package, Star, Heart, MessageCircle, Instagram, X, MapPin } from "lucide-react";
+import { Hotel, Plane, FileText, Car, Package, Star, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -197,44 +196,58 @@ const Index = () => {
       date: "10 May",
       color: "from-blue-500/20 to-purple-500/20",
       description: "Experience the rich history and culture",
-      image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e"
+      image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e",
+      price: "899€"
     },
     { 
       country: "Austria", 
       date: "15 May",
       color: "from-red-500/20 to-pink-500/20",
       description: "Discover alpine beauty and classical music",
-      image: "https://images.unsplash.com/photo-1482938289607-e9573fc25ebb"
+      image: "https://images.unsplash.com/photo-1482938289607-e9573fc25ebb",
+      price: "1099€"
     },
     { 
       country: "Italy", 
       date: "20 May",
       color: "from-green-500/20 to-emerald-500/20",
       description: "Savor authentic cuisine and art",
-      image: "https://images.unsplash.com/photo-1472396961693-142e6e269027"
+      image: "https://images.unsplash.com/photo-1472396961693-142e6e269027",
+      price: "999€"
     },
     { 
       country: "Switzerland", 
       date: "25 May",
       color: "from-indigo-500/20 to-sky-500/20",
       description: "Adventure in the Swiss Alps",
-      image: "https://images.unsplash.com/photo-1501854140801-50d01698950b"
+      image: "https://images.unsplash.com/photo-1501854140801-50d01698950b",
+      price: "1299€"
     },
     { 
       country: "Spain", 
       date: "30 May",
       color: "from-amber-500/20 to-yellow-500/20",
       description: "Immerse in vibrant culture",
-      image: "https://images.unsplash.com/photo-1426604966848-d7adac402bff"
+      image: "https://images.unsplash.com/photo-1426604966848-d7adac402bff",
+      price: "949€"
     },
     { 
       country: "Germany", 
       date: "5 June",
       color: "from-teal-500/20 to-cyan-500/20",
       description: "Explore medieval castles",
-      image: "https://images.unsplash.com/photo-1501854140801-50d01698950b"
+      image: "https://images.unsplash.com/photo-1501854140801-50d01698950b",
+      price: "1199€"
     },
   ];
+
+  // Split items into groups of 3
+  const groupedItems = timelineItems.reduce((acc, item, index) => {
+    const groupIndex = Math.floor(index / 3);
+    if (!acc[groupIndex]) acc[groupIndex] = [];
+    acc[groupIndex].push(item);
+    return acc;
+  }, [] as typeof timelineItems[]);
 
   return (
     <div 
@@ -475,71 +488,58 @@ const Index = () => {
               </div>
             </motion.div>
 
-            {/* Timeline */}
-            <div className="relative">
-              {/* Timeline Line */}
-              <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-white/20" />
-              
-              {/* Timeline Items */}
-              <div className="space-y-24">
-                {timelineItems.map((item, index) => (
-                  <motion.div
-                    key={item.country}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.2 }}
-                    className={`flex items-center ${index % 2 === 0 ? 'flex-row-reverse' : ''}`}
-                  >
-                    {/* Content */}
-                    <div className={`w-5/12 ${index % 2 === 0 ? 'text-right pr-8' : 'pl-8'}`}>
-                      <motion.div
-                        whileHover={{ scale: 1.05 }}
-                        className={`bg-gradient-to-br ${item.color} backdrop-blur-md rounded-2xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden`}
-                      >
-                        {/* Image Section */}
-                        <div className="relative h-48 overflow-hidden">
-                          <motion.div
-                            className="absolute inset-0 bg-cover bg-center"
-                            whileHover={{ scale: 1.1 }}
-                            style={{ backgroundImage: `url(${item.image})` }}
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/50" />
+            {/* Destinations Grid */}
+            <div className="space-y-16">
+              {groupedItems.map((group, groupIndex) => (
+                <div key={groupIndex} className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  {group.map((item, index) => (
+                    <motion.div
+                      key={item.country}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.2 }}
+                      whileHover={{ scale: 1.05 }}
+                      className={`bg-gradient-to-br ${item.color} backdrop-blur-md rounded-2xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden`}
+                    >
+                      {/* Image Section */}
+                      <div className="relative h-48 overflow-hidden">
+                        <motion.div
+                          className="absolute inset-0 bg-cover bg-center"
+                          whileHover={{ scale: 1.1 }}
+                          style={{ backgroundImage: `url(${item.image})` }}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/50" />
+                        <div className="absolute top-4 right-4 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
+                          <p className="text-white font-bold flex items-center gap-2">
+                            <Euro className="w-4 h-4" />
+                            {item.price}
+                          </p>
                         </div>
+                      </div>
 
-                        {/* Content Section */}
-                        <div className="p-8">
-                          <div className="flex items-center gap-4 justify-center mb-6">
-                            <div className="bg-white/10 p-3 rounded-xl">
-                              <MapPin className="w-8 h-8 text-white" />
-                            </div>
-                            <h3 className="text-3xl font-tajawal font-bold text-white">
-                              {item.country}
-                            </h3>
+                      {/* Content Section */}
+                      <div className="p-8">
+                        <div className="flex items-center gap-4 justify-center mb-6">
+                          <div className="bg-white/10 p-3 rounded-xl">
+                            <MapPin className="w-8 h-8 text-white" />
                           </div>
-                          <p className="text-xl text-white/90 font-tajawal mb-4">{item.date}</p>
-                          <p className="text-lg text-white/80 font-tajawal mb-6">{item.description}</p>
-                          <div className="mt-4 flex justify-center">
-                            <div className="bg-white/10 p-4 rounded-xl transform rotate-12 hover:rotate-0 transition-transform duration-300">
-                              <Package className="w-12 h-12 text-white" />
-                            </div>
-                          </div>
+                          <h3 className="text-3xl font-tajawal font-bold text-white">
+                            {item.country}
+                          </h3>
                         </div>
-                      </motion.div>
-                    </div>
-
-                    {/* Center Point */}
-                    <div className="w-2/12 flex justify-center">
-                      <motion.div 
-                        whileHover={{ scale: 1.2 }}
-                        className={`w-8 h-8 bg-gradient-to-br ${item.color} rounded-full relative z-10 border-2 border-white/20 shadow-lg`}
-                      />
-                    </div>
-
-                    {/* Empty Space for Alternate Layout */}
-                    <div className="w-5/12" />
-                  </motion.div>
-                ))}
-              </div>
+                        <p className="text-xl text-white/90 font-tajawal mb-4">{item.date}</p>
+                        <p className="text-lg text-white/80 font-tajawal mb-6">{item.description}</p>
+                        <Button 
+                          onClick={() => navigate('/contact')}
+                          className="w-full bg-white/10 hover:bg-white/20 text-white font-tajawal"
+                        >
+                          {isEnglish ? "Book Now" : "احجز الآن"}
+                        </Button>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
         </section>
