@@ -14,10 +14,10 @@ const Cars = () => {
       subtitle: "Explore our wide range of vehicles for rent",
       deals: [
         {
-          title: "Luxury SUV",
+          title: "Car Rental in Morocco & Tunisia",
           description: "Toyota Land Cruiser or similar",
-          price: "Starting from $100/day",
-          features: "Automatic, 7 Seats, GPS",
+          price: "Starting from $80/day",
+          features: "Automatic, 7 Seats, GPS, Local Tour Guide Available",
           image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
         },
         {
@@ -41,10 +41,10 @@ const Cars = () => {
       subtitle: "اكتشف مجموعتنا الواسعة من السيارات للإيجار",
       deals: [
         {
-          title: "سيارة دفع رباعي فاخرة",
+          title: "تأجير سيارات في المغرب وتونس",
           description: "تويوتا لاندكروزر أو مماثل",
-          price: "تبدأ من 375 ريال/يوم",
-          features: "أوتوماتيك، 7 مقاعد، GPS",
+          price: "تبدأ من 300 ريال/يوم",
+          features: "أوتوماتيك، 7 مقاعد، GPS، مرشد سياحي محلي متوفر",
           image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
         },
         {
