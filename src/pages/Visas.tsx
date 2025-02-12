@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
@@ -24,7 +25,7 @@ const Visas = () => {
           description: "European Union Schengen visa for multiple countries",
           price: "Starting from $80",
           duration: "Processing time: 10-15 working days",
-          image: "https://images.unsplash.com/photo-1527866512907-a35a62a0f6c5?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/32862693-2dfe-4a52-9d07-6dea6c30f24d.png"
         },
         {
           title: "UK Visa",
@@ -135,7 +136,7 @@ const Visas = () => {
           description: "تأشيرة شنغن الأوروبية لعدة دول",
           price: "تبدأ من 300 ريال",
           duration: "وقت المعالجة: 10-15 يوم عمل",
-          image: "https://images.unsplash.com/photo-1527866512907-a35a62a0f6c5?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/32862693-2dfe-4a52-9d07-6dea6c30f24d.png"
         },
         {
           title: "تأشيرة بريطانيا",
