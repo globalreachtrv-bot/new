@@ -1,12 +1,15 @@
+
 import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Ticket } from "lucide-react";
 import { LanguageContext } from "../App";
+import { useNavigate } from "react-router-dom";
 
 const Visas = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const navigate = useNavigate();
 
   const content = {
     en: {
@@ -236,6 +239,11 @@ const Visas = () => {
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
 
+  const handleVisaCardClick = (visaTitle: string) => {
+    const visaSlug = visaTitle.toLowerCase().replace(/\s+/g, '-');
+    navigate(`/visas/${visaSlug}`);
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
@@ -261,6 +269,8 @@ const Visas = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
+              onClick={() => handleVisaCardClick(service.title)}
+              className="cursor-pointer transform transition-transform hover:scale-105"
             >
               <Card className="hover:shadow-lg transition-shadow">
                 <div className="h-48 overflow-hidden">
