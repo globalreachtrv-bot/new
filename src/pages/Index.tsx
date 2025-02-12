@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Plane, FileText, Car, Package, Star, Heart, MessageCircle } from "lucide-react";
@@ -11,7 +12,7 @@ const Index = () => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
 
-  const whatsappNumber = "+966500000000"; // قم بتغيير هذا الرقم إلى رقم الواتساب الخاص بكم
+  const whatsappNumber = "966535199242"; // تم تحديث رقم الواتساب
   const whatsappLink = `https://wa.me/${whatsappNumber}`;
 
   const content = {
