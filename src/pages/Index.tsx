@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Plane, FileText, Car, Package, Star, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
@@ -459,7 +458,7 @@ const Index = () => {
           <div className="container mx-auto">
             {/* Burning Star */}
             <motion.div 
-              className="flex justify-center mb-16"
+              className="flex flex-col items-center justify-center mb-16"
               animate={{ 
                 scale: [1, 1.2, 1],
                 rotate: [0, 180, 360],
@@ -470,7 +469,7 @@ const Index = () => {
                 ease: "linear"
               }}
             >
-              <div className="relative">
+              <div className="relative mb-8">
                 <Star className="w-32 h-32 text-yellow-400 absolute" />
                 <motion.div
                   className="absolute inset-0"
@@ -487,6 +486,9 @@ const Index = () => {
                   <Star className="w-32 h-32 text-orange-500 blur-sm" />
                 </motion.div>
               </div>
+              <h2 className="text-4xl font-tajawal font-bold text-white text-center mt-8">
+                باقات أوروبا
+              </h2>
             </motion.div>
 
             {/* Destinations Grid */}
