@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Plane, FileText, Car, Package, Star, Heart } from "lucide-react";
@@ -337,50 +336,52 @@ const Index = () => {
               </p>
             </div>
 
-            <div className="relative">
-              <div className="absolute top-0 bottom-0 left-1/2 w-1 bg-accent/50" />
-              
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {text.honeymoon.packages.map((package_, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.3 }}
-                  className={`relative grid grid-cols-1 md:grid-cols-2 gap-12 mb-24 ${
-                    index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-                  }`}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  whileHover={{ scale: 1.03 }}
+                  transition={{ duration: 0.4 }}
+                  className="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 shadow-2xl hover:shadow-3xl transition-all"
                 >
-                  <div 
-                    className={`relative h-80 rounded-2xl overflow-hidden shadow-2xl ${
-                      index % 2 === 0 ? 'md:mr-12' : 'md:ml-12'
-                    }`}
-                  >
-                    <div 
-                      className="absolute inset-0 bg-cover bg-center transform transition-transform duration-700 hover:scale-110"
-                      style={{ backgroundImage: `url(${package_.image})` }}
+                  <div className="aspect-square relative overflow-hidden">
+                    <motion.div 
+                      className="absolute inset-0 bg-cover bg-center"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.6 }}
+                      style={{ 
+                        backgroundImage: `url(${package_.image})`,
+                        backgroundPosition: 'center'
+                      }}
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-6">
+                      <h3 className="text-3xl font-tajawal font-bold text-white mb-2">
+                        {package_.title}
+                      </h3>
+                      <p className="text-xl text-accent font-tajawal">
+                        {package_.duration}
+                      </p>
+                    </div>
                   </div>
-                  <div className={`flex flex-col justify-center ${
-                    index % 2 === 0 ? 'md:text-left' : 'md:text-right'
-                  }`}>
-                    <h3 className="text-3xl font-tajawal font-bold text-white mb-4">
-                      {package_.title}
-                    </h3>
-                    <p className="text-xl text-accent font-tajawal mb-4">
-                      {package_.duration}
-                    </p>
+                  
+                  <div className="p-6">
                     <p className="text-xl text-gray-200 font-tajawal mb-6 leading-relaxed">
                       {package_.description}
                     </p>
-                    <p className="text-4xl font-bold text-accent mb-8">
-                      {package_.price}
-                    </p>
-                    <Button 
-                      onClick={() => navigate('/contact')}
-                      className="bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
-                    >
-                      {isEnglish ? "Book Your Honeymoon" : "احجز شهر العسل"}
-                    </Button>
+                    <div className="space-y-4">
+                      <p className="text-4xl font-bold text-accent text-center">
+                        {package_.price}
+                      </p>
+                      <Button 
+                        onClick={() => navigate('/contact')}
+                        className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
+                      >
+                        {isEnglish ? "Book Your Honeymoon" : "احجز شهر العسل"}
+                      </Button>
+                    </div>
                   </div>
                 </motion.div>
               ))}
