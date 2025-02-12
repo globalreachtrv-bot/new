@@ -438,7 +438,7 @@ const Index = () => {
                 <Instagram className="w-6 h-6 text-white" />
               </a>
               <a
-                href="https://twitter.com"
+                href="https://x.com/fursnajd"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
