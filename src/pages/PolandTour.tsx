@@ -1,88 +1,141 @@
 
 import { Navbar } from "@/components/Navbar";
-import { useContext, useEffect, useRef } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { LanguageContext } from "../App";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
-import { CalendarDays, MapPin } from "lucide-react";
+import { CalendarDays, MapPin, Car, Coffee, Hotel } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 
 const PolandTour = () => {
   const { isEnglish } = useContext(LanguageContext);
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
+  const [bookings, setBookings] = useState<any[]>([]);
+  const [formData, setFormData] = useState({
+    name: "",
+    people: "",
+    date: "",
+    mobile: "",
+    email: ""
+  });
 
   const content = {
     en: {
-      title: "Poland Tour - 7 Days",
-      description: "Experience the best of Poland",
-      days: [
+      title: "10-Day Poland Package",
+      description: "Luxury travel experience including airport transfers and 5-star accommodations",
+      features: [
+        "Private airport transfers",
+        "5-star hotels and luxury cottages",
+        "Daily breakfast included",
+        "Professional guide"
+      ],
+      hotels: [
         {
-          title: "Days 1-3: Warsaw",
-          description: "Explore the historic capital, visit the Old Town, Royal Castle, and POLIN Museum"
+          city: "Warsaw",
+          name: "InterContinental Warsaw",
+          description: "5-star luxury in the heart of Warsaw"
         },
         {
-          title: "Days 4-5: Krakow",
-          description: "Discover the medieval Market Square, Wawel Castle, and Kazimierz district"
+          city: "Krakow",
+          name: "Sheraton Grand Krakow",
+          description: "Riverside luxury with old town views"
         },
         {
-          title: "Days 6-7: Zakopane",
-          description: "Experience the mountain culture, take a cable car to Gubałówka, and enjoy traditional highlander cuisine"
+          city: "Zakopane",
+          name: "Aries Hotel & Spa",
+          description: "Mountain luxury with traditional Highland charm"
         }
-      ]
+      ],
+      formLabels: {
+        name: "Full Name",
+        people: "Number of People",
+        date: "Travel Date",
+        mobile: "Mobile Number",
+        email: "Email (Optional)",
+        submit: "Book Now"
+      }
     },
     ar: {
-      title: "جولة بولندا - 7 أيام",
-      description: "استمتع بأفضل ما في بولندا",
-      days: [
+      title: "باقة بولندا - 10 أيام",
+      description: "تجربة سفر فاخرة تشمل النقل من وإلى المطار والإقامة في فنادق 5 نجوم",
+      features: [
+        "خدمة نقل خاصة من وإلى المطار",
+        "فنادق 5 نجوم وأكواخ فاخرة",
+        "إفطار يومي مشمول",
+        "مرشد سياحي محترف"
+      ],
+      hotels: [
         {
-          title: "الأيام 1-3: وارسو",
-          description: "استكشف العاصمة التاريخية، قم بزيارة البلدة القديمة، القلعة الملكية، ومتحف بولين"
+          city: "وارسو",
+          name: "إنتركونتيننتال وارسو",
+          description: "فندق 5 نجوم في قلب وارسو"
         },
         {
-          title: "الأيام 4-5: كراكوف",
-          description: "اكتشف ساحة السوق القروسطية، قلعة فافل، وحي كازيميرز"
+          city: "كراكوف",
+          name: "شيراتون جراند كراكوف",
+          description: "فخامة على ضفاف النهر مع إطلالات على البلدة القديمة"
         },
         {
-          title: "الأيام 6-7: زاكوباني",
-          description: "اختبر الثقافة الجبلية، اركب العربة المعلقة إلى جوبالوفكا، واستمتع بالمأكولات الجبلية التقليدية"
+          city: "زاكوباني",
+          name: "آريس هوتل & سبا",
+          description: "فخامة جبلية مع سحر المرتفعات التقليدي"
         }
-      ]
+      ],
+      formLabels: {
+        name: "الاسم الكامل",
+        people: "عدد الأشخاص",
+        date: "تاريخ السفر",
+        mobile: "رقم الجوال",
+        email: "البريد الإلكتروني (اختياري)",
+        submit: "احجز الآن"
+      }
     }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setBookings([...bookings, formData]);
+    setFormData({
+      name: "",
+      people: "",
+      date: "",
+      mobile: "",
+      email: ""
+    });
   };
 
   useEffect(() => {
     if (!mapContainer.current) return;
 
-    // Initialize Mapbox map
-    mapboxgl.accessToken = "YOUR_MAPBOX_PUBLIC_TOKEN"; // يجب استبدالها بالتوكن الخاص بك
+    mapboxgl.accessToken = "YOUR_MAPBOX_PUBLIC_TOKEN";
     
     map.current = new mapboxgl.Map({
       container: mapContainer.current,
       style: "mapbox://styles/mapbox/streets-v12",
-      center: [20.0, 52.0], // Poland center
+      center: [20.0, 52.0],
       zoom: 6
     });
 
-    // Add markers and route
+    const cities: [string, [number, number]][] = [
+      ["Warsaw", [21.0122, 52.2297]],
+      ["Krakow", [19.9449, 50.0647]],
+      ["Zakopane", [19.9495, 49.2992]]
+    ];
+
     map.current.on("load", () => {
       if (!map.current) return;
 
-      // Add markers for cities
-      const cities = [
-        { name: "Warsaw", coordinates: [21.0122, 52.2297] },
-        { name: "Krakow", coordinates: [19.9449, 50.0647] },
-        { name: "Zakopane", coordinates: [19.9495, 49.2992] }
-      ];
-
-      cities.forEach((city) => {
+      cities.forEach(([name, coordinates]) => {
         new mapboxgl.Marker()
-          .setLngLat(city.coordinates)
-          .setPopup(new mapboxgl.Popup().setHTML(city.name))
+          .setLngLat(coordinates)
+          .setPopup(new mapboxgl.Popup().setHTML(name))
           .addTo(map.current!);
       });
 
-      // Add route line
       map.current.addSource("route", {
         type: "geojson",
         data: {
@@ -90,7 +143,7 @@ const PolandTour = () => {
           properties: {},
           geometry: {
             type: "LineString",
-            coordinates: cities.map(city => city.coordinates)
+            coordinates: cities.map(([_, coords]) => coords)
           }
         }
       });
@@ -132,25 +185,120 @@ const PolandTour = () => {
 
         <div className="grid md:grid-cols-2 gap-8 mb-12">
           <div className="space-y-6">
-            {text.days.map((day, index) => (
+            {/* Features */}
+            <div className="grid grid-cols-2 gap-4">
+              {text.features.map((feature, index) => (
+                <Card key={index} className="p-4 bg-white/10 backdrop-blur-lg">
+                  <div className="flex items-center gap-2">
+                    {index === 0 ? <Car className="w-5 h-5 text-purple-400" /> :
+                     index === 1 ? <Hotel className="w-5 h-5 text-purple-400" /> :
+                     index === 2 ? <Coffee className="w-5 h-5 text-purple-400" /> :
+                     <MapPin className="w-5 h-5 text-purple-400" />}
+                    <p className="text-sm text-gray-200">{feature}</p>
+                  </div>
+                </Card>
+              ))}
+            </div>
+
+            {/* Hotels */}
+            {text.hotels.map((hotel, index) => (
               <Card key={index} className="p-6 bg-white/10 backdrop-blur-lg">
                 <div className="flex items-start gap-4">
                   <div className="bg-purple-500 p-2 rounded-lg">
-                    <CalendarDays className="w-6 h-6 text-white" />
+                    <Hotel className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-white mb-2">{day.title}</h3>
-                    <p className="text-gray-300">{day.description}</p>
+                    <h3 className="text-xl font-bold text-white mb-1">{hotel.city}</h3>
+                    <h4 className="text-lg text-purple-300 mb-2">{hotel.name}</h4>
+                    <p className="text-gray-300">{hotel.description}</p>
                   </div>
                 </div>
               </Card>
             ))}
           </div>
 
-          <div className="h-[600px] rounded-lg overflow-hidden">
-            <div ref={mapContainer} className="w-full h-full" />
+          <div className="space-y-8">
+            {/* Map */}
+            <div className="h-[400px] rounded-lg overflow-hidden">
+              <div ref={mapContainer} className="w-full h-full" />
+            </div>
+
+            {/* Booking Form */}
+            <Card className="p-6 bg-white/10 backdrop-blur-lg">
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <Input
+                  placeholder={text.formLabels.name}
+                  value={formData.name}
+                  onChange={(e) => setFormData({...formData, name: e.target.value})}
+                  required
+                  className="bg-white/5 border-white/10 text-white"
+                />
+                <Input
+                  type="number"
+                  placeholder={text.formLabels.people}
+                  value={formData.people}
+                  onChange={(e) => setFormData({...formData, people: e.target.value})}
+                  required
+                  className="bg-white/5 border-white/10 text-white"
+                />
+                <Input
+                  type="date"
+                  placeholder={text.formLabels.date}
+                  value={formData.date}
+                  onChange={(e) => setFormData({...formData, date: e.target.value})}
+                  required
+                  className="bg-white/5 border-white/10 text-white"
+                />
+                <Input
+                  type="tel"
+                  placeholder={text.formLabels.mobile}
+                  value={formData.mobile}
+                  onChange={(e) => setFormData({...formData, mobile: e.target.value})}
+                  required
+                  className="bg-white/5 border-white/10 text-white"
+                />
+                <Input
+                  type="email"
+                  placeholder={text.formLabels.email}
+                  value={formData.email}
+                  onChange={(e) => setFormData({...formData, email: e.target.value})}
+                  className="bg-white/5 border-white/10 text-white"
+                />
+                <Button type="submit" className="w-full">
+                  {text.formLabels.submit}
+                </Button>
+              </form>
+            </Card>
           </div>
         </div>
+
+        {/* Bookings Table */}
+        {bookings.length > 0 && (
+          <Card className="p-6 bg-white/10 backdrop-blur-lg mb-12">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="text-white">{text.formLabels.name}</TableHead>
+                  <TableHead className="text-white">{text.formLabels.people}</TableHead>
+                  <TableHead className="text-white">{text.formLabels.date}</TableHead>
+                  <TableHead className="text-white">{text.formLabels.mobile}</TableHead>
+                  <TableHead className="text-white">{text.formLabels.email}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {bookings.map((booking, index) => (
+                  <TableRow key={index}>
+                    <TableCell className="text-gray-300">{booking.name}</TableCell>
+                    <TableCell className="text-gray-300">{booking.people}</TableCell>
+                    <TableCell className="text-gray-300">{booking.date}</TableCell>
+                    <TableCell className="text-gray-300">{booking.mobile}</TableCell>
+                    <TableCell className="text-gray-300">{booking.email}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Card>
+        )}
       </div>
     </div>
   );
