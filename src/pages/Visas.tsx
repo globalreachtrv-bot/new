@@ -17,7 +17,7 @@ const Visas = () => {
           description: "Tourist and business visas for the United States",
           price: "Starting from $160",
           duration: "Processing time: 3-5 working days",
-          image: "https://images.unsplash.com/photo-1510001618818-4f0fe6723483?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/40f4f7bb-8b61-4726-b9a2-c754d617f8ba.png"
         },
         {
           title: "Schengen Visa",
@@ -128,7 +128,7 @@ const Visas = () => {
           description: "تأشيرات سياحية وتجارية للولايات المتحدة",
           price: "تبدأ من 600 ريال",
           duration: "وقت المعالجة: 3-5 أيام عمل",
-          image: "https://images.unsplash.com/photo-1510001618818-4f0fe6723483?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/40f4f7bb-8b61-4726-b9a2-c754d617f8ba.png"
         },
         {
           title: "تأشيرة شنغن",
@@ -212,7 +212,7 @@ const Visas = () => {
           description: "تأشيرات سياحية وتجارية لفيتنام",
           price: "تبدأ من 95 ريال",
           duration: "وقت المعالجة: 3-5 أيام عمل",
-          image: "https://images.unsplash.com/photo-1599384626164-dc4a033d5442d?auto=format&fit=crop&w=800&q=80"
+          image: "https://images.unsplash.com/photo-1599384626164-dc4a0335442d?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "تأشيرة البرازيل",
