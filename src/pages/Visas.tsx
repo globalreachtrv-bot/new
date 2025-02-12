@@ -31,7 +31,7 @@ const Visas = () => {
           description: "United Kingdom visitor and business visas",
           price: "Starting from $120",
           duration: "Processing time: 5-7 working days",
-          image: "https://images.unsplash.com/photo-1526659666037-96f63c2ed945?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/80665131-a9c8-45bd-b1cc-fe50d8684398.png"
         },
         {
           title: "Canada Visa",
@@ -142,7 +142,7 @@ const Visas = () => {
           description: "تأشيرات زيارة وأعمال للمملكة المتحدة",
           price: "تبدأ من 450 ريال",
           duration: "وقت المعالجة: 5-7 أيام عمل",
-          image: "https://images.unsplash.com/photo-1526659666037-96f63c2ed945?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/80665131-a9c8-45bd-b1cc-fe50d8684398.png"
         },
         {
           title: "تأشيرة كندا",
