@@ -12,13 +12,13 @@ const Contact = () => {
     en: {
       title: "Contact Us",
       subtitle: "Get in touch with us for any inquiries or support",
-      parisTitle: "Discover Paris",
+      parisTitle: "Warwick Paris",
       parisDescription: "Experience the magic of Paris - the city of lights, romance, and timeless beauty. From iconic landmarks to charming cafes, let us guide you through an unforgettable journey."
     },
     ar: {
       title: "اتصل بنا",
       subtitle: "تواصل معنا لأي استفسارات أو دعم",
-      parisTitle: "اكتشف باريس",
+      parisTitle: "وريك باريس",
       parisDescription: "استمتع بسحر باريس - مدينة الأضواء والرومانسية والجمال الخالد. من المعالم الشهيرة إلى المقاهي الساحرة، دعنا نرشدك في رحلة لا تُنسى."
     }
   };
