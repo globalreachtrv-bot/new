@@ -39,22 +39,22 @@ const Visas = () => {
         {
           title: "Russia Visa",
           description: "Tourist and business visas for Russia",
-          price: "Starting from $90",
-          duration: "Processing time: 8-10 working days",
+          price: "Starting from 350 SAR",
+          duration: "Processing time: 4-7 working days",
           image: "/lovable-uploads/6fd70324-a0c6-4f15-b7ec-ad63441f5f36.png"
         },
         {
           title: "China Visa",
           description: "Tourist and business visas for China",
-          price: "Starting from $140",
+          price: "Starting from 1350 SAR",
           duration: "Processing time: 4-6 working days",
           image: "/lovable-uploads/5a729eac-7f63-4e3d-8fa5-85adf53721f2.png"
         },
         {
           title: "Algeria Visa",
           description: "Tourist and business visas for Algeria",
-          price: "Starting from $85",
-          duration: "Processing time: 7-10 working days",
+          price: "Starting from 850 SAR",
+          duration: "Processing time: 4-7 working days",
           image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
         },
         {
@@ -74,14 +74,14 @@ const Visas = () => {
         {
           title: "India Visa",
           description: "Tourist and e-visa services for India",
-          price: "Starting from $25",
+          price: "Starting from 250 SAR",
           duration: "Processing time: 3-4 working days",
           image: "/lovable-uploads/ddde9b5b-1487-41f9-aa19-3ca022af81f2.png"
         },
         {
           title: "Vietnam Visa",
           description: "Tourist and business visas for Vietnam",
-          price: "Starting from $25",
+          price: "Starting from 490 SAR",
           duration: "Processing time: 3-5 working days",
           image: "/lovable-uploads/bf2bd9be-44d7-4a86-81a5-14be3ea526b6.png"
         },
@@ -109,7 +109,7 @@ const Visas = () => {
         {
           title: "Brazil Visa",
           description: "Tourist and business visas for Brazil",
-          price: "Starting from $45",
+          price: "Starting from 350 SAR",
           duration: "Processing time: 5-7 working days",
           image: "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png"
         },
@@ -150,22 +150,22 @@ const Visas = () => {
         {
           title: "تأشيرة روسيا",
           description: "تأشيرات سياحية وتجارية لروسيا",
-          price: "تبدأ من 340 ريال",
-          duration: "وقت المعالجة: 8-10 أيام عمل",
+          price: "تبدأ من 350 ريال",
+          duration: "وقت المعالجة: 4-7 أيام عمل",
           image: "/lovable-uploads/6fd70324-a0c6-4f15-b7ec-ad63441f5f36.png"
         },
         {
           title: "تأشيرة الصين",
           description: "تأشيرات سياحية وتجارية للصين",
-          price: "تبدأ من 525 ريال",
+          price: "تبدأ من 1350 ريال",
           duration: "وقت المعالجة: 4-6 أيام عمل",
           image: "/lovable-uploads/5a729eac-7f63-4e3d-8fa5-85adf53721f2.png"
         },
         {
           title: "تأشيرة الجزائر",
           description: "تأشيرات سياحية وتجارية للجزائر",
-          price: "تبدأ من 320 ريال",
-          duration: "وقت المعالجة: 7-10 أيام عمل",
+          price: "تبدأ من 850 ريال",
+          duration: "وقت المعالجة: 4-7 أيام عمل",
           image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
         },
         {
@@ -185,14 +185,14 @@ const Visas = () => {
         {
           title: "تأشيرة الهند",
           description: "تأشيرات سياحية وإلكترونية للهند",
-          price: "تبدأ من 95 ريال",
+          price: "تبدأ من 250 ريال",
           duration: "وقت المعالجة: 3-4 أيام عمل",
           image: "/lovable-uploads/ddde9b5b-1487-41f9-aa19-3ca022af81f2.png"
         },
         {
           title: "تأشيرة فيتنام",
           description: "تأشيرات سياحية وتجارية لفيتنام",
-          price: "تبدأ من 95 ريال",
+          price: "تبدأ من 490 ريال",
           duration: "وقت المعالجة: 3-5 أيام عمل",
           image: "/lovable-uploads/bf2bd9be-44d7-4a86-81a5-14be3ea526b6.png"
         },
@@ -220,7 +220,7 @@ const Visas = () => {
         {
           title: "تأشيرة البرازيل",
           description: "تأشيرات سياحية وتجارية للبرازيل",
-          price: "تبدأ من 170 ريال",
+          price: "تبدأ من 350 ريال",
           duration: "وقت المعالجة: 5-7 أيام عمل",
           image: "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png"
         },
