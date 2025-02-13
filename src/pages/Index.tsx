@@ -24,6 +24,16 @@ const Index = () => {
     "فنادق القاهرة: كونراد - سوفيتيل الجزيرة - ماريوت عمر الخيام - فيرمونت النيل"
   ];
 
+  const offersEn = [
+    "Italian Airlines: SAR 1600 from Riyadh to Rome",
+    "Qatar Airways: SAR 2000 to Bangkok and Bali",
+    "Polish Airlines: SAR 1900 from Riyadh to Warsaw",
+    "Malaysia Honeymoon Package 5-star for 10 days: SAR 8400 (Selangor - Penang - Kuala Lumpur)",
+    "7-seater van rental from Munich Airport",
+    "Maldives Honeymoon Packages for 6 days starting from SAR 13,000",
+    "Cairo Hotels: Conrad - Sofitel El Gezirah - Marriott Omar Khayyam - Fairmont Nile"
+  ];
+
   const content = {
     en: {
       hero: {
@@ -199,53 +209,54 @@ const Index = () => {
 
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
+  const currentOffers = isEnglish ? offersEn : offers;
 
   const timelineItems = [
     { 
-      country: "بولندا", 
+      country: isEnglish ? "Poland" : "بولندا", 
       date: "10 May",
       color: "from-blue-500/20 to-purple-500/20",
-      description: "Experience the rich history and culture",
+      description: isEnglish ? "Experience the rich history and culture" : "اكتشف التاريخ والثقافة الغنية",
       image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e",
       price: "899€"
     },
     { 
-      country: "النمسا", 
+      country: isEnglish ? "Austria" : "النمسا", 
       date: "15 May",
       color: "from-red-500/20 to-pink-500/20",
-      description: "Discover alpine beauty and classical music",
+      description: isEnglish ? "Discover alpine beauty and classical music" : "اكتشف جمال جبال الألب والموسيقى الكلاسيكية",
       image: "https://images.unsplash.com/photo-1482938289607-e9573fc25ebb",
       price: "1099€"
     },
     { 
-      country: "إيطاليا", 
+      country: isEnglish ? "Italy" : "إيطاليا", 
       date: "20 May",
       color: "from-green-500/20 to-emerald-500/20",
-      description: "Savor authentic cuisine and art",
+      description: isEnglish ? "Savor authentic cuisine and art" : "استمتع بالمطبخ الأصيل والفن",
       image: "https://images.unsplash.com/photo-1472396961693-142e6e269027",
       price: "999€"
     },
     { 
-      country: "سويسرا", 
+      country: isEnglish ? "Switzerland" : "سويسرا", 
       date: "25 May",
       color: "from-indigo-500/20 to-sky-500/20",
-      description: "Adventure in the Swiss Alps",
+      description: isEnglish ? "Adventure in the Swiss Alps" : "مغامرة في جبال الألب السويسرية",
       image: "https://images.unsplash.com/photo-1501854140801-50d01698950b",
       price: "1299€"
     },
     { 
-      country: "إسبانيا", 
+      country: isEnglish ? "Spain" : "إسبانيا", 
       date: "30 May",
       color: "from-amber-500/20 to-yellow-500/20",
-      description: "Immerse in vibrant culture",
+      description: isEnglish ? "Immerse in vibrant culture" : "انغمس في الثقافة النابضة بالحياة",
       image: "https://images.unsplash.com/photo-1426604966848-d7adac402bff",
       price: "949€"
     },
     { 
-      country: "ألمانيا", 
+      country: isEnglish ? "Germany" : "ألمانيا", 
       date: "5 June",
       color: "from-teal-500/20 to-cyan-500/20",
-      description: "Explore medieval castles",
+      description: isEnglish ? "Explore medieval castles" : "اكتشف القلاع القديمة",
       image: "https://images.unsplash.com/photo-1501854140801-50d01698950b",
       price: "1199€"
     },
@@ -304,27 +315,31 @@ const Index = () => {
               className="relative w-full max-w-5xl mx-auto bg-white/10 backdrop-blur-md rounded-xl p-4 overflow-hidden"
             >
               <div className="flex items-center gap-2 animate-[slide_60s_linear_infinite]">
-                {offers.map((offer, index) => (
+                {currentOffers.map((offer, index) => (
                   <div 
                     key={index}
                     className="flex-shrink-0 whitespace-nowrap px-4"
                   >
-                    <span className="text-[#ea384c] font-bold text-xl bg-gradient-to-r from-[#ea384c] to-[#F97316] bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(234,56,76,0.5)] animate-pulse">عروض</span>
+                    <span className="text-[#ea384c] font-bold text-xl bg-gradient-to-r from-[#ea384c] to-[#F97316] bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(234,56,76,0.5)] animate-pulse">
+                      {isEnglish ? "Offers" : "عروض"}
+                    </span>
                     <span className="text-white text-lg mr-2">{offer}</span>
-                    {index !== offers.length - 1 && (
+                    {index !== currentOffers.length - 1 && (
                       <span className="text-accent mx-4">|</span>
                     )}
                   </div>
                 ))}
                 {/* Duplicate for seamless loop */}
-                {offers.map((offer, index) => (
+                {currentOffers.map((offer, index) => (
                   <div 
                     key={`duplicate-${index}`}
                     className="flex-shrink-0 whitespace-nowrap px-4"
                   >
-                    <span className="text-[#ea384c] font-bold text-xl bg-gradient-to-r from-[#ea384c] to-[#F97316] bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(234,56,76,0.5)] animate-pulse">عروض</span>
+                    <span className="text-[#ea384c] font-bold text-xl bg-gradient-to-r from-[#ea384c] to-[#F97316] bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(234,56,76,0.5)] animate-pulse">
+                      {isEnglish ? "Offers" : "عروض"}
+                    </span>
                     <span className="text-white text-lg mr-2">{offer}</span>
-                    {index !== offers.length - 1 && (
+                    {index !== currentOffers.length - 1 && (
                       <span className="text-accent mx-4">|</span>
                     )}
                   </div>
@@ -480,7 +495,7 @@ const Index = () => {
         <section className="py-24 px-4 bg-black/30 backdrop-blur-sm">
           <div className="container mx-auto">
             <h2 className="text-5xl font-tajawal font-bold text-white text-center mb-16">
-              باقات أوروبا
+              {isEnglish ? "Europe Packages" : "باقات أوروبا"}
             </h2>
 
             {/* Destinations Grid */}
