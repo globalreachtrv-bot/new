@@ -1,130 +1,115 @@
 
-import * as React from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { cn } from "@/lib/utils";
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
+import { Menu, Globe } from "lucide-react";
+import { useState, useContext } from "react";
+import { Link } from "react-router-dom";
 import { LanguageContext } from "../App";
-import { Button } from "./ui/button";
-import { GlobeIcon } from "lucide-react";
 
-export function Navbar() {
-  const { isEnglish, setIsEnglish } = React.useContext(LanguageContext);
-  const navigate = useNavigate();
-
-  const handleServicesClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    navigate('/visas');
-  };
-
-  return (
-    <div className="fixed top-0 left-0 right-0 z-50 bg-white border-b">
-      <div className="container flex justify-between items-center h-16">
-        <NavigationMenu>
-          <NavigationMenuList>
-            <NavigationMenuItem>
-              <Link to="/">
-                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                  {isEnglish ? "Home" : "الرئيسية"}
-                </NavigationMenuLink>
-              </Link>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger onClick={handleServicesClick}>
-                {isEnglish ? "Our Services" : "خدماتنا"}
-              </NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul className="grid gap-3 p-6 w-[400px]">
-                  <ListItem
-                    onClick={() => navigate('/visas')}
-                    title={isEnglish ? "Visa Services" : "خدمات التأشيرات"}
-                    href="/visas"
-                  >
-                    {isEnglish
-                      ? "Easy and fast visa processing for your travels"
-                      : "معالجة سريعة وسهلة للتأشيرات لرحلاتك"}
-                  </ListItem>
-                  <ListItem
-                    onClick={() => navigate('/flights')}
-                    title={isEnglish ? "Flight Booking" : "حجز الطيران"}
-                    href="/flights"
-                  >
-                    {isEnglish
-                      ? "Book your flights with the best prices"
-                      : "احجز رحلاتك بأفضل الأسعار"}
-                  </ListItem>
-                  <ListItem
-                    onClick={() => navigate('/hotels')}
-                    title={isEnglish ? "Hotel Booking" : "حجز الفنادق"}
-                    href="/hotels"
-                  >
-                    {isEnglish
-                      ? "Find and book the perfect accommodation"
-                      : "ابحث واحجز الإقامة المثالية"}
-                  </ListItem>
-                  <ListItem
-                    onClick={() => navigate('/cars')}
-                    title={isEnglish ? "Car Rental" : "تأجير السيارات"}
-                    href="/cars"
-                  >
-                    {isEnglish
-                      ? "Rent a car for your journey"
-                      : "استأجر سيارة لرحلتك"}
-                  </ListItem>
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <Link to="/contact">
-                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                  {isEnglish ? "Contact Us" : "اتصل بنا"}
-                </NavigationMenuLink>
-              </Link>
-            </NavigationMenuItem>
-          </NavigationMenuList>
-        </NavigationMenu>
-
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => setIsEnglish(!isEnglish)}
-        >
-          <GlobeIcon className="h-5 w-5" />
-        </Button>
-      </div>
-    </div>
-  );
+interface NavbarProps {
+  isEnglish: boolean;
+  setIsEnglish: (value: boolean) => void;
 }
 
-const ListItem = React.forwardRef<
-  React.ElementRef<"a">,
-  React.ComponentPropsWithoutRef<"a">
->(({ className, title, children, ...props }, ref) => {
+export const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const { isEnglish, setIsEnglish } = useContext(LanguageContext);
+
+  const content = {
+    en: {
+      logo: "Fursan Najd Travel & Tourism",
+      menu: {
+        home: "Home",
+        hotels: "Hotels",
+        flights: "Flights",
+        visas: "Visas",
+        cars: "Cars"
+      }
+    },
+    ar: {
+      logo: "فرسان نجد للسياحة والسفر",
+      menu: {
+        home: "الرئيسية",
+        hotels: "الفنادق",
+        flights: "الطيران",
+        visas: "التأشيرات",
+        cars: "السيارات"
+      }
+    }
+  };
+
+  const toggleLanguage = () => {
+    setIsEnglish(!isEnglish);
+    // Update HTML dir and lang attributes
+    document.documentElement.dir = isEnglish ? 'rtl' : 'ltr';
+    document.documentElement.lang = isEnglish ? 'ar' : 'en';
+  };
+
+  const currentLang = isEnglish ? 'en' : 'ar';
+  const text = content[currentLang];
+
   return (
-    <li>
-      <NavigationMenuLink asChild>
-        <a
-          ref={ref}
-          className={cn(
-            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-            className
-          )}
-          {...props}
-        >
-          <div className="text-sm font-medium leading-none">{title}</div>
-          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-            {children}
-          </p>
-        </a>
-      </NavigationMenuLink>
-    </li>
+    <nav className="fixed top-0 right-0 left-0 z-50 bg-white/80 backdrop-blur-md shadow-sm">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-16">
+          <div className="flex-shrink-0 flex items-center gap-3">
+            <Link to="/">
+              <img 
+                src="/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png" 
+                alt="Fursan Najd Logo" 
+                className="h-12 w-auto"
+              />
+            </Link>
+            <h1 className="text-2xl font-tajawal font-bold text-primary">{text.logo}</h1>
+          </div>
+          
+          <div className={`hidden md:flex items-center ${isEnglish ? 'space-x-8' : 'space-x-8 space-x-reverse'}`}>
+            <Link to="/" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.home}</Link>
+            <Link to="/hotels" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.hotels}</Link>
+            <Link to="/flights" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.flights}</Link>
+            <Link to="/visas" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.visas}</Link>
+            <Link to="/cars" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.cars}</Link>
+            
+            {/* Language Toggle Button */}
+            <button 
+              onClick={toggleLanguage}
+              className="flex items-center gap-2 px-3 py-1 rounded-md hover:bg-gray-100 transition-colors"
+              title={isEnglish ? "التبديل للغة العربية" : "Switch to English"}
+            >
+              <Globe className="w-5 h-5 text-accent" />
+              <span className="font-tajawal text-sm text-gray-700">
+                {isEnglish ? "العربية" : "English"}
+              </span>
+            </button>
+          </div>
+          
+          <div className="md:hidden flex items-center gap-4">
+            {/* Mobile Language Toggle */}
+            <button 
+              onClick={toggleLanguage}
+              className="flex items-center gap-1"
+              title={isEnglish ? "التبديل للغة العربية" : "Switch to English"}
+            >
+              <Globe className="w-5 h-5 text-accent" />
+            </button>
+            
+            {/* Mobile Menu Button */}
+            <button onClick={() => setIsOpen(!isOpen)} className="text-gray-700">
+              <Menu size={24} />
+            </button>
+          </div>
+        </div>
+        
+        {isOpen && (
+          <div className="md:hidden">
+            <div className="flex flex-col space-y-4 pb-4">
+              <Link to="/" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.home}</Link>
+              <Link to="/hotels" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.hotels}</Link>
+              <Link to="/flights" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.flights}</Link>
+              <Link to="/visas" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.visas}</Link>
+              <Link to="/cars" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.cars}</Link>
+            </div>
+          </div>
+        )}
+      </div>
+    </nav>
   );
-});
-ListItem.displayName = "ListItem";
+};
