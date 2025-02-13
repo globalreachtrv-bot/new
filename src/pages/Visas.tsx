@@ -27,7 +27,7 @@ const Visas = () => {
           description: "European Union Schengen visa for multiple countries",
           price: "Starting from $80",
           duration: "Processing time: 10-15 working days",
-          image: "/lovable-uploads/32862693-2dfe-4a52-9d07-6dea6c30f24d.png"
+          image: "/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"
         },
         {
           title: "UK Visa",
@@ -138,7 +138,7 @@ const Visas = () => {
           description: "تأشيرة شنغن الأوروبية لعدة دول",
           price: "تبدأ من 300 ريال",
           duration: "وقت المعالجة: 10-15 يوم عمل",
-          image: "/lovable-uploads/32862693-2dfe-4a52-9d07-6dea6c30f24d.png"
+          image: "/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"
         },
         {
           title: "تأشيرة بريطانيا",
