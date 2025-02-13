@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
@@ -25,9 +24,9 @@ const Visas = () => {
         },
         {
           title: "UK Visa",
-          description: "United Kingdom visitor and business visas",
-          price: "Starting from $120",
-          duration: "Processing time: 5-7 working days",
+          description: "Visitor and business visas for the United Kingdom",
+          price: "Starting from 95 SAR",
+          duration: "Processing time: 1-2 working days",
           image: "/lovable-uploads/9f6bca0e-1f06-440f-bdb4-6c96af346d0b.png"
         },
         {
@@ -137,8 +136,8 @@ const Visas = () => {
         {
           title: "تأشيرة بريطانيا",
           description: "تأشيرات زيارة وأعمال للمملكة المتحدة",
-          price: "تبدأ من 450 ريال",
-          duration: "وقت المعالجة: 5-7 أيام عمل",
+          price: "تبدأ من 95 ريال",
+          duration: "وقت المعالجة: 1-2 أيام عمل",
           image: "/lovable-uploads/9f6bca0e-1f06-440f-bdb4-6c96af346d0b.png"
         },
         {
