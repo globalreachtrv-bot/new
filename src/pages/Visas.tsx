@@ -104,7 +104,7 @@ const Visas = () => {
           description: "Resident visa services for Dubai",
           price: "Starting from $90",
           duration: "Processing time: 2-3 working days",
-          image: "https://images.unsplash.com/photo-1548195667-1d329af0a472?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/6c6fb04a-62d7-4ab4-8432-bb3200f4c947.png"
         },
         {
           title: "Brazil Visa",
@@ -215,7 +215,7 @@ const Visas = () => {
           description: "خدمات تأشيرات الإقامة في دبي",
           price: "تبدأ من 340 ريال",
           duration: "وقت المعالجة: 2-3 أيام عمل",
-          image: "https://images.unsplash.com/photo-1548195667-1d329af0a472?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/6c6fb04a-62d7-4ab4-8432-bb3200f4c947.png"
         },
         {
           title: "تأشيرة البرازيل",
