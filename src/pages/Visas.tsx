@@ -76,7 +76,7 @@ const Visas = () => {
           description: "Tourist and business visas for Ethiopia",
           price: "Starting from $52",
           duration: "Processing time: 3-5 working days",
-          image: "https://images.unsplash.com/photo-1607461510433-7d9fce9c5aef?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png"
         },
         {
           title: "Mongolia Visa",
@@ -187,7 +187,7 @@ const Visas = () => {
           description: "تأشيرات سياحية وتجارية لإثيوبيا",
           price: "تبدأ من 195 ريال",
           duration: "وقت المعالجة: 3-5 أيام عمل",
-          image: "https://images.unsplash.com/photo-1607461510433-7d9fce9c5aef?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png"
         },
         {
           title: "تأشيرة منغوليا",
