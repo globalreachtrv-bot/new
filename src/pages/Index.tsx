@@ -14,6 +14,16 @@ const Index = () => {
   const whatsappNumber = "966535199242";
   const whatsappLink = `https://wa.me/${whatsappNumber}`;
 
+  const offers = [
+    "عروض الطيران : الخطوط الايطاليه الى روما 1600 ريال",
+    "عروض جوريجيا 3500 ريال لمده 7 ايام",
+    "عروض اسبانيا : باكج 12 يوم بين برشلونا و مدريد وفلنسيا",
+    "عروض الخطوط السعوديه : الى باريس 1600 ريال",
+    "عروض المالديف شهر عسل 13500 ريلا شامل جميع الوجبات 6 ايام",
+    "عروض بولندا: ابتداءمن 8000 ريال سكن 5 نجوم",
+    "عروض فنادق القاهره :افيرمونت500 ريال ماريوت 450 ريال كون راد 400 ريال"
+  ];
+
   const content = {
     en: {
       hero: {
@@ -281,10 +291,46 @@ const Index = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-xl md:text-2xl text-gray-100 font-tajawal max-w-3xl mx-auto mb-12 leading-relaxed"
+              className="text-xl md:text-2xl text-gray-100 font-tajawal max-w-3xl mx-auto mb-6 leading-relaxed"
             >
               {text.hero.subtitle}
             </motion.p>
+
+            {/* News Ticker */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="relative w-full max-w-5xl mx-auto bg-white/10 backdrop-blur-md rounded-xl p-4 overflow-hidden"
+            >
+              <div className="flex items-center gap-2 animate-[slide_60s_linear_infinite]">
+                {offers.map((offer, index) => (
+                  <div 
+                    key={index}
+                    className="flex-shrink-0 whitespace-nowrap px-4"
+                  >
+                    <span className="text-[#ea384c] font-bold text-xl">عروض</span>
+                    <span className="text-white text-lg mr-2">{offer}</span>
+                    {index !== offers.length - 1 && (
+                      <span className="text-accent mx-4">|</span>
+                    )}
+                  </div>
+                ))}
+                {/* Duplicate for seamless loop */}
+                {offers.map((offer, index) => (
+                  <div 
+                    key={`duplicate-${index}`}
+                    className="flex-shrink-0 whitespace-nowrap px-4"
+                  >
+                    <span className="text-[#ea384c] font-bold text-xl">عروض</span>
+                    <span className="text-white text-lg mr-2">{offer}</span>
+                    {index !== offers.length - 1 && (
+                      <span className="text-accent mx-4">|</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </motion.div>
           </div>
         </section>
 
