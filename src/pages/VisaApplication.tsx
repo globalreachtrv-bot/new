@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
@@ -37,7 +36,9 @@ const VisaApplication = () => {
       emailAddress: "Email Address",
       uploadInstructions: "Click to upload or drag and drop",
       uploadFormat: "PNG, JPG or PDF up to 5MB",
-      price: "Visa Price"
+      price: "Visa Price",
+      pricePerPerson: "Price Per Person",
+      totalPrice: "Total Price"
     },
     ar: {
       title: "طلب تأشيرة",
@@ -54,7 +55,9 @@ const VisaApplication = () => {
       emailAddress: "البريد الإلكتروني",
       uploadInstructions: "انقر للتحميل أو اسحب وأفلت",
       uploadFormat: "PNG أو JPG أو PDF حتى 5 ميجابايت",
-      price: "سعر التأشيرة"
+      price: "سعر التأشيرة",
+      pricePerPerson: "السعر للشخص",
+      totalPrice: "السعر الإجمالي"
     }
   };
 
@@ -97,21 +100,17 @@ const VisaApplication = () => {
 
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
+  const pricePerPerson = 950;
 
   const isUSAVisa = visaType?.toLowerCase() === 'usa-visa' || 
                    visaType === 'تأشيرة-أمريكا';
 
+  const getTotalPrice = () => {
+    return pricePerPerson * numberOfTravellers;
+  };
+
   const getVisaPrice = () => {
-    if (!visaType) return isEnglish ? "Price not available" : "السعر غير متوفر";
-    
-    const normalizedVisaType = visaType.toLowerCase();
-    const basePrice = visaPrices[normalizedVisaType as keyof typeof visaPrices]?.[currentLang] ||
-                     visaPrices['usa-visa'][currentLang];
-    
-    if (!basePrice) return isEnglish ? "Price not available" : "السعر غير متوفر";
-    
-    const totalPrice = Number(basePrice) * numberOfTravellers;
-    
+    const totalPrice = getTotalPrice();
     const priceText = isEnglish 
       ? `Starting from $${totalPrice}` 
       : `${totalPrice} ريال`;
@@ -175,23 +174,17 @@ const VisaApplication = () => {
                 />
               </div>
               <div className="space-y-2">
-                <Label>{text.nationality}</Label>
-                <Select required>
-                  <SelectTrigger className="w-full font-tajawal bg-white">
-                    <SelectValue placeholder={text.selectNationality} />
-                  </SelectTrigger>
-                  <SelectContent className="bg-white">
-                    {nationalities.map((nationality) => (
-                      <SelectItem 
-                        key={nationality.en.toLowerCase()} 
-                        value={nationality.en.toLowerCase()}
-                        className="bg-white hover:bg-accent/20"
-                      >
-                        {isEnglish ? nationality.en : `${nationality.ar} - ${nationality.en}`}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <Label>{text.pricePerPerson}</Label>
+                <div className="h-10 px-4 py-2 border rounded-md bg-gray-50 text-gray-600 flex items-center">
+                  {pricePerPerson} {isEnglish ? "SAR" : "ريال"}
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label>{text.totalPrice}</Label>
+              <div className="h-10 px-4 py-2 border rounded-md bg-gray-50 text-gray-600 flex items-center font-bold">
+                {getTotalPrice()} {isEnglish ? "SAR" : "ريال"}
               </div>
             </div>
 
