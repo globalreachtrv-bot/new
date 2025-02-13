@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
@@ -58,7 +57,8 @@ const VisaApplication = () => {
   };
 
   const visaPrices = {
-    'usa-visa': { en: "Starting from $250", ar: "950 ريال" }, // Updated USA visa price
+    'usa-visa': { en: "Starting from $250", ar: "950 ريال" },
+    'تأشيرة-أمريكا': { en: "Starting from $250", ar: "950 ريال" }, // Added Arabic URL support
     'uk-visa': { en: "Starting from $120", ar: "يبدأ من 450 ريال" },
     'schengen-visa': { en: "Starting from $80", ar: "يبدأ من 300 ريال" },
     'russia-visa': { en: "Starting from $90", ar: "يبدأ من 340 ريال" },
@@ -99,11 +99,12 @@ const VisaApplication = () => {
   const getVisaPrice = () => {
     if (!visaType) return isEnglish ? "Price not available" : "السعر غير متوفر";
     
-    // Convert visa-type to correct format (e.g., "usa-visa" from "USA VISA")
+    // Try both English and Arabic URLs
     const normalizedVisaType = visaType.toLowerCase();
+    const price = visaPrices[normalizedVisaType as keyof typeof visaPrices]?.[currentLang] ||
+                 visaPrices['usa-visa'][currentLang]; // Fallback to USA visa price for Arabic URL
     
-    return visaPrices[normalizedVisaType as keyof typeof visaPrices]?.[currentLang] || 
-           (isEnglish ? "Price not available" : "السعر غير متوفر");
+    return price || (isEnglish ? "Price not available" : "السعر غير متوفر");
   };
 
   const handleSubmit = (e: React.FormEvent) => {
