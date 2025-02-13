@@ -58,8 +58,8 @@ const VisaApplication = () => {
   };
 
   const visaPrices = {
-    'usa-visa': { en: "250", ar: "950" },
-    'تأشيرة-أمريكا': { en: "250", ar: "950" },
+    'usa-visa': { en: "5700", ar: "5700" },
+    'تأشيرة-أمريكا': { en: "5700", ar: "5700" },
     'uk-visa': { en: "120", ar: "450" },
     'schengen-visa': { en: "80", ar: "300" },
     'russia-visa': { en: "90", ar: "340" },
@@ -97,6 +97,9 @@ const VisaApplication = () => {
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
 
+  const isUSAVisa = visaType?.toLowerCase() === 'usa-visa' || 
+                   visaType === 'تأشيرة-أمريكا';
+
   const getVisaPrice = () => {
     if (!visaType) return isEnglish ? "Price not available" : "السعر غير متوفر";
     
@@ -108,9 +111,18 @@ const VisaApplication = () => {
     
     const totalPrice = Number(basePrice) * numberOfTravellers;
     
-    return isEnglish 
+    const priceText = isEnglish 
       ? `Starting from $${totalPrice}` 
       : `${totalPrice} ريال`;
+
+    return (
+      <span className={cn(
+        "text-2xl font-tajawal",
+        isUSAVisa && "text-[#ea384c] font-bold"
+      )}>
+        {priceText}
+      </span>
+    );
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -131,9 +143,9 @@ const VisaApplication = () => {
           <h1 className="text-4xl font-tajawal font-bold text-primary mb-4">
             {text.title} - {visaType?.split('-').join(' ').toUpperCase()}
           </h1>
-          <p className="text-2xl font-tajawal text-accent mt-2">
+          <div className="text-2xl font-tajawal text-accent mt-2">
             {getVisaPrice()}
-          </p>
+          </div>
         </motion.div>
 
         <Card className="max-w-2xl mx-auto p-6">
