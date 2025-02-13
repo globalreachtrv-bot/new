@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
@@ -63,7 +62,7 @@ const Visas = () => {
           description: "Tourist and cultural exchange visas for Japan",
           price: "Starting from $40",
           duration: "Processing time: 5-7 working days",
-          image: "/lovable-uploads/95472127-29a4-4561-97bd-2b160d70a083.png"
+          image: "/lovable-uploads/db28a811-a1c1-4818-b956-e5bd8073e10c.png"
         },
         {
           title: "India Visa",
@@ -174,7 +173,7 @@ const Visas = () => {
           description: "تأشيرات سياحية وتبادل ثقافي لليابان",
           price: "تبدأ من 150 ريال",
           duration: "وقت المعالجة: 5-7 أيام عمل",
-          image: "/lovable-uploads/95472127-29a4-4561-97bd-2b160d70a083.png"
+          image: "/lovable-uploads/db28a811-a1c1-4818-b956-e5bd8073e10c.png"
         },
         {
           title: "تأشيرة الهند",
