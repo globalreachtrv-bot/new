@@ -294,6 +294,11 @@ const Index = () => {
     return acc;
   }, [] as typeof timelineItems[]);
 
+  const handleParisClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigate('/paris-offer');
+  };
+
   return (
     <div 
       className="min-h-screen relative"
@@ -426,6 +431,7 @@ const Index = () => {
                   whileHover={{ scale: 1.03 }}
                   transition={{ duration: 0.4 }}
                   className="bg-white/10 backdrop-blur-md p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all overflow-hidden border border-white/10"
+                  onClick={deal.title === "Paris Romance" ? handleParisClick : () => navigate('/contact')}
                 >
                   <div 
                     className="w-full h-56 mb-6 rounded-xl overflow-hidden"
@@ -439,7 +445,6 @@ const Index = () => {
                   <p className="text-gray-200 font-tajawal mb-6 text-lg">{deal.description}</p>
                   <p className="text-4xl font-bold text-accent mb-6">{deal.price}</p>
                   <Button 
-                    onClick={() => navigate('/contact')}
                     className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
                   >
                     {isEnglish ? "Book Now" : "احجز الآن"}
