@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
@@ -35,7 +34,8 @@ const VisaApplication = () => {
       phoneNumber: "Phone Number",
       emailAddress: "Email Address",
       uploadInstructions: "Click to upload or drag and drop",
-      uploadFormat: "PNG, JPG or PDF up to 5MB"
+      uploadFormat: "PNG, JPG or PDF up to 5MB",
+      price: "Visa Price"
     },
     ar: {
       title: "طلب تأشيرة",
@@ -51,8 +51,27 @@ const VisaApplication = () => {
       phoneNumber: "رقم الهاتف",
       emailAddress: "البريد الإلكتروني",
       uploadInstructions: "انقر للتحميل أو اسحب وأفلت",
-      uploadFormat: "PNG أو JPG أو PDF حتى 5 ميجابايت"
+      uploadFormat: "PNG أو JPG أو PDF حتى 5 ميجابايت",
+      price: "سعر التأشيرة"
     }
+  };
+
+  const visaPrices = {
+    'usa-visa': { en: "Starting from $160", ar: "يبدأ من 600 ريال" },
+    'uk-visa': { en: "Starting from $120", ar: "يبدأ من 450 ريال" },
+    'schengen-visa': { en: "Starting from $80", ar: "يبدأ من 300 ريال" },
+    'russia-visa': { en: "Starting from $90", ar: "يبدأ من 340 ريال" },
+    'china-visa': { en: "Starting from $140", ar: "يبدأ من 525 ريال" },
+    'algeria-visa': { en: "Starting from $85", ar: "يبدأ من 320 ريال" },
+    'canada-visa': { en: "Starting from $100", ar: "يبدأ من 375 ريال" },
+    'japan-visa': { en: "Starting from $40", ar: "يبدأ من 150 ريال" },
+    'india-visa': { en: "Starting from $25", ar: "يبدأ من 95 ريال" },
+    'vietnam-visa': { en: "Starting from $25", ar: "يبدأ من 95 ريال" },
+    'ethiopia-visa': { en: "Starting from $52", ar: "يبدأ من 195 ريال" },
+    'mongolia-visa': { en: "Starting from $60", ar: "يبدأ من 225 ريال" },
+    'dubai-visa': { en: "Starting from $90", ar: "يبدأ من 340 ريال" },
+    'brazil-visa': { en: "Starting from $45", ar: "يبدأ من 170 ريال" },
+    'congo-visa': { en: "Starting from $70", ar: "يبدأ من 260 ريال" }
   };
 
   const nationalities = [
@@ -76,6 +95,12 @@ const VisaApplication = () => {
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
 
+  const getVisaPrice = () => {
+    const normalizedVisaType = visaType?.toLowerCase() || '';
+    return visaPrices[normalizedVisaType as keyof typeof visaPrices]?.[currentLang] || 
+           (isEnglish ? "Price not available" : "السعر غير متوفر");
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // Handle form submission logic here
@@ -94,6 +119,9 @@ const VisaApplication = () => {
           <h1 className="text-4xl font-tajawal font-bold text-primary mb-4">
             {text.title} - {visaType?.split('-').join(' ').toUpperCase()}
           </h1>
+          <p className="text-2xl font-tajawal text-accent mt-2">
+            {getVisaPrice()}
+          </p>
         </motion.div>
 
         <Card className="max-w-2xl mx-auto p-6">
