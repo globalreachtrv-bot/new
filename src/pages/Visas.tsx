@@ -69,7 +69,7 @@ const Visas = () => {
           description: "Tourist and e-visa services for India",
           price: "Starting from $25",
           duration: "Processing time: 3-4 working days",
-          image: "https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/ddde9b5b-1487-41f9-aa19-3ca022af81f2.png"
         },
         {
           title: "Ethiopia Visa",
@@ -180,7 +180,7 @@ const Visas = () => {
           description: "تأشيرات سياحية وإلكترونية للهند",
           price: "تبدأ من 95 ريال",
           duration: "وقت المعالجة: 3-4 أيام عمل",
-          image: "https://images.unsplash.com/photo-1532375810709-75b1da00537c?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/ddde9b5b-1487-41f9-aa19-3ca022af81f2.png"
         },
         {
           title: "تأشيرة إثيوبيا",
