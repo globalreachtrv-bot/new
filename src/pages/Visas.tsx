@@ -97,7 +97,7 @@ const Visas = () => {
           description: "Tourist and cultural visas for Mongolia",
           price: "Starting from $60",
           duration: "Processing time: 5-7 working days",
-          image: "https://images.unsplash.com/photo-1545830790-68595959c491?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/e9a084bc-abe2-4049-ad62-a149fb1ca7b5.png"
         },
         {
           title: "Dubai Visa",
@@ -208,7 +208,7 @@ const Visas = () => {
           description: "تأشيرات سياحية وثقافية لمنغوليا",
           price: "تبدأ من 225 ريال",
           duration: "وقت المعالجة: 5-7 أيام عمل",
-          image: "https://images.unsplash.com/photo-1545830790-68595959c491?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/e9a084bc-abe2-4049-ad62-a149fb1ca7b5.png"
         },
         {
           title: "تأشيرة دبي",
