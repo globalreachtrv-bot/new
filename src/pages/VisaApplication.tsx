@@ -59,8 +59,8 @@ const VisaApplication = () => {
   };
 
   const visaPrices = {
-    'usa-visa': { en: "5700", ar: "5700" },
-    'تأشيرة-أمريكا': { en: "5700", ar: "5700" },
+    'usa-visa': { en: "950", ar: "950" },
+    'تأشيرة-أمريكا': { en: "950", ar: "950" },
     'uk-visa': { en: "120", ar: "450" },
     'schengen-visa': { en: "80", ar: "300" },
     'russia-visa': { en: "90", ar: "340" },
