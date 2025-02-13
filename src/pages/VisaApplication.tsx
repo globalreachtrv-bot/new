@@ -149,12 +149,16 @@ const VisaApplication = () => {
             <div className="space-y-2">
               <Label>{text.nationality}</Label>
               <Select required>
-                <SelectTrigger className="w-full font-tajawal">
+                <SelectTrigger className="w-full font-tajawal bg-white">
                   <SelectValue placeholder={text.selectNationality} />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-white">
                   {nationalities.map((nationality) => (
-                    <SelectItem key={nationality.toLowerCase()} value={nationality.toLowerCase()}>
+                    <SelectItem 
+                      key={nationality.toLowerCase()} 
+                      value={nationality.toLowerCase()}
+                      className="bg-white hover:bg-accent/20"
+                    >
                       {nationality}
                     </SelectItem>
                   ))}
