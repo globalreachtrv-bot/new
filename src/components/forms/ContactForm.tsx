@@ -75,15 +75,19 @@ const ContactForm = () => {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
         <FormField
           control={form.control}
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="font-tajawal">{text.name}</FormLabel>
+              <FormLabel className="font-tajawal text-lg font-medium text-gray-700">{text.name}</FormLabel>
               <FormControl>
-                <Input className="font-tajawal" placeholder={text.name} {...field} />
+                <Input 
+                  className="font-tajawal py-6 bg-gray-50 border-gray-300 focus:ring-primary focus:border-primary" 
+                  placeholder={text.name} 
+                  {...field} 
+                />
               </FormControl>
               <FormMessage className="font-tajawal" />
             </FormItem>
@@ -94,10 +98,10 @@ const ContactForm = () => {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="font-tajawal">{text.email}</FormLabel>
+              <FormLabel className="font-tajawal text-lg font-medium text-gray-700">{text.email}</FormLabel>
               <FormControl>
                 <Input 
-                  className="font-tajawal" 
+                  className="font-tajawal py-6 bg-gray-50 border-gray-300 focus:ring-primary focus:border-primary" 
                   type="email" 
                   placeholder={text.email}
                   dir="ltr"
@@ -113,10 +117,10 @@ const ContactForm = () => {
           name="phone"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="font-tajawal">{text.phone}</FormLabel>
+              <FormLabel className="font-tajawal text-lg font-medium text-gray-700">{text.phone}</FormLabel>
               <FormControl>
                 <Input 
-                  className="font-tajawal" 
+                  className="font-tajawal py-6 bg-gray-50 border-gray-300 focus:ring-primary focus:border-primary" 
                   type="tel"
                   placeholder={text.phone}
                   dir="ltr"
@@ -132,10 +136,10 @@ const ContactForm = () => {
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="font-tajawal">{text.message}</FormLabel>
+              <FormLabel className="font-tajawal text-lg font-medium text-gray-700">{text.message}</FormLabel>
               <FormControl>
                 <Textarea 
-                  className="font-tajawal" 
+                  className="font-tajawal min-h-[150px] bg-gray-50 border-gray-300 focus:ring-primary focus:border-primary" 
                   placeholder={text.message}
                   {...field} 
                 />
@@ -144,7 +148,10 @@ const ContactForm = () => {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full py-6 font-tajawal text-lg">
+        <Button 
+          type="submit" 
+          className="w-full py-6 font-tajawal text-lg bg-primary hover:bg-primary/90 transition-colors"
+        >
           {text.submit}
         </Button>
       </form>

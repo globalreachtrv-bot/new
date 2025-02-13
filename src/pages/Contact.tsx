@@ -32,7 +32,7 @@ const Contact = () => {
           alt="Contact Banner"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 flex items-center justify-center">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -48,8 +48,8 @@ const Contact = () => {
         </div>
       </div>
 
-      <main className="container mx-auto px-4 py-12">
-        <div className="max-w-2xl mx-auto">
+      <main className="container mx-auto px-4 py-12 -mt-20 relative z-10">
+        <div className="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-8">
           <ContactForm />
         </div>
       </main>
