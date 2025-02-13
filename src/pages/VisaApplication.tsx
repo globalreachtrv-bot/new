@@ -1,3 +1,4 @@
+
 import { useContext, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
@@ -57,7 +58,7 @@ const VisaApplication = () => {
   };
 
   const visaPrices = {
-    'usa-visa': { en: "Starting from $160", ar: "يبدأ من 600 ريال" },
+    'usa-visa': { en: "Starting from $250", ar: "950 ريال" }, // Updated USA visa price
     'uk-visa': { en: "Starting from $120", ar: "يبدأ من 450 ريال" },
     'schengen-visa': { en: "Starting from $80", ar: "يبدأ من 300 ريال" },
     'russia-visa': { en: "Starting from $90", ar: "يبدأ من 340 ريال" },
