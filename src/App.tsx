@@ -14,6 +14,7 @@ import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import VisaApplication from "./pages/VisaApplication";
 import PolandTour from "./pages/PolandTour";
+import Dashboard from "./pages/admin/Dashboard";
 
 const queryClient = new QueryClient();
 
@@ -41,6 +42,7 @@ const App = () => {
               <Route path="/cars" element={<Cars />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/poland-tour" element={<PolandTour />} />
+              <Route path="/admin" element={<Dashboard />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </TooltipProvider>
