@@ -32,7 +32,7 @@ const Contact = () => {
       
       <div className="w-full h-[300px] relative overflow-hidden">
         <img 
-          src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a"
+          src="/lovable-uploads/73d36c32-da11-47de-aee6-c79f0015578e.png"
           alt="Contact Banner"
           className="w-full h-full object-cover"
         />
@@ -54,25 +54,50 @@ const Contact = () => {
 
       <main className="container mx-auto px-4 py-12 -mt-20 relative z-10">
         <div className="max-w-4xl mx-auto mb-12">
-          <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="bg-white rounded-xl shadow-lg overflow-hidden"
+          >
             <div className="md:flex">
               <div className="md:w-1/2">
-                <img 
-                  src="https://images.unsplash.com/photo-1431274172761-fca41d930114"
-                  alt="Paris"
-                  className="w-full h-[300px] object-cover"
-                />
+                <motion.div 
+                  initial={{ scale: 0.95 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 0.5 }}
+                  className="relative h-[300px] overflow-hidden"
+                >
+                  <motion.img 
+                    src="/lovable-uploads/e5b85a13-4aef-4f86-aa3a-bd5605bd7076.png"
+                    alt="Paris"
+                    className="w-full h-full object-cover"
+                    initial={{ scale: 1.1 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.7 }}
+                  />
+                </motion.div>
               </div>
               <div className="md:w-1/2 p-8">
-                <h2 className="text-2xl font-bold font-tajawal mb-4 text-primary">
+                <motion.h2 
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="text-2xl font-bold font-tajawal mb-4 text-primary"
+                >
                   {text.parisTitle}
-                </h2>
-                <p className="text-gray-600 font-tajawal leading-relaxed whitespace-pre-line">
+                </motion.h2>
+                <motion.p 
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.5 }}
+                  className="text-gray-600 font-tajawal leading-relaxed whitespace-pre-line"
+                >
                   {text.parisDescription}
-                </p>
+                </motion.p>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         <div className="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-8">
