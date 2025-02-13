@@ -19,7 +19,12 @@ const Contact = () => {
       title: "اتصل بنا",
       subtitle: "تواصل معنا لأي استفسارات أو دعم",
       parisTitle: "وريك باريس",
-      parisDescription: "يقع وريك باريس في قلب باريس على بُعد 90 متر فقط من الشانزلزيه و650 متر من قوس النصر\n\nغرفه دبل لشخصين\nمع الافطار\nشامل الضريبه\nلمده 7 ايام\n\nسعر: 3560 ريال"
+      parisDescription: "يقع وريك باريس في قلب باريس على بُعد 90 متر فقط من الشانزلزيه و650 متر من قوس النصر\n\n"
+      + "غرفه دبل لشخصين\n"
+      + "مع الافطار\n"
+      + "شامل الضريبه\n"
+      + "لمده 7 ايام\n\n"
+      + "سعر: 3560 ريال"
     }
   };
 
@@ -87,14 +92,32 @@ const Contact = () => {
                 >
                   {text.parisTitle}
                 </motion.h2>
-                <motion.p 
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.5 }}
-                  className="text-gray-600 font-tajawal leading-relaxed whitespace-pre-line"
-                >
-                  {text.parisDescription}
-                </motion.p>
+                {!isEnglish ? (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.5 }}
+                    className="text-gray-600 font-tajawal leading-relaxed"
+                  >
+                    <p className="mb-4">يقع وريك باريس في قلب باريس على بُعد 90 متر فقط من الشانزلزيه و650 متر من قوس النصر</p>
+                    <div className="text-lg text-accent font-medium">
+                      <p>غرفه دبل لشخصين</p>
+                      <p>مع الافطار</p>
+                      <p>شامل الضريبه</p>
+                      <p>لمده 7 ايام</p>
+                      <p className="mt-4 text-xl font-bold">سعر: 3560 ريال</p>
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.p 
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.5 }}
+                    className="text-gray-600 font-tajawal leading-relaxed whitespace-pre-line"
+                  >
+                    {text.parisDescription}
+                  </motion.p>
+                )}
               </div>
             </div>
           </motion.div>
