@@ -56,21 +56,21 @@ const VisaApplication = () => {
   };
 
   const nationalities = [
-    "Saudi",
-    "Emirati",
-    "Kuwaiti",
-    "Omani",
-    "Bahraini",
-    "Qatari",
-    "American",
-    "British",
-    "Canadian",
-    "Australian",
-    "Indian",
-    "Pakistani",
-    "Egyptian",
-    "Jordanian",
-    "Lebanese"
+    { en: "Saudi", ar: "سعودي" },
+    { en: "Emirati", ar: "إماراتي" },
+    { en: "Kuwaiti", ar: "كويتي" },
+    { en: "Omani", ar: "عماني" },
+    { en: "Bahraini", ar: "بحريني" },
+    { en: "Qatari", ar: "قطري" },
+    { en: "American", ar: "أمريكي" },
+    { en: "British", ar: "بريطاني" },
+    { en: "Canadian", ar: "كندي" },
+    { en: "Australian", ar: "أسترالي" },
+    { en: "Indian", ar: "هندي" },
+    { en: "Pakistani", ar: "باكستاني" },
+    { en: "Egyptian", ar: "مصري" },
+    { en: "Jordanian", ar: "أردني" },
+    { en: "Lebanese", ar: "لبناني" }
   ];
 
   const currentLang = isEnglish ? 'en' : 'ar';
@@ -155,11 +155,11 @@ const VisaApplication = () => {
                 <SelectContent className="bg-white">
                   {nationalities.map((nationality) => (
                     <SelectItem 
-                      key={nationality.toLowerCase()} 
-                      value={nationality.toLowerCase()}
+                      key={nationality.en.toLowerCase()} 
+                      value={nationality.en.toLowerCase()}
                       className="bg-white hover:bg-accent/20"
                     >
-                      {nationality}
+                      {isEnglish ? nationality.en : `${nationality.ar} - ${nationality.en}`}
                     </SelectItem>
                   ))}
                 </SelectContent>
