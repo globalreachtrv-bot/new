@@ -111,7 +111,7 @@ const Visas = () => {
           description: "Tourist and business visas for Brazil",
           price: "Starting from $45",
           duration: "Processing time: 5-7 working days",
-          image: "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png"
         },
         {
           title: "Congo Visa",
@@ -222,7 +222,7 @@ const Visas = () => {
           description: "تأشيرات سياحية وتجارية للبرازيل",
           price: "تبدأ من 170 ريال",
           duration: "وقت المعالجة: 5-7 أيام عمل",
-          image: "https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png"
         },
         {
           title: "تأشيرة الكونغو",
