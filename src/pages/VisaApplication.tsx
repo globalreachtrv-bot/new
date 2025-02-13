@@ -96,7 +96,11 @@ const VisaApplication = () => {
   const text = content[currentLang];
 
   const getVisaPrice = () => {
-    const normalizedVisaType = visaType?.toLowerCase() || '';
+    if (!visaType) return isEnglish ? "Price not available" : "السعر غير متوفر";
+    
+    // Convert visa-type to correct format (e.g., "usa-visa" from "USA VISA")
+    const normalizedVisaType = visaType.toLowerCase();
+    
     return visaPrices[normalizedVisaType as keyof typeof visaPrices]?.[currentLang] || 
            (isEnglish ? "Price not available" : "السعر غير متوفر");
   };
