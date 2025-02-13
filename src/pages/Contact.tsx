@@ -30,7 +30,7 @@ const Contact = () => {
     <div className="min-h-screen bg-gray-50">
       <Navbar />
       
-      <div className="w-full h-[300px] relative overflow-hidden">
+      <div className="w-full h-[300px] relative overflow-hidden border-4 border-primary/20">
         <img 
           src="/lovable-uploads/73d36c32-da11-47de-aee6-c79f0015578e.png"
           alt="Contact Banner"
@@ -66,7 +66,7 @@ const Contact = () => {
                   initial={{ scale: 0.95 }}
                   animate={{ scale: 1 }}
                   transition={{ duration: 0.5 }}
-                  className="relative h-[300px] overflow-hidden"
+                  className="relative h-[300px] overflow-hidden border-4 border-primary/20"
                 >
                   <motion.img 
                     src="/lovable-uploads/e5b85a13-4aef-4f86-aa3a-bd5605bd7076.png"
