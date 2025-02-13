@@ -1,15 +1,15 @@
 import { Navbar } from "@/components/Navbar";
+import { ServiceCard } from "@/components/ServiceCard";
+import { Hotel, Plane, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
 import { useContext } from "react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import { LanguageContext } from "../App";
-import { HeroSection } from "@/components/home/HeroSection";
-import { ServicesSection } from "@/components/home/ServicesSection";
-import { DealsSection } from "@/components/home/DealsSection";
-import { TimelineSection } from "@/components/home/TimelineSection";
-import { ContactSection } from "@/components/home/ContactSection";
-import { Footer } from "@/components/home/Footer";
+import { motion } from "framer-motion";
 
 const Index = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const navigate = useNavigate();
 
   const whatsappNumber = "966535199242";
   const whatsappLink = `https://wa.me/${whatsappNumber}`;
@@ -286,6 +286,14 @@ const Index = () => {
     }
   ];
 
+  // Split items into groups of 3
+  const groupedItems = timelineItems.reduce((acc, item, index) => {
+    const groupIndex = Math.floor(index / 3);
+    if (!acc[groupIndex]) acc[groupIndex] = [];
+    acc[groupIndex].push(item);
+    return acc;
+  }, [] as typeof timelineItems[]);
+
   return (
     <div 
       className="min-h-screen relative"
@@ -302,12 +310,327 @@ const Index = () => {
       {/* Content */}
       <div className="relative">
         <Navbar />
-        <HeroSection text={text} currentOffers={currentOffers} isEnglish={isEnglish} />
-        <ServicesSection text={text} />
-        <DealsSection text={text} isEnglish={isEnglish} />
-        <TimelineSection timelineItems={timelineItems} isEnglish={isEnglish} />
-        <ContactSection text={text} whatsappLink={whatsappLink} />
-        <Footer />
+        
+        {/* Hero Section */}
+        <section className="pt-40 pb-32 px-4">
+          <div className="container mx-auto text-center">
+            <motion.h1 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-5xl md:text-6xl font-tajawal font-bold text-white mb-8 leading-tight"
+            >
+              {text.hero.title}
+            </motion.h1>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-xl md:text-2xl text-gray-100 font-tajawal max-w-3xl mx-auto mb-6 leading-relaxed"
+            >
+              {text.hero.subtitle}
+            </motion.p>
+
+            {/* News Ticker */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="relative w-full max-w-5xl mx-auto bg-white/10 backdrop-blur-md rounded-xl p-4 overflow-hidden"
+            >
+              <div className="flex items-center gap-2 animate-[slide_60s_linear_infinite]">
+                {currentOffers.map((offer, index) => (
+                  <div 
+                    key={index}
+                    className="flex-shrink-0 whitespace-nowrap px-4"
+                  >
+                    <span className="text-[#ea384c] font-bold text-xl bg-gradient-to-r from-[#ea384c] to-[#F97316] bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(234,56,76,0.5)] animate-pulse">
+                      {isEnglish ? "Offers" : "عروض"}
+                    </span>
+                    <span className="text-white text-lg mr-2">{offer}</span>
+                    {index !== currentOffers.length - 1 && (
+                      <span className="text-accent mx-4">|</span>
+                    )}
+                  </div>
+                ))}
+                {/* Duplicate for seamless loop */}
+                {currentOffers.map((offer, index) => (
+                  <div 
+                    key={`duplicate-${index}`}
+                    className="flex-shrink-0 whitespace-nowrap px-4"
+                  >
+                    <span className="text-[#ea384c] font-bold text-xl bg-gradient-to-r from-[#ea384c] to-[#F97316] bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(234,56,76,0.5)] animate-pulse">
+                      {isEnglish ? "Offers" : "عروض"}
+                    </span>
+                    <span className="text-white text-lg mr-2">{offer}</span>
+                    {index !== currentOffers.length - 1 && (
+                      <span className="text-accent mx-4">|</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Services Section */}
+        <section className="py-24 px-4 bg-white/5 backdrop-blur-md">
+          <div className="container mx-auto">
+            <h2 className="text-4xl font-tajawal font-bold text-white text-center mb-16">
+              {text.services.title}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+              <ServiceCard
+                title={text.services.hotel.title}
+                description={text.services.hotel.desc}
+                icon={<Hotel className="w-8 h-8 text-accent" />}
+              />
+              <ServiceCard
+                title={text.services.flight.title}
+                description={text.services.flight.desc}
+                icon={<Plane className="w-8 h-8 text-accent" />}
+              />
+              <ServiceCard
+                title={text.services.visa.title}
+                description={text.services.visa.desc}
+                icon={<FileText className="w-8 h-8 text-accent" />}
+              />
+              <ServiceCard
+                title={text.services.car.title}
+                description={text.services.car.desc}
+                icon={<Car className="w-8 h-8 text-accent" />}
+              />
+              <ServiceCard
+                title={text.services.package.title}
+                description={text.services.package.desc}
+                icon={<Package className="w-8 h-8 text-accent" />}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Deal of Month Section */}
+        <section className="py-24 px-4 bg-gradient-to-b from-transparent via-black/30 to-transparent backdrop-blur-sm">
+          <div className="container mx-auto">
+            <div className="flex items-center justify-center gap-6 mb-16">
+              <h2 className="text-4xl font-tajawal font-bold text-white text-center">
+                {text.hotDeals.title}
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+              {text.hotDeals.packages.map((deal, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  whileHover={{ scale: 1.03 }}
+                  transition={{ duration: 0.4 }}
+                  className="bg-white/10 backdrop-blur-md p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all overflow-hidden border border-white/10"
+                >
+                  <div 
+                    className="w-full h-56 mb-6 rounded-xl overflow-hidden"
+                    style={{
+                      backgroundImage: `url(${deal.image})`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center'
+                    }}
+                  />
+                  <h3 className="text-3xl font-tajawal font-bold text-white mb-4">{deal.title}</h3>
+                  <p className="text-gray-200 font-tajawal mb-6 text-lg">{deal.description}</p>
+                  <p className="text-4xl font-bold text-accent mb-6">{deal.price}</p>
+                  <Button 
+                    onClick={() => navigate('/contact')}
+                    className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
+                  >
+                    {isEnglish ? "Book Now" : "احجز الآن"}
+                  </Button>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Honeymoon Section */}
+        <section className="py-24 px-4 bg-gradient-to-b from-transparent via-black/30 to-transparent backdrop-blur-sm">
+          <div className="container mx-auto">
+            <div className="flex flex-col items-center justify-center mb-16">
+              <h2 className="text-5xl font-tajawal font-bold text-white text-center mb-6">
+                {text.honeymoon.title}
+              </h2>
+              <p className="text-2xl text-gray-200 font-tajawal max-w-3xl text-center leading-relaxed">
+                {text.honeymoon.subtitle}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {text.honeymoon.packages.map((package_, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  whileHover={{ scale: 1.03 }}
+                  transition={{ duration: 0.4 }}
+                  className="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 shadow-2xl hover:shadow-3xl transition-all"
+                >
+                  <div className="aspect-square relative overflow-hidden">
+                    <motion.div 
+                      className="absolute inset-0 bg-cover bg-center"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.6 }}
+                      style={{ 
+                        backgroundImage: `url(${package_.image})`,
+                        backgroundPosition: 'center'
+                      }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-6">
+                      <h3 className="text-3xl font-tajawal font-bold text-white mb-2">
+                        {package_.title}
+                      </h3>
+                      <p className="text-xl text-accent font-tajawal">
+                        {package_.duration}
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="p-6">
+                    <p className="text-xl text-gray-200 font-tajawal mb-6 leading-relaxed">
+                      {package_.description}
+                    </p>
+                    <div className="space-y-4">
+                      <p className="text-4xl font-bold text-accent text-center">
+                        {package_.price}
+                      </p>
+                      <Button 
+                        onClick={() => navigate('/contact')}
+                        className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
+                      >
+                        {isEnglish ? "Book Your Honeymoon" : "احجز شهر العسل"}
+                      </Button>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Timeline Section */}
+        <section className="py-24 px-4 bg-black/30 backdrop-blur-sm">
+          <div className="container mx-auto">
+            <h2 className="text-5xl font-tajawal font-bold text-white text-center mb-16">
+              {isEnglish ? "Europe Packages" : "باقات أوروبا"}
+            </h2>
+
+            {/* Destinations Grid */}
+            <div className="space-y-16">
+              {groupedItems.map((group, groupIndex) => (
+                <div key={groupIndex} className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  {group.map((item, index) => (
+                    <motion.div
+                      key={item.country}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.2 }}
+                      whileHover={{ scale: 1.05 }}
+                      className={`bg-gradient-to-br ${item.color} backdrop-blur-md rounded-2xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden`}
+                    >
+                      {/* Image Section */}
+                      <div className="relative h-48 overflow-hidden">
+                        <motion.div
+                          className="absolute inset-0 bg-cover bg-center"
+                          whileHover={{ scale: 1.1 }}
+                          style={{ backgroundImage: `url(${item.image})` }}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/50" />
+                        <div className="absolute top-4 right-4 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
+                          <p className="text-white font-bold flex items-center gap-2">
+                            <Euro className="w-4 h-4" />
+                            {item.price}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Content Section */}
+                      <div className="p-8">
+                        <div className="flex items-center gap-4 justify-center mb-6">
+                          <div className="bg-white/10 p-3 rounded-xl">
+                            <MapPin className="w-8 h-8 text-white" />
+                          </div>
+                          <h3 className="text-3xl font-tajawal font-bold text-white">
+                            {item.country}
+                          </h3>
+                        </div>
+                        <p className="text-xl text-white/90 font-tajawal mb-4">{item.date}</p>
+                        <p className="text-lg text-white/80 font-tajawal mb-6">{item.description}</p>
+                        <Button 
+                          onClick={() => navigate('/contact')}
+                          className="w-full bg-white/10 hover:bg-white/20 text-white font-tajawal"
+                        >
+                          {isEnglish ? "Book Now" : "احجز الآن"}
+                        </Button>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Contact Section */}
+        <section className="py-24 px-4 bg-black/70">
+          <div className="container mx-auto text-center">
+            <h2 className="text-4xl font-tajawal font-bold text-white mb-8">
+              {text.contact.title}
+            </h2>
+            <p className="text-2xl text-gray-200 font-tajawal mb-12 max-w-2xl mx-auto">
+              {text.contact.subtitle}
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+              <Button 
+                onClick={() => navigate('/contact')}
+                className="bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-xl px-12 py-6 h-[72px] min-w-[240px] rounded-xl transition-colors"
+              >
+                {text.contact.button}
+              </Button>
+              
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20BA56] text-white font-tajawal font-medium text-xl px-12 py-6 h-[72px] min-w-[240px] rounded-xl transition-colors"
+              >
+                <MessageCircle className="w-6 h-6" />
+                <span>{text.contact.whatsapp}</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Social Media Icons */}
+        <footer className="fixed bottom-0 left-0 right-0 py-6 bg-gradient-to-t from-black/80 to-transparent">
+          <div className="container mx-auto">
+            <div className="flex justify-center gap-6">
+              <a
+                href="https://www.instagram.com/fursanajd/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
+              >
+                <Instagram className="w-6 h-6 text-white" />
+              </a>
+              <a
+                href="https://x.com/fursnajd"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
+              >
+                <X className="w-6 h-6 text-white" />
+              </a>
+            </div>
+          </div>
+        </footer>
       </div>
     </div>
   );
