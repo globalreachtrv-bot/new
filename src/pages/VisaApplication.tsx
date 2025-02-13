@@ -1,3 +1,4 @@
+
 import { useContext, useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
@@ -13,22 +14,13 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils";
 import { CalendarIcon, Upload } from "lucide-react";
 import { LanguageContext } from "../App";
-import { useNavigate } from "react-router-dom";
 
 const VisaApplication = () => {
   const { visaType } = useParams();
   const { isEnglish } = useContext(LanguageContext);
-  const navigate = useNavigate();
   const [date, setDate] = useState<Date>();
   const [numberOfTravellers, setNumberOfTravellers] = useState<number>(1);
   const [totalPrice, setTotalPrice] = useState<number>(950);
-
-  // Redirect if not USA visa
-  useEffect(() => {
-    if (visaType !== 'usa-visa' && visaType !== 'تأشيرة-أمريكا') {
-      navigate('/visas');
-    }
-  }, [visaType, navigate]);
 
   const content = {
     en: {
