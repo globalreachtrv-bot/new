@@ -13,13 +13,13 @@ const Contact = () => {
       title: "Contact Us",
       subtitle: "Get in touch with us for any inquiries or support",
       parisTitle: "Warwick Paris",
-      parisDescription: "Experience the magic of Paris - the city of lights, romance, and timeless beauty. From iconic landmarks to charming cafes, let us guide you through an unforgettable journey."
+      parisDescription: "Located in the heart of Paris, Warwick Paris is just 90 meters from the Champs-Élysées and 650 meters from the Arc de Triomphe.\n\nDouble room for 2 persons\nBreakfast included\nTax included\nDuration: 7 days\n\nPrice: 3,560 SAR"
     },
     ar: {
       title: "اتصل بنا",
       subtitle: "تواصل معنا لأي استفسارات أو دعم",
       parisTitle: "وريك باريس",
-      parisDescription: "استمتع بسحر باريس - مدينة الأضواء والرومانسية والجمال الخالد. من المعالم الشهيرة إلى المقاهي الساحرة، دعنا نرشدك في رحلة لا تُنسى."
+      parisDescription: "يقع وريك باريس في قلب باريس على بُعد 90 متر فقط من الشانزلزيه و650 متر من قوس النصر\n\nغرفه دبل لشخصين\nمع الافطار\nشامل الضريبه\nلمده 7 ايام\n\nسعر: 3560 ريال"
     }
   };
 
@@ -67,7 +67,7 @@ const Contact = () => {
                 <h2 className="text-2xl font-bold font-tajawal mb-4 text-primary">
                   {text.parisTitle}
                 </h2>
-                <p className="text-gray-600 font-tajawal leading-relaxed">
+                <p className="text-gray-600 font-tajawal leading-relaxed whitespace-pre-line">
                   {text.parisDescription}
                 </p>
               </div>
