@@ -309,7 +309,7 @@ const Index = () => {
                     key={index}
                     className="flex-shrink-0 whitespace-nowrap px-4"
                   >
-                    <span className="text-[#ea384c] font-bold text-xl">عروض</span>
+                    <span className="text-[#ea384c] font-bold text-xl bg-gradient-to-r from-[#ea384c] to-[#F97316] bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(234,56,76,0.5)] animate-pulse">عروض</span>
                     <span className="text-white text-lg mr-2">{offer}</span>
                     {index !== offers.length - 1 && (
                       <span className="text-accent mx-4">|</span>
@@ -322,7 +322,7 @@ const Index = () => {
                     key={`duplicate-${index}`}
                     className="flex-shrink-0 whitespace-nowrap px-4"
                   >
-                    <span className="text-[#ea384c] font-bold text-xl">عروض</span>
+                    <span className="text-[#ea384c] font-bold text-xl bg-gradient-to-r from-[#ea384c] to-[#F97316] bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(234,56,76,0.5)] animate-pulse">عروض</span>
                     <span className="text-white text-lg mr-2">{offer}</span>
                     {index !== offers.length - 1 && (
                       <span className="text-accent mx-4">|</span>
