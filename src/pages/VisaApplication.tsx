@@ -1,7 +1,7 @@
-import { useContext, useState, useEffect } from "react";
+import { useContext, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,8 +18,6 @@ const VisaApplication = () => {
   const { visaType } = useParams();
   const { isEnglish } = useContext(LanguageContext);
   const [date, setDate] = useState<Date>();
-  const [numberOfTravellers, setNumberOfTravellers] = useState<number>(1);
-  const [totalPrice, setTotalPrice] = useState<number>(950);
 
   const content = {
     en: {
@@ -37,9 +35,7 @@ const VisaApplication = () => {
       emailAddress: "Email Address",
       uploadInstructions: "Click to upload or drag and drop",
       uploadFormat: "PNG, JPG or PDF up to 5MB",
-      price: "Visa Price",
-      pricePerPerson: "Price Per Person",
-      totalPrice: "Total Price"
+      price: "Visa Price"
     },
     ar: {
       title: "طلب تأشيرة",
@@ -56,10 +52,27 @@ const VisaApplication = () => {
       emailAddress: "البريد الإلكتروني",
       uploadInstructions: "انقر للتحميل أو اسحب وأفلت",
       uploadFormat: "PNG أو JPG أو PDF حتى 5 ميجابايت",
-      price: "سعر التأشيرة",
-      pricePerPerson: "السعر للشخص",
-      totalPrice: "السعر الإجمالي"
+      price: "سعر التأشيرة"
     }
+  };
+
+  const visaPrices = {
+    'usa-visa': { en: "Starting from $250", ar: "950 ريال" },
+    'تأشيرة-أمريكا': { en: "Starting from $250", ar: "950 ريال" }, // Added Arabic URL support
+    'uk-visa': { en: "Starting from $120", ar: "يبدأ من 450 ريال" },
+    'schengen-visa': { en: "Starting from $80", ar: "يبدأ من 300 ريال" },
+    'russia-visa': { en: "Starting from $90", ar: "يبدأ من 340 ريال" },
+    'china-visa': { en: "Starting from $140", ar: "يبدأ من 525 ريال" },
+    'algeria-visa': { en: "Starting from $85", ar: "يبدأ من 320 ريال" },
+    'canada-visa': { en: "Starting from $100", ar: "يبدأ من 375 ريال" },
+    'japan-visa': { en: "Starting from $40", ar: "يبدأ من 150 ريال" },
+    'india-visa': { en: "Starting from $25", ar: "يبدأ من 95 ريال" },
+    'vietnam-visa': { en: "Starting from $25", ar: "يبدأ من 95 ريال" },
+    'ethiopia-visa': { en: "Starting from $52", ar: "يبدأ من 195 ريال" },
+    'mongolia-visa': { en: "Starting from $60", ar: "يبدأ من 225 ريال" },
+    'dubai-visa': { en: "Starting from $90", ar: "يبدأ من 340 ريال" },
+    'brazil-visa': { en: "Starting from $45", ar: "يبدأ من 170 ريال" },
+    'congo-visa': { en: "Starting from $70", ar: "يبدأ من 260 ريال" }
   };
 
   const nationalities = [
@@ -82,36 +95,16 @@ const VisaApplication = () => {
 
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
-  const pricePerPerson = 950;
-
-  useEffect(() => {
-    setTotalPrice(pricePerPerson * numberOfTravellers);
-  }, [numberOfTravellers, pricePerPerson]);
-
-  const isUSAVisa = visaType?.toLowerCase() === 'usa-visa' || 
-                   visaType === 'تأشيرة-أمريكا';
 
   const getVisaPrice = () => {
-    const priceText = isEnglish 
-      ? `Starting from $${totalPrice}` 
-      : `${totalPrice} ريال`;
-
-    return (
-      <AnimatePresence mode="wait">
-        <motion.span
-          key={totalPrice}
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 20 }}
-          className={cn(
-            "text-2xl font-tajawal inline-block",
-            isUSAVisa && "text-[#ea384c] font-bold"
-          )}
-        >
-          {priceText}
-        </motion.span>
-      </AnimatePresence>
-    );
+    if (!visaType) return isEnglish ? "Price not available" : "السعر غير متوفر";
+    
+    // Try both English and Arabic URLs
+    const normalizedVisaType = visaType.toLowerCase();
+    const price = visaPrices[normalizedVisaType as keyof typeof visaPrices]?.[currentLang] ||
+                 visaPrices['usa-visa'][currentLang]; // Fallback to USA visa price for Arabic URL
+    
+    return price || (isEnglish ? "Price not available" : "السعر غير متوفر");
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -132,9 +125,9 @@ const VisaApplication = () => {
           <h1 className="text-4xl font-tajawal font-bold text-primary mb-4">
             {text.title} - {visaType?.split('-').join(' ').toUpperCase()}
           </h1>
-          <div className="text-2xl font-tajawal text-accent mt-2">
+          <p className="text-2xl font-tajawal text-accent mt-2">
             {getVisaPrice()}
-          </div>
+          </p>
         </motion.div>
 
         <Card className="max-w-2xl mx-auto p-6">
@@ -149,39 +142,15 @@ const VisaApplication = () => {
               <Input id="lastName" className="font-tajawal" required />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="numberOfTravellers">{text.numberOfTravellers}</Label>
-                <Input 
-                  id="numberOfTravellers" 
-                  type="number" 
-                  min="1"
-                  value={numberOfTravellers}
-                  onChange={(e) => setNumberOfTravellers(Number(e.target.value))}
-                  className="font-tajawal" 
-                  required 
-                />
-              </div>
-              <div className="space-y-2">
-                <Label>{text.pricePerPerson}</Label>
-                <motion.div 
-                  className="h-10 px-4 py-2 border rounded-md bg-gray-50 text-gray-600 flex items-center"
-                >
-                  {pricePerPerson} {isEnglish ? "SAR" : "ريال"}
-                </motion.div>
-              </div>
-            </div>
-
             <div className="space-y-2">
-              <Label>{text.totalPrice}</Label>
-              <motion.div
-                key={totalPrice}
-                initial={{ scale: 1 }}
-                animate={{ scale: [1, 1.05, 1] }}
-                className="h-10 px-4 py-2 border rounded-md bg-gray-50 text-gray-600 flex items-center font-bold"
-              >
-                {totalPrice} {isEnglish ? "SAR" : "ريال"}
-              </motion.div>
+              <Label htmlFor="numberOfTravellers">{text.numberOfTravellers}</Label>
+              <Input 
+                id="numberOfTravellers" 
+                type="number" 
+                min="1" 
+                className="font-tajawal" 
+                required 
+              />
             </div>
 
             <div className="space-y-2">
@@ -209,6 +178,26 @@ const VisaApplication = () => {
                   />
                 </PopoverContent>
               </Popover>
+            </div>
+
+            <div className="space-y-2">
+              <Label>{text.nationality}</Label>
+              <Select required>
+                <SelectTrigger className="w-full font-tajawal bg-white">
+                  <SelectValue placeholder={text.selectNationality} />
+                </SelectTrigger>
+                <SelectContent className="bg-white">
+                  {nationalities.map((nationality) => (
+                    <SelectItem 
+                      key={nationality.en.toLowerCase()} 
+                      value={nationality.en.toLowerCase()}
+                      className="bg-white hover:bg-accent/20"
+                    >
+                      {isEnglish ? nationality.en : `${nationality.ar} - ${nationality.en}`}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
 
             <div className="space-y-2">
