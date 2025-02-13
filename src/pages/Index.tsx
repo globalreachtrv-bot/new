@@ -260,6 +260,30 @@ const Index = () => {
       image: "https://images.unsplash.com/photo-1501854140801-50d01698950b",
       price: "1199€"
     },
+    { 
+      country: isEnglish ? "Russia" : "روسيا",
+      date: "10 June",
+      color: "from-red-500/20 to-orange-500/20",
+      description: isEnglish ? "Discover the rich history and architecture" : "اكتشف التاريخ والعمارة الغنية",
+      image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625",
+      price: "1099€"
+    },
+    { 
+      country: isEnglish ? "Czech Republic" : "جمهورية التشيك",
+      date: "15 June",
+      color: "from-blue-500/20 to-indigo-500/20",
+      description: isEnglish ? "Experience medieval charm and modern culture" : "استمتع بالسحر القروسطي والثقافة الحديثة",
+      image: "https://images.unsplash.com/photo-1527576539890-dfa815648363",
+      price: "899€"
+    },
+    { 
+      country: isEnglish ? "Netherlands" : "هولندا",
+      date: "20 June",
+      color: "from-orange-500/20 to-yellow-500/20",
+      description: isEnglish ? "Explore canals, art, and tulip fields" : "اكتشف القنوات والفن وحقول التوليب",
+      image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833",
+      price: "999€"
+    }
   ];
 
   // Split items into groups of 3
