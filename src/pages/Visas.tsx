@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
@@ -33,8 +32,8 @@ const Visas = () => {
         {
           title: "Schengen Visa",
           description: "European Union Schengen visa for multiple countries",
-          price: "Starting from $80",
-          duration: "Processing time: 10-15 working days",
+          price: "Starting from 950 SAR",
+          duration: "Processing time: 3-6 working days",
           image: "/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"
         },
         {
@@ -144,8 +143,8 @@ const Visas = () => {
         {
           title: "تأشيرة شنغن",
           description: "تأشيرة شنغن الأوروبية لعدة دول",
-          price: "تبدأ من 300 ريال",
-          duration: "وقت المعالجة: 10-15 يوم عمل",
+          price: "تبدأ من 950 ريال",
+          duration: "وقت المعالجة: 3-6 أيام عمل",
           image: "/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"
         },
         {
