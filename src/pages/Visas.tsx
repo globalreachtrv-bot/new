@@ -97,7 +97,7 @@ const Visas = () => {
           description: "Tourist and business visas for Algeria",
           price: "Starting from $85",
           duration: "Processing time: 7-10 working days",
-          image: "https://images.unsplash.com/photo-1584119164255-c89c2c5e8945?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
         },
         {
           title: "Vietnam Visa",
@@ -208,7 +208,7 @@ const Visas = () => {
           description: "تأشيرات سياحية وتجارية للجزائر",
           price: "تبدأ من 320 ريال",
           duration: "وقت المعالجة: 7-10 أيام عمل",
-          image: "https://images.unsplash.com/photo-1584119164255-c89c2c5e8945?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
         },
         {
           title: "تأشيرة فيتنام",
