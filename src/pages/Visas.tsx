@@ -23,13 +23,6 @@ const Visas = () => {
           image: "/lovable-uploads/ff80ae30-f5d4-436e-8f6f-3b7840a12827.png"
         },
         {
-          title: "Schengen Visa",
-          description: "European Union Schengen visa for multiple countries",
-          price: "Starting from $80",
-          duration: "Processing time: 10-15 working days",
-          image: "/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"
-        },
-        {
           title: "UK Visa",
           description: "United Kingdom visitor and business visas",
           price: "Starting from $120",
@@ -37,18 +30,11 @@ const Visas = () => {
           image: "/lovable-uploads/9f6bca0e-1f06-440f-bdb4-6c96af346d0b.png"
         },
         {
-          title: "Canada Visa",
-          description: "Tourist and business visas for Canada",
-          price: "Starting from $100",
-          duration: "Processing time: 10-12 working days",
-          image: "/lovable-uploads/105b474f-422f-405a-8bb9-dacc9e663552.png"
-        },
-        {
-          title: "Algeria Visa",
-          description: "Tourist and business visas for Algeria",
-          price: "Starting from $85",
-          duration: "Processing time: 7-10 working days",
-          image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
+          title: "Schengen Visa",
+          description: "European Union Schengen visa for multiple countries",
+          price: "Starting from $80",
+          duration: "Processing time: 10-15 working days",
+          image: "/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"
         },
         {
           title: "Russia Visa",
@@ -63,6 +49,20 @@ const Visas = () => {
           price: "Starting from $140",
           duration: "Processing time: 4-6 working days",
           image: "/lovable-uploads/5a729eac-7f63-4e3d-8fa5-85adf53721f2.png"
+        },
+        {
+          title: "Algeria Visa",
+          description: "Tourist and business visas for Algeria",
+          price: "Starting from $85",
+          duration: "Processing time: 7-10 working days",
+          image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
+        },
+        {
+          title: "Canada Visa",
+          description: "Tourist and business visas for Canada",
+          price: "Starting from $100",
+          duration: "Processing time: 10-12 working days",
+          image: "/lovable-uploads/105b474f-422f-405a-8bb9-dacc9e663552.png"
         },
         {
           title: "Japan Visa",
@@ -134,13 +134,6 @@ const Visas = () => {
           image: "/lovable-uploads/ff80ae30-f5d4-436e-8f6f-3b7840a12827.png"
         },
         {
-          title: "تأشيرة شنغن",
-          description: "تأشيرة شنغن الأوروبية لعدة دول",
-          price: "تبدأ من 300 ريال",
-          duration: "وقت المعالجة: 10-15 يوم عمل",
-          image: "/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"
-        },
-        {
           title: "تأشيرة بريطانيا",
           description: "تأشيرات زيارة وأعمال للمملكة المتحدة",
           price: "تبدأ من 450 ريال",
@@ -148,18 +141,11 @@ const Visas = () => {
           image: "/lovable-uploads/9f6bca0e-1f06-440f-bdb4-6c96af346d0b.png"
         },
         {
-          title: "تأشيرة كندا",
-          description: "تأشيرات سياحية وتجارية لكندا",
-          price: "تبدأ من 375 ريال",
-          duration: "وقت المعالجة: 10-12 يوم عمل",
-          image: "/lovable-uploads/105b474f-422f-405a-8bb9-dacc9e663552.png"
-        },
-        {
-          title: "تأشيرة الجزائر",
-          description: "تأشيرات سياحية وتجارية للجزائر",
-          price: "تبدأ من 320 ريال",
-          duration: "وقت المعالجة: 7-10 أيام عمل",
-          image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
+          title: "تأشيرة شنغن",
+          description: "تأشيرة شنغن الأوروبية لعدة دول",
+          price: "تبدأ من 300 ريال",
+          duration: "وقت المعالجة: 10-15 يوم عمل",
+          image: "/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"
         },
         {
           title: "تأشيرة روسيا",
@@ -174,6 +160,20 @@ const Visas = () => {
           price: "تبدأ من 525 ريال",
           duration: "وقت المعالجة: 4-6 أيام عمل",
           image: "/lovable-uploads/5a729eac-7f63-4e3d-8fa5-85adf53721f2.png"
+        },
+        {
+          title: "تأشيرة الجزائر",
+          description: "تأشيرات سياحية وتجارية للجزائر",
+          price: "تبدأ من 320 ريال",
+          duration: "وقت المعالجة: 7-10 أيام عمل",
+          image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
+        },
+        {
+          title: "تأشيرة كندا",
+          description: "تأشيرات سياحية وتجارية لكندا",
+          price: "تبدأ من 375 ريال",
+          duration: "وقت المعالجة: 10-12 يوم عمل",
+          image: "/lovable-uploads/105b474f-422f-405a-8bb9-dacc9e663552.png"
         },
         {
           title: "تأشيرة اليابان",
