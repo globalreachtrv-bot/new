@@ -1,3 +1,4 @@
+
 import { useContext, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
@@ -160,17 +161,38 @@ const VisaApplication = () => {
               <Input id="lastName" className="font-tajawal" required />
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="numberOfTravellers">{text.numberOfTravellers}</Label>
-              <Input 
-                id="numberOfTravellers" 
-                type="number" 
-                min="1"
-                value={numberOfTravellers}
-                onChange={(e) => setNumberOfTravellers(Number(e.target.value))}
-                className="font-tajawal" 
-                required 
-              />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor="numberOfTravellers">{text.numberOfTravellers}</Label>
+                <Input 
+                  id="numberOfTravellers" 
+                  type="number" 
+                  min="1"
+                  value={numberOfTravellers}
+                  onChange={(e) => setNumberOfTravellers(Number(e.target.value))}
+                  className="font-tajawal" 
+                  required 
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>{text.nationality}</Label>
+                <Select required>
+                  <SelectTrigger className="w-full font-tajawal bg-white">
+                    <SelectValue placeholder={text.selectNationality} />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white">
+                    {nationalities.map((nationality) => (
+                      <SelectItem 
+                        key={nationality.en.toLowerCase()} 
+                        value={nationality.en.toLowerCase()}
+                        className="bg-white hover:bg-accent/20"
+                      >
+                        {isEnglish ? nationality.en : `${nationality.ar} - ${nationality.en}`}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
 
             <div className="space-y-2">
@@ -198,26 +220,6 @@ const VisaApplication = () => {
                   />
                 </PopoverContent>
               </Popover>
-            </div>
-
-            <div className="space-y-2">
-              <Label>{text.nationality}</Label>
-              <Select required>
-                <SelectTrigger className="w-full font-tajawal bg-white">
-                  <SelectValue placeholder={text.selectNationality} />
-                </SelectTrigger>
-                <SelectContent className="bg-white">
-                  {nationalities.map((nationality) => (
-                    <SelectItem 
-                      key={nationality.en.toLowerCase()} 
-                      value={nationality.en.toLowerCase()}
-                      className="bg-white hover:bg-accent/20"
-                    >
-                      {isEnglish ? nationality.en : `${nationality.ar} - ${nationality.en}`}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
             </div>
 
             <div className="space-y-2">
