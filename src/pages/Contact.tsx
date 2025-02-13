@@ -11,11 +11,15 @@ const Contact = () => {
   const content = {
     en: {
       title: "Contact Us",
-      subtitle: "Get in touch with us for any inquiries or support"
+      subtitle: "Get in touch with us for any inquiries or support",
+      parisTitle: "Discover Paris",
+      parisDescription: "Experience the magic of Paris - the city of lights, romance, and timeless beauty. From iconic landmarks to charming cafes, let us guide you through an unforgettable journey."
     },
     ar: {
       title: "اتصل بنا",
-      subtitle: "تواصل معنا لأي استفسارات أو دعم"
+      subtitle: "تواصل معنا لأي استفسارات أو دعم",
+      parisTitle: "اكتشف باريس",
+      parisDescription: "استمتع بسحر باريس - مدينة الأضواء والرومانسية والجمال الخالد. من المعالم الشهيرة إلى المقاهي الساحرة، دعنا نرشدك في رحلة لا تُنسى."
     }
   };
 
@@ -49,6 +53,28 @@ const Contact = () => {
       </div>
 
       <main className="container mx-auto px-4 py-12 -mt-20 relative z-10">
+        <div className="max-w-4xl mx-auto mb-12">
+          <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div className="md:flex">
+              <div className="md:w-1/2">
+                <img 
+                  src="https://images.unsplash.com/photo-1431274172761-fca41d930114"
+                  alt="Paris"
+                  className="w-full h-[300px] object-cover"
+                />
+              </div>
+              <div className="md:w-1/2 p-8">
+                <h2 className="text-2xl font-bold font-tajawal mb-4 text-primary">
+                  {text.parisTitle}
+                </h2>
+                <p className="text-gray-600 font-tajawal leading-relaxed">
+                  {text.parisDescription}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div className="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-8">
           <ContactForm />
         </div>
