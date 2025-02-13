@@ -44,6 +44,13 @@ const Visas = () => {
           image: "/lovable-uploads/105b474f-422f-405a-8bb9-dacc9e663552.png"
         },
         {
+          title: "Algeria Visa",
+          description: "Tourist and business visas for Algeria",
+          price: "Starting from $85",
+          duration: "Processing time: 7-10 working days",
+          image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
+        },
+        {
           title: "Russia Visa",
           description: "Tourist and business visas for Russia",
           price: "Starting from $90",
@@ -91,13 +98,6 @@ const Visas = () => {
           price: "Starting from $90",
           duration: "Processing time: 2-3 working days",
           image: "https://images.unsplash.com/photo-1548195667-1d329af0a472?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-          title: "Algeria Visa",
-          description: "Tourist and business visas for Algeria",
-          price: "Starting from $85",
-          duration: "Processing time: 7-10 working days",
-          image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
         },
         {
           title: "Vietnam Visa",
@@ -155,6 +155,13 @@ const Visas = () => {
           image: "/lovable-uploads/105b474f-422f-405a-8bb9-dacc9e663552.png"
         },
         {
+          title: "تأشيرة الجزائر",
+          description: "تأشيرات سياحية وتجارية للجزائر",
+          price: "تبدأ من 320 ريال",
+          duration: "وقت المعالجة: 7-10 أيام عمل",
+          image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
+        },
+        {
           title: "تأشيرة روسيا",
           description: "تأشيرات سياحية وتجارية لروسيا",
           price: "تبدأ من 340 ريال",
@@ -202,13 +209,6 @@ const Visas = () => {
           price: "تبدأ من 340 ريال",
           duration: "وقت المعالجة: 2-3 أيام عمل",
           image: "https://images.unsplash.com/photo-1548195667-1d329af0a472?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-          title: "تأشيرة الجزائر",
-          description: "تأشيرات سياحية وتجارية للجزائر",
-          price: "تبدأ من 320 ريال",
-          duration: "وقت المعالجة: 7-10 أيام عمل",
-          image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
         },
         {
           title: "تأشيرة فيتنام",
