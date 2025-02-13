@@ -1,8 +1,8 @@
 
-import { useContext, useState, useEffect } from "react";
+import { useContext, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,8 +19,6 @@ const VisaApplication = () => {
   const { visaType } = useParams();
   const { isEnglish } = useContext(LanguageContext);
   const [date, setDate] = useState<Date>();
-  const [numberOfTravellers, setNumberOfTravellers] = useState<number>(1);
-  const [totalPrice, setTotalPrice] = useState<number>(950);
 
   const content = {
     en: {
@@ -37,9 +35,7 @@ const VisaApplication = () => {
       phoneNumber: "Phone Number",
       emailAddress: "Email Address",
       uploadInstructions: "Click to upload or drag and drop",
-      uploadFormat: "PNG, JPG or PDF up to 5MB",
-      price: "Price",
-      totalPrice: "Total Price"
+      uploadFormat: "PNG, JPG or PDF up to 5MB"
     },
     ar: {
       title: "طلب تأشيرة",
@@ -55,9 +51,7 @@ const VisaApplication = () => {
       phoneNumber: "رقم الهاتف",
       emailAddress: "البريد الإلكتروني",
       uploadInstructions: "انقر للتحميل أو اسحب وأفلت",
-      uploadFormat: "PNG أو JPG أو PDF حتى 5 ميجابايت",
-      price: "السعر",
-      totalPrice: "السعر الإجمالي"
+      uploadFormat: "PNG أو JPG أو PDF حتى 5 ميجابايت"
     }
   };
 
@@ -81,11 +75,6 @@ const VisaApplication = () => {
 
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
-  const pricePerPerson = 950;
-
-  useEffect(() => {
-    setTotalPrice(pricePerPerson * numberOfTravellers);
-  }, [numberOfTravellers]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,14 +94,6 @@ const VisaApplication = () => {
           <h1 className="text-4xl font-tajawal font-bold text-primary mb-4">
             {text.title} - {visaType?.split('-').join(' ').toUpperCase()}
           </h1>
-          <motion.p 
-            key={totalPrice}
-            initial={{ scale: 1 }}
-            animate={{ scale: [1, 1.05, 1] }}
-            className="text-2xl font-tajawal text-accent mt-2"
-          >
-            {isEnglish ? `Total Price: $${totalPrice}` : `السعر الإجمالي: ${totalPrice} ريال`}
-          </motion.p>
         </motion.div>
 
         <Card className="max-w-2xl mx-auto p-6">
@@ -127,42 +108,15 @@ const VisaApplication = () => {
               <Input id="lastName" className="font-tajawal" required />
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="numberOfTravellers">{text.numberOfTravellers}</Label>
-                <Input 
-                  id="numberOfTravellers" 
-                  type="number" 
-                  min="1"
-                  value={numberOfTravellers}
-                  onChange={(e) => setNumberOfTravellers(Number(e.target.value))}
-                  className="font-tajawal" 
-                  required 
-                />
-              </div>
-              <div className="space-y-2">
-                <Label>{text.price}</Label>
-                <div className="h-10 px-4 py-2 border rounded-md bg-gray-50 text-gray-600 flex items-center justify-between">
-                  <span>{isEnglish ? "Price per person:" : "السعر للشخص:"}</span>
-                  <span className="font-bold">
-                    {pricePerPerson} {isEnglish ? "SAR" : "ريال"}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 bg-primary/5 rounded-md">
-              <div className="text-lg font-bold text-primary mb-2">
-                {text.totalPrice}
-              </div>
-              <motion.div
-                key={totalPrice}
-                initial={{ scale: 1 }}
-                animate={{ scale: [1, 1.05, 1] }}
-                className="text-xl font-bold text-accent"
-              >
-                {totalPrice} {isEnglish ? "SAR" : "ريال"}
-              </motion.div>
+            <div className="space-y-2">
+              <Label htmlFor="numberOfTravellers">{text.numberOfTravellers}</Label>
+              <Input 
+                id="numberOfTravellers" 
+                type="number" 
+                min="1" 
+                className="font-tajawal" 
+                required 
+              />
             </div>
 
             <div className="space-y-2">
@@ -195,16 +149,17 @@ const VisaApplication = () => {
             <div className="space-y-2">
               <Label>{text.nationality}</Label>
               <Select required>
-                <SelectTrigger className="w-full font-tajawal">
+                <SelectTrigger className="w-full font-tajawal bg-white">
                   <SelectValue placeholder={text.selectNationality} />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-white">
                   {nationalities.map((nationality) => (
                     <SelectItem 
                       key={nationality.en.toLowerCase()} 
                       value={nationality.en.toLowerCase()}
+                      className="bg-white hover:bg-accent/20"
                     >
-                      {isEnglish ? nationality.en : nationality.ar}
+                      {isEnglish ? nationality.en : `${nationality.ar} - ${nationality.en}`}
                     </SelectItem>
                   ))}
                 </SelectContent>
