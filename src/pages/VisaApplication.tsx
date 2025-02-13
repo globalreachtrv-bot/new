@@ -18,6 +18,7 @@ const VisaApplication = () => {
   const { visaType } = useParams();
   const { isEnglish } = useContext(LanguageContext);
   const [date, setDate] = useState<Date>();
+  const [numberOfTravellers, setNumberOfTravellers] = useState<number>(1);
 
   const content = {
     en: {
@@ -57,22 +58,22 @@ const VisaApplication = () => {
   };
 
   const visaPrices = {
-    'usa-visa': { en: "Starting from $250", ar: "950 ريال" },
-    'تأشيرة-أمريكا': { en: "Starting from $250", ar: "950 ريال" }, // Added Arabic URL support
-    'uk-visa': { en: "Starting from $120", ar: "يبدأ من 450 ريال" },
-    'schengen-visa': { en: "Starting from $80", ar: "يبدأ من 300 ريال" },
-    'russia-visa': { en: "Starting from $90", ar: "يبدأ من 340 ريال" },
-    'china-visa': { en: "Starting from $140", ar: "يبدأ من 525 ريال" },
-    'algeria-visa': { en: "Starting from $85", ar: "يبدأ من 320 ريال" },
-    'canada-visa': { en: "Starting from $100", ar: "يبدأ من 375 ريال" },
-    'japan-visa': { en: "Starting from $40", ar: "يبدأ من 150 ريال" },
-    'india-visa': { en: "Starting from $25", ar: "يبدأ من 95 ريال" },
-    'vietnam-visa': { en: "Starting from $25", ar: "يبدأ من 95 ريال" },
-    'ethiopia-visa': { en: "Starting from $52", ar: "يبدأ من 195 ريال" },
-    'mongolia-visa': { en: "Starting from $60", ar: "يبدأ من 225 ريال" },
-    'dubai-visa': { en: "Starting from $90", ar: "يبدأ من 340 ريال" },
-    'brazil-visa': { en: "Starting from $45", ar: "يبدأ من 170 ريال" },
-    'congo-visa': { en: "Starting from $70", ar: "يبدأ من 260 ريال" }
+    'usa-visa': { en: "250", ar: "950" },
+    'تأشيرة-أمريكا': { en: "250", ar: "950" },
+    'uk-visa': { en: "120", ar: "450" },
+    'schengen-visa': { en: "80", ar: "300" },
+    'russia-visa': { en: "90", ar: "340" },
+    'china-visa': { en: "140", ar: "525" },
+    'algeria-visa': { en: "85", ar: "320" },
+    'canada-visa': { en: "100", ar: "375" },
+    'japan-visa': { en: "40", ar: "150" },
+    'india-visa': { en: "25", ar: "95" },
+    'vietnam-visa': { en: "25", ar: "95" },
+    'ethiopia-visa': { en: "52", ar: "195" },
+    'mongolia-visa': { en: "60", ar: "225" },
+    'dubai-visa': { en: "90", ar: "340" },
+    'brazil-visa': { en: "45", ar: "170" },
+    'congo-visa': { en: "70", ar: "260" }
   };
 
   const nationalities = [
@@ -99,12 +100,17 @@ const VisaApplication = () => {
   const getVisaPrice = () => {
     if (!visaType) return isEnglish ? "Price not available" : "السعر غير متوفر";
     
-    // Try both English and Arabic URLs
     const normalizedVisaType = visaType.toLowerCase();
-    const price = visaPrices[normalizedVisaType as keyof typeof visaPrices]?.[currentLang] ||
-                 visaPrices['usa-visa'][currentLang]; // Fallback to USA visa price for Arabic URL
+    const basePrice = visaPrices[normalizedVisaType as keyof typeof visaPrices]?.[currentLang] ||
+                     visaPrices['usa-visa'][currentLang];
     
-    return price || (isEnglish ? "Price not available" : "السعر غير متوفر");
+    if (!basePrice) return isEnglish ? "Price not available" : "السعر غير متوفر";
+    
+    const totalPrice = Number(basePrice) * numberOfTravellers;
+    
+    return isEnglish 
+      ? `Starting from $${totalPrice}` 
+      : `${totalPrice} ريال`;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -147,7 +153,9 @@ const VisaApplication = () => {
               <Input 
                 id="numberOfTravellers" 
                 type="number" 
-                min="1" 
+                min="1"
+                value={numberOfTravellers}
+                onChange={(e) => setNumberOfTravellers(Number(e.target.value))}
                 className="font-tajawal" 
                 required 
               />
