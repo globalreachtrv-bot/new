@@ -1,7 +1,7 @@
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,6 +19,7 @@ const VisaApplication = () => {
   const { isEnglish } = useContext(LanguageContext);
   const [date, setDate] = useState<Date>();
   const [numberOfTravellers, setNumberOfTravellers] = useState<number>(1);
+  const [totalPrice, setTotalPrice] = useState<number>(950);
 
   const content = {
     en: {
@@ -61,25 +62,6 @@ const VisaApplication = () => {
     }
   };
 
-  const visaPrices = {
-    'usa-visa': { en: "950", ar: "950" },
-    'تأشيرة-أمريكا': { en: "950", ar: "950" },
-    'uk-visa': { en: "120", ar: "450" },
-    'schengen-visa': { en: "80", ar: "300" },
-    'russia-visa': { en: "90", ar: "340" },
-    'china-visa': { en: "140", ar: "525" },
-    'algeria-visa': { en: "85", ar: "320" },
-    'canada-visa': { en: "100", ar: "375" },
-    'japan-visa': { en: "40", ar: "150" },
-    'india-visa': { en: "25", ar: "95" },
-    'vietnam-visa': { en: "25", ar: "95" },
-    'ethiopia-visa': { en: "52", ar: "195" },
-    'mongolia-visa': { en: "60", ar: "225" },
-    'dubai-visa': { en: "90", ar: "340" },
-    'brazil-visa': { en: "45", ar: "170" },
-    'congo-visa': { en: "70", ar: "260" }
-  };
-
   const nationalities = [
     { en: "Saudi", ar: "سعودي" },
     { en: "Emirati", ar: "إماراتي" },
@@ -102,26 +84,33 @@ const VisaApplication = () => {
   const text = content[currentLang];
   const pricePerPerson = 950;
 
+  useEffect(() => {
+    setTotalPrice(pricePerPerson * numberOfTravellers);
+  }, [numberOfTravellers, pricePerPerson]);
+
   const isUSAVisa = visaType?.toLowerCase() === 'usa-visa' || 
                    visaType === 'تأشيرة-أمريكا';
 
-  const getTotalPrice = () => {
-    return pricePerPerson * numberOfTravellers;
-  };
-
   const getVisaPrice = () => {
-    const totalPrice = getTotalPrice();
     const priceText = isEnglish 
       ? `Starting from $${totalPrice}` 
       : `${totalPrice} ريال`;
 
     return (
-      <span className={cn(
-        "text-2xl font-tajawal",
-        isUSAVisa && "text-[#ea384c] font-bold"
-      )}>
-        {priceText}
-      </span>
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={totalPrice}
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 20 }}
+          className={cn(
+            "text-2xl font-tajawal inline-block",
+            isUSAVisa && "text-[#ea384c] font-bold"
+          )}
+        >
+          {priceText}
+        </motion.span>
+      </AnimatePresence>
     );
   };
 
@@ -175,17 +164,24 @@ const VisaApplication = () => {
               </div>
               <div className="space-y-2">
                 <Label>{text.pricePerPerson}</Label>
-                <div className="h-10 px-4 py-2 border rounded-md bg-gray-50 text-gray-600 flex items-center">
+                <motion.div 
+                  className="h-10 px-4 py-2 border rounded-md bg-gray-50 text-gray-600 flex items-center"
+                >
                   {pricePerPerson} {isEnglish ? "SAR" : "ريال"}
-                </div>
+                </motion.div>
               </div>
             </div>
 
             <div className="space-y-2">
               <Label>{text.totalPrice}</Label>
-              <div className="h-10 px-4 py-2 border rounded-md bg-gray-50 text-gray-600 flex items-center font-bold">
-                {getTotalPrice()} {isEnglish ? "SAR" : "ريال"}
-              </div>
+              <motion.div
+                key={totalPrice}
+                initial={{ scale: 1 }}
+                animate={{ scale: [1, 1.05, 1] }}
+                className="h-10 px-4 py-2 border rounded-md bg-gray-50 text-gray-600 flex items-center font-bold"
+              >
+                {totalPrice} {isEnglish ? "SAR" : "ريال"}
+              </motion.div>
             </div>
 
             <div className="space-y-2">
