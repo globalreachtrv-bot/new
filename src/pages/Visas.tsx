@@ -55,7 +55,7 @@ const Visas = () => {
           description: "Tourist and business visas for China",
           price: "Starting from $140",
           duration: "Processing time: 4-6 working days",
-          image: "/lovable-uploads/a7b40a38-3398-4bd7-9db8-9bfd26f3ddfa.png"
+          image: "/lovable-uploads/5a729eac-7f63-4e3d-8fa5-85adf53721f2.png"
         },
         {
           title: "Japan Visa",
@@ -166,7 +166,7 @@ const Visas = () => {
           description: "تأشيرات سياحية وتجارية للصين",
           price: "تبدأ من 525 ريال",
           duration: "وقت المعالجة: 4-6 أيام عمل",
-          image: "/lovable-uploads/a7b40a38-3398-4bd7-9db8-9bfd26f3ddfa.png"
+          image: "/lovable-uploads/5a729eac-7f63-4e3d-8fa5-85adf53721f2.png"
         },
         {
           title: "تأشيرة اليابان",
