@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
@@ -48,7 +49,7 @@ const Visas = () => {
           description: "Tourist and business visas for Russia",
           price: "Starting from $90",
           duration: "Processing time: 8-10 working days",
-          image: "/lovable-uploads/274ede50-29ee-4c7a-a8a6-76e180fda31b.png"
+          image: "/lovable-uploads/6fd70324-a0c6-4f15-b7ec-ad63441f5f36.png"
         },
         {
           title: "China Visa",
@@ -159,7 +160,7 @@ const Visas = () => {
           description: "تأشيرات سياحية وتجارية لروسيا",
           price: "تبدأ من 340 ريال",
           duration: "وقت المعالجة: 8-10 أيام عمل",
-          image: "/lovable-uploads/274ede50-29ee-4c7a-a8a6-76e180fda31b.png"
+          image: "/lovable-uploads/6fd70324-a0c6-4f15-b7ec-ad63441f5f36.png"
         },
         {
           title: "تأشيرة الصين",
