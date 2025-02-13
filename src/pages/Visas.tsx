@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
@@ -17,7 +18,7 @@ const Visas = () => {
       services: [
         {
           title: "USA Visa",
-          description: "Tourist and business visas for the United States",
+          description: "Tourist visas for the United States",
           price: "Starting from 900 SAR",
           duration: "Processing time: 3-5 working days",
           image: "/lovable-uploads/ff80ae30-f5d4-436e-8f6f-3b7840a12827.png"
@@ -128,7 +129,7 @@ const Visas = () => {
       services: [
         {
           title: "تأشيرة أمريكا",
-          description: "تأشيرات سياحية وتجارية للولايات المتحدة",
+          description: "تأشيرات سياحية للولايات المتحدة",
           price: "تبدأ من 900 ريال",
           duration: "وقت المعالجة: 3-5 أيام عمل",
           image: "/lovable-uploads/ff80ae30-f5d4-436e-8f6f-3b7840a12827.png"
