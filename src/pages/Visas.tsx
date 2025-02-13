@@ -79,6 +79,13 @@ const Visas = () => {
           image: "/lovable-uploads/ddde9b5b-1487-41f9-aa19-3ca022af81f2.png"
         },
         {
+          title: "Vietnam Visa",
+          description: "Tourist and business visas for Vietnam",
+          price: "Starting from $25",
+          duration: "Processing time: 3-5 working days",
+          image: "https://images.unsplash.com/photo-1599384626164-dc4a0335442d?auto=format&fit=crop&w=800&q=80"
+        },
+        {
           title: "Ethiopia Visa",
           description: "Tourist and business visas for Ethiopia",
           price: "Starting from $52",
@@ -98,13 +105,6 @@ const Visas = () => {
           price: "Starting from $90",
           duration: "Processing time: 2-3 working days",
           image: "https://images.unsplash.com/photo-1548195667-1d329af0a472?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-          title: "Vietnam Visa",
-          description: "Tourist and business visas for Vietnam",
-          price: "Starting from $25",
-          duration: "Processing time: 3-5 working days",
-          image: "https://images.unsplash.com/photo-1599384626164-dc4a0335442d?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "Brazil Visa",
@@ -190,6 +190,13 @@ const Visas = () => {
           image: "/lovable-uploads/ddde9b5b-1487-41f9-aa19-3ca022af81f2.png"
         },
         {
+          title: "تأشيرة فيتنام",
+          description: "تأشيرات سياحية وتجارية لفيتنام",
+          price: "تبدأ من 95 ريال",
+          duration: "وقت المعالجة: 3-5 أيام عمل",
+          image: "https://images.unsplash.com/photo-1599384626164-dc4a0335442d?auto=format&fit=crop&w=800&q=80"
+        },
+        {
           title: "تأشيرة إثيوبيا",
           description: "تأشيرات سياحية وتجارية لإثيوبيا",
           price: "تبدأ من 195 ريال",
@@ -209,13 +216,6 @@ const Visas = () => {
           price: "تبدأ من 340 ريال",
           duration: "وقت المعالجة: 2-3 أيام عمل",
           image: "https://images.unsplash.com/photo-1548195667-1d329af0a472?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-          title: "تأشيرة فيتنام",
-          description: "تأشيرات سياحية وتجارية لفيتنام",
-          price: "تبدأ من 95 ريال",
-          duration: "وقت المعالجة: 3-5 أيام عمل",
-          image: "https://images.unsplash.com/photo-1599384626164-dc4a0335442d?auto=format&fit=crop&w=800&q=80"
         },
         {
           title: "تأشيرة البرازيل",
