@@ -83,7 +83,7 @@ const Visas = () => {
           description: "Tourist and business visas for Vietnam",
           price: "Starting from $25",
           duration: "Processing time: 3-5 working days",
-          image: "https://images.unsplash.com/photo-1599384626164-dc4a0335442d?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/bf2bd9be-44d7-4a86-81a5-14be3ea526b6.png"
         },
         {
           title: "Ethiopia Visa",
@@ -194,7 +194,7 @@ const Visas = () => {
           description: "تأشيرات سياحية وتجارية لفيتنام",
           price: "تبدأ من 95 ريال",
           duration: "وقت المعالجة: 3-5 أيام عمل",
-          image: "https://images.unsplash.com/photo-1599384626164-dc4a0335442d?auto=format&fit=crop&w=800&q=80"
+          image: "/lovable-uploads/bf2bd9be-44d7-4a86-81a5-14be3ea526b6.png"
         },
         {
           title: "تأشيرة إثيوبيا",
