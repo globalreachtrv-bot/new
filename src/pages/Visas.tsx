@@ -41,7 +41,7 @@ const Visas = () => {
           description: "Tourist and business visas for Canada",
           price: "Starting from $100",
           duration: "Processing time: 10-12 working days",
-          image: "/lovable-uploads/2d1e1057-9484-4b59-8dc0-9b64e2ef0bfe.png"
+          image: "/lovable-uploads/105b474f-422f-405a-8bb9-dacc9e663552.png"
         },
         {
           title: "Russia Visa",
@@ -152,7 +152,7 @@ const Visas = () => {
           description: "تأشيرات سياحية وتجارية لكندا",
           price: "تبدأ من 375 ريال",
           duration: "وقت المعالجة: 10-12 يوم عمل",
-          image: "/lovable-uploads/2d1e1057-9484-4b59-8dc0-9b64e2ef0bfe.png"
+          image: "/lovable-uploads/105b474f-422f-405a-8bb9-dacc9e663552.png"
         },
         {
           title: "تأشيرة روسيا",
