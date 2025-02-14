@@ -39,7 +39,7 @@ const MaldivesOffer = () => {
           name: "Madifushi Resort",
           description: "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "14,000 SAR",
-          image: "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png"
+          image: "/lovable-uploads/4a2f141b-adc4-4353-9e74-8a71918d8fb2.png"
         }
       ]
     },
@@ -70,7 +70,7 @@ const MaldivesOffer = () => {
           name: "منتجع Madifushi Resort",
           description: "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "14,000 ريال",
-          image: "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png"
+          image: "/lovable-uploads/4a2f141b-adc4-4353-9e74-8a71918d8fb2.png"
         }
       ]
     }
