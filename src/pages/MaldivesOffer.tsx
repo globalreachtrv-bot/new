@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -26,7 +27,7 @@ const MaldivesOffer = () => {
           name: "Joy Island Resort",
           description: "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "14,000 SAR",
-          image: "/lovable-uploads/e5b85a13-4aef-4f86-aa3a-bd5605bd7076.png"
+          image: "/lovable-uploads/51b661bb-6a4c-4191-904e-94b30ad44938.png"
         },
         {
           name: "Kandima Maldives Resort",
@@ -57,7 +58,7 @@ const MaldivesOffer = () => {
           name: "منتجع Joy Island",
           description: "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "14,000 ريال",
-          image: "/lovable-uploads/e5b85a13-4aef-4f86-aa3a-bd5605bd7076.png"
+          image: "/lovable-uploads/51b661bb-6a4c-4191-904e-94b30ad44938.png"
         },
         {
           name: "منتجع Kandima Maldives",
