@@ -1,7 +1,7 @@
 
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
-import { Star, Calendar, MapPin, BedDouble } from "lucide-react";
+import { Star, Calendar, MapPin, BedDouble, Coffee, Receipt } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { useContext } from "react";
@@ -13,22 +13,34 @@ const ParisOffer = () => {
 
   const content = {
     en: {
-      hotelName: "Warwick Paris",
+      hotelName: "Romance in Paris",
       location: "Near Champs-Élysées",
-      description: "Luxurious room with stunning city views, including daily breakfast buffet. Modern amenities and elegant decor create a perfect romantic atmosphere in the heart of Paris.",
+      description: "Double room for two people\nIncludes breakfast\nTax included",
+      price: "3,580 SAR",
       nights: "6 Nights",
       days: "7 Days",
       book: "Book Now",
-      back: "Back to Offers"
+      back: "Back to Offers",
+      amenities: {
+        room: "Double Room",
+        breakfast: "Breakfast Included",
+        tax: "Tax Included"
+      }
     },
     ar: {
-      hotelName: "واريك باريس",
+      hotelName: "رومانسية باريس",
       location: "قريب من الشانزليزيه",
-      description: "غرفة فاخرة مع إطلالات خلابة على المدينة، تشمل بوفيه إفطار يومي. مرافق عصرية وديكور أنيق يخلق أجواءً رومانسية مثالية في قلب باريس.",
+      description: "غرفة مزدوجة لشخصين\nشامل الفطار\nشامل الضريبة",
+      price: "3,580 ريال",
       nights: "٦ ليالي",
       days: "٧ أيام",
       book: "احجز الآن",
-      back: "عودة إلى العروض"
+      back: "عودة إلى العروض",
+      amenities: {
+        room: "غرفة دبل لشخصين",
+        breakfast: "شامل الفطار",
+        tax: "شامل الضريبة"
+      }
     }
   };
 
@@ -57,7 +69,7 @@ const ParisOffer = () => {
             <div className="h-[400px] overflow-hidden">
               <img 
                 src="https://images.unsplash.com/photo-1431274172761-fca41d930114"
-                alt="Warwick Paris"
+                alt="Romance in Paris"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -83,17 +95,28 @@ const ParisOffer = () => {
                   <Calendar className="w-5 h-5" />
                   <span className="font-tajawal">{text.nights} / {text.days}</span>
                 </div>
+              </div>
+
+              <div className="space-y-4 mb-8">
                 <div className="flex items-center gap-2 text-gray-600">
                   <BedDouble className="w-5 h-5" />
-                  <span className="font-tajawal">
-                    {isEnglish ? "Deluxe Room with Breakfast" : "غرفة ديلوكس مع إفطار"}
-                  </span>
+                  <span className="font-tajawal">{text.amenities.room}</span>
+                </div>
+                <div className="flex items-center gap-2 text-gray-600">
+                  <Coffee className="w-5 h-5" />
+                  <span className="font-tajawal">{text.amenities.breakfast}</span>
+                </div>
+                <div className="flex items-center gap-2 text-gray-600">
+                  <Receipt className="w-5 h-5" />
+                  <span className="font-tajawal">{text.amenities.tax}</span>
                 </div>
               </div>
 
-              <p className="text-gray-600 font-tajawal text-lg leading-relaxed mb-8">
-                {text.description}
-              </p>
+              <div className="mb-8">
+                <p className="text-[#ea384c] font-tajawal text-3xl font-bold">
+                  {text.price}
+                </p>
+              </div>
 
               <Button 
                 onClick={() => navigate('/contact')}
