@@ -49,6 +49,15 @@ const CairoHotels = () => {
             "/lovable-uploads/ee6c4306-aea2-4201-b176-0c797a1fc984.png",
             "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png"
           ]
+        },
+        {
+          title: "Fairmont Nile City",
+          stars: 5,
+          description: "Modern luxury hotel offering breathtaking views of the Nile river and premium amenities.\n\nDouble room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 5,000 SAR",
+          images: [
+            "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
+            "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
+          ]
         }
       ]
     },
@@ -97,6 +106,20 @@ const CairoHotels = () => {
           images: [
             "/lovable-uploads/ee6c4306-aea2-4201-b176-0c797a1fc984.png",
             "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png"
+          ]
+        },
+        {
+          title: "فندق فيرمونت النيل",
+          stars: 5,
+          description: "فندق فاخر حديث يوفر إطلالات خلابة على نهر النيل ومرافق متميزة\n\n"
+          + "غرفة لشخصين\n"
+          + "شامل الإفطار\n"
+          + "شامل الضريبة\n"
+          + "لمدة 5 أيام\n\n"
+          + "السعر: 5000 ريال",
+          images: [
+            "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
+            "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
           ]
         }
       ]
