@@ -46,8 +46,8 @@ const CairoHotels = () => {
           stars: 5,
           description: "Historic palace turned luxury hotel with beautiful gardens and Nile views.\n\nDouble room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 3,500 SAR",
           images: [
-            "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png",
-            "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
+            "/lovable-uploads/ee6c4306-aea2-4201-b176-0c797a1fc984.png",
+            "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png"
           ]
         }
       ]
@@ -95,8 +95,8 @@ const CairoHotels = () => {
           + "لمدة 5 أيام\n\n"
           + "السعر: 3500 ريال",
           images: [
-            "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png",
-            "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
+            "/lovable-uploads/ee6c4306-aea2-4201-b176-0c797a1fc984.png",
+            "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png"
           ]
         }
       ]
