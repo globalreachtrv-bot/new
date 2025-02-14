@@ -11,8 +11,8 @@ const Contact = () => {
 
   const content = {
     en: {
-      title: "Cairo Nights",
-      subtitle: "Experience luxury living in the heart of Cairo with stunning Nile views.",
+      title: "London Pleasure",
+      subtitle: "The city of fog, the first city scientifically.",
       formTitle: "Send us a message",
       bookNow: "Book Now",
       hotels: [
@@ -37,8 +37,8 @@ const Contact = () => {
       ]
     },
     ar: {
-      title: "ليالي القاهرة",
-      subtitle: "استمتع بإقامة فاخرة في قلب القاهرة مع إطلالات خلابة على النيل.",
+      title: "متعة لندن",
+      subtitle: "مدينة الضباب المدينة الأولى علمياً",
       formTitle: "أرسل لنا رسالة",
       bookNow: "احجز الآن",
       hotels: [
