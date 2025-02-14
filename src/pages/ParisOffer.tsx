@@ -26,6 +26,13 @@ const ParisOffer = () => {
         room: "Double Room",
         breakfast: "Breakfast Included",
         tax: "Tax Included"
+      },
+      armoniHotel: {
+        title: "Hotel Armoni Paris",
+        description: "Experience the charm of Paris at Hotel Armoni. Located in the vibrant 17th arrondissement, this boutique hotel offers modern comfort with Parisian elegance.",
+        price: "2,890 SAR",
+        nights: "5 Nights",
+        location: "17th Arrondissement, Paris"
       }
     },
     ar: {
@@ -42,6 +49,13 @@ const ParisOffer = () => {
         room: "غرفة دبل لشخصين",
         breakfast: "شامل الفطار",
         tax: "شامل الضريبة"
+      },
+      armoniHotel: {
+        title: "فندق أرموني باريس",
+        description: "اختبر سحر باريس في فندق أرموني. يقع في الدائرة السابعة عشر النابضة بالحياة، يقدم هذا الفندق البوتيكي الراحة العصرية مع الأناقة الباريسية.",
+        price: "2,890 ريال",
+        nights: "٥ ليالي",
+        location: "الدائرة السابعة عشر، باريس"
       }
     }
   };
@@ -148,8 +162,8 @@ const ParisOffer = () => {
           <div className="bg-white rounded-2xl overflow-hidden shadow-xl h-fit">
             <div className="h-[400px] overflow-hidden">
               <img 
-                src="/lovable-uploads/58db8709-d912-49fe-8322-b98bf5e20d6a.png"
-                alt="Warwick Paris Second View"
+                src="/lovable-uploads/6c6fb04a-62d7-4ab4-8432-bb3200f4c947.png"
+                alt="Hotel Armoni Paris"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -157,15 +171,34 @@ const ParisOffer = () => {
             <div className="p-8">
               <div className="flex flex-wrap items-center gap-4 mb-6">
                 <h2 className="text-2xl font-tajawal font-bold">
-                  {isEnglish ? "Additional Photos" : "صور إضافية"}
+                  {text.armoniHotel.title}
                 </h2>
+                <div className="flex items-center gap-1">
+                  {[...Array(4)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 text-gray-600 mb-4">
+                <MapPin className="w-5 h-5" />
+                <span className="font-tajawal">{text.armoniHotel.location}</span>
               </div>
 
               <p className="text-gray-600 font-tajawal text-lg leading-relaxed mb-8">
-                {isEnglish 
-                  ? "Experience the luxury and comfort of our rooms at Warwick Paris" 
-                  : "استمتع بالفخامة والراحة في غرفنا في فندق وارويك باريس"}
+                {text.armoniHotel.description}
               </p>
+
+              <div className="flex items-center gap-2 text-gray-600 mb-4">
+                <Calendar className="w-5 h-5" />
+                <span className="font-tajawal">{text.armoniHotel.nights}</span>
+              </div>
+
+              <div className="mb-4">
+                <p className="text-[#ea384c] font-tajawal text-2xl font-bold">
+                  {text.armoniHotel.price}
+                </p>
+              </div>
             </div>
           </div>
         </motion.div>
