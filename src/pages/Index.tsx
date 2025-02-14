@@ -82,7 +82,7 @@ const Index = () => {
             title: "London Joy",
             price: "7,800 SAR",
             description: "7 days in the city of fog",
-            image: "https://images.unsplash.com/photo-1527838832700-5059252407fa"
+            image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
           }
         ]
       },
@@ -167,7 +167,7 @@ const Index = () => {
             title: "متعة لندن",
             price: "7800 ريال",
             description: "7 أيام في مدينة الضباب",
-            image: "https://images.unsplash.com/photo-1527838832700-5059252407fa"
+            image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
           }
         ]
       },
