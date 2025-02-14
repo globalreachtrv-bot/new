@@ -19,7 +19,8 @@ const Contact = () => {
         {
           title: "Cumberland Hotel",
           stars: 5,
-          description: "6 Nights / 7 Days\nDeluxe Room with Breakfast\nDouble room for 2 persons\nBreakfast included\nTax included\nPrice: 7,800 SAR",
+          description: "6 Nights / 7 Days\nDeluxe Room with Breakfast\nDouble room for 2 persons\nBreakfast included\nTax included\nPrice: ",
+          price: "7,800 SAR",
           images: [
             "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
             "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
@@ -28,7 +29,8 @@ const Contact = () => {
         {
           title: "Thistle London Marble Arch",
           stars: 5,
-          description: "6 Nights / 7 Days\nDeluxe Room with Breakfast\nDouble room for 2 persons\nBreakfast included\nTax included\nPrice: 8,000 SAR",
+          description: "6 Nights / 7 Days\nDeluxe Room with Breakfast\nDouble room for 2 persons\nBreakfast included\nTax included\nPrice: ",
+          price: "8,000 SAR",
           images: [
             "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
             "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
@@ -45,7 +47,8 @@ const Contact = () => {
         {
           title: "فندق كمبرلاند",
           stars: 5,
-          description: "٦ ليالي / ٧ أيام\nغرفة ديلوكس مع إفطار\nغرفة دبل لشخصين\nشامل الفطار\nشامل الضريبة\n7800 ريال",
+          description: "٦ ليالي / ٧ أيام\nغرفة ديلوكس مع إفطار\nغرفة دبل لشخصين\nشامل الفطار\nشامل الضريبة\nالسعر: ",
+          price: "7800 ريال",
           images: [
             "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
             "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
@@ -54,7 +57,8 @@ const Contact = () => {
         {
           title: "فندق ثيسل لندن ماربل آرك",
           stars: 5,
-          description: "٦ ليالي / ٧ أيام\nغرفة ديلوكس مع إفطار\nغرفة دبل لشخصين\nشامل الفطار\nشامل الضريبة\n8000 ريال",
+          description: "٦ ليالي / ٧ أيام\nغرفة ديلوكس مع إفطار\nغرفة دبل لشخصين\nشامل الفطار\nشامل الضريبة\nالسعر: ",
+          price: "8000 ريال",
           images: [
             "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
             "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
@@ -120,9 +124,10 @@ const Contact = () => {
                         <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
                       ))}
                     </div>
-                    <p className="text-gray-600 font-tajawal mt-4 whitespace-pre-line">
-                      {hotel.description}
-                    </p>
+                    <div className="text-gray-600 font-tajawal mt-4">
+                      <p className="whitespace-pre-line">{hotel.description}</p>
+                      <p className="text-[#ea384c] font-bold mt-2">{hotel.price}</p>
+                    </div>
                     <motion.button
                       onClick={handleBookNow}
                       className="mt-6 w-full bg-accent hover:bg-accent/90 text-white font-bold py-3 px-6 rounded-lg transition duration-300"
