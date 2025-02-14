@@ -67,10 +67,10 @@ const Index = () => {
         title: "Deal Of Month",
         packages: [
           {
-            title: "Paris Romance",
-            price: "3,560 SAR",
-            description: "7 days in the city of love",
-            image: "https://images.unsplash.com/photo-1431274172761-fca41d930114"
+            title: "Cairo Nights",
+            price: "5,000 SAR",
+            description: "5 days in 5-star hotels",
+            image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
           },
           {
             title: "Paris Romance",
@@ -152,10 +152,10 @@ const Index = () => {
         title: "عرض الشهر",
         packages: [
           {
-            title: "رومانسية باريس",
-            price: "3560 ريال",
-            description: "7 أيام في مدينة الحب",
-            image: "https://images.unsplash.com/photo-1431274172761-fca41d930114"
+            title: "ليالي القاهرة",
+            price: "5000 ريال",
+            description: "5 أيام في فنادق 5 نجوم",
+            image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
           },
           {
             title: "رومانسية باريس",
@@ -435,7 +435,7 @@ const Index = () => {
                   whileHover={{ scale: 1.03 }}
                   transition={{ duration: 0.4 }}
                   className="bg-white/10 backdrop-blur-md p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all overflow-hidden border border-white/10"
-                  onClick={deal.title === "Paris Romance" ? handleParisClick : () => navigate('/contact')}
+                  onClick={deal.title === "Cairo Nights" ? handleCairoClick : () => navigate('/contact')}
                 >
                   <div 
                     className="w-full h-56 mb-6 rounded-xl overflow-hidden"
