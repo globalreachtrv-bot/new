@@ -95,7 +95,7 @@ const Index = () => {
             price: "$2499",
             duration: "7 days",
             description: "Crystal clear waters, private villa, romantic dinners",
-            image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05"
+            image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
           },
           {
             title: "Santorini Romance",
@@ -180,7 +180,7 @@ const Index = () => {
             price: "$2499",
             duration: "7 أيام",
             description: "مياه صافية، فيلا خاصة، عشاء رومانسي",
-            image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05"
+            image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
           },
           {
             title: "رومانسية سانتوريني",
