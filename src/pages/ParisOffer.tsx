@@ -13,9 +13,9 @@ const ParisOffer = () => {
 
   const content = {
     en: {
-      hotelName: "Romance in Paris",
+      hotelName: "Warwick Paris",
       location: "Near Champs-Élysées",
-      description: "Double room for two people\nIncludes breakfast\nTax included",
+      description: "Luxurious room with stunning city views, including daily breakfast buffet. Modern amenities and elegant decor create a perfect romantic atmosphere in the heart of Paris.",
       price: "3,580 SAR",
       nights: "6 Nights",
       days: "7 Days",
@@ -28,9 +28,9 @@ const ParisOffer = () => {
       }
     },
     ar: {
-      hotelName: "رومانسية باريس",
+      hotelName: "فندق وارويك باريس",
       location: "قريب من الشانزليزيه",
-      description: "غرفة مزدوجة لشخصين\nشامل الفطار\nشامل الضريبة",
+      description: "غرفة فاخرة مع إطلالات خلابة على المدينة، تشمل بوفيه إفطار يومي. مرافق عصرية وديكور أنيق يخلق أجواءً رومانسية مثالية في قلب باريس.",
       price: "3,580 ريال",
       nights: "٦ ليالي",
       days: "٧ أيام",
@@ -68,8 +68,8 @@ const ParisOffer = () => {
           <div className="bg-white rounded-2xl overflow-hidden shadow-xl">
             <div className="h-[400px] overflow-hidden">
               <img 
-                src="https://images.unsplash.com/photo-1431274172761-fca41d930114"
-                alt="Romance in Paris"
+                src="/lovable-uploads/58db8709-d912-49fe-8322-b98bf5e20d6a.png"
+                alt="Warwick Paris"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -95,7 +95,17 @@ const ParisOffer = () => {
                   <Calendar className="w-5 h-5" />
                   <span className="font-tajawal">{text.nights} / {text.days}</span>
                 </div>
+                <div className="flex items-center gap-2 text-gray-600">
+                  <BedDouble className="w-5 h-5" />
+                  <span className="font-tajawal">
+                    {isEnglish ? "Deluxe Room with Breakfast" : "غرفة ديلوكس مع إفطار"}
+                  </span>
+                </div>
               </div>
+
+              <p className="text-gray-600 font-tajawal text-lg leading-relaxed mb-8">
+                {text.description}
+              </p>
 
               <div className="space-y-4 mb-8">
                 <div className="flex items-center gap-2 text-gray-600">
