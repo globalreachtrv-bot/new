@@ -4,6 +4,13 @@ import { motion } from "framer-motion";
 import ContactForm from "@/components/forms/ContactForm";
 import { useContext } from "react";
 import { LanguageContext } from "../App";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 const Contact = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -67,21 +74,46 @@ const Contact = () => {
           >
             <div className="md:flex">
               <div className="md:w-1/2">
-                <motion.div 
-                  initial={{ scale: 0.95 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 0.5 }}
-                  className="relative h-[300px] overflow-hidden border-4 border-primary/20"
-                >
-                  <motion.img 
-                    src="/lovable-uploads/e5b85a13-4aef-4f86-aa3a-bd5605bd7076.png"
-                    alt="Paris"
-                    className="w-full h-full object-cover"
-                    initial={{ scale: 1.1 }}
-                    animate={{ scale: 1 }}
-                    transition={{ duration: 0.7 }}
-                  />
-                </motion.div>
+                <Carousel className="relative h-[300px]">
+                  <CarouselContent>
+                    <CarouselItem>
+                      <motion.div 
+                        initial={{ scale: 0.95 }}
+                        animate={{ scale: 1 }}
+                        transition={{ duration: 0.5 }}
+                        className="relative h-[300px] overflow-hidden border-4 border-primary/20"
+                      >
+                        <motion.img 
+                          src="/lovable-uploads/e5b85a13-4aef-4f86-aa3a-bd5605bd7076.png"
+                          alt="Paris"
+                          className="w-full h-full object-cover"
+                          initial={{ scale: 1.1 }}
+                          animate={{ scale: 1 }}
+                          transition={{ duration: 0.7 }}
+                        />
+                      </motion.div>
+                    </CarouselItem>
+                    <CarouselItem>
+                      <motion.div 
+                        initial={{ scale: 0.95 }}
+                        animate={{ scale: 1 }}
+                        transition={{ duration: 0.5 }}
+                        className="relative h-[300px] overflow-hidden border-4 border-primary/20"
+                      >
+                        <motion.img 
+                          src="/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png"
+                          alt="Paris Room"
+                          className="w-full h-full object-cover"
+                          initial={{ scale: 1.1 }}
+                          animate={{ scale: 1 }}
+                          transition={{ duration: 0.7 }}
+                        />
+                      </motion.div>
+                    </CarouselItem>
+                  </CarouselContent>
+                  <CarouselPrevious className="left-2" />
+                  <CarouselNext className="right-2" />
+                </Carousel>
               </div>
               <div className="md:w-1/2 p-8">
                 <motion.h2 
