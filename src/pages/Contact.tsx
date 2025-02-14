@@ -19,12 +19,14 @@ const Contact = () => {
     en: {
       title: "Paris Hotels",
       subtitle: "Get in touch with us for any inquiries or support",
+      bookNow: "Book Now",
       parisTitle: "Warwick Paris",
       parisDescription: "Located in the heart of Paris, Warwick Paris is just 90 meters from the Champs-Élysées and 650 meters from the Arc de Triomphe.\n\nDouble room for 2 persons\nBreakfast included\nTax included\nDuration: 7 days\n\nPrice: 3,560 SAR"
     },
     ar: {
       title: "فنادق باريس",
       subtitle: "تواصل معنا لأي استفسارات أو دعم",
+      bookNow: "احجز الآن",
       parisTitle: "وريك باريس",
       parisDescription: "يقع وريك باريس في قلب باريس على بُعد 90 متر فقط من الشانزلزيه و650 متر من قوس النصر\n\n"
       + "غرفه دبل لشخصين\n"
@@ -57,14 +59,19 @@ const Contact = () => {
             <h1 className="text-4xl md:text-5xl font-bold text-white font-tajawal mb-4">
               {text.title}
             </h1>
-            <p className="text-xl text-white/90 font-tajawal">
-              {text.subtitle}
-            </p>
           </motion.div>
         </div>
       </div>
 
       <main className="container mx-auto px-4 py-12 -mt-20 relative z-10">
+        <motion.p 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-xl text-gray-600 font-tajawal text-center mb-8"
+        >
+          {text.subtitle}
+        </motion.p>
+
         <div className="max-w-4xl mx-auto mb-12">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -139,16 +146,32 @@ const Contact = () => {
                       <p>لمده 7 ايام</p>
                       <p className="mt-4 text-xl font-bold">سعر: 3560 ريال</p>
                     </div>
+                    <motion.button
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.7 }}
+                      className="mt-6 w-full bg-accent hover:bg-accent/90 text-white font-bold py-3 px-6 rounded-lg transition duration-300"
+                    >
+                      {text.bookNow}
+                    </motion.button>
                   </motion.div>
                 ) : (
-                  <motion.p 
+                  <motion.div 
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.5 }}
-                    className="text-gray-600 font-tajawal leading-relaxed whitespace-pre-line"
+                    className="text-gray-600 font-tajawal"
                   >
-                    {text.parisDescription}
-                  </motion.p>
+                    <p className="whitespace-pre-line mb-4">{text.parisDescription}</p>
+                    <motion.button
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.7 }}
+                      className="mt-6 w-full bg-accent hover:bg-accent/90 text-white font-bold py-3 px-6 rounded-lg transition duration-300"
+                    >
+                      {text.bookNow}
+                    </motion.button>
+                  </motion.div>
                 )}
               </div>
             </div>
