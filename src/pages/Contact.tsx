@@ -119,7 +119,14 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div 
+      className="min-h-screen bg-cover bg-center bg-fixed"
+      style={{ 
+        backgroundImage: 'url(/lovable-uploads/3cd0947e-9599-49e4-9bce-d062801a006b.png)',
+        backgroundColor: 'rgba(255, 255, 255, 0.9)',
+        backgroundBlendMode: 'overlay'
+      }}
+    >
       <Navbar />
       
       <main className="container mx-auto px-4 py-8">
@@ -128,10 +135,10 @@ const Contact = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-8 max-w-3xl mx-auto"
         >
-          <h1 className="text-4xl md:text-5xl font-bold text-primary font-tajawal mb-4 leading-tight">
+          <h1 className="text-4xl md:text-5xl font-bold text-primary font-tajawal mb-4 leading-tight backdrop-blur-sm bg-white/30 py-2 rounded-lg">
             {text.title}
           </h1>
-          <p className="text-lg md:text-xl text-gray-600 font-tajawal">
+          <p className="text-lg md:text-xl text-gray-700 font-tajawal backdrop-blur-sm bg-white/30 py-2 rounded-lg">
             {text.subtitle}
           </p>
         </motion.div>
@@ -143,7 +150,7 @@ const Contact = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.2 }}
-              className="bg-white rounded-lg shadow hover:shadow-lg transition-all duration-300"
+              className="bg-white/95 backdrop-blur-sm rounded-lg shadow hover:shadow-lg transition-all duration-300"
             >
               <div className="relative h-48 overflow-hidden">
                 <img 
@@ -180,7 +187,7 @@ const Contact = () => {
           ))}
         </div>
 
-        <div id="contact-form" className="max-w-2xl mx-auto">
+        <div id="contact-form" className="max-w-2xl mx-auto bg-white/95 backdrop-blur-sm p-6 rounded-lg shadow-lg">
           <h2 className="text-2xl font-bold font-tajawal text-center mb-6">{text.formTitle}</h2>
           <ContactForm />
         </div>
