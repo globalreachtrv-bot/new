@@ -70,7 +70,7 @@ const Index = () => {
             title: "Cairo Nights",
             price: "5,000 SAR",
             description: "5 days in 5-star hotels",
-            image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c"
+            image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
           },
           {
             title: "Paris Romance",
@@ -155,7 +155,7 @@ const Index = () => {
             title: "ليالي القاهرة",
             price: "5000 ريال",
             description: "5 أيام في فنادق 5 نجوم",
-            image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c"
+            image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
           },
           {
             title: "رومانسية باريس",
