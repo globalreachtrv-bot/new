@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import ContactForm from "@/components/forms/ContactForm";
@@ -11,6 +10,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { Star } from "lucide-react";
 
 const Contact = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -133,14 +133,21 @@ const Contact = () => {
                 </Carousel>
               </div>
               <div className="md:w-1/2 p-8">
-                <motion.h2 
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.3 }}
-                  className="text-2xl font-bold font-tajawal mb-4 text-primary"
-                >
-                  {text.parisTitle}
-                </motion.h2>
+                <div className="space-y-2">
+                  <motion.h2 
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.3 }}
+                    className="text-2xl font-bold font-tajawal mb-2 text-primary"
+                  >
+                    {text.parisTitle}
+                  </motion.h2>
+                  <div className="flex items-center gap-1">
+                    {[...Array(4)].map((_, i) => (
+                      <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                    ))}
+                  </div>
+                </div>
                 {!isEnglish ? (
                   <motion.div
                     initial={{ opacity: 0 }}
