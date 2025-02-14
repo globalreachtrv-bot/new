@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -15,6 +14,7 @@ import NotFound from "./pages/NotFound";
 import VisaApplication from "./pages/VisaApplication";
 import PolandTour from "./pages/PolandTour";
 import Dashboard from "./pages/admin/Dashboard";
+import CairoHotels from "./pages/CairoHotels";
 
 const queryClient = new QueryClient();
 
@@ -43,6 +43,7 @@ const App = () => {
               <Route path="/contact" element={<Contact />} />
               <Route path="/poland-tour" element={<PolandTour />} />
               <Route path="/admin" element={<Dashboard />} />
+              <Route path="/cairo-hotels" element={<CairoHotels />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </TooltipProvider>

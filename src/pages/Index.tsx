@@ -299,6 +299,10 @@ const Index = () => {
     navigate('/paris-offer');
   };
 
+  const handleCairoClick = () => {
+    navigate('/cairo-hotels');
+  };
+
   return (
     <div 
       className="min-h-screen relative"
@@ -431,7 +435,7 @@ const Index = () => {
                   whileHover={{ scale: 1.03 }}
                   transition={{ duration: 0.4 }}
                   className="bg-white/10 backdrop-blur-md p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all overflow-hidden border border-white/10"
-                  onClick={deal.title === "Paris Romance" ? handleParisClick : () => navigate('/contact')}
+                  onClick={deal.title === "Cairo Nights" ? handleCairoClick : () => navigate('/contact')}
                 >
                   <div 
                     className="w-full h-56 mb-6 rounded-xl overflow-hidden"
