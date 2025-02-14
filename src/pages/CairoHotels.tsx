@@ -40,6 +40,15 @@ const CairoHotels = () => {
             "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
             "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
           ]
+        },
+        {
+          title: "Cairo Marriott Hotel Omar Khayyam",
+          stars: 5,
+          description: "Historic palace turned luxury hotel with beautiful gardens and Nile views.\n\nDouble room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 3,500 SAR",
+          images: [
+            "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png",
+            "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
+          ]
         }
       ]
     },
@@ -73,6 +82,20 @@ const CairoHotels = () => {
           + "السعر: 5500 ريال",
           images: [
             "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
+            "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
+          ]
+        },
+        {
+          title: "فندق ماريوت القاهرة عمر الخيام",
+          stars: 5,
+          description: "قصر تاريخي تحول إلى فندق فاخر مع حدائق جميلة وإطلالات على النيل\n\n"
+          + "غرفة لشخصين\n"
+          + "شامل الإفطار\n"
+          + "شامل الضريبة\n"
+          + "لمدة 5 أيام\n\n"
+          + "السعر: 3500 ريال",
+          images: [
+            "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png",
             "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
           ]
         }
