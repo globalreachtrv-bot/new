@@ -5,9 +5,11 @@ import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Star } from "lucide-react";
 import ContactForm from "@/components/forms/ContactForm";
+import { useNavigate } from "react-router-dom";
 
 const Contact = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const navigate = useNavigate();
 
   const content = {
     en: {
@@ -15,6 +17,7 @@ const Contact = () => {
       subtitle: "The city of fog, the first city scientifically.",
       formTitle: "Send us a message",
       bookNow: "Book Now",
+      bookHoneymoon: "Book Maldives Honeymoon",
       hotels: [
         {
           title: "Cumberland Hotel",
@@ -43,6 +46,7 @@ const Contact = () => {
       subtitle: "مدينة الضباب المدينة الأولى علمياً",
       formTitle: "أرسل لنا رسالة",
       bookNow: "احجز الآن",
+      bookHoneymoon: "احجز شهر العسل في المالديف",
       hotels: [
         {
           title: "فندق كمبرلاند",
@@ -78,6 +82,10 @@ const Contact = () => {
     }
   };
 
+  const handleBookHoneymoon = () => {
+    navigate('/maldives-offer');
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
@@ -94,6 +102,16 @@ const Contact = () => {
           <p className="text-xl text-gray-600 font-tajawal">
             {text.subtitle}
           </p>
+          
+          {/* زر احجز شهر العسل */}
+          <motion.button
+            onClick={handleBookHoneymoon}
+            className="mt-6 bg-[#ea384c] hover:bg-[#ea384c]/90 text-white font-bold py-3 px-6 rounded-lg transition duration-300 font-tajawal"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            {text.bookHoneymoon}
+          </motion.button>
         </motion.div>
 
         {/* Hotels Cards */}
@@ -131,6 +149,8 @@ const Contact = () => {
                     <motion.button
                       onClick={handleBookNow}
                       className="mt-6 w-full bg-accent hover:bg-accent/90 text-white font-bold py-3 px-6 rounded-lg transition duration-300"
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
                     >
                       {text.bookNow}
                     </motion.button>
