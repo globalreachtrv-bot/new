@@ -17,18 +17,18 @@ const Contact = () => {
       bookNow: "Book Now",
       hotels: [
         {
-          title: "Conrad Cairo Hotel",
+          title: "Cumberland Hotel",
           stars: 5,
-          description: "Double room for 2 persons\nTax included\nDouble room price: 3,500 SAR",
+          description: "6 Nights / 7 Days\nDeluxe Room with Breakfast\nDouble room for 2 persons\nBreakfast included\nTax included\nPrice: 7,800 SAR",
           images: [
             "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
             "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
           ]
         },
         {
-          title: "Sofitel El Gezirah",
+          title: "Thistle London Marble Arch",
           stars: 5,
-          description: "Double room for 2 persons\nBreakfast included\nTax included\n5 days stay\nPrice: 4,500 SAR",
+          description: "6 Nights / 7 Days\nDeluxe Room with Breakfast\nDouble room for 2 persons\nBreakfast included\nTax included\nPrice: 8,000 SAR",
           images: [
             "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
             "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
@@ -43,18 +43,18 @@ const Contact = () => {
       bookNow: "احجز الآن",
       hotels: [
         {
-          title: "فندق كونراد القاهرة",
+          title: "فندق كمبرلاند",
           stars: 5,
-          description: "غرفة دبل لشخصين\nشامل الضريبة\nغرفة دبل بـ3500 ريال",
+          description: "٦ ليالي / ٧ أيام\nغرفة ديلوكس مع إفطار\nغرفة دبل لشخصين\nشامل الفطار\nشامل الضريبة\n7800 ريال",
           images: [
             "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
             "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
           ]
         },
         {
-          title: "سوفيتيل الجزيرة",
+          title: "فندق ثيسل لندن ماربل آرك",
           stars: 5,
-          description: "غرفة دبل لشخصين\nشامل الفطار\nشامل الضريبة\nإقامة 5 أيام\nبـ4500 ريال",
+          description: "٦ ليالي / ٧ أيام\nغرفة ديلوكس مع إفطار\nغرفة دبل لشخصين\nشامل الفطار\nشامل الضريبة\n8000 ريال",
           images: [
             "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
             "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
