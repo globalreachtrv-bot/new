@@ -22,7 +22,7 @@ const Contact = () => {
           description: "6 Nights / 7 Days\nDeluxe Room with Breakfast\nDouble room for 2 persons\nBreakfast included\nTax included\nPrice: ",
           price: "7,800 SAR",
           images: [
-            "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
+            "/lovable-uploads/2896b4ba-5737-4a5d-9776-d876f92e528a.png",
             "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
           ]
         },
@@ -50,7 +50,7 @@ const Contact = () => {
           description: "٦ ليالي / ٧ أيام\nغرفة ديلوكس مع إفطار\nغرفة دبل لشخصين\nشامل الفطار\nشامل الضريبة\nالسعر: ",
           price: "7800 ريال",
           images: [
-            "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
+            "/lovable-uploads/2896b4ba-5737-4a5d-9776-d876f92e528a.png",
             "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
           ]
         },
