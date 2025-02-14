@@ -24,7 +24,7 @@ const Contact = () => {
         {
           title: "Conrad Cairo Hotel",
           stars: 5,
-          description: "Experience luxury living at Conrad Cairo. Located in the heart of the city with stunning Nile views.",
+          description: "Double room for 2 persons\nTax included\nDouble room price: 3,500 SAR",
           images: [
             "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
             "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
@@ -33,7 +33,7 @@ const Contact = () => {
         {
           title: "Sofitel El Gezirah",
           stars: 5,
-          description: "Luxury hotel on the banks of the Nile, offering exceptional views and world-class service.",
+          description: "Double room for 2 persons\nBreakfast included\nTax included\n5 days stay\nPrice: 4,500 SAR",
           images: [
             "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
             "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
@@ -54,7 +54,7 @@ const Contact = () => {
         {
           title: "فندق كونراد القاهرة",
           stars: 5,
-          description: "استمتع بالإقامة الفاخرة في كونراد القاهرة. يقع في قلب المدينة مع إطلالات خلابة على النيل.",
+          description: "غرفة دبل لشخصين\nشامل الضريبة\nغرفة دبل بـ3500 ريال",
           images: [
             "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
             "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
@@ -63,7 +63,7 @@ const Contact = () => {
         {
           title: "سوفيتيل الجزيرة",
           stars: 5,
-          description: "فندق فاخر على ضفاف النيل، يوفر إطلالات استثنائية وخدمة عالمية المستوى.",
+          description: "غرفة دبل لشخصين\nشامل الفطار\nشامل الضريبة\nإقامة 5 أيام\nبـ4500 ريال",
           images: [
             "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
             "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
