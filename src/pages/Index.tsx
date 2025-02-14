@@ -74,7 +74,7 @@ const Index = () => {
           },
           {
             title: "Paris Romance",
-            price: "$1299",
+            price: "3,560 SAR",
             description: "7 days in the city of love",
             image: "https://images.unsplash.com/photo-1431274172761-fca41d930114"
           },
@@ -159,7 +159,7 @@ const Index = () => {
           },
           {
             title: "رومانسية باريس",
-            price: "$1299",
+            price: "3560 ريال",
             description: "7 أيام في مدينة الحب",
             image: "https://images.unsplash.com/photo-1431274172761-fca41d930114"
           },
