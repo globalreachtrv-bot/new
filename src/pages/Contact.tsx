@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import ContactForm from "@/components/forms/ContactForm";
@@ -101,7 +100,7 @@ const Contact = () => {
                         className="relative h-[300px] overflow-hidden border-4 border-primary/20"
                       >
                         <motion.img 
-                          src="/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png"
+                          src="/lovable-uploads/433507b4-8453-4f5d-8666-854666bec7a0.png"
                           alt="Paris Room"
                           className="w-full h-full object-cover"
                           initial={{ scale: 1.1 }}
