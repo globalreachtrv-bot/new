@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -21,7 +20,7 @@ const MaldivesOffer = () => {
           name: "Nooe Maldives Resort",
           description: "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "14,000 SAR",
-          image: "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png"
+          image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png"
         },
         {
           name: "Joy Island Resort",
@@ -51,8 +50,8 @@ const MaldivesOffer = () => {
         {
           name: "منتجع Nooe Maldives",
           description: "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
-          price: "14,000 ريال",
-          image: "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png"
+          image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png",
+          price: "14,000 ريال"
         },
         {
           name: "منتجع Joy Island",
