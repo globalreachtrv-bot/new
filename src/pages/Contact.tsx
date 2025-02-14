@@ -12,8 +12,8 @@ const Contact = () => {
 
   const content = {
     en: {
-      title: "Contact Us",
-      subtitle: "We'd love to hear from you! Get in touch with us for any inquiries or assistance.",
+      title: "Cairo Nights",
+      subtitle: "Experience luxury living in the heart of Cairo with stunning Nile views.",
       formTitle: "Send us a message",
       nameLabel: "Your Name",
       emailLabel: "Your Email",
@@ -42,8 +42,8 @@ const Contact = () => {
       ]
     },
     ar: {
-      title: "اتصل بنا",
-      subtitle: "نحن نحب أن نسمع منك! تواصل معنا لأية استفسارات أو مساعدة.",
+      title: "ليالي القاهرة",
+      subtitle: "استمتع بإقامة فاخرة في قلب القاهرة مع إطلالات خلابة على النيل.",
       formTitle: "أرسل لنا رسالة",
       nameLabel: "اسمك",
       emailLabel: "بريدك الإلكتروني",
