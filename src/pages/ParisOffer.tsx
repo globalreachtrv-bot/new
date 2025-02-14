@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { Star, Calendar, MapPin, BedDouble, Coffee, Receipt } from "lucide-react";
@@ -96,7 +97,8 @@ const ParisOffer = () => {
             {text.back}
           </Button>
 
-          <div className="bg-white rounded-2xl overflow-hidden shadow-xl">
+          {/* Card 1 */}
+          <div className="bg-white rounded-2xl overflow-hidden shadow-xl flex flex-col h-full">
             <div className="h-[400px] overflow-hidden">
               <img 
                 src="/lovable-uploads/58db8709-d912-49fe-8322-b98bf5e20d6a.png"
@@ -105,7 +107,7 @@ const ParisOffer = () => {
               />
             </div>
 
-            <div className="p-8">
+            <div className="p-8 flex flex-col flex-grow">
               <div className="flex flex-wrap items-center gap-4 mb-6">
                 <h1 className="text-3xl font-tajawal font-bold">
                   {text.hotelName}
@@ -153,22 +155,25 @@ const ParisOffer = () => {
                 </div>
               </div>
 
-              <div className="mb-8">
-                <p className="text-[#ea384c] font-tajawal text-3xl font-bold">
-                  {text.price}
-                </p>
-              </div>
+              <div className="mt-auto">
+                <div className="mb-8">
+                  <p className="text-[#ea384c] font-tajawal text-3xl font-bold">
+                    {text.price}
+                  </p>
+                </div>
 
-              <Button 
-                onClick={() => navigate('/contact')}
-                className="w-full py-6 text-lg font-tajawal"
-              >
-                {text.book}
-              </Button>
+                <Button 
+                  onClick={() => navigate('/contact')}
+                  className="w-full py-6 text-lg font-tajawal"
+                >
+                  {text.book}
+                </Button>
+              </div>
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl overflow-hidden shadow-xl h-fit">
+          {/* Card 2 */}
+          <div className="bg-white rounded-2xl overflow-hidden shadow-xl flex flex-col h-full">
             <div className="h-[400px] overflow-hidden">
               <img 
                 src="/lovable-uploads/3974d6b9-c557-42cc-a7e1-ff83a6a93fcf.png"
@@ -177,7 +182,7 @@ const ParisOffer = () => {
               />
             </div>
 
-            <div className="p-8">
+            <div className="p-8 flex flex-col flex-grow">
               <div className="flex flex-wrap items-center gap-4 mb-6">
                 <h2 className="text-2xl font-tajawal font-bold">
                   {text.armoniHotel.title}
@@ -223,18 +228,20 @@ const ParisOffer = () => {
                 </div>
               </div>
 
-              <div className="mb-8">
-                <p className="text-[#ea384c] font-tajawal text-2xl font-bold">
-                  {text.armoniHotel.price}
-                </p>
-              </div>
+              <div className="mt-auto">
+                <div className="mb-8">
+                  <p className="text-[#ea384c] font-tajawal text-2xl font-bold">
+                    {text.armoniHotel.price}
+                  </p>
+                </div>
 
-              <Button 
-                onClick={() => navigate('/contact')}
-                className="w-full py-6 text-lg font-tajawal"
-              >
-                {text.armoniHotel.bookNow}
-              </Button>
+                <Button 
+                  onClick={() => navigate('/contact')}
+                  className="w-full py-6 text-lg font-tajawal"
+                >
+                  {text.armoniHotel.bookNow}
+                </Button>
+              </div>
             </div>
           </div>
         </motion.div>
