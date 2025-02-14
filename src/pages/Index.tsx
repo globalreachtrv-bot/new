@@ -102,7 +102,7 @@ const Index = () => {
             price: "$2199",
             duration: "6 days",
             description: "Sunset views, luxury spa, wine tasting",
-            image: "https://images.unsplash.com/photo-1472396961693-142e6e269027"
+            image: "/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"
           },
           {
             title: "Bali Bliss",
@@ -187,7 +187,7 @@ const Index = () => {
             price: "$2199",
             duration: "6 أيام",
             description: "مناظر الغروب، سبا فاخر، تذوق النبيذ",
-            image: "https://images.unsplash.com/photo-1472396961693-142e6e269027"
+            image: "/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"
           },
           {
             title: "نعيم بالي",
