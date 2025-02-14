@@ -26,12 +26,12 @@ const Contact = () => {
           ]
         },
         {
-          title: "Katikies Hotel",
+          title: "Royal Garden Hotel",
           stars: 5,
-          description: "7 Nights - 8 Days\nArrival and departure included\nSuite with Aegean Sea View\nBreakfast included\nComplete honeymoon program\nPrice: ",
-          price: "14,000 SAR",
+          description: "7 Days - 6 Nights\nArrival and departure included\nDouble Room for Two\nBreakfast included\nTax included\nPrice: ",
+          price: "7,000 SAR",
           images: [
-            "/lovable-uploads/e5b85a13-4aef-4f86-aa3a-bd5605bd7076.png",
+            "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png",
             "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png"
           ]
         },
@@ -74,12 +74,12 @@ const Contact = () => {
           ]
         },
         {
-          title: "منتجع Katikies Hotel",
+          title: "فندق رويال جاردن",
           stars: 5,
-          description: "7 ليالي - 8 أيام\nشامل الاستقبال والتوديع\nجناح مع إطلالة على بحر إيجة\nشامل الإفطار\nبرنامج شهر عسل متكامل\nالسعر: ",
-          price: "14,000 ريال",
+          description: "7 أيام - 6 ليالي\nشامل الاستقبال والتوديع\nغرفة دبل لشخصين\nشامل الإفطار\nشامل الضريبة\nالسعر: ",
+          price: "7,000 ريال",
           images: [
-            "/lovable-uploads/e5b85a13-4aef-4f86-aa3a-bd5605bd7076.png",
+            "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png",
             "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png"
           ]
         },
