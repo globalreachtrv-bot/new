@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -126,51 +125,51 @@ const Contact = () => {
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-8"
+          className="text-center mb-12 max-w-4xl mx-auto"
         >
-          <h1 className="text-4xl md:text-5xl font-bold text-primary font-tajawal mb-4">
+          <h1 className="text-5xl md:text-6xl font-bold text-primary font-tajawal mb-6 leading-tight">
             {text.title}
           </h1>
-          <p className="text-xl text-gray-600 font-tajawal">
+          <p className="text-xl md:text-2xl text-gray-600 font-tajawal">
             {text.subtitle}
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto mb-16">
           {text.hotels.map((hotel, index) => (
             <motion.div 
               key={index}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.3 }}
-              className="bg-white rounded-xl shadow-lg overflow-hidden"
+              className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300"
             >
-              <div className="h-64 overflow-hidden">
+              <div className="relative h-72 overflow-hidden">
                 <img 
                   src={hotel.images[0]}
                   alt={hotel.title}
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                 />
+                <div className="absolute top-4 right-4 flex items-center gap-1 bg-white/90 rounded-full px-3 py-1">
+                  {[...Array(hotel.stars)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
               </div>
               <div className="p-8">
-                <div className="space-y-2">
-                  <h2 className="text-2xl font-bold font-tajawal mb-2 text-primary">
+                <div className="space-y-4">
+                  <h2 className="text-2xl font-bold font-tajawal text-primary">
                     {hotel.title}
                   </h2>
-                  <div className="flex items-center gap-1">
-                    {[...Array(hotel.stars)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
-                    ))}
-                  </div>
-                  <div className="text-gray-600 font-tajawal mt-4">
-                    <p className="whitespace-pre-line">{hotel.description}</p>
-                    <p className="text-[#ea384c] font-bold mt-2">{hotel.price}</p>
+                  <div className="text-gray-600 font-tajawal">
+                    <p className="whitespace-pre-line leading-relaxed">{hotel.description}</p>
+                    <p className="text-[#ea384c] font-bold text-xl mt-4">{hotel.price}</p>
                   </div>
                   <motion.button
                     onClick={handleBookNow}
-                    className="mt-6 w-full bg-accent hover:bg-accent/90 text-white font-bold py-3 px-6 rounded-lg transition duration-300"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+                    className="mt-6 w-full bg-[#ea384c] hover:bg-[#ea384c]/90 text-white font-bold py-4 px-6 rounded-lg transition duration-300"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                   >
                     {text.bookNow}
                   </motion.button>
@@ -180,7 +179,6 @@ const Contact = () => {
           ))}
         </div>
 
-        {/* Contact Form */}
         <div id="contact-form" className="max-w-2xl mx-auto">
           <h2 className="text-3xl font-bold font-tajawal text-center mb-8">{text.formTitle}</h2>
           <ContactForm />
