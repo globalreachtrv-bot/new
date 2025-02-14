@@ -33,7 +33,7 @@ const formSchema = z.object({
   }),
 })
 
-export const ContactForm = () => {
+const ContactForm = () => {
   const { isEnglish } = useContext(LanguageContext);
 
   const content = {
@@ -173,3 +173,5 @@ export const ContactForm = () => {
     </Form>
   )
 }
+
+export default ContactForm;
