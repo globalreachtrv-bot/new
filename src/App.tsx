@@ -10,6 +10,7 @@ import Hotels from "./pages/Hotels";
 import Flights from "./pages/Flights";
 import Visas from "./pages/Visas";
 import Cars from "./pages/Cars";
+import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import VisaApplication from "./pages/VisaApplication";
 import PolandTour from "./pages/PolandTour";
@@ -44,6 +45,7 @@ const App = () => {
               <Route path="/visas" element={<Visas />} />
               <Route path="/visas/:visaType" element={<VisaApplication />} />
               <Route path="/cars" element={<Cars />} />
+              <Route path="/contact" element={<Contact />} />
               <Route path="/poland-tour" element={<PolandTour />} />
               <Route path="/admin" element={<Dashboard />} />
               <Route path="/cairo-hotels" element={<CairoHotels />} />

@@ -1,100 +1,34 @@
 
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
-import { useContext } from "react";
-import { LanguageContext } from "../App";
-import { Star, Coffee, BedDouble, Receipt, CalendarDays } from "lucide-react";
+import { Star, Calendar, MapPin, BedDouble } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
+import { useContext } from "react";
+import { LanguageContext } from "../App";
 
 const LondonOffer = () => {
-  const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
+  const { isEnglish } = useContext(LanguageContext);
 
   const content = {
     en: {
-      title: "London Joy",
-      hotels: [
-        {
-          name: "The Savoy London",
-          image: "/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png",
-          stars: 5,
-          features: [
-            { icon: BedDouble, text: "Double Room for Two" },
-            { icon: Coffee, text: "Breakfast Included" },
-            { icon: Receipt, text: "Tax Included" },
-            { icon: CalendarDays, text: "7 Days / 8 Nights" }
-          ],
-          price: "7,800 SAR"
-        },
-        {
-          name: "The Ritz London",
-          image: "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png",
-          stars: 5,
-          features: [
-            { icon: BedDouble, text: "Double Room for Two" },
-            { icon: Coffee, text: "Breakfast Included" },
-            { icon: Receipt, text: "Tax Included" },
-            { icon: CalendarDays, text: "7 Days / 8 Nights" }
-          ],
-          price: "7,800 SAR"
-        },
-        {
-          name: "Mandarin Oriental Hyde Park",
-          image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
-          stars: 5,
-          features: [
-            { icon: BedDouble, text: "Double Room for Two" },
-            { icon: Coffee, text: "Breakfast Included" },
-            { icon: Receipt, text: "Tax Included" },
-            { icon: CalendarDays, text: "7 Days / 8 Nights" }
-          ],
-          price: "7,800 SAR"
-        }
-      ],
-      bookNow: "View Hotels"
+      hotelName: "The Savoy London",
+      location: "The Strand, Central London",
+      description: "Experience luxury at its finest in the heart of London. This iconic hotel offers elegant rooms with Thames views, world-class dining, and exceptional service. Perfect for an unforgettable city break.",
+      nights: "5 Nights",
+      days: "6 Days",
+      book: "View London Hotels",
+      back: "Back to Offers"
     },
     ar: {
-      title: "متعة لندن",
-      hotels: [
-        {
-          name: "ذا سافوي لندن",
-          image: "/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png",
-          stars: 5,
-          features: [
-            { icon: BedDouble, text: "غرفة مزدوجة لشخصين" },
-            { icon: Coffee, text: "شامل الإفطار" },
-            { icon: Receipt, text: "شامل الضريبة" },
-            { icon: CalendarDays, text: "7 أيام / 8 ليالي" }
-          ],
-          price: "7,800 ريال"
-        },
-        {
-          name: "ذا ريتز لندن",
-          image: "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png",
-          stars: 5,
-          features: [
-            { icon: BedDouble, text: "غرفة مزدوجة لشخصين" },
-            { icon: Coffee, text: "شامل الإفطار" },
-            { icon: Receipt, text: "شامل الضريبة" },
-            { icon: CalendarDays, text: "7 أيام / 8 ليالي" }
-          ],
-          price: "7,800 ريال"
-        },
-        {
-          name: "ماندارين أورينتال هايد بارك",
-          image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
-          stars: 5,
-          features: [
-            { icon: BedDouble, text: "غرفة مزدوجة لشخصين" },
-            { icon: Coffee, text: "شامل الإفطار" },
-            { icon: Receipt, text: "شامل الضريبة" },
-            { icon: CalendarDays, text: "7 أيام / 8 ليالي" }
-          ],
-          price: "7,800 ريال"
-        }
-      ],
-      bookNow: "عرض الفنادق"
+      hotelName: "ذا سافوي لندن",
+      location: "ذا ستراند، وسط لندن",
+      description: "استمتع بأرقى مستويات الفخامة في قلب لندن. يقدم هذا الفندق الأيقوني غرفاً أنيقة مع إطلالات على نهر التايمز، ومطاعم عالمية المستوى، وخدمة استثنائية. مثالي لعطلة لا تُنسى في المدينة.",
+      nights: "٥ ليالي",
+      days: "٦ أيام",
+      book: "عرض فنادق لندن",
+      back: "عودة إلى العروض"
     }
   };
 
@@ -109,63 +43,65 @@ const LondonOffer = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-7xl mx-auto"
+          className="max-w-4xl mx-auto"
         >
-          <div className="text-center mb-12">
-            <h1 className="text-4xl font-tajawal font-bold text-primary mb-4">
-              {text.title}
-            </h1>
-          </div>
+          <Button 
+            variant="ghost" 
+            onClick={() => navigate('/')}
+            className="mb-6"
+          >
+            {text.back}
+          </Button>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {text.hotels.map((hotel, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.2 }}
-                className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300"
+          <div className="bg-white rounded-2xl overflow-hidden shadow-xl">
+            <div className="h-[400px] overflow-hidden">
+              <img 
+                src="/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"
+                alt="The Savoy London"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div className="p-8">
+              <div className="flex flex-wrap items-center gap-4 mb-6">
+                <h1 className="text-3xl font-tajawal font-bold">
+                  {text.hotelName}
+                </h1>
+                <div className="flex items-center gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-6 mb-8">
+                <div className="flex items-center gap-2 text-gray-600">
+                  <MapPin className="w-5 h-5" />
+                  <span className="font-tajawal">{text.location}</span>
+                </div>
+                <div className="flex items-center gap-2 text-gray-600">
+                  <Calendar className="w-5 h-5" />
+                  <span className="font-tajawal">{text.nights} / {text.days}</span>
+                </div>
+                <div className="flex items-center gap-2 text-gray-600">
+                  <BedDouble className="w-5 h-5" />
+                  <span className="font-tajawal">
+                    {isEnglish ? "Luxury Room with River View" : "غرفة فاخرة مع إطلالة على النهر"}
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-gray-600 font-tajawal text-lg leading-relaxed mb-8">
+                {text.description}
+              </p>
+
+              <Button 
+                onClick={() => navigate('/london-hotels')}
+                className="w-full py-6 text-lg font-tajawal"
               >
-                <div className="h-64 relative overflow-hidden">
-                  <img 
-                    src={hotel.image}
-                    alt={hotel.name}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute top-4 right-4 flex items-center gap-1 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1">
-                    {[...Array(hotel.stars)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                    ))}
-                  </div>
-                </div>
-
-                <div className="p-6">
-                  <h3 className="text-2xl font-tajawal font-bold text-primary mb-4">
-                    {hotel.name}
-                  </h3>
-
-                  <div className="space-y-3 mb-6">
-                    {hotel.features.map((feature, i) => (
-                      <div key={i} className="flex items-center gap-2 text-gray-600">
-                        <feature.icon className="w-5 h-5" />
-                        <span className="font-tajawal">{feature.text}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <p className="text-[#ea384c] font-tajawal text-3xl font-bold text-center mb-6">
-                    {hotel.price}
-                  </p>
-
-                  <Button 
-                    onClick={() => navigate('/london-hotels')}
-                    className="w-full py-6 text-lg font-tajawal"
-                  >
-                    {text.bookNow}
-                  </Button>
-                </div>
-              </motion.div>
-            ))}
+                {text.book}
+              </Button>
+            </div>
           </div>
         </motion.div>
       </main>

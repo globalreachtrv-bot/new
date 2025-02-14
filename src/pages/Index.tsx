@@ -98,14 +98,14 @@ const Index = () => {
             image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
           },
           {
-            title: "Paradise Islands",
+            title: "Santorini Romance",
             price: "$2199",
             duration: "6 days",
-            description: "Beautiful beaches, luxury resorts, unforgettable experiences",
+            description: "Sunset views, luxury spa, wine tasting",
             image: "/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"
           },
           {
-            title: "Tropical Paradise",
+            title: "Bali Bliss",
             price: "$1999",
             duration: "8 days",
             description: "Private beach, cultural tours, couples massage",
@@ -183,14 +183,14 @@ const Index = () => {
             image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
           },
           {
-            title: "الجزر الساحرة",
+            title: "رومانسية سانتوريني",
             price: "$2199",
             duration: "6 أيام",
-            description: "شواطئ جميلة، منتجعات فاخرة، تجارب لا تنسى",
+            description: "مناظر الغروب، سبا فاخر، تذوق النبيذ",
             image: "/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"
           },
           {
-            title: "الجنة الاستوائية",
+            title: "نعيم بالي",
             price: "$1999",
             duration: "8 أيام",
             description: "شاطئ خاص، جولات ثقافية، مساج للزوجين",
@@ -511,11 +511,11 @@ const Index = () => {
                     {package_.price}
                   </p>
                   <Button 
-                      className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
-                      onClick={() => window.location.href = whatsappLink}
-                    >
-                      {isEnglish ? "Contact via WhatsApp" : "تواصل عبر الواتساب"}
-                    </Button>
+                    onClick={() => navigate('/maldives-offer')}
+                    className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
+                  >
+                    {isEnglish ? "Book Your Honeymoon" : "احجز شهر العسل"}
+                  </Button>
                 </div>
               </div>
             </motion.div>
