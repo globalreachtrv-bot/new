@@ -4,14 +4,18 @@ import { motion } from "framer-motion";
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 
 const MaldivesOffer = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const navigate = useNavigate();
 
   const content = {
     en: {
       title: "Maldives Honeymoon Dream",
       subtitle: "Choose your perfect honeymoon resort",
+      bookNow: "Book Now",
       resorts: [
         {
           name: "Nooe Maldives Resort",
@@ -42,6 +46,7 @@ const MaldivesOffer = () => {
     ar: {
       title: "حلم شهر العسل في المالديف",
       subtitle: "اختر منتجعك المثالي لشهر العسل",
+      bookNow: "احجز الآن",
       resorts: [
         {
           name: "منتجع Nooe Maldives",
@@ -92,7 +97,7 @@ const MaldivesOffer = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
           {text.resorts.map((resort, index) => (
             <motion.div
               key={index}
@@ -101,23 +106,31 @@ const MaldivesOffer = () => {
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <Card className="overflow-hidden hover:shadow-xl transition-shadow">
-                <div className="h-64 overflow-hidden">
+                <div className="h-48 overflow-hidden">
                   <img 
                     src={resort.image} 
                     alt={resort.name}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </div>
-                <div className="p-6">
-                  <h3 className="text-2xl font-bold font-tajawal mb-4">
+                <div className="p-4 space-y-3">
+                  <h3 className="text-lg font-bold font-tajawal">
                     {resort.name}
                   </h3>
-                  <p className="text-gray-600 font-tajawal whitespace-pre-line mb-4">
+                  <p className="text-sm text-gray-600 font-tajawal whitespace-pre-line">
                     {resort.description}
                   </p>
-                  <p className="text-[#ea384c] font-bold font-tajawal text-xl">
-                    {resort.price}
-                  </p>
+                  <div className="pt-2">
+                    <p className="text-[#ea384c] font-bold font-tajawal text-lg mb-2">
+                      {resort.price}
+                    </p>
+                    <Button
+                      onClick={() => navigate('/contact')}
+                      className="w-full bg-accent hover:bg-accent/90 text-white"
+                    >
+                      {text.bookNow}
+                    </Button>
+                  </div>
                 </div>
               </Card>
             </motion.div>
