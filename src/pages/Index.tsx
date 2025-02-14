@@ -79,9 +79,9 @@ const Index = () => {
             image: "https://images.unsplash.com/photo-1431274172761-fca41d930114"
           },
           {
-            title: "Turkish Delight",
+            title: "London Joy",
             price: "$999",
-            description: "6 days exploring Istanbul",
+            description: "7 days in the city of fog",
             image: "https://images.unsplash.com/photo-1527838832700-5059252407fa"
           }
         ]
@@ -164,9 +164,9 @@ const Index = () => {
             image: "https://images.unsplash.com/photo-1431274172761-fca41d930114"
           },
           {
-            title: "متعة تركيا",
+            title: "متعة لندن",
             price: "$999",
-            description: "6 أيام في اسطنبول",
+            description: "7 أيام في مدينة الضباب",
             image: "https://images.unsplash.com/photo-1527838832700-5059252407fa"
           }
         ]
