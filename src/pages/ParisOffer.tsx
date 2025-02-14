@@ -26,6 +26,10 @@ const ParisOffer = () => {
         room: "Double Room",
         breakfast: "Breakfast Included",
         tax: "Tax Included"
+      },
+      alternateHotel: {
+        title: "Intercontinental Paris",
+        description: "Experience luxury in the heart of Paris at our sister hotel. Elegant rooms with modern amenities and spectacular views of the city."
       }
     },
     ar: {
@@ -42,6 +46,10 @@ const ParisOffer = () => {
         room: "غرفة دبل لشخصين",
         breakfast: "شامل الفطار",
         tax: "شامل الضريبة"
+      },
+      alternateHotel: {
+        title: "انتركونتيننتال باريس",
+        description: "استمتع بالفخامة في قلب باريس في فندقنا الشقيق. غرف أنيقة مع مرافق عصرية وإطلالات رائعة على المدينة."
       }
     }
   };
@@ -146,26 +154,27 @@ const ParisOffer = () => {
           </div>
 
           <div className="bg-white rounded-2xl overflow-hidden shadow-xl h-fit">
-            <div className="h-[400px] overflow-hidden">
-              <img 
-                src="/lovable-uploads/58db8709-d912-49fe-8322-b98bf5e20d6a.png"
-                alt="Warwick Paris Second View"
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            <div className="p-8">
-              <div className="flex flex-wrap items-center gap-4 mb-6">
-                <h2 className="text-2xl font-tajawal font-bold">
-                  {isEnglish ? "Additional Photos" : "صور إضافية"}
-                </h2>
+            <div className="flex flex-col md:flex-row">
+              <div className="md:w-1/2">
+                <div className="h-[400px] overflow-hidden">
+                  <img 
+                    src="/lovable-uploads/6c6fb04a-62d7-4ab4-8432-bb3200f4c947.png"
+                    alt="Intercontinental Paris"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </div>
+              <div className="md:w-1/2 p-8">
+                <div className="flex flex-wrap items-center gap-4 mb-6">
+                  <h2 className="text-2xl font-tajawal font-bold">
+                    {text.alternateHotel.title}
+                  </h2>
+                </div>
 
-              <p className="text-gray-600 font-tajawal text-lg leading-relaxed mb-8">
-                {isEnglish 
-                  ? "Experience the luxury and comfort of our rooms at Warwick Paris" 
-                  : "استمتع بالفخامة والراحة في غرفنا في فندق وارويك باريس"}
-              </p>
+                <p className="text-gray-600 font-tajawal text-lg leading-relaxed mb-8">
+                  {text.alternateHotel.description}
+                </p>
+              </div>
             </div>
           </div>
         </motion.div>
