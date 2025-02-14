@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { Star, Calendar, MapPin, BedDouble, Coffee, Receipt } from "lucide-react";
@@ -30,9 +29,14 @@ const ParisOffer = () => {
       armoniHotel: {
         title: "Hotel Armoni Paris",
         description: "Experience the charm of Paris at Hotel Armoni. Located in the vibrant 17th arrondissement, this boutique hotel offers modern comfort with Parisian elegance.",
-        price: "2,890 SAR",
-        nights: "5 Nights",
-        location: "17th Arrondissement, Paris"
+        price: "3,000 SAR",
+        nights: "6 Nights",
+        days: "7 Days",
+        room: "Double Room",
+        breakfast: "Breakfast Included",
+        tax: "Tax Included",
+        deluxeRoom: "Deluxe Room with Breakfast",
+        bookNow: "Book Now"
       }
     },
     ar: {
@@ -53,9 +57,14 @@ const ParisOffer = () => {
       armoniHotel: {
         title: "فندق أرموني باريس",
         description: "اختبر سحر باريس في فندق أرموني. يقع في الدائرة السابعة عشر النابضة بالحياة، يقدم هذا الفندق البوتيكي الراحة العصرية مع الأناقة الباريسية.",
-        price: "2,890 ريال",
-        nights: "٥ ليالي",
-        location: "الدائرة السابعة عشر، باريس"
+        price: "3,000 ريال",
+        nights: "٦ ليالي",
+        days: "٧ أيام",
+        room: "غرفة دبل لشخصين",
+        breakfast: "شامل الفطار",
+        tax: "شامل الضريبة",
+        deluxeRoom: "غرفة ديلوكس مع إفطار",
+        bookNow: "احجز الآن"
       }
     }
   };
@@ -162,7 +171,7 @@ const ParisOffer = () => {
           <div className="bg-white rounded-2xl overflow-hidden shadow-xl h-fit">
             <div className="h-[400px] overflow-hidden">
               <img 
-                src="/lovable-uploads/6c6fb04a-62d7-4ab4-8432-bb3200f4c947.png"
+                src="/lovable-uploads/3974d6b9-c557-42cc-a7e1-ff83a6a93fcf.png"
                 alt="Hotel Armoni Paris"
                 className="w-full h-full object-cover"
               />
@@ -180,25 +189,52 @@ const ParisOffer = () => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 text-gray-600 mb-4">
-                <MapPin className="w-5 h-5" />
-                <span className="font-tajawal">{text.armoniHotel.location}</span>
+              <div className="flex flex-wrap gap-6 mb-8">
+                <div className="flex items-center gap-2 text-gray-600">
+                  <Calendar className="w-5 h-5" />
+                  <span className="font-tajawal">
+                    {text.armoniHotel.nights} / {text.armoniHotel.days}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 text-gray-600">
+                  <BedDouble className="w-5 h-5" />
+                  <span className="font-tajawal">
+                    {text.armoniHotel.deluxeRoom}
+                  </span>
+                </div>
               </div>
 
               <p className="text-gray-600 font-tajawal text-lg leading-relaxed mb-8">
                 {text.armoniHotel.description}
               </p>
 
-              <div className="flex items-center gap-2 text-gray-600 mb-4">
-                <Calendar className="w-5 h-5" />
-                <span className="font-tajawal">{text.armoniHotel.nights}</span>
+              <div className="space-y-4 mb-8">
+                <div className="flex items-center gap-2 text-gray-600">
+                  <BedDouble className="w-5 h-5" />
+                  <span className="font-tajawal">{text.armoniHotel.room}</span>
+                </div>
+                <div className="flex items-center gap-2 text-gray-600">
+                  <Coffee className="w-5 h-5" />
+                  <span className="font-tajawal">{text.armoniHotel.breakfast}</span>
+                </div>
+                <div className="flex items-center gap-2 text-gray-600">
+                  <Receipt className="w-5 h-5" />
+                  <span className="font-tajawal">{text.armoniHotel.tax}</span>
+                </div>
               </div>
 
-              <div className="mb-4">
+              <div className="mb-8">
                 <p className="text-[#ea384c] font-tajawal text-2xl font-bold">
                   {text.armoniHotel.price}
                 </p>
               </div>
+
+              <Button 
+                onClick={() => navigate('/contact')}
+                className="w-full py-6 text-lg font-tajawal"
+              >
+                {text.armoniHotel.bookNow}
+              </Button>
             </div>
           </div>
         </motion.div>
