@@ -68,7 +68,7 @@ const Index = () => {
         packages: [
           {
             title: "Cairo Nights",
-            price: "$899",
+            price: "5,000 SAR",
             description: "5 days in 5-star hotels",
             image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c"
           },
@@ -80,7 +80,7 @@ const Index = () => {
           },
           {
             title: "London Joy",
-            price: "$999",
+            price: "7,800 SAR",
             description: "7 days in the city of fog",
             image: "https://images.unsplash.com/photo-1527838832700-5059252407fa"
           }
@@ -153,7 +153,7 @@ const Index = () => {
         packages: [
           {
             title: "ليالي القاهرة",
-            price: "$899",
+            price: "5000 ريال",
             description: "5 أيام في فنادق 5 نجوم",
             image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c"
           },
@@ -165,7 +165,7 @@ const Index = () => {
           },
           {
             title: "متعة لندن",
-            price: "$999",
+            price: "7800 ريال",
             description: "7 أيام في مدينة الضباب",
             image: "https://images.unsplash.com/photo-1527838832700-5059252407fa"
           }
