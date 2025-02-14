@@ -67,9 +67,9 @@ const Index = () => {
         title: "Deal Of Month",
         packages: [
           {
-            title: "Dubai Adventure",
+            title: "Cairo Nights",
             price: "$899",
-            description: "5 days in Dubai with desert safari",
+            description: "5 days in 5-star hotels",
             image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c"
           },
           {
@@ -152,9 +152,9 @@ const Index = () => {
         title: "عرض الشهر",
         packages: [
           {
-            title: "مغامرة دبي",
+            title: "ليالي القاهرة",
             price: "$899",
-            description: "5 أيام في دبي مع سفاري الصحراء",
+            description: "5 أيام في فنادق 5 نجوم",
             image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c"
           },
           {
