@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -10,15 +11,15 @@ const Contact = () => {
 
   const content = {
     en: {
-      title: "Maldives Honeymoon",
-      subtitle: "Your dream honeymoon destination",
+      title: "Romantic Santorini",
+      subtitle: "Experience the magic of Santorini with our luxurious honeymoon packages",
       formTitle: "Send us a message",
       bookNow: "Book Now",
       hotels: [
         {
-          title: "Nooe Maldives Resort",
+          title: "Canaves Oia Suites & Spa",
           stars: 5,
-          description: "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program\nPrice: ",
+          description: "7 Nights - 8 Days\nArrival and departure included\nLuxury Suite with Caldera View\nBreakfast included\nComplete honeymoon program\nPrice: ",
           price: "14,000 SAR",
           images: [
             "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png",
@@ -26,9 +27,9 @@ const Contact = () => {
           ]
         },
         {
-          title: "Joy Island Resort",
+          title: "Katikies Hotel",
           stars: 5,
-          description: "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program\nPrice: ",
+          description: "7 Nights - 8 Days\nArrival and departure included\nSuite with Aegean Sea View\nBreakfast included\nComplete honeymoon program\nPrice: ",
           price: "14,000 SAR",
           images: [
             "/lovable-uploads/e5b85a13-4aef-4f86-aa3a-bd5605bd7076.png",
@@ -36,9 +37,9 @@ const Contact = () => {
           ]
         },
         {
-          title: "Kandima Maldives Resort",
+          title: "Grace Hotel Santorini",
           stars: 5,
-          description: "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program\nPrice: ",
+          description: "7 Nights - 8 Days\nArrival and departure included\nDeluxe Suite with Private Pool\nBreakfast included\nComplete honeymoon program\nPrice: ",
           price: "14,000 SAR",
           images: [
             "/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png",
@@ -46,9 +47,9 @@ const Contact = () => {
           ]
         },
         {
-          title: "Madifushi Resort",
+          title: "Andronis Luxury Suites",
           stars: 5,
-          description: "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program\nPrice: ",
+          description: "7 Nights - 8 Days\nArrival and departure included\nLuxury Suite with Infinity Pool\nBreakfast included\nComplete honeymoon program\nPrice: ",
           price: "14,000 SAR",
           images: [
             "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png",
@@ -58,15 +59,15 @@ const Contact = () => {
       ]
     },
     ar: {
-      title: "شهر العسل في المالديف",
-      subtitle: "وجهتك المثالية لشهر العسل",
+      title: "رومانسية سانتوريني",
+      subtitle: "اختبر سحر سانتوريني مع باقات شهر العسل الفاخرة",
       formTitle: "أرسل لنا رسالة",
       bookNow: "احجز الآن",
       hotels: [
         {
-          title: "منتجع Nooe Maldives",
+          title: "منتجع Canaves Oia Suites & Spa",
           stars: 5,
-          description: "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل\nالسعر: ",
+          description: "7 ليالي - 8 أيام\nشامل الاستقبال والتوديع\nجناح فاخر مع إطلالة كالديرا\nشامل الإفطار\nبرنامج شهر عسل متكامل\nالسعر: ",
           price: "14,000 ريال",
           images: [
             "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png",
@@ -74,9 +75,9 @@ const Contact = () => {
           ]
         },
         {
-          title: "منتجع Joy Island",
+          title: "منتجع Katikies Hotel",
           stars: 5,
-          description: "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل\nالسعر: ",
+          description: "7 ليالي - 8 أيام\nشامل الاستقبال والتوديع\nجناح مع إطلالة على بحر إيجة\nشامل الإفطار\nبرنامج شهر عسل متكامل\nالسعر: ",
           price: "14,000 ريال",
           images: [
             "/lovable-uploads/e5b85a13-4aef-4f86-aa3a-bd5605bd7076.png",
@@ -84,9 +85,9 @@ const Contact = () => {
           ]
         },
         {
-          title: "منتجع Kandima Maldives",
+          title: "منتجع Grace Hotel Santorini",
           stars: 5,
-          description: "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل\nالسعر: ",
+          description: "7 ليالي - 8 أيام\nشامل الاستقبال والتوديع\nجناح ديلوكس مع مسبح خاص\nشامل الإفطار\nبرنامج شهر عسل متكامل\nالسعر: ",
           price: "14,000 ريال",
           images: [
             "/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png",
@@ -94,9 +95,9 @@ const Contact = () => {
           ]
         },
         {
-          title: "منتجع Madifushi Resort",
+          title: "منتجع Andronis Luxury Suites",
           stars: 5,
-          description: "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل\nالسعر: ",
+          description: "7 ليالي - 8 أيام\nشامل الاستقبال والتوديع\nجناح فاخر مع مسبح لا نهائي\nشامل الإفطار\nبرنامج شهر عسل متكامل\nالسعر: ",
           price: "14,000 ريال",
           images: [
             "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png",
