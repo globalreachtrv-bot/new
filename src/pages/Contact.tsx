@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -36,26 +37,6 @@ const Contact = () => {
             "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png",
             "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png"
           ]
-        },
-        {
-          title: "Grace Hotel Santorini",
-          stars: 5,
-          description: "7 Nights - 8 Days\nArrival and departure included\nDeluxe Suite with Private Pool\nBreakfast included\nComplete honeymoon program\nPrice: ",
-          price: "14,000 SAR",
-          images: [
-            "/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png",
-            "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png"
-          ]
-        },
-        {
-          title: "Andronis Luxury Suites",
-          stars: 5,
-          description: "7 Nights - 8 Days\nArrival and departure included\nLuxury Suite with Infinity Pool\nBreakfast included\nComplete honeymoon program\nPrice: ",
-          price: "14,000 SAR",
-          images: [
-            "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png",
-            "/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png"
-          ]
         }
       ]
     },
@@ -84,26 +65,6 @@ const Contact = () => {
           images: [
             "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png",
             "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png"
-          ]
-        },
-        {
-          title: "منتجع Grace Hotel Santorini",
-          stars: 5,
-          description: "7 ليالي - 8 أيام\nشامل الاستقبال والتوديع\nجناح ديلوكس مع مسبح خاص\nشامل الإفطار\nبرنامج شهر عسل متكامل\nالسعر: ",
-          price: "14,000 ريال",
-          images: [
-            "/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png",
-            "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png"
-          ]
-        },
-        {
-          title: "منتجع Andronis Luxury Suites",
-          stars: 5,
-          description: "7 ليالي - 8 أيام\nشامل الاستقبال والتوديع\nجناح فاخر مع مسبح لا نهائي\nشامل الإفطار\nبرنامج شهر عسل متكامل\nالسعر: ",
-          price: "14,000 ريال",
-          images: [
-            "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png",
-            "/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png"
           ]
         }
       ]
