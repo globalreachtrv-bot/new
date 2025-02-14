@@ -55,12 +55,12 @@ const ParisOffer = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-4xl mx-auto"
+          className="max-w-4xl mx-auto grid md:grid-cols-2 gap-6"
         >
           <Button 
             variant="ghost" 
             onClick={() => navigate('/')}
-            className="mb-6"
+            className="mb-6 md:col-span-2"
           >
             {text.back}
           </Button>
@@ -134,6 +134,30 @@ const ParisOffer = () => {
               >
                 {text.book}
               </Button>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl overflow-hidden shadow-xl h-fit">
+            <div className="h-[400px] overflow-hidden">
+              <img 
+                src="/lovable-uploads/58db8709-d912-49fe-8322-b98bf5e20d6a.png"
+                alt="Warwick Paris Second View"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div className="p-8">
+              <div className="flex flex-wrap items-center gap-4 mb-6">
+                <h2 className="text-2xl font-tajawal font-bold">
+                  {isEnglish ? "Additional Photos" : "صور إضافية"}
+                </h2>
+              </div>
+
+              <p className="text-gray-600 font-tajawal text-lg leading-relaxed mb-8">
+                {isEnglish 
+                  ? "Experience the luxury and comfort of our rooms at Warwick Paris" 
+                  : "استمتع بالفخامة والراحة في غرفنا في فندق وارويك باريس"}
+              </p>
             </div>
           </div>
         </motion.div>
