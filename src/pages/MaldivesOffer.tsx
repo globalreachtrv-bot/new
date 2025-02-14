@@ -83,13 +83,13 @@ const MaldivesOffer = () => {
     <div className="min-h-screen bg-gray-50">
       <Navbar />
       
-      <main className="container mx-auto px-4 py-12">
+      <main className="container mx-auto px-4 py-12 mt-8">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
+          className="text-center mb-16"
         >
-          <h1 className="text-4xl md:text-5xl font-bold text-primary font-tajawal mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-primary font-tajawal mb-6">
             {text.title}
           </h1>
           <p className="text-xl text-gray-600 font-tajawal">
