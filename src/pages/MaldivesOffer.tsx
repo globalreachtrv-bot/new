@@ -27,8 +27,7 @@ const MaldivesOffer = () => {
       bookNow: "Book Now",
       whatsapp: {
         title: "Contact us on WhatsApp",
-        description: "Get instant response from our travel experts",
-        button: "Chat on WhatsApp"
+        button: "Contact us on WhatsApp"
       },
       resorts: [
         {
@@ -72,8 +71,7 @@ const MaldivesOffer = () => {
       bookNow: "احجز الآن",
       whatsapp: {
         title: "تواصل معنا عبر واتساب",
-        description: "احصل على رد فوري من خبراء السفر لدينا",
-        button: "دردش عبر واتساب"
+        button: "تواصل معنا واتساب"
       },
       resorts: [
         {
@@ -122,7 +120,7 @@ const MaldivesOffer = () => {
   };
 
   const handleWhatsAppClick = () => {
-    window.open('https://wa.me/966123456789', '_blank');
+    window.open('http://wa.me/966535199242', '_blank');
   };
 
   return (
