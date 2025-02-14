@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { CalendarIcon, Send, UserRound, Phone, Mail, Whatsapp } from "lucide-react";
+import { CalendarIcon, Send, UserRound, Phone, Mail, MessageCircle } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { format } from "date-fns";
@@ -275,7 +275,7 @@ const MaldivesOffer = () => {
                 onClick={handleWhatsAppClick}
                 className="bg-[#25D366] hover:bg-[#25D366]/90 text-white font-tajawal"
               >
-                <Whatsapp className="w-5 h-5 mr-2" />
+                <MessageCircle className="w-5 h-5 mr-2" />
                 {text.whatsapp.button}
               </Button>
             </div>
