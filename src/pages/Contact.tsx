@@ -78,33 +78,19 @@ const Contact = () => {
     <div className="min-h-screen bg-gray-50">
       <Navbar />
       
-      <div className="w-full h-[300px] relative overflow-hidden">
-        <img 
-          src="/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
-          alt="Contact Us Banner"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 flex items-center justify-center">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center"
-          >
-            <h1 className="text-4xl md:text-5xl font-bold text-white font-tajawal mb-4">
-              {text.title}
-            </h1>
-          </motion.div>
-        </div>
-      </div>
-
-      <main className="container mx-auto px-4 py-12 -mt-20 relative z-10">
-        <motion.p 
+      <main className="container mx-auto px-4 py-12">
+        <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-xl text-gray-600 font-tajawal text-center mb-8"
+          className="text-center mb-8"
         >
-          {text.subtitle}
-        </motion.p>
+          <h1 className="text-4xl md:text-5xl font-bold text-primary font-tajawal mb-4">
+            {text.title}
+          </h1>
+          <p className="text-xl text-gray-600 font-tajawal">
+            {text.subtitle}
+          </p>
+        </motion.div>
 
         {/* Hotels Cards */}
         <div className="max-w-4xl mx-auto mb-12 space-y-8">
