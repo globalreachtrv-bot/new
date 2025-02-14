@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -17,12 +16,12 @@ const Contact = () => {
       bookNow: "Book Now",
       hotels: [
         {
-          title: "Canaves Oia Suites & Spa",
+          title: "The Cumberland Hotel London",
           stars: 5,
-          description: "7 Nights - 8 Days\nArrival and departure included\nLuxury Suite with Caldera View\nBreakfast included\nComplete honeymoon program\nPrice: ",
-          price: "14,000 SAR",
+          description: "7 Days - 6 Nights\nArrival and departure included\nDouble Room for Two\nBreakfast included\nTax included\nPrice: ",
+          price: "7,000 SAR",
           images: [
-            "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png",
+            "/lovable-uploads/990eb21b-9a7d-4024-9bf9-2cd329f4c6dd.png",
             "/lovable-uploads/e5b85a13-4aef-4f86-aa3a-bd5605bd7076.png"
           ]
         },
@@ -65,12 +64,12 @@ const Contact = () => {
       bookNow: "احجز الآن",
       hotels: [
         {
-          title: "منتجع Canaves Oia Suites & Spa",
+          title: "فندق كمبرلاند لندن",
           stars: 5,
-          description: "7 ليالي - 8 أيام\nشامل الاستقبال والتوديع\nجناح فاخر مع إطلالة كالديرا\nشامل الإفطار\nبرنامج شهر عسل متكامل\nالسعر: ",
-          price: "14,000 ريال",
+          description: "7 أيام - 6 ليالي\nشامل الاستقبال والتوديع\nغرفة دبل لشخصين\nشامل الإفطار\nشامل الضريبة\nالسعر: ",
+          price: "7,000 ريال",
           images: [
-            "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png",
+            "/lovable-uploads/990eb21b-9a7d-4024-9bf9-2cd329f4c6dd.png",
             "/lovable-uploads/e5b85a13-4aef-4f86-aa3a-bd5605bd7076.png"
           ]
         },
