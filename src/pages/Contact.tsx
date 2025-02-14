@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import ContactForm from "@/components/forms/ContactForm";
@@ -144,7 +143,10 @@ const Contact = () => {
                       <p>مع الافطار</p>
                       <p>شامل الضريبه</p>
                       <p>لمده 7 ايام</p>
-                      <p className="mt-4 text-xl font-bold">سعر: 3560 ريال</p>
+                      <p className="mt-4 text-xl font-bold">
+                        <span>السعر : </span>
+                        <span style={{ color: '#ea384c' }}>3560 ريال</span>
+                      </p>
                     </div>
                     <motion.button
                       initial={{ opacity: 0, y: 10 }}
@@ -162,7 +164,15 @@ const Contact = () => {
                     transition={{ delay: 0.5 }}
                     className="text-gray-600 font-tajawal"
                   >
-                    <p className="whitespace-pre-line mb-4">{text.parisDescription}</p>
+                    <p className="whitespace-pre-line mb-4">
+                      Located in the heart of Paris, Warwick Paris is just 90 meters from the Champs-Élysées and 650 meters from the Arc de Triomphe.{"\n\n"}
+                      Double room for 2 persons{"\n"}
+                      Breakfast included{"\n"}
+                      Tax included{"\n"}
+                      Duration: 7 days{"\n\n"}
+                      <span>Price: </span>
+                      <span style={{ color: '#ea384c' }}>3,560 SAR</span>
+                    </p>
                     <motion.button
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
