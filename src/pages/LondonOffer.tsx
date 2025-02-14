@@ -18,7 +18,7 @@ const LondonOffer = () => {
       description: "Experience luxury at its finest in the heart of London. This iconic hotel offers elegant rooms with Thames views, world-class dining, and exceptional service. Perfect for an unforgettable city break.",
       nights: "5 Nights",
       days: "6 Days",
-      book: "Book Now",
+      book: "View London Hotels",
       back: "Back to Offers"
     },
     ar: {
@@ -27,7 +27,7 @@ const LondonOffer = () => {
       description: "استمتع بأرقى مستويات الفخامة في قلب لندن. يقدم هذا الفندق الأيقوني غرفاً أنيقة مع إطلالات على نهر التايمز، ومطاعم عالمية المستوى، وخدمة استثنائية. مثالي لعطلة لا تُنسى في المدينة.",
       nights: "٥ ليالي",
       days: "٦ أيام",
-      book: "احجز الآن",
+      book: "عرض فنادق لندن",
       back: "عودة إلى العروض"
     }
   };
@@ -56,7 +56,7 @@ const LondonOffer = () => {
           <div className="bg-white rounded-2xl overflow-hidden shadow-xl">
             <div className="h-[400px] overflow-hidden">
               <img 
-                src="https://images.unsplash.com/photo-1460574283810-2aab119d8511"
+                src="/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"
                 alt="The Savoy London"
                 className="w-full h-full object-cover"
               />
@@ -96,7 +96,7 @@ const LondonOffer = () => {
               </p>
 
               <Button 
-                onClick={() => navigate('/contact')}
+                onClick={() => navigate('/london-hotels')}
                 className="w-full py-6 text-lg font-tajawal"
               >
                 {text.book}

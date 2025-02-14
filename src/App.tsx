@@ -18,6 +18,7 @@ import Dashboard from "./pages/admin/Dashboard";
 import CairoHotels from "./pages/CairoHotels";
 import ParisOffer from "./pages/ParisOffer";
 import LondonOffer from "./pages/LondonOffer";
+import LondonHotels from "./pages/LondonHotels";
 
 const queryClient = new QueryClient();
 
@@ -49,6 +50,7 @@ const App = () => {
               <Route path="/cairo-hotels" element={<CairoHotels />} />
               <Route path="/paris-offer" element={<ParisOffer />} />
               <Route path="/london-offer" element={<LondonOffer />} />
+              <Route path="/london-hotels" element={<LondonHotels />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </TooltipProvider>
