@@ -1,6 +1,6 @@
 
 import { Navbar } from "@/components/Navbar";
-import { ContactForm } from "@/components/forms/ContactForm";
+import ContactForm from "@/components/forms/ContactForm";
 import { motion } from "framer-motion";
 import { useContext } from "react";
 import { LanguageContext } from "../App";
