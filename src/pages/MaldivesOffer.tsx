@@ -33,7 +33,7 @@ const MaldivesOffer = () => {
           name: "Kandima Maldives Resort",
           description: "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "14,000 SAR",
-          image: "/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png"
+          image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
         },
         {
           name: "Madifushi Resort",
@@ -64,7 +64,7 @@ const MaldivesOffer = () => {
           name: "منتجع Kandima Maldives",
           description: "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "14,000 ريال",
-          image: "/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png"
+          image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
         },
         {
           name: "منتجع Madifushi Resort",
