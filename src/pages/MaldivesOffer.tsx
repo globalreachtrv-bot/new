@@ -1,15 +1,23 @@
-
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { CalendarIcon, Send, UserRound, Phone, Mail } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 
 const MaldivesOffer = () => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
+  const [date, setDate] = useState<Date>();
 
   const content = {
     en: {
@@ -41,7 +49,16 @@ const MaldivesOffer = () => {
           price: "14,000 SAR",
           image: "/lovable-uploads/4a2f141b-adc4-4353-9e74-8a71918d8fb2.png"
         }
-      ]
+      ],
+      form: {
+        name: "Name",
+        phone: "Phone Number",
+        email: "Email",
+        travelDate: "Travel Date",
+        submit: "Send Request",
+        selectDate: "Select date",
+        success: "Request sent successfully!"
+      }
     },
     ar: {
       title: "حلم شهر العسل في المالديف",
@@ -72,12 +89,27 @@ const MaldivesOffer = () => {
           price: "14,000 ريال",
           image: "/lovable-uploads/4a2f141b-adc4-4353-9e74-8a71918d8fb2.png"
         }
-      ]
+      ],
+      form: {
+        name: "الاسم",
+        phone: "رقم الهاتف",
+        email: "البريد الإلكتروني",
+        travelDate: "تاريخ السفر",
+        submit: "إرسال الطلب",
+        selectDate: "اختر التاريخ",
+        success: "تم إرسال الطلب بنجاح!"
+      }
     }
   };
 
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast.success(text.form.success);
+    // Reset form here if needed
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -97,7 +129,7 @@ const MaldivesOffer = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto mb-12">
           {text.resorts.map((resort, index) => (
             <motion.div
               key={index}
@@ -125,7 +157,12 @@ const MaldivesOffer = () => {
                       {resort.price}
                     </p>
                     <Button
-                      onClick={() => navigate('/contact')}
+                      onClick={() => {
+                        const formElement = document.getElementById('booking-form');
+                        if (formElement) {
+                          formElement.scrollIntoView({ behavior: 'smooth' });
+                        }
+                      }}
                       className="w-full bg-accent hover:bg-accent/90 text-white"
                     >
                       {text.bookNow}
@@ -136,6 +173,82 @@ const MaldivesOffer = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* Booking Form */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="max-w-4xl mx-auto mt-16"
+          id="booking-form"
+        >
+          <Card className="p-6">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Name and Phone Number */}
+                <div className="space-y-2">
+                  <Label className="font-tajawal flex items-center gap-2">
+                    <UserRound className="w-4 h-4" />
+                    {text.form.name}
+                  </Label>
+                  <Input required className="font-tajawal" />
+                </div>
+                <div className="space-y-2">
+                  <Label className="font-tajawal flex items-center gap-2">
+                    <Phone className="w-4 h-4" />
+                    {text.form.phone}
+                  </Label>
+                  <Input required type="tel" className="font-tajawal" dir="ltr" />
+                </div>
+
+                {/* Email and Travel Date */}
+                <div className="space-y-2">
+                  <Label className="font-tajawal flex items-center gap-2">
+                    <Mail className="w-4 h-4" />
+                    {text.form.email}
+                  </Label>
+                  <Input required type="email" className="font-tajawal" dir="ltr" />
+                </div>
+                <div className="space-y-2">
+                  <Label className="font-tajawal flex items-center gap-2">
+                    <CalendarIcon className="w-4 h-4" />
+                    {text.form.travelDate}
+                  </Label>
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button
+                        variant={"outline"}
+                        className={cn(
+                          "w-full justify-start text-left font-normal font-tajawal",
+                          !date && "text-muted-foreground"
+                        )}
+                      >
+                        <CalendarIcon className="mr-2 h-4 w-4" />
+                        {date ? format(date, "PPP") : text.form.selectDate}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={date}
+                        onSelect={setDate}
+                        initialFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
+                </div>
+              </div>
+
+              {/* Submit Button */}
+              <Button 
+                type="submit" 
+                className="w-full font-tajawal bg-[#ea384c] hover:bg-[#ea384c]/90 text-white"
+              >
+                <Send className="w-4 h-4 mr-2" />
+                {text.form.submit}
+              </Button>
+            </form>
+          </Card>
+        </motion.div>
       </main>
     </div>
   );
