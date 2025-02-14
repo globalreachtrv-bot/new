@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import { Separator } from "@/components/ui/separator"
 import { useContext } from "react"
 import { LanguageContext } from "../../App"
 import { toast } from "sonner"
@@ -21,12 +22,12 @@ const formSchema = z.object({
   name: z.string().min(2, {
     message: "Name must be at least 2 characters.",
   }),
-  email: z.string().email({
-    message: "Please enter a valid email address.",
-  }),
   phone: z.string().min(8, {
     message: "Phone number must be at least 8 digits.",
   }),
+  email: z.string().email({
+    message: "Please enter a valid email address.",
+  }).optional().or(z.literal("")),
   message: z.string().min(10, {
     message: "Message must be at least 10 characters.",
   }),
@@ -38,7 +39,7 @@ const ContactForm = () => {
   const content = {
     en: {
       name: "Name",
-      email: "Email",
+      email: "Email (Optional)",
       phone: "Phone",
       message: "Message",
       submit: "Send Message",
@@ -46,7 +47,7 @@ const ContactForm = () => {
     },
     ar: {
       name: "الاسم",
-      email: "البريد الإلكتروني",
+      email: "البريد الإلكتروني (اختياري)",
       phone: "رقم الهاتف",
       message: "الرسالة",
       submit: "إرسال الرسالة",
@@ -76,78 +77,92 @@ const ContactForm = () => {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-        <FormField
-          control={form.control}
-          name="name"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="font-tajawal text-lg font-medium text-gray-700">{text.name}</FormLabel>
-              <FormControl>
-                <Input 
-                  className="font-tajawal py-6 bg-gray-50 border-gray-300 focus:ring-primary focus:border-primary" 
-                  placeholder={text.name} 
-                  {...field} 
-                />
-              </FormControl>
-              <FormMessage className="font-tajawal" />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="email"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="font-tajawal text-lg font-medium text-gray-700">{text.email}</FormLabel>
-              <FormControl>
-                <Input 
-                  className="font-tajawal py-6 bg-gray-50 border-gray-300 focus:ring-primary focus:border-primary" 
-                  type="email" 
-                  placeholder={text.email}
-                  dir="ltr"
-                  {...field} 
-                />
-              </FormControl>
-              <FormMessage className="font-tajawal" />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="phone"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="font-tajawal text-lg font-medium text-gray-700">{text.phone}</FormLabel>
-              <FormControl>
-                <Input 
-                  className="font-tajawal py-6 bg-gray-50 border-gray-300 focus:ring-primary focus:border-primary" 
-                  type="tel"
-                  placeholder={text.phone}
-                  dir="ltr"
-                  {...field} 
-                />
-              </FormControl>
-              <FormMessage className="font-tajawal" />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="message"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="font-tajawal text-lg font-medium text-gray-700">{text.message}</FormLabel>
-              <FormControl>
-                <Textarea 
-                  className="font-tajawal min-h-[150px] bg-gray-50 border-gray-300 focus:ring-primary focus:border-primary" 
-                  placeholder={text.message}
-                  {...field} 
-                />
-              </FormControl>
-              <FormMessage className="font-tajawal" />
-            </FormItem>
-          )}
-        />
+        <div className="space-y-6">
+          {/* First Section - Name and Phone */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="font-tajawal text-lg font-medium text-gray-700">{text.name}</FormLabel>
+                  <FormControl>
+                    <Input 
+                      className="font-tajawal py-6 bg-gray-50 border-gray-300 focus:ring-primary focus:border-primary" 
+                      placeholder={text.name} 
+                      {...field} 
+                    />
+                  </FormControl>
+                  <FormMessage className="font-tajawal" />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="phone"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="font-tajawal text-lg font-medium text-gray-700">{text.phone}</FormLabel>
+                  <FormControl>
+                    <Input 
+                      className="font-tajawal py-6 bg-gray-50 border-gray-300 focus:ring-primary focus:border-primary" 
+                      type="tel"
+                      placeholder={text.phone}
+                      dir="ltr"
+                      {...field} 
+                    />
+                  </FormControl>
+                  <FormMessage className="font-tajawal" />
+                </FormItem>
+              )}
+            />
+          </div>
+
+          <Separator className="my-6" />
+
+          {/* Second Section - Email */}
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="font-tajawal text-lg font-medium text-gray-700">{text.email}</FormLabel>
+                <FormControl>
+                  <Input 
+                    className="font-tajawal py-6 bg-gray-50 border-gray-300 focus:ring-primary focus:border-primary" 
+                    type="email" 
+                    placeholder={text.email}
+                    dir="ltr"
+                    {...field} 
+                  />
+                </FormControl>
+                <FormMessage className="font-tajawal" />
+              </FormItem>
+            )}
+          />
+
+          <Separator className="my-6" />
+
+          {/* Third Section - Message */}
+          <FormField
+            control={form.control}
+            name="message"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="font-tajawal text-lg font-medium text-gray-700">{text.message}</FormLabel>
+                <FormControl>
+                  <Textarea 
+                    className="font-tajawal min-h-[150px] bg-gray-50 border-gray-300 focus:ring-primary focus:border-primary" 
+                    placeholder={text.message}
+                    {...field} 
+                  />
+                </FormControl>
+                <FormMessage className="font-tajawal" />
+              </FormItem>
+            )}
+          />
+        </div>
+        
         <Button 
           type="submit" 
           className="w-full py-6 font-tajawal text-lg bg-primary hover:bg-primary/90 transition-colors"
