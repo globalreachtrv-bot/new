@@ -76,7 +76,7 @@ const ContactForm = () => {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 bg-white p-8 rounded-xl shadow-lg">
         <div className="space-y-6">
           {/* First Section - Name and Phone */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
