@@ -17,15 +17,18 @@ interface HotelGridProps {
 
 export const HotelGrid = ({ hotels, onBookNow, bookNowText }: HotelGridProps) => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto mb-12">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-12 px-4">
       {hotels.map((hotel, index) => (
-        <HotelCard
-          key={index}
-          {...hotel}
-          onBookNow={onBookNow}
-          bookNowText={bookNowText}
-          index={index}
-        />
+        <div key={index} className="flex justify-center">
+          <div className="w-full max-w-xl">
+            <HotelCard
+              {...hotel}
+              onBookNow={onBookNow}
+              bookNowText={bookNowText}
+              index={index}
+            />
+          </div>
+        </div>
       ))}
     </div>
   );
