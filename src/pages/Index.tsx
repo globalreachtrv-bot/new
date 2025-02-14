@@ -98,14 +98,14 @@ const Index = () => {
             image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
           },
           {
-            title: "Santorini Romance",
+            title: "Paradise Islands",
             price: "$2199",
             duration: "6 days",
-            description: "Sunset views, luxury spa, wine tasting",
+            description: "Beautiful beaches, luxury resorts, unforgettable experiences",
             image: "/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"
           },
           {
-            title: "Bali Bliss",
+            title: "Tropical Paradise",
             price: "$1999",
             duration: "8 days",
             description: "Private beach, cultural tours, couples massage",
@@ -183,14 +183,14 @@ const Index = () => {
             image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
           },
           {
-            title: "رومانسية سانتوريني",
+            title: "الجزر الساحرة",
             price: "$2199",
             duration: "6 أيام",
-            description: "مناظر الغروب، سبا فاخر، تذوق النبيذ",
+            description: "شواطئ جميلة، منتجعات فاخرة، تجارب لا تنسى",
             image: "/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"
           },
           {
-            title: "نعيم بالي",
+            title: "الجنة الاستوائية",
             price: "$1999",
             duration: "8 أيام",
             description: "شاطئ خاص، جولات ثقافية، مساج للزوجين",
@@ -511,11 +511,11 @@ const Index = () => {
                     {package_.price}
                   </p>
                   <Button 
-                    onClick={() => navigate('/maldives-offer')}
-                    className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
-                  >
-                    {isEnglish ? "Book Your Honeymoon" : "احجز شهر العسل"}
-                  </Button>
+                      className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
+                      onClick={() => window.location.href = whatsappLink}
+                    >
+                      {isEnglish ? "Contact via WhatsApp" : "تواصل عبر الواتساب"}
+                    </Button>
                 </div>
               </div>
             </motion.div>
