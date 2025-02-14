@@ -2,8 +2,9 @@ import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
 import { LanguageContext } from "../App";
-import { Star, Flame } from "lucide-react";
 import ContactForm from "@/components/forms/ContactForm";
+import { HotelGrid } from "@/components/hotels/HotelGrid";
+import { PromotionalBanner } from "@/components/announcements/PromotionalBanner";
 
 const Contact = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -14,6 +15,7 @@ const Contact = () => {
       subtitle: "7 Days in the City of Fog",
       formTitle: "Send us a message",
       bookNow: "Book Now",
+      promotionalText: "Special Honeymoon Offers | Luxury Suites with Private Pools | Romantic Sunset Views | All-Inclusive Packages | Save up to 25% on Early Bookings",
       hotels: [
         {
           title: "The Cumberland Hotel London",
@@ -62,6 +64,7 @@ const Contact = () => {
       subtitle: "7 أيام في مدينة الضباب",
       formTitle: "أرسل لنا رسالة",
       bookNow: "احجز الآن",
+      promotionalText: "عروض شهر عسل خاصة | أجنحة فاخرة مع مسابح خاصة | إطلالات غروب رومانسية | باقات شاملة | وفر حتى 25% على الحجوزات المبكرة",
       hotels: [
         {
           title: "فندق كمبرلاند لندن",
@@ -126,80 +129,30 @@ const Contact = () => {
         backgroundBlendMode: 'overlay'
       }}
     >
-      <div className="bg-[#ea384c] text-white py-2 overflow-hidden">
-        <div className="flex items-center justify-center space-x-2">
-          <Flame className="w-5 h-5 animate-pulse" />
-          <div className="whitespace-nowrap animate-slide">
-            <span className="text-lg font-tajawal">
-              {isEnglish ? 
-                "Special Honeymoon Offers | Luxury Suites with Private Pools | Romantic Sunset Views | All-Inclusive Packages | Save up to 25% on Early Bookings" :
-                "عروض شهر عسل خاصة | أجنحة فاخرة مع مسابح خاصة | إطلالات غروب رومانسية | باقات شاملة | وفر حتى 25% على الحجوزات المبكرة"}
-            </span>
-          </div>
-          <Flame className="w-5 h-5 animate-pulse" />
-        </div>
-      </div>
+      <PromotionalBanner text={text.promotionalText} />
       <Navbar />
       
       <main className="container mx-auto px-4 py-8">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-8 max-w-3xl mx-auto"
+          className="text-center mb-8"
         >
-          <h1 className="text-4xl md:text-5xl font-bold text-primary font-tajawal mb-4 leading-tight backdrop-blur-sm bg-white/30 py-2 rounded-lg">
+          <h1 className="text-4xl md:text-5xl font-bold text-primary font-tajawal mb-4">
             {text.title}
           </h1>
-          <p className="text-lg md:text-xl text-gray-700 font-tajawal backdrop-blur-sm bg-white/30 py-2 rounded-lg">
+          <p className="text-lg md:text-xl text-gray-700 font-tajawal">
             {text.subtitle}
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-7xl mx-auto mb-12">
-          {text.hotels.map((hotel, index) => (
-            <motion.div 
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              className="bg-white/95 backdrop-blur-sm rounded-lg shadow hover:shadow-lg transition-all duration-300"
-            >
-              <div className="relative h-48 overflow-hidden">
-                <img 
-                  src={hotel.images[0]}
-                  alt={hotel.title}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute top-2 right-2 flex items-center gap-0.5 bg-white/90 rounded-full px-2 py-0.5">
-                  {[...Array(hotel.stars)].map((_, i) => (
-                    <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                  ))}
-                </div>
-              </div>
-              <div className="p-4">
-                <div className="space-y-2">
-                  <h2 className="text-xl font-bold font-tajawal text-primary leading-tight">
-                    {hotel.title}
-                  </h2>
-                  <div className="text-gray-600 font-tajawal text-sm">
-                    <p className="whitespace-pre-line leading-relaxed">{hotel.description}</p>
-                    <p className="text-[#ea384c] font-bold text-lg mt-2">{hotel.price}</p>
-                  </div>
-                  <motion.button
-                    onClick={handleBookNow}
-                    className="mt-3 w-full bg-[#ea384c] hover:bg-[#ea384c]/90 text-white font-bold py-2 px-4 rounded-md text-sm transition duration-300"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    {text.bookNow}
-                  </motion.button>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        <HotelGrid 
+          hotels={text.hotels}
+          onBookNow={handleBookNow}
+          bookNowText={text.bookNow}
+        />
 
-        <div id="contact-form" className="max-w-2xl mx-auto bg-white/95 backdrop-blur-sm p-6 rounded-lg shadow-lg">
+        <div id="contact-form" className="max-w-2xl mx-auto bg-white/95 p-6 rounded-lg shadow-lg">
           <h2 className="text-2xl font-bold font-tajawal text-center mb-6">{text.formTitle}</h2>
           <ContactForm />
         </div>
