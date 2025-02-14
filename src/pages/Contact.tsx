@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import ContactForm from "@/components/forms/ContactForm";
@@ -16,13 +17,13 @@ const Contact = () => {
 
   const content = {
     en: {
-      title: "Contact Us",
+      title: "Paris Hotels",
       subtitle: "Get in touch with us for any inquiries or support",
       parisTitle: "Warwick Paris",
       parisDescription: "Located in the heart of Paris, Warwick Paris is just 90 meters from the Champs-Élysées and 650 meters from the Arc de Triomphe.\n\nDouble room for 2 persons\nBreakfast included\nTax included\nDuration: 7 days\n\nPrice: 3,560 SAR"
     },
     ar: {
-      title: "اتصل بنا",
+      title: "فنادق باريس",
       subtitle: "تواصل معنا لأي استفسارات أو دعم",
       parisTitle: "وريك باريس",
       parisDescription: "يقع وريك باريس في قلب باريس على بُعد 90 متر فقط من الشانزلزيه و650 متر من قوس النصر\n\n"
