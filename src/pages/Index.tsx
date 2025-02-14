@@ -109,7 +109,7 @@ const Index = () => {
             price: "$1999",
             duration: "8 days",
             description: "Private beach, cultural tours, couples massage",
-            image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+            image: "/lovable-uploads/3ae26d5b-0a4b-4110-b167-4c27e79b72a2.png"
           }
         ]
       },
@@ -194,7 +194,7 @@ const Index = () => {
             price: "$1999",
             duration: "8 أيام",
             description: "شاطئ خاص، جولات ثقافية، مساج للزوجين",
-            image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+            image: "/lovable-uploads/3ae26d5b-0a4b-4110-b167-4c27e79b72a2.png"
           }
         ]
       },
