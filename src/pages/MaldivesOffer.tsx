@@ -7,12 +7,13 @@ import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { CalendarIcon, Send, UserRound, Phone, Mail } from "lucide-react";
+import { CalendarIcon, Send, UserRound, Phone, Mail, Whatsapp } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { Separator } from "@/components/ui/separator";
 
 const MaldivesOffer = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -24,6 +25,11 @@ const MaldivesOffer = () => {
       title: "Maldives Honeymoon Dream",
       subtitle: "Choose your perfect honeymoon resort",
       bookNow: "Book Now",
+      whatsapp: {
+        title: "Contact us on WhatsApp",
+        description: "Get instant response from our travel experts",
+        button: "Chat on WhatsApp"
+      },
       resorts: [
         {
           name: "Nooe Maldives Resort",
@@ -64,6 +70,11 @@ const MaldivesOffer = () => {
       title: "حلم شهر العسل في المالديف",
       subtitle: "اختر منتجعك المثالي لشهر العسل",
       bookNow: "احجز الآن",
+      whatsapp: {
+        title: "تواصل معنا عبر واتساب",
+        description: "احصل على رد فوري من خبراء السفر لدينا",
+        button: "دردش عبر واتساب"
+      },
       resorts: [
         {
           name: "منتجع Nooe Maldives",
@@ -108,7 +119,10 @@ const MaldivesOffer = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     toast.success(text.form.success);
-    // Reset form here if needed
+  };
+
+  const handleWhatsAppClick = () => {
+    window.open('https://wa.me/966123456789', '_blank');
   };
 
   return (
@@ -174,17 +188,15 @@ const MaldivesOffer = () => {
           ))}
         </div>
 
-        {/* Booking Form */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="max-w-4xl mx-auto mt-16"
-          id="booking-form"
-        >
-          <Card className="p-6">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            id="booking-form"
+            className="bg-white rounded-xl shadow-lg p-8 mb-8"
+          >
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Name and Phone Number */}
                 <div className="space-y-2">
                   <Label className="font-tajawal flex items-center gap-2">
                     <UserRound className="w-4 h-4" />
@@ -199,8 +211,6 @@ const MaldivesOffer = () => {
                   </Label>
                   <Input required type="tel" className="font-tajawal" dir="ltr" />
                 </div>
-
-                {/* Email and Travel Date */}
                 <div className="space-y-2">
                   <Label className="font-tajawal flex items-center gap-2">
                     <Mail className="w-4 h-4" />
@@ -238,7 +248,6 @@ const MaldivesOffer = () => {
                 </div>
               </div>
 
-              {/* Submit Button */}
               <Button 
                 type="submit" 
                 className="w-full font-tajawal bg-[#ea384c] hover:bg-[#ea384c]/90 text-white"
@@ -247,8 +256,31 @@ const MaldivesOffer = () => {
                 {text.form.submit}
               </Button>
             </form>
-          </Card>
-        </motion.div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="bg-white rounded-xl shadow-lg p-8"
+          >
+            <div className="text-center space-y-4">
+              <h3 className="text-xl font-bold font-tajawal text-primary">
+                {text.whatsapp.title}
+              </h3>
+              <p className="text-gray-600 font-tajawal">
+                {text.whatsapp.description}
+              </p>
+              <Button 
+                onClick={handleWhatsAppClick}
+                className="bg-[#25D366] hover:bg-[#25D366]/90 text-white font-tajawal"
+              >
+                <Whatsapp className="w-5 h-5 mr-2" />
+                {text.whatsapp.button}
+              </Button>
+            </div>
+          </motion.div>
+        </div>
       </main>
     </div>
   );
