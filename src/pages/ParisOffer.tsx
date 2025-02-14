@@ -13,6 +13,7 @@ const ParisOffer = () => {
 
   const content = {
     en: {
+      pageTitle: "Romance in Paris",
       hotelName: "Warwick Paris",
       location: "Near Champs-Élysées",
       description: "Luxurious room with stunning city views, including daily breakfast buffet. Modern amenities and elegant decor create a perfect romantic atmosphere in the heart of Paris.",
@@ -28,6 +29,7 @@ const ParisOffer = () => {
       }
     },
     ar: {
+      pageTitle: "رومانسية باريس",
       hotelName: "فندق وارويك باريس",
       location: "قريب من الشانزليزيه",
       description: "غرفة فاخرة مع إطلالات خلابة على المدينة، تشمل بوفيه إفطار يومي. مرافق عصرية وديكور أنيق يخلق أجواءً رومانسية مثالية في قلب باريس.",
@@ -57,6 +59,12 @@ const ParisOffer = () => {
           animate={{ opacity: 1, y: 0 }}
           className="max-w-4xl mx-auto grid md:grid-cols-2 gap-6"
         >
+          <div className="text-center md:col-span-2 mb-8">
+            <h1 className="text-4xl font-tajawal font-bold text-primary">
+              {text.pageTitle}
+            </h1>
+          </div>
+
           <Button 
             variant="ghost" 
             onClick={() => navigate('/')}
