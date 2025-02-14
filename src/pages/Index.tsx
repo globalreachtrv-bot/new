@@ -469,60 +469,60 @@ const Index = () => {
               <p className="text-2xl text-gray-200 font-tajawal max-w-3xl text-center leading-relaxed">
                 {text.honeymoon.subtitle}
               </p>
-            </div>
+        </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {text.honeymoon.packages.map((package_, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  whileHover={{ scale: 1.03 }}
-                  transition={{ duration: 0.4 }}
-                  className="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 shadow-2xl hover:shadow-3xl transition-all"
-                >
-                  <div className="aspect-square relative overflow-hidden">
-                    <motion.div 
-                      className="absolute inset-0 bg-cover bg-center"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.6 }}
-                      style={{ 
-                        backgroundImage: `url(${package_.image})`,
-                        backgroundPosition: 'center'
-                      }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-6">
-                      <h3 className="text-3xl font-tajawal font-bold text-white mb-2">
-                        {package_.title}
-                      </h3>
-                      <p className="text-xl text-accent font-tajawal">
-                        {package_.duration}
-                      </p>
-                    </div>
-                  </div>
-                  
-                  <div className="p-6">
-                    <p className="text-xl text-gray-200 font-tajawal mb-6 leading-relaxed">
-                      {package_.description}
-                    </p>
-                    <div className="space-y-4">
-                      <p className="text-4xl font-bold text-accent text-center">
-                        {package_.price}
-                      </p>
-                      <Button 
-                        onClick={() => navigate('/contact')}
-                        className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
-                      >
-                        {isEnglish ? "Book Your Honeymoon" : "احجز شهر العسل"}
-                      </Button>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {text.honeymoon.packages.map((package_, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              whileHover={{ scale: 1.03 }}
+              transition={{ duration: 0.4 }}
+              className="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 shadow-2xl hover:shadow-3xl transition-all"
+            >
+              <div className="aspect-square relative overflow-hidden">
+                <motion.div 
+                  className="absolute inset-0 bg-cover bg-center"
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ duration: 0.6 }}
+                  style={{ 
+                    backgroundImage: `url(${package_.image})`,
+                    backgroundPosition: 'center'
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-6">
+                  <h3 className="text-3xl font-tajawal font-bold text-white mb-2">
+                    {package_.title}
+                  </h3>
+                  <p className="text-xl text-accent font-tajawal">
+                    {package_.duration}
+                  </p>
+                </div>
+              </div>
+              
+              <div className="p-6">
+                <p className="text-xl text-gray-200 font-tajawal mb-6 leading-relaxed">
+                  {package_.description}
+                </p>
+                <div className="space-y-4">
+                  <p className="text-4xl font-bold text-accent text-center">
+                    {package_.price}
+                  </p>
+                  <Button 
+                    onClick={() => navigate('/maldives-offer')}
+                    className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
+                  >
+                    {isEnglish ? "Book Your Honeymoon" : "احجز شهر العسل"}
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
 
         {/* Timeline Section */}
         <section className="py-24 px-4 bg-black/30 backdrop-blur-sm">
