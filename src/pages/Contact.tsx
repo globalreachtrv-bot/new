@@ -11,8 +11,8 @@ const Contact = () => {
 
   const content = {
     en: {
-      title: "Romantic Santorini",
-      subtitle: "Experience the magic of Santorini with our luxurious honeymoon packages",
+      title: "London Joy",
+      subtitle: "7 Days in the City of Fog",
       formTitle: "Send us a message",
       bookNow: "Book Now",
       hotels: [
@@ -59,8 +59,8 @@ const Contact = () => {
       ]
     },
     ar: {
-      title: "رومانسية سانتوريني",
-      subtitle: "اختبر سحر سانتوريني مع باقات شهر العسل الفاخرة",
+      title: "متعة لندن",
+      subtitle: "7 أيام في مدينة الضباب",
       formTitle: "أرسل لنا رسالة",
       bookNow: "احجز الآن",
       hotels: [
