@@ -23,13 +23,13 @@ const Visas = () => {
     <div className="min-h-screen bg-gray-50">
       <Navbar />
       
-      <main className="container mx-auto px-4 pt-24 pb-12">
+      <main className="container mx-auto px-4 pt-16 pb-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
+          className="text-center mb-8"
         >
-          <h1 className="text-4xl font-tajawal font-bold text-primary mb-4">
+          <h1 className="text-4xl font-tajawal font-bold text-primary mb-3">
             {text.title}
           </h1>
           <p className="text-xl text-gray-600 font-tajawal">
