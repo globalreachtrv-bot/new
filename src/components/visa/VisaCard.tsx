@@ -30,12 +30,12 @@ export const VisaCard = ({
       onClick={onClick}
       className="cursor-pointer transform transition-transform hover:scale-102"
     >
-      <Card className="hover:shadow-lg transition-shadow aspect-[4/5] max-w-[300px] mx-auto flex flex-col">
+      <Card className="hover:shadow-lg transition-shadow aspect-[4/5] mx-0 flex flex-col rounded-none">
         <div className="h-[40%] overflow-hidden">
           <img 
             src={image} 
             alt={title}
-            className="w-full h-full object-cover rounded-t-lg"
+            className="w-full h-full object-cover"
           />
         </div>
         <CardHeader className="p-4 flex-shrink-0">
