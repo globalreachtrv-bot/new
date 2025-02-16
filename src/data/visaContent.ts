@@ -1,4 +1,3 @@
-
 export const visaContent = {
   en: {
     title: "Visa Services",
@@ -103,8 +102,8 @@ export const visaContent = {
         image: "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png"
       },
       {
-        title: "Congo Visa",
-        description: "Tourist and business visas for Congo",
+        title: "Thailand Visa",
+        description: "Visa for residents in Saudi Arabia",
         price: "Starting from $70",
         duration: "Processing time: 7-10 working days",
         image: "https://images.unsplash.com/photo-1501286353178-1ec871214838?auto=format&fit=crop&w=800&q=80"
@@ -214,8 +213,8 @@ export const visaContent = {
         image: "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png"
       },
       {
-        title: "تأشيرة الكونغو",
-        description: "تأشيرات سياحية وتجارية للكونغو",
+        title: "تأشيرة تايلاند",
+        description: "تأشيرة للمقيمين في السعودية",
         price: "تبدأ من 260 ريال",
         duration: "وقت المعالجة: 7-10 أيام عمل",
         image: "https://images.unsplash.com/photo-1501286353178-1ec881214838?auto=format&fit=crop&w=800&q=80"
