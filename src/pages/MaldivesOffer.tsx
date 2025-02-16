@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext, useState } from "react";
@@ -266,9 +267,6 @@ const MaldivesOffer = () => {
               <h3 className="text-xl font-bold font-tajawal text-primary">
                 {text.whatsapp.title}
               </h3>
-              <p className="text-gray-600 font-tajawal">
-                {text.whatsapp.description}
-              </p>
               <Button 
                 onClick={handleWhatsAppClick}
                 className="bg-[#25D366] hover:bg-[#25D366]/90 text-white font-tajawal"
