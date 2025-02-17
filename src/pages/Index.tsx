@@ -62,7 +62,7 @@ const Index = () => {
             title: "Indonesia Paradise",
             price: "12,000 SAR",
             description: "7 days in luxury water villas",
-            image: "/lovable-uploads/e9a084bc-abe2-4049-aaf8-ba5caaea2a73.png"
+            image: "/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"
           },
           {
             title: "Thailand Adventure",
@@ -143,7 +143,7 @@ const Index = () => {
             title: "إندونيسيا",
             price: "12,000 ريال",
             description: "7 أيام في جزر إندونيسيا الساحرة مع إقامة فاخرة في منتجع على الماء",
-            image: "/lovable-uploads/e9a084bc-abe2-4049-aaf8-ba5caaea2a73.png"
+            image: "/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"
           },
           {
             title: "تايلند",
