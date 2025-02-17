@@ -1,4 +1,3 @@
-<lov-code>
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Ship, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
@@ -221,6 +220,15 @@ const Index = () => {
     }
   };
 
+  const handleParisClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigate('/paris-offer');
+  };
+
+  const handleCairoClick = () => {
+    navigate('/cairo-hotels');
+  };
+
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
   const currentOffers = isEnglish ? offersEn : offers;
@@ -308,15 +316,6 @@ const Index = () => {
     return acc;
   }, [] as typeof timelineItems[]);
 
-  const handleParisClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    navigate('/paris-offer');
-  };
-
-  const handleCairoClick = () => {
-    navigate('/cairo-hotels');
-  };
-
   const asiaContent = {
     en: {
       title: "East Asia Packages",
@@ -369,7 +368,6 @@ const Index = () => {
   };
 
   return (
-    
     <div 
       className="min-h-screen relative"
       style={{
@@ -537,62 +535,62 @@ const Index = () => {
               <p className="text-2xl text-gray-200 font-tajawal max-w-3xl text-center leading-relaxed">
                 {text.honeymoon.subtitle}
               </p>
-        </div>
+            </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {text.honeymoon.packages.map((package_, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              whileHover={{ scale: 1.03 }}
-              transition={{ duration: 0.4 }}
-              className="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 shadow-2xl hover:shadow-3xl transition-all"
-            >
-              <div className="aspect-square relative overflow-hidden">
-                <motion.div 
-                  className="absolute inset-0 bg-cover bg-center"
-                  whileHover={{ scale: 1.1 }}
-                  transition={{ duration: 0.6 }}
-                  style={{ 
-                    backgroundImage: `url(${package_.image})`,
-                    backgroundPosition: 'center'
-                  }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <h3 className="text-3xl font-tajawal font-bold text-white mb-2">
-                    {package_.title}
-                  </h3>
-                  <p className="text-xl text-accent font-tajawal">
-                    {package_.duration}
-                  </p>
-                </div>
-              </div>
-              
-              <div className="p-6">
-                <p className="text-xl text-gray-200 font-tajawal mb-6 leading-relaxed">
-                  {package_.description}
-                </p>
-                <div className="space-y-4">
-                  <p className="text-4xl font-bold text-accent text-center">
-                    {package_.price}
-                  </p>
-                  <Button 
-                    onClick={() => navigate('/maldives-offer')}
-                    className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
-                  >
-                    {isEnglish ? "Book Your Honeymoon" : "احجز شهر العسل"}
-                  </Button>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {text.honeymoon.packages.map((package_, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  whileHover={{ scale: 1.03 }}
+                  transition={{ duration: 0.4 }}
+                  className="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 shadow-2xl hover:shadow-3xl transition-all"
+                >
+                  <div className="aspect-square relative overflow-hidden">
+                    <motion.div 
+                      className="absolute inset-0 bg-cover bg-center"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.6 }}
+                      style={{ 
+                        backgroundImage: `url(${package_.image})`,
+                        backgroundPosition: 'center'
+                      }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-6">
+                      <h3 className="text-3xl font-tajawal font-bold text-white mb-2">
+                        {package_.title}
+                      </h3>
+                      <p className="text-xl text-accent font-tajawal">
+                        {package_.duration}
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div className="p-6">
+                    <p className="text-xl text-gray-200 font-tajawal mb-6 leading-relaxed">
+                      {package_.description}
+                    </p>
+                    <div className="space-y-4">
+                      <p className="text-4xl font-bold text-accent text-center">
+                        {package_.price}
+                      </p>
+                      <Button 
+                        onClick={() => navigate('/maldives-offer')}
+                        className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
+                      >
+                        {isEnglish ? "Book Your Honeymoon" : "احجز شهر العسل"}
+                      </Button>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        {/* East Asia Packages Section - Added Before Timeline/Europe Section */}
+        {/* East Asia Packages Section */}
         <section className="py-24 px-4 bg-gradient-to-b from-black/30 via-black/50 to-black/30 backdrop-blur-sm">
           <div className="container mx-auto">
             <div className="text-center mb-16">
@@ -608,62 +606,4 @@ const Index = () => {
               {(isEnglish ? asiaContent.en.packages : asiaContent.ar.packages).map((pack, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.2 }}
-                  whileHover={{ scale: 1.05 }}
-                  className="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300"
-                >
-                  <div className="relative h-64">
-                    <motion.div
-                      className="absolute inset-0 bg-cover bg-center"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.6 }}
-                      style={{ backgroundImage: `url(${pack.image})` }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                    <div className="absolute bottom-4 left-4 right-4">
-                      <h3 className="text-3xl font-tajawal font-bold text-white mb-2">
-                        {pack.title}
-                      </h3>
-                      <p className="text-xl text-accent font-tajawal">
-                        {pack.duration}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <p className="text-lg text-white/90 font-tajawal mb-6">
-                      {pack.description}
-                    </p>
-                    <button 
-                      onClick={() => navigate('/contact')}
-                      className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-3 px-6 rounded-xl transition-colors"
-                    >
-                      {isEnglish ? "Book Now" : "احجز الآن"}
-                    </button>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Timeline Section (Europe Packages) */}
-        <section className="py-24 px-4 bg-black/30 backdrop-blur-sm">
-          <div className="container mx-auto">
-            <h2 className="text-5xl font-tajawal font-bold text-white text-center mb-16">
-              {isEnglish ? "Europe Packages" : "باقات أوروبا"}
-            </h2>
-
-            {/* Destinations Grid */}
-            <div className="space-y-16">
-              {groupedItems.map((group, groupIndex) => (
-                <div key={groupIndex} className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  {group.map((item, index) => (
-                    <motion.div
-                      key={item.country}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.2 }}
-                      whileHover={{ scale: 1.05 }}
-                      className={`bg-gradient-to-br ${item.color}
+                  initial
