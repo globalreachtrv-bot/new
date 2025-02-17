@@ -1,3 +1,4 @@
+<lov-code>
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Ship, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
@@ -645,10 +646,10 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Social Media Icons */}
-        <footer className="fixed bottom-0 left-0 right-0 py-6 bg-gradient-to-t from-black/80 to-transparent">
-          <div className="container mx-auto">
-            <div className="flex justify-center gap-6">
+        {/* Footer with Social Media Icons */}
+        <footer className="py-12 bg-black/80">
+          <div className="container mx-auto text-center">
+            <div className="flex justify-center gap-6 mb-6">
               <a
                 href="https://www.instagram.com/fursanajd/"
                 target="_blank"
@@ -666,11 +667,15 @@ const Index = () => {
                 <X className="w-6 h-6 text-white" />
               </a>
             </div>
+            <p className="text-white/80 font-tajawal text-sm">
+              © 2025 فرسان نجد للسياحة والسفر fursnajd كل الحقوق محفوظة
+            </p>
           </div>
         </footer>
-      </div>
-    </div>
-  );
-};
 
-export default Index;
+        {/* Social Media Icons in Fixed Footer */}
+        <div className="fixed bottom-0 left-0 right-0 py-6 bg-gradient-to-t from-black/80 to-transparent pointer-events-none">
+          <div className="container mx-auto">
+            <div className="flex justify-center gap-6 pointer-events-auto">
+              <a
+                href="https://www.
