@@ -34,6 +34,19 @@ const Index = () => {
     "Cairo Hotels: Conrad - Sofitel El Gezirah - Marriott Omar Khayyam - Fairmont Nile"
   ];
 
+  const handleParisClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigate('/paris-offer');
+  };
+
+  const handleCairoClick = () => {
+    navigate('/cairo-hotels');
+  };
+
+  const handleLondonClick = () => {
+    navigate('/london-tour');
+  };
+
   const content = {
     en: {
       hero: {
@@ -207,36 +220,8 @@ const Index = () => {
     }
   };
 
-  const handleServiceClick = (service: string) => {
-    switch (service) {
-      case 'hotels':
-        navigate('/hotels');
-        break;
-      case 'flights':
-        navigate('/flights');
-        break;
-      case 'visas':
-        navigate('/visas');
-        break;
-      case 'cars':
-        navigate('/cars');
-        break;
-      default:
-        navigate('/contact');
-    }
-  };
-
-  const handleSantoriniClick = () => {
-    navigate('/santorini-resorts');
-  };
-
-  const handleBaliClick = () => {
-    navigate('/bali-resorts');
-  };
-
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
-  const currentOffers = isEnglish ? offersEn : offers;
 
   const timelineItems = [
     { 
@@ -320,15 +305,6 @@ const Index = () => {
     acc[groupIndex].push(item);
     return acc;
   }, [] as typeof timelineItems[]);
-
-  const handleParisClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    navigate('/paris-offer');
-  };
-
-  const handleCairoClick = () => {
-    navigate('/cairo-hotels');
-  };
 
   const handleCountryClick = (country: string) => {
     switch (country.toLowerCase()) {
@@ -478,7 +454,15 @@ const Index = () => {
                   whileHover={{ scale: 1.03 }}
                   transition={{ duration: 0.4 }}
                   className="bg-white/10 backdrop-blur-md p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all overflow-hidden border border-white/10"
-                  onClick={deal.title === (isEnglish ? "Paris Romance" : "رومانسية باريس") ? handleParisClick : deal.title === (isEnglish ? "Cairo Nights" : "ليالي القاهرة") ? handleCairoClick : () => navigate('/contact')}
+                  onClick={
+                    deal.title === (isEnglish ? "London Joy" : "متعة لندن") 
+                      ? handleLondonClick 
+                      : deal.title === (isEnglish ? "Paris Romance" : "رومانسية باريس") 
+                        ? handleParisClick 
+                        : deal.title === (isEnglish ? "Cairo Nights" : "ليالي القاهرة") 
+                          ? handleCairoClick 
+                          : () => navigate('/contact')
+                  }
                 >
                   <div 
                     className="w-full h-56 mb-6 rounded-xl overflow-hidden"
