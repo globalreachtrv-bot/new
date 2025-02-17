@@ -1,3 +1,4 @@
+
 export const visaContent = {
   en: {
     title: "Visa Services",
@@ -106,7 +107,7 @@ export const visaContent = {
         description: "Visa for residents in Saudi Arabia",
         price: "Starting from $70",
         duration: "Processing time: 7-10 working days",
-        image: "https://images.unsplash.com/photo-1501286353178-1ec871214838?auto=format&fit=crop&w=800&q=80"
+        image: "/lovable-uploads/b2b8e129-6b12-4837-96fe-6e6c26323115.png"
       }
     ]
   },
@@ -217,7 +218,7 @@ export const visaContent = {
         description: "تأشيرة للمقيمين في السعودية",
         price: "تبدأ من 260 ريال",
         duration: "وقت المعالجة: 7-10 أيام عمل",
-        image: "https://images.unsplash.com/photo-1501286353178-1ec881214838?auto=format&fit=crop&w=800&q=80"
+        image: "/lovable-uploads/b2b8e129-6b12-4837-96fe-6e6c26323115.png"
       }
     ]
   }
