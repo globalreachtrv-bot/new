@@ -82,7 +82,7 @@ const Index = () => {
             title: "Singapore Discovery",
             price: "8,900 SAR",
             description: "6 days exploring the modern city-state with luxury accommodations",
-            image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
+            image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png"
           }
         ]
       },
@@ -175,7 +175,7 @@ const Index = () => {
             title: "سنغافورة",
             price: "8,900 ريال",
             description: "6 أيام في المدينة العصرية مع إقامة فاخرة واستكشاف المعالم",
-            image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
+            image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png"
           }
         ]
       },
