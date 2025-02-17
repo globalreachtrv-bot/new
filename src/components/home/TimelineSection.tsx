@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../../App";
@@ -35,12 +36,12 @@ export const TimelineSection = () => {
       price: "999€"
     },
     { 
-      country: isEnglish ? "Switzerland" : "سويسرا", 
-      date: "25 May",
-      color: "from-indigo-500/20 to-sky-500/20",
-      description: isEnglish ? "Adventure in the Swiss Alps" : "مغامرة في جبال الألب السويسرية",
-      image: "https://images.unsplash.com/photo-1501854140801-50d01698950b",
-      price: "1299€"
+      country: isEnglish ? "Russia" : "روسيا",
+      date: "10 June",
+      color: "from-red-500/20 to-orange-500/20",
+      description: isEnglish ? "Discover the rich history and architecture" : "اكتشف التاريخ والعمارة الغنية",
+      image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625",
+      price: "1099€"
     },
     { 
       country: isEnglish ? "Spain" : "إسبانيا", 
@@ -51,20 +52,12 @@ export const TimelineSection = () => {
       price: "949€"
     },
     { 
-      country: isEnglish ? "Germany" : "ألمانيا", 
-      date: "5 June",
-      color: "from-teal-500/20 to-cyan-500/20",
-      description: isEnglish ? "Explore medieval castles" : "اكتشف القلاع القديمة",
+      country: isEnglish ? "Switzerland" : "سويسرا", 
+      date: "25 May",
+      color: "from-indigo-500/20 to-sky-500/20",
+      description: isEnglish ? "Adventure in the Swiss Alps" : "مغامرة في جبال الألب السويسرية",
       image: "https://images.unsplash.com/photo-1501854140801-50d01698950b",
-      price: "1199€"
-    },
-    { 
-      country: isEnglish ? "Russia" : "روسيا",
-      date: "10 June",
-      color: "from-red-500/20 to-orange-500/20",
-      description: isEnglish ? "Discover the rich history and architecture" : "اكتشف التاريخ والعمارة الغنية",
-      image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625",
-      price: "1099€"
+      price: "1299€"
     },
     { 
       country: isEnglish ? "Czech Republic" : "جمهورية التشيك",
@@ -81,11 +74,19 @@ export const TimelineSection = () => {
       description: isEnglish ? "Explore canals, art, and tulip fields" : "اكتشف القنوات والفن وحقول التوليب",
       image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833",
       price: "999€"
+    },
+    { 
+      country: isEnglish ? "Germany" : "ألمانيا", 
+      date: "5 June",
+      color: "from-teal-500/20 to-cyan-500/20",
+      description: isEnglish ? "Explore medieval castles" : "اكتشف القلاع القديمة",
+      image: "https://images.unsplash.com/photo-1501854140801-50d01698950b",
+      price: "1199€"
     }
   ];
 
   const groupedItems = timelineItems.reduce((acc, item, index) => {
-    const groupIndex = Math.floor(index / 3);
+    const groupIndex = Math.floor(index / 4);
     if (!acc[groupIndex]) acc[groupIndex] = [];
     acc[groupIndex].push(item);
     return acc;
@@ -109,15 +110,15 @@ export const TimelineSection = () => {
           {isEnglish ? "Europe Packages" : "باقات أوروبا"}
         </h2>
 
-        <div className="space-y-16">
+        <div className="space-y-8">
           {groupedItems.map((group, groupIndex) => (
-            <div key={groupIndex} className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div key={groupIndex} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {group.map((item, index) => (
                 <motion.div
                   key={item.country}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.2 }}
+                  transition={{ delay: index * 0.1 }}
                   whileHover={{ scale: 1.05 }}
                   className={`bg-gradient-to-br ${item.color} backdrop-blur-md rounded-2xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden cursor-pointer`}
                   onClick={() => handleCountryClick(item.country)}
