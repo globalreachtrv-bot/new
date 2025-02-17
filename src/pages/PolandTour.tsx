@@ -177,30 +177,34 @@ const PolandTour = () => {
   const text = isEnglish ? content.en : content.ar;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 to-gray-800">
+    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900">
       <Navbar />
-      <div className="container mx-auto pt-24 px-4">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-tajawal font-bold text-white mb-4">
+      <div className="container mx-auto pt-24 px-4 pb-16">
+        {/* Hero Section */}
+        <div className="text-center mb-16 animate-fade-in">
+          <h1 className="text-5xl font-tajawal font-bold text-white mb-6 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
             {text.title}
           </h1>
-          <p className="text-xl text-gray-300">
+          <p className="text-2xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
             {text.description}
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
-          <div className="space-y-6">
-            {/* Features */}
-            <div className="grid grid-cols-2 gap-4">
+        <div className="grid md:grid-cols-2 gap-12 mb-16">
+          <div className="space-y-8">
+            {/* Features Cards */}
+            <div className="grid grid-cols-2 gap-6">
               {text.features.map((feature, index) => (
-                <Card key={index} className="p-4 bg-white/10 backdrop-blur-lg">
-                  <div className="flex items-center gap-2">
-                    {index === 0 ? <Car className="w-5 h-5 text-purple-400" /> :
-                     index === 1 ? <Hotel className="w-5 h-5 text-purple-400" /> :
-                     index === 2 ? <Coffee className="w-5 h-5 text-purple-400" /> :
-                     <MapPin className="w-5 h-5 text-purple-400" />}
-                    <p className="text-sm text-gray-200">{feature}</p>
+                <Card 
+                  key={index} 
+                  className="p-6 bg-white/5 backdrop-blur-lg border border-white/10 hover:bg-white/10 transition-all duration-300 transform hover:scale-105"
+                >
+                  <div className="flex items-center gap-3">
+                    {index === 0 ? <Car className="w-6 h-6 text-purple-400" /> :
+                     index === 1 ? <Hotel className="w-6 h-6 text-purple-400" /> :
+                     index === 2 ? <Coffee className="w-6 h-6 text-purple-400" /> :
+                     <MapPin className="w-6 h-6 text-purple-400" />}
+                    <p className="text-base text-gray-200 font-medium">{feature}</p>
                   </div>
                 </Card>
               ))}
@@ -208,20 +212,23 @@ const PolandTour = () => {
 
             {/* Hotels */}
             {text.hotels.map((hotel, index) => (
-              <Card key={index} className="p-6 bg-white/10 backdrop-blur-lg">
-                <div className="flex flex-col gap-4">
-                  <div 
-                    className="w-full h-48 rounded-lg bg-cover bg-center"
-                    style={{ backgroundImage: `url(${hotel.image})` }}
-                  />
-                  <div className="flex items-start gap-4">
-                    <div className="bg-purple-500 p-2 rounded-lg">
-                      <Hotel className="w-6 h-6 text-white" />
+              <Card 
+                key={index} 
+                className="overflow-hidden bg-white/5 backdrop-blur-lg border border-white/10 hover:bg-white/10 transition-all duration-300"
+              >
+                <div 
+                  className="w-full h-64 bg-cover bg-center transform hover:scale-105 transition-transform duration-500"
+                  style={{ backgroundImage: `url(${hotel.image})` }}
+                />
+                <div className="p-8">
+                  <div className="flex items-start gap-6">
+                    <div className="bg-gradient-to-br from-purple-500 to-pink-500 p-3 rounded-xl shadow-lg">
+                      <Hotel className="w-7 h-7 text-white" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold text-white mb-1">{hotel.city}</h3>
-                      <h4 className="text-lg text-purple-300 mb-2">{hotel.name}</h4>
-                      <p className="text-gray-300">{hotel.description}</p>
+                      <h3 className="text-2xl font-bold text-white mb-2">{hotel.city}</h3>
+                      <h4 className="text-xl text-purple-300 mb-3 font-semibold">{hotel.name}</h4>
+                      <p className="text-gray-300 text-lg leading-relaxed">{hotel.description}</p>
                     </div>
                   </div>
                 </div>
@@ -229,21 +236,26 @@ const PolandTour = () => {
             ))}
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-8 sticky top-24 h-fit">
             {/* Map */}
-            <div className="h-[400px] rounded-lg overflow-hidden">
-              <div ref={mapContainer} className="w-full h-full" />
-            </div>
+            <Card className="overflow-hidden border border-white/10">
+              <div className="h-[400px] rounded-lg overflow-hidden">
+                <div ref={mapContainer} className="w-full h-full" />
+              </div>
+            </Card>
 
             {/* Booking Form */}
-            <Card className="p-6 bg-white/10 backdrop-blur-lg">
-              <form onSubmit={handleSubmit} className="space-y-4">
+            <Card className="p-8 bg-white/5 backdrop-blur-lg border border-white/10">
+              <h3 className="text-2xl font-bold text-white mb-6 text-center">
+                {isEnglish ? "Book Your Trip" : "احجز رحلتك"}
+              </h3>
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <Input
                   placeholder={text.formLabels.name}
                   value={formData.name}
                   onChange={(e) => setFormData({...formData, name: e.target.value})}
                   required
-                  className="bg-white/5 border-white/10 text-white"
+                  className="bg-white/5 border-white/10 text-white h-12 text-lg"
                 />
                 <Input
                   type="number"
@@ -251,7 +263,7 @@ const PolandTour = () => {
                   value={formData.people}
                   onChange={(e) => setFormData({...formData, people: e.target.value})}
                   required
-                  className="bg-white/5 border-white/10 text-white"
+                  className="bg-white/5 border-white/10 text-white h-12 text-lg"
                 />
                 <Input
                   type="date"
@@ -259,7 +271,7 @@ const PolandTour = () => {
                   value={formData.date}
                   onChange={(e) => setFormData({...formData, date: e.target.value})}
                   required
-                  className="bg-white/5 border-white/10 text-white"
+                  className="bg-white/5 border-white/10 text-white h-12 text-lg"
                 />
                 <Input
                   type="tel"
@@ -267,16 +279,19 @@ const PolandTour = () => {
                   value={formData.mobile}
                   onChange={(e) => setFormData({...formData, mobile: e.target.value})}
                   required
-                  className="bg-white/5 border-white/10 text-white"
+                  className="bg-white/5 border-white/10 text-white h-12 text-lg"
                 />
                 <Input
                   type="email"
                   placeholder={text.formLabels.email}
                   value={formData.email}
                   onChange={(e) => setFormData({...formData, email: e.target.value})}
-                  className="bg-white/5 border-white/10 text-white"
+                  className="bg-white/5 border-white/10 text-white h-12 text-lg"
                 />
-                <Button type="submit" className="w-full">
+                <Button 
+                  type="submit" 
+                  className="w-full h-12 text-lg bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 transition-all duration-300"
+                >
                   {text.formLabels.submit}
                 </Button>
               </form>
@@ -286,20 +301,23 @@ const PolandTour = () => {
 
         {/* Bookings Table */}
         {bookings.length > 0 && (
-          <Card className="p-6 bg-white/10 backdrop-blur-lg mb-12">
+          <Card className="p-8 bg-white/5 backdrop-blur-lg border border-white/10 mb-12">
+            <h3 className="text-2xl font-bold text-white mb-6">
+              {isEnglish ? "Current Bookings" : "الحجوزات الحالية"}
+            </h3>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="text-white">{text.formLabels.name}</TableHead>
-                  <TableHead className="text-white">{text.formLabels.people}</TableHead>
-                  <TableHead className="text-white">{text.formLabels.date}</TableHead>
-                  <TableHead className="text-white">{text.formLabels.mobile}</TableHead>
-                  <TableHead className="text-white">{text.formLabels.email}</TableHead>
+                  <TableHead className="text-white font-semibold">{text.formLabels.name}</TableHead>
+                  <TableHead className="text-white font-semibold">{text.formLabels.people}</TableHead>
+                  <TableHead className="text-white font-semibold">{text.formLabels.date}</TableHead>
+                  <TableHead className="text-white font-semibold">{text.formLabels.mobile}</TableHead>
+                  <TableHead className="text-white font-semibold">{text.formLabels.email}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {bookings.map((booking, index) => (
-                  <TableRow key={index}>
+                  <TableRow key={index} className="hover:bg-white/5 transition-colors">
                     <TableCell className="text-gray-300">{booking.name}</TableCell>
                     <TableCell className="text-gray-300">{booking.people}</TableCell>
                     <TableCell className="text-gray-300">{booking.date}</TableCell>
