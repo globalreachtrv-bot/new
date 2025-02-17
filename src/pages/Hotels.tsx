@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
@@ -14,9 +13,9 @@ const Hotels = () => {
       subtitle: "Discover our best hotel deals",
       deals: [
         {
-          title: "Luxury Stay in Riyadh",
-          description: "5-star hotel experience with breakfast included",
-          price: "Starting from $200/night",
+          title: "Azerbaijan Package - Baku & Gabala",
+          description: "5-star hotels, daily tours, breakfast included for 2 persons",
+          price: "Starting from $799/person",
           image: "https://images.unsplash.com/photo-1566073771259-6a8506099945"
         },
         {
@@ -74,9 +73,9 @@ const Hotels = () => {
       subtitle: "اكتشف أفضل عروض الفنادق لدينا",
       deals: [
         {
-          title: "إقامة فاخرة في الرياض",
-          description: "تجربة فندق 5 نجوم مع إفطار مجاني",
-          price: "تبدأ من 750 ريال/ليلة",
+          title: "باكج أذربيجان - باكو وقبالا",
+          description: "فنادق 5 نجوم، جولات سياحية يومية، إفطار لشخصين",
+          price: "تبدأ من 2,995 ريال/شخص",
           image: "https://images.unsplash.com/photo-1566073771259-6a8506099945"
         },
         {
