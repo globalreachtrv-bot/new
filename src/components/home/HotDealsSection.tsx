@@ -29,20 +29,20 @@ export const HotDealsSection = ({ text }: { text: any }) => {
   return (
     <section className="py-16 px-4 bg-gradient-to-b from-transparent via-black/30 to-transparent backdrop-blur-sm">
       <div className="container mx-auto">
-        <div className="flex items-center justify-center gap-6 mb-8">
-          <h2 className="text-3xl font-tajawal font-bold text-white text-center">
+        <div className="flex items-center justify-center gap-6 mb-12">
+          <h2 className="text-4xl font-tajawal font-bold text-white text-center">
             {text.hotDeals.title}
           </h2>
         </div>
-        <div className="flex flex-nowrap justify-center overflow-x-auto gap-4 pb-4 px-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {text.hotDeals.packages.map((deal: any, index: number) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               whileHover={{ scale: 1.03 }}
-              transition={{ duration: 0.4 }}
-              className="bg-white/10 backdrop-blur-md p-4 rounded-xl shadow-xl hover:shadow-2xl transition-all border border-white/10 flex-shrink-0 w-[280px]"
+              transition={{ duration: 0.4, delay: index * 0.1 }}
+              className="bg-white/10 backdrop-blur-md rounded-xl overflow-hidden shadow-xl border border-white/10"
               onClick={
                 deal.title === (isEnglish ? "London Joy" : "متعة لندن") 
                   ? handleLondonClick 
@@ -56,21 +56,26 @@ export const HotDealsSection = ({ text }: { text: any }) => {
               }
             >
               <div 
-                className="w-full h-36 mb-3 rounded-lg overflow-hidden"
+                className="h-48 w-full"
                 style={{
                   backgroundImage: `url(${deal.image})`,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center'
                 }}
               />
-              <h3 className="text-xl font-tajawal font-bold text-white mb-2">{deal.title}</h3>
-              <p className="text-gray-200 font-tajawal mb-2 text-sm">{deal.description}</p>
-              <p className="text-2xl font-bold text-accent mb-3">{deal.price}</p>
-              <Button 
-                className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-sm py-2 rounded-lg transition-colors"
-              >
-                {isEnglish ? "Book Now" : "احجز الآن"}
-              </Button>
+              <div className="p-4">
+                <h3 className="text-xl font-tajawal font-bold text-white mb-2">{deal.title}</h3>
+                <p className="text-gray-300 font-tajawal mb-3 text-sm">{deal.description}</p>
+                <div className="flex justify-between items-center">
+                  <p className="text-xl font-bold text-accent">{deal.price}</p>
+                  <Button 
+                    variant="outline"
+                    className="text-white hover:text-accent border-white hover:border-accent"
+                  >
+                    {isEnglish ? "Book Now" : "احجز الآن"}
+                  </Button>
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>
