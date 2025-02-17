@@ -17,6 +17,7 @@ import PolandTour from "./pages/PolandTour";
 import CairoHotels from "./pages/CairoHotels";
 import ParisOffer from "./pages/ParisOffer";
 import MaldivesOffer from "./pages/MaldivesOffer";
+import LondonTour from "./pages/LondonTour";
 
 const queryClient = new QueryClient();
 
@@ -43,6 +44,7 @@ const App = () => {
               <Route path="/visas/:visaType" element={<VisaApplication />} />
               <Route path="/cars" element={<Cars />} />
               <Route path="/london" element={<Contact />} />
+              <Route path="/london-tour" element={<LondonTour />} />
               <Route path="/poland-tour" element={<PolandTour />} />
               <Route path="/cairo-hotels" element={<CairoHotels />} />
               <Route path="/paris-offer" element={<ParisOffer />} />
