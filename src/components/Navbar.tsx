@@ -18,7 +18,7 @@ export const Navbar = () => {
       logo: "Fursan Najd Travel & Tourism",
       menu: {
         home: "Home",
-        hotels: "Hotels",
+        hotels: "Packages",
         flights: "Cruise",
         visas: "Visas",
         cars: "Cars",
@@ -29,7 +29,7 @@ export const Navbar = () => {
       logo: "فرسان نجد للسياحة والسفر",
       menu: {
         home: "الرئيسية",
-        hotels: "الفنادق",
+        hotels: "الباقات",
         flights: "كروز",
         visas: "التأشيرات",
         cars: "السيارات",
