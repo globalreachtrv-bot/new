@@ -50,7 +50,7 @@ export const Navbar = () => {
   return (
     <nav className="fixed top-0 right-0 left-0 z-50 bg-white/80 backdrop-blur-md shadow-sm">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center h-16">
           <div className="flex-shrink-0 flex items-center gap-3">
             <Link to="/">
               <img 
@@ -62,7 +62,24 @@ export const Navbar = () => {
             <h1 className="text-2xl font-tajawal font-bold text-primary">{text.logo}</h1>
           </div>
           
-          <div className={`hidden md:flex items-center ${isEnglish ? 'space-x-4' : 'space-x-4 space-x-reverse'}`}>
+          <div className="hidden md:flex flex-1 justify-center">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+            >
+              <Button
+                variant="default"
+                className="font-tajawal bg-[#33C3F0] hover:bg-[#33C3F0]/90 text-white px-6 rounded-full flex items-center gap-2"
+                asChild
+              >
+                <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                  <Phone className="w-4 h-4" />
+                  0535199242
+                </a>
+              </Button>
+            </motion.div>
+          </div>
+
+          <div className={`hidden md:flex items-center gap-4`}>
             <motion.div whileHover={{ scale: 1.05 }}>
               <Button
                 variant="outline"
@@ -90,22 +107,6 @@ export const Navbar = () => {
                 asChild
               >
                 <Link to="/flights">{text.menu.flights}</Link>
-              </Button>
-            </motion.div>
-
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="order-first md:order-none"
-            >
-              <Button
-                variant="default"
-                className="font-tajawal bg-[#33C3F0] hover:bg-[#33C3F0]/90 text-white px-6 rounded-full flex items-center gap-2"
-                asChild
-              >
-                <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
-                  <Phone className="w-4 h-4" />
-                  0535199242
-                </a>
               </Button>
             </motion.div>
 
