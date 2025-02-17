@@ -223,7 +223,7 @@ const Index = () => {
           title: isEnglish ? "Mauritius Magic" : "سحر موريشيوس",
           description: isEnglish ? "5 days in paradise" : "5 أيام في الجنة",
           price: isEnglish ? "7,200 SAR" : "7,200 ريال",
-          image: "https://images.unsplash.com/photo-1518877593221-1f28583780b4"
+          image: "/lovable-uploads/9a3444c2-f6c4-4322-af4c-88f18f9c836d.png"
         },
         {
           title: isEnglish ? "Seychelles Wonder" : "روعة السيشل",
