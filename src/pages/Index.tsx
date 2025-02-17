@@ -229,7 +229,7 @@ const Index = () => {
           title: isEnglish ? "Seychelles Wonder" : "روعة السيشل",
           description: isEnglish ? "8 days of luxury" : "8 أيام من الفخامة",
           price: isEnglish ? "10,500 SAR" : "10,500 ريال",
-          image: "https://images.unsplash.com/photo-1438565434616-3ef039228b15"
+          image: "/lovable-uploads/616930b4-8c8f-4d4c-a5ba-83962c657cae.png"
         }
       ]
     },
