@@ -1,7 +1,6 @@
-
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
-import { Hotel, Plane, FileText, Car, Package } from "lucide-react";
+import { Hotel, Plane, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -11,6 +10,29 @@ import { motion } from "framer-motion";
 const Index = () => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
+
+  const whatsappNumber = "966535199242";
+  const whatsappLink = `https://wa.me/${whatsappNumber}`;
+
+  const offers = [
+    "الخطوط الإيطالية: 1600 ريال من الرياض إلى روما",
+    "الخطوط القطرية: 2000 ريال إلى بانكوك وبالي",
+    "الخطوط البولندية: إلى وارسو من الرياض بـ 1900 ريال",
+    "باكيج شهر عسل ماليزيا 5 نجوم لمدة 10 أيام: 8400 ريال (سلنغور - بينانغ - كوالالمبور)",
+    "تأجير سيارات فان 7 ركاب من مطار ميونخ",
+    "باكجات شهر عسل إلى المالديف لمدة 6 أيام تبدأ من 13 ألف ريال",
+    "فنادق القاهرة: كونراد - سوفيتيل الجزيرة - ماريوت عمر الخيام - فيرمونت النيل"
+  ];
+
+  const offersEn = [
+    "Italian Airlines: SAR 1600 from Riyadh to Rome",
+    "Qatar Airways: SAR 2000 to Bangkok and Bali",
+    "Polish Airlines: SAR 1900 from Riyadh to Warsaw",
+    "Malaysia Honeymoon Package 5-star for 10 days: SAR 8400 (Selangor - Penang - Kuala Lumpur)",
+    "7-seater van rental from Munich Airport",
+    "Maldives Honeymoon Packages for 6 days starting from SAR 13,000",
+    "Cairo Hotels: Conrad - Sofitel El Gezirah - Marriott Omar Khayyam - Fairmont Nile"
+  ];
 
   const content = {
     en: {
@@ -25,8 +47,8 @@ const Index = () => {
           desc: "Choose from thousands of hotels worldwide at the best prices"
         },
         flight: {
-          title: "Cruise Trips",
-          desc: "Enjoy a luxury cruise between worlds of beauty and luxury"
+          title: "Flight Booking",
+          desc: "Book your flight with top international airlines"
         },
         visa: {
           title: "Visas",
@@ -40,6 +62,62 @@ const Index = () => {
           title: "Travel Packages",
           desc: "Complete travel packages including flights, hotels, and activities"
         }
+      },
+      hotDeals: {
+        title: "Deal Of Month",
+        packages: [
+          {
+            title: "Cairo Nights",
+            price: "5,000 SAR",
+            description: "5 days in 5-star hotels",
+            image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
+          },
+          {
+            title: "Paris Romance",
+            price: "3,560 SAR",
+            description: "7 days in the city of love",
+            image: "https://images.unsplash.com/photo-1431274172761-fca41d930114"
+          },
+          {
+            title: "London Joy",
+            price: "7,800 SAR",
+            description: "7 days in the city of fog",
+            image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
+          }
+        ]
+      },
+      honeymoon: {
+        title: "Special Island Honeymoon Packages",
+        subtitle: "Begin your forever with an unforgettable journey",
+        packages: [
+          {
+            title: "Maldives Dream",
+            price: "$2499",
+            duration: "7 days",
+            description: "Crystal clear waters, private villa, romantic dinners",
+            image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
+          },
+          {
+            title: "Santorini Romance",
+            price: "$2199",
+            duration: "6 days",
+            description: "Sunset views, luxury spa, wine tasting",
+            image: "/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"
+          },
+          {
+            title: "Bali Bliss",
+            price: "$1999",
+            duration: "8 days",
+            description: "Private beach, cultural tours, couples massage",
+            image: "/lovable-uploads/3ae26d5b-0a4b-4110-b167-4c27e79b72a2.png"
+          }
+        ]
+      },
+      contact: {
+        title: "Contact Us",
+        subtitle: "We're here to help you plan your next trip",
+        button: "Contact Us",
+        whatsapp: "Chat with us on WhatsApp"
       }
     },
     ar: {
@@ -54,8 +132,8 @@ const Index = () => {
           desc: "اختر من بين آلاف الفنادق حول العالم بأفضل الأسعار"
         },
         flight: {
-          title: "رحلات كروز",
-          desc: "استمتع برحلة بحرية فاخرة بين عوالم الجمال والرفاهية"
+          title: "حجز الطيران",
+          desc: "احجز رحلتك مع أفضل شركات الطيران العالمية"
         },
         visa: {
           title: "التأشيرات",
@@ -69,53 +147,161 @@ const Index = () => {
           title: "الباقات السياحية",
           desc: "باقات سفر متكاملة تشمل الطيران والفنادق والأنشطة"
         }
+      },
+      hotDeals: {
+        title: "عرض الشهر",
+        packages: [
+          {
+            title: "ليالي القاهرة",
+            price: "5000 ريال",
+            description: "5 أيام في فنادق 5 نجوم",
+            image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
+          },
+          {
+            title: "رومانسية باريس",
+            price: "3560 ريال",
+            description: "7 أيام في مدينة الحب",
+            image: "https://images.unsplash.com/photo-1431274172761-fca41d930114"
+          },
+          {
+            title: "متعة لندن",
+            price: "7800 ريال",
+            description: "7 أيام في مدينة الضباب",
+            image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
+          }
+        ]
+      },
+      honeymoon: {
+        title: "عروض خاصة شهر العسل جزر",
+        subtitle: "ابدأ حياتكم معاً برحلة لا تُنسى",
+        packages: [
+          {
+            title: "حلم المالديف",
+            price: "$2499",
+            duration: "7 أيام",
+            description: "مياه صافية، فيلا خاصة، عشاء رومانسي",
+            image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
+          },
+          {
+            title: "رومانسية سانتوريني",
+            price: "$2199",
+            duration: "6 أيام",
+            description: "مناظر الغروب، سبا فاخر، تذوق النبيذ",
+            image: "/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"
+          },
+          {
+            title: "نعيم بالي",
+            price: "$1999",
+            duration: "8 أيام",
+            description: "شاطئ خاص، جولات ثقافية، مساج للزوجين",
+            image: "/lovable-uploads/3ae26d5b-0a4b-4110-b167-4c27e79b72a2.png"
+          }
+        ]
+      },
+      contact: {
+        title: "تواصل معنا",
+        subtitle: "نحن هنا لمساعدتك في تخطيط رحلتك القادمة",
+        button: "اتصل بنا",
+        whatsapp: "راسلنا عبر الواتساب"
       }
-    }
-  };
-
-  // Update navigation handlers
-  const handleDestinationClick = (destination: string) => {
-    switch(destination.toLowerCase()) {
-      case 'poland': 
-        navigate('/poland-tour');
-        break;
-      case 'austria': 
-        navigate('/austria');
-        break;
-      case 'italy': 
-        navigate('/italy');
-        break;
-      case 'switzerland': 
-        navigate('/switzerland');
-        break;
-      case 'spain': 
-        navigate('/spain');
-        break;
-      case 'germany': 
-        navigate('/germany');
-        break;
-      case 'russia': 
-        navigate('/russia');
-        break;
-      case 'czech republic': 
-        navigate('/czechrepublic');
-        break;
-      case 'netherlands': 
-        navigate('/netherlands');
-        break;
-      case 'visas': 
-        navigate('/visas');
-        break;
-      case 'cars': 
-        navigate('/cars');
-        break;
-      default: 
-        navigate('/contact');
     }
   };
 
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
+  const currentOffers = isEnglish ? offersEn : offers;
+
+  const timelineItems = [
+    { 
+      country: isEnglish ? "Poland" : "بولندا", 
+      date: "10 May",
+      color: "from-blue-500/20 to-purple-500/20",
+      description: isEnglish ? "Experience the rich history and culture" : "اكتشف التاريخ والثقافة الغنية",
+      image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e",
+      price: "899€"
+    },
+    { 
+      country: isEnglish ? "Austria" : "النمسا", 
+      date: "15 May",
+      color: "from-red-500/20 to-pink-500/20",
+      description: isEnglish ? "Discover alpine beauty and classical music" : "اكتشف جمال جبال الألب والموسيقى الكلاسيكية",
+      image: "https://images.unsplash.com/photo-1482938289607-e9573fc25ebb",
+      price: "1099€"
+    },
+    { 
+      country: isEnglish ? "Italy" : "إيطاليا", 
+      date: "20 May",
+      color: "from-green-500/20 to-emerald-500/20",
+      description: isEnglish ? "Savor authentic cuisine and art" : "استمتع بالمطبخ الأصيل والفن",
+      image: "https://images.unsplash.com/photo-1472396961693-142e6e269027",
+      price: "999€"
+    },
+    { 
+      country: isEnglish ? "Switzerland" : "سويسرا", 
+      date: "25 May",
+      color: "from-indigo-500/20 to-sky-500/20",
+      description: isEnglish ? "Adventure in the Swiss Alps" : "مغامرة في جبال الألب السويسرية",
+      image: "https://images.unsplash.com/photo-1501854140801-50d01698950b",
+      price: "1299€"
+    },
+    { 
+      country: isEnglish ? "Spain" : "إسبانيا", 
+      date: "30 May",
+      color: "from-amber-500/20 to-yellow-500/20",
+      description: isEnglish ? "Immerse in vibrant culture" : "انغمس في الثقافة النابضة بالحياة",
+      image: "https://images.unsplash.com/photo-1426604966848-d7adac402bff",
+      price: "949€"
+    },
+    { 
+      country: isEnglish ? "Germany" : "ألمانيا", 
+      date: "5 June",
+      color: "from-teal-500/20 to-cyan-500/20",
+      description: isEnglish ? "Explore medieval castles" : "اكتشف القلاع القديمة",
+      image: "https://images.unsplash.com/photo-1501854140801-50d01698950b",
+      price: "1199€"
+    },
+    { 
+      country: isEnglish ? "Russia" : "روسيا",
+      date: "10 June",
+      color: "from-red-500/20 to-orange-500/20",
+      description: isEnglish ? "Discover the rich history and architecture" : "اكتشف التاريخ والعمارة الغنية",
+      image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625",
+      price: "1099€"
+    },
+    { 
+      country: isEnglish ? "Czech Republic" : "جمهورية التشيك",
+      date: "15 June",
+      color: "from-blue-500/20 to-indigo-500/20",
+      description: isEnglish ? "Experience medieval charm and modern culture" : "استمتع بالسحر القروسطي والثقافة الحديثة",
+      image: "https://images.unsplash.com/photo-1527576539890-dfa815648363",
+      price: "899€"
+    },
+    { 
+      country: isEnglish ? "Netherlands" : "هولندا",
+      date: "20 June",
+      color: "from-orange-500/20 to-yellow-500/20",
+      description: isEnglish ? "Explore canals, art, and tulip fields" : "اكتشف القنوات والفن وحقول التوليب",
+      image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833",
+      price: "999€"
+    }
+  ];
+
+  // Split items into groups of 3
+  const groupedItems = timelineItems.reduce((acc, item, index) => {
+    const groupIndex = Math.floor(index / 3);
+    if (!acc[groupIndex]) acc[groupIndex] = [];
+    acc[groupIndex].push(item);
+    return acc;
+  }, [] as typeof timelineItems[]);
+
+  const handleParisClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigate('/paris-offer');
+  };
+
+  const handleCairoClick = () => {
+    navigate('/cairo-hotels');
+  };
 
   return (
     <div 
@@ -127,11 +313,75 @@ const Index = () => {
         backgroundAttachment: 'fixed'
       }}
     >
+      {/* Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70" />
       
+      {/* Content */}
       <div className="relative">
         <Navbar />
         
+        {/* Hero Section */}
+        <section className="pt-40 pb-32 px-4">
+          <div className="container mx-auto text-center">
+            <motion.h1 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="text-5xl md:text-6xl font-tajawal font-bold text-white mb-8 leading-tight"
+            >
+              {text.hero.title}
+            </motion.h1>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-xl md:text-2xl text-gray-100 font-tajawal max-w-3xl mx-auto mb-6 leading-relaxed"
+            >
+              {text.hero.subtitle}
+            </motion.p>
+
+            {/* News Ticker */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="relative w-full max-w-5xl mx-auto bg-white/10 backdrop-blur-md rounded-xl p-4 overflow-hidden"
+            >
+              <div className="flex items-center gap-2 animate-[slide_60s_linear_infinite]">
+                {currentOffers.map((offer, index) => (
+                  <div 
+                    key={index}
+                    className="flex-shrink-0 whitespace-nowrap px-4"
+                  >
+                    <span className="text-[#ea384c] font-bold text-xl bg-gradient-to-r from-[#ea384c] to-[#F97316] bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(234,56,76,0.5)] animate-pulse">
+                      {isEnglish ? "Offers" : "عروض"}
+                    </span>
+                    <span className="text-white text-lg mr-2">{offer}</span>
+                    {index !== currentOffers.length - 1 && (
+                      <span className="text-accent mx-4">|</span>
+                    )}
+                  </div>
+                ))}
+                {/* Duplicate for seamless loop */}
+                {currentOffers.map((offer, index) => (
+                  <div 
+                    key={`duplicate-${index}`}
+                    className="flex-shrink-0 whitespace-nowrap px-4"
+                  >
+                    <span className="text-[#ea384c] font-bold text-xl bg-gradient-to-r from-[#ea384c] to-[#F97316] bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(234,56,76,0.5)] animate-pulse">
+                      {isEnglish ? "Offers" : "عروض"}
+                    </span>
+                    <span className="text-white text-lg mr-2">{offer}</span>
+                    {index !== currentOffers.length - 1 && (
+                      <span className="text-accent mx-4">|</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
         {/* Services Section */}
         <section className="py-24 px-4 bg-white/5 backdrop-blur-md">
           <div className="container mx-auto">
@@ -143,84 +393,251 @@ const Index = () => {
                 title={text.services.hotel.title}
                 description={text.services.hotel.desc}
                 icon={<Hotel className="w-8 h-8 text-accent" />}
-                onClick={() => {}}
               />
               <ServiceCard
                 title={text.services.flight.title}
                 description={text.services.flight.desc}
                 icon={<Plane className="w-8 h-8 text-accent" />}
-                onClick={() => {}}
               />
               <ServiceCard
                 title={text.services.visa.title}
                 description={text.services.visa.desc}
                 icon={<FileText className="w-8 h-8 text-accent" />}
-                onClick={() => handleDestinationClick('visas')}
               />
               <ServiceCard
                 title={text.services.car.title}
                 description={text.services.car.desc}
                 icon={<Car className="w-8 h-8 text-accent" />}
-                onClick={() => handleDestinationClick('cars')}
               />
               <ServiceCard
                 title={text.services.package.title}
                 description={text.services.package.desc}
                 icon={<Package className="w-8 h-8 text-accent" />}
-                onClick={() => {}}
               />
             </div>
           </div>
         </section>
 
-        {/* Footer */}
-        <footer className="py-8 bg-gradient-to-t from-black/80 to-transparent text-center">
+        {/* Deal of Month Section */}
+        <section className="py-24 px-4 bg-gradient-to-b from-transparent via-black/30 to-transparent backdrop-blur-sm">
           <div className="container mx-auto">
-            <div className="flex justify-center gap-6 mb-4">
+            <div className="flex items-center justify-center gap-6 mb-16">
+              <h2 className="text-4xl font-tajawal font-bold text-white text-center">
+                {text.hotDeals.title}
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+              {text.hotDeals.packages.map((deal, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  whileHover={{ scale: 1.03 }}
+                  transition={{ duration: 0.4 }}
+                  className="bg-white/10 backdrop-blur-md p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all overflow-hidden border border-white/10"
+                  onClick={deal.title === (isEnglish ? "Paris Romance" : "رومانسية باريس") ? handleParisClick : deal.title === (isEnglish ? "Cairo Nights" : "ليالي القاهرة") ? handleCairoClick : () => navigate('/contact')}
+                >
+                  <div 
+                    className="w-full h-56 mb-6 rounded-xl overflow-hidden"
+                    style={{
+                      backgroundImage: `url(${deal.image})`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center'
+                    }}
+                  />
+                  <h3 className="text-3xl font-tajawal font-bold text-white mb-4">{deal.title}</h3>
+                  <p className="text-gray-200 font-tajawal mb-6 text-lg">{deal.description}</p>
+                  <p className="text-4xl font-bold text-accent mb-6">{deal.price}</p>
+                  <Button 
+                    className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
+                  >
+                    {isEnglish ? "Book Now" : "احجز الآن"}
+                  </Button>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Honeymoon Section */}
+        <section className="py-24 px-4 bg-gradient-to-b from-transparent via-black/30 to-transparent backdrop-blur-sm">
+          <div className="container mx-auto">
+            <div className="flex flex-col items-center justify-center mb-16">
+              <h2 className="text-5xl font-tajawal font-bold text-white text-center mb-6">
+                {text.honeymoon.title}
+              </h2>
+              <p className="text-2xl text-gray-200 font-tajawal max-w-3xl text-center leading-relaxed">
+                {text.honeymoon.subtitle}
+              </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {text.honeymoon.packages.map((package_, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              whileHover={{ scale: 1.03 }}
+              transition={{ duration: 0.4 }}
+              className="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 shadow-2xl hover:shadow-3xl transition-all"
+            >
+              <div className="aspect-square relative overflow-hidden">
+                <motion.div 
+                  className="absolute inset-0 bg-cover bg-center"
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ duration: 0.6 }}
+                  style={{ 
+                    backgroundImage: `url(${package_.image})`,
+                    backgroundPosition: 'center'
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-6">
+                  <h3 className="text-3xl font-tajawal font-bold text-white mb-2">
+                    {package_.title}
+                  </h3>
+                  <p className="text-xl text-accent font-tajawal">
+                    {package_.duration}
+                  </p>
+                </div>
+              </div>
+              
+              <div className="p-6">
+                <p className="text-xl text-gray-200 font-tajawal mb-6 leading-relaxed">
+                  {package_.description}
+                </p>
+                <div className="space-y-4">
+                  <p className="text-4xl font-bold text-accent text-center">
+                    {package_.price}
+                  </p>
+                  <Button 
+                    onClick={() => navigate('/maldives-offer')}
+                    className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
+                  >
+                    {isEnglish ? "Book Your Honeymoon" : "احجز شهر العسل"}
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+        {/* Timeline Section */}
+        <section className="py-24 px-4 bg-black/30 backdrop-blur-sm">
+          <div className="container mx-auto">
+            <h2 className="text-5xl font-tajawal font-bold text-white text-center mb-16">
+              {isEnglish ? "Europe Packages" : "باقات أوروبا"}
+            </h2>
+
+            {/* Destinations Grid */}
+            <div className="space-y-16">
+              {groupedItems.map((group, groupIndex) => (
+                <div key={groupIndex} className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  {group.map((item, index) => (
+                    <motion.div
+                      key={item.country}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.2 }}
+                      whileHover={{ scale: 1.05 }}
+                      className={`bg-gradient-to-br ${item.color} backdrop-blur-md rounded-2xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden`}
+                    >
+                      {/* Image Section */}
+                      <div className="relative h-48 overflow-hidden">
+                        <motion.div
+                          className="absolute inset-0 bg-cover bg-center"
+                          whileHover={{ scale: 1.1 }}
+                          style={{ backgroundImage: `url(${item.image})` }}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/50" />
+                        <div className="absolute top-4 right-4 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
+                          <p className="text-white font-bold flex items-center gap-2">
+                            <Euro className="w-4 h-4" />
+                            {item.price}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Content Section */}
+                      <div className="p-8">
+                        <div className="flex items-center gap-4 justify-center mb-6">
+                          <div className="bg-white/10 p-3 rounded-xl">
+                            <MapPin className="w-8 h-8 text-white" />
+                          </div>
+                          <h3 className="text-3xl font-tajawal font-bold text-white">
+                            {item.country}
+                          </h3>
+                        </div>
+                        <p className="text-xl text-white/90 font-tajawal mb-4">{item.date}</p>
+                        <p className="text-lg text-white/80 font-tajawal mb-6">{item.description}</p>
+                        <Button 
+                          onClick={() => navigate('/contact')}
+                          className="w-full bg-white/10 hover:bg-white/20 text-white font-tajawal"
+                        >
+                          {isEnglish ? "Book Now" : "احجز الآن"}
+                        </Button>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Contact Section */}
+        <section className="py-24 px-4 bg-black/70">
+          <div className="container mx-auto text-center">
+            <h2 className="text-4xl font-tajawal font-bold text-white mb-8">
+              {text.contact.title}
+            </h2>
+            <p className="text-2xl text-gray-200 font-tajawal mb-12 max-w-2xl mx-auto">
+              {text.contact.subtitle}
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+              <Button 
+                onClick={() => navigate('/contact')}
+                className="bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-xl px-12 py-6 h-[72px] min-w-[240px] rounded-xl transition-colors"
+              >
+                {text.contact.button}
+              </Button>
+              
               <a
-                href="https://www.snapchat.com/add/fursnajd"
+                href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
+                className="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20BA56] text-white font-tajawal font-medium text-xl px-12 py-6 h-[72px] min-w-[240px] rounded-xl transition-colors"
               >
-                <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.109.401.195.3.13.677.274 1.067.404.82.27 1.404.402 1.781.403.381.001.659-.103.863-.441.126-.21.167-.4.167-.645 0-.244-.039-.404-.091-.545-.054-.143-.116-.306-.195-.502l-.022-.056c-.13-.324-.301-.75-.301-1.156 0-.418.155-.66.439-.759.157-.053.369-.069.618-.069.304 0 .677.046 1.036.138.507.13.85.292 1.016.498.166.207.262.492.262.854 0 .338-.071.688-.201 1.04-.276.748-.772 1.385-1.477 1.893-.74.537-1.685.824-2.81.854-.093.003-.187.004-.281.004-1.289 0-2.392-.318-3.135-.904-.077.511-.231 1.198-.491 2.058-.326 1.075-.744 2.19-.933 2.756-.02.06-.034.103-.044.134l-.154.463c-.339.996-.699 2.064-1.019 3.175-.273.947-.496 1.901-.6 2.759 1.51.95 3.266 1.453 5.063 1.453 5.383 0 9.747-4.364 9.747-9.747S17.589.793 12.206.793z"/>
-                </svg>
-              </a>
-              <a
-                href="https://www.tiktok.com/@fursnajd"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
-              >
-                <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-                </svg>
-              </a>
-              <a
-                href="https://www.youtube.com/@fursnajd"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
-              >
-                <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                </svg>
-              </a>
-              <a
-                href="https://www.linkedin.com/company/fursnajd"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
-              >
-                <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                </svg>
+                <MessageCircle className="w-6 h-6" />
+                <span>{text.contact.whatsapp}</span>
               </a>
             </div>
-            <p className="text-white/80 text-sm">
-              © 2025 فرسان نجد للسياحة والسفر fursnajd/ كل الحقوق محفوظة
-            </p>
+          </div>
+        </section>
+
+        {/* Social Media Icons */}
+        <footer className="fixed bottom-0 left-0 right-0 py-6 bg-gradient-to-t from-black/80 to-transparent">
+          <div className="container mx-auto">
+            <div className="flex justify-center gap-6">
+              <a
+                href="https://www.instagram.com/fursanajd/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
+              >
+                <Instagram className="w-6 h-6 text-white" />
+              </a>
+              <a
+                href="https://x.com/fursnajd"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
+              >
+                <X className="w-6 h-6 text-white" />
+              </a>
+            </div>
           </div>
         </footer>
       </div>
