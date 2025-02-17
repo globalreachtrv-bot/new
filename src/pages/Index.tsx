@@ -1,3 +1,4 @@
+<lov-code>
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Plane, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
@@ -316,6 +317,57 @@ const Index = () => {
     navigate('/cairo-hotels');
   };
 
+  const asiaContent = {
+    en: {
+      title: "East Asia Packages",
+      subtitle: "Discover the charm of East Asia with our special packages",
+      packages: [
+        {
+          title: "Malaysia Adventure",
+          duration: "10 Nights",
+          description: "Experience the perfect blend of modern cities and natural wonders in Malaysia",
+          image: "https://images.unsplash.com/photo-1501854140801-50d01698950b"
+        },
+        {
+          title: "Thailand Explorer",
+          duration: "10 Days",
+          description: "Immerse yourself in Thai culture, beaches, and incredible cuisine",
+          image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+        },
+        {
+          title: "Indonesia Discovery",
+          duration: "12 Days",
+          description: "Journey through the diverse landscapes and rich culture of Indonesia",
+          image: "https://images.unsplash.com/photo-1472396961693-142e6e269027"
+        }
+      ]
+    },
+    ar: {
+      title: "باقات شرق آسيا",
+      subtitle: "اكتشف سحر شرق آسيا مع باقاتنا المميزة",
+      packages: [
+        {
+          title: "مغامرة ماليزيا",
+          duration: "10 ليالي",
+          description: "استمتع بمزيج مثالي من المدن الحديثة والمناظر الطبيعية الخلابة في ماليزيا",
+          image: "https://images.unsplash.com/photo-1501854140801-50d01698950b"
+        },
+        {
+          title: "استكشف تايلاند",
+          duration: "10 أيام",
+          description: "انغمس في الثقافة التايلندية والشواطئ والمأكولات الرائعة",
+          image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+        },
+        {
+          title: "اكتشف إندونيسيا",
+          duration: "12 يوم",
+          description: "رحلة عبر المناظر الطبيعية المتنوعة والثقافة الغنية في إندونيسيا",
+          image: "https://images.unsplash.com/photo-1472396961693-142e6e269027"
+        }
+      ]
+    }
+  };
+
   return (
     
     <div 
@@ -603,62 +655,17 @@ const Index = () => {
           </div>
         </section>
 
-        {/* Contact Section */}
-        <section className="py-24 px-4 bg-black/70">
-          <div className="container mx-auto text-center">
-            <h2 className="text-4xl font-tajawal font-bold text-white mb-8">
-              {text.contact.title}
-            </h2>
-            <p className="text-2xl text-gray-200 font-tajawal mb-12 max-w-2xl mx-auto">
-              {text.contact.subtitle}
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-              <Button 
-                onClick={() => navigate('/contact')}
-                className="bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-xl px-12 py-6 h-[72px] min-w-[240px] rounded-xl transition-colors"
-              >
-                {text.contact.button}
-              </Button>
-              
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20BA56] text-white font-tajawal font-medium text-xl px-12 py-6 h-[72px] min-w-[240px] rounded-xl transition-colors"
-              >
-                <MessageCircle className="w-6 h-6" />
-                <span>{text.contact.whatsapp}</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Social Media Icons */}
-        <footer className="fixed bottom-0 left-0 right-0 py-6 bg-gradient-to-t from-black/80 to-transparent">
+        {/* East Asia Packages Section */}
+        <section className="py-24 px-4 bg-gradient-to-b from-black/30 via-black/50 to-black/30 backdrop-blur-sm">
           <div className="container mx-auto">
-            <div className="flex justify-center gap-6">
-              <a
-                href="https://www.instagram.com/fursanajd/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
-              >
-                <Instagram className="w-6 h-6 text-white" />
-              </a>
-              <a
-                href="https://x.com/fursnajd"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
-              >
-                <X className="w-6 h-6 text-white" />
-              </a>
-            </div>
+            <div className="text-center mb-16">
+              <h2 className="text-5xl font-tajawal font-bold text-white mb-6">
+                {isEnglish ? asiaContent.en.title : asiaContent.ar.title}
+              </h2>
+              <p className="text-2xl text-gray-200 font-tajawal">
+                {isEnglish ? asiaContent.en.subtitle : asiaContent.ar.subtitle}
+              </p>
           </div>
-        </footer>
-      </div>
-    </div>
-  );
-};
 
-export default Index;
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {(isEnglish ? asiaContent.en.packages : asiaContent.ar.
