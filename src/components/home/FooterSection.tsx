@@ -6,7 +6,7 @@ export const FooterSection = () => {
     <footer className="py-12 bg-black/80">
       <div className="container mx-auto">
         {/* Social Media Icons */}
-        <div className="fixed left-4 bottom-4 flex flex-col gap-4">
+        <div className="fixed bottom-4 left-1/2 transform -translate-x-1/2 flex gap-4">
           <a
             href="https://twitter.com/fursnajd"
             target="_blank"
