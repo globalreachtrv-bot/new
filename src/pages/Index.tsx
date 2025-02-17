@@ -1,3 +1,4 @@
+<lov-code>
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Ship, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
@@ -316,6 +317,57 @@ const Index = () => {
     navigate('/cairo-hotels');
   };
 
+  const asiaContent = {
+    en: {
+      title: "East Asia Packages",
+      subtitle: "Discover the charm of East Asia with our special packages",
+      packages: [
+        {
+          title: "Malaysia Adventure",
+          duration: "10 Nights",
+          description: "Experience the perfect blend of modern cities and natural wonders in Malaysia",
+          image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
+        },
+        {
+          title: "Thailand Explorer",
+          duration: "10 Days",
+          description: "Immerse yourself in Thai culture, beaches, and incredible cuisine",
+          image: "/lovable-uploads/6c6fb04a-62d7-4ab4-8432-bb3200f4c947.png"
+        },
+        {
+          title: "Indonesia Discovery",
+          duration: "12 Days",
+          description: "Journey through the diverse landscapes and rich culture of Indonesia",
+          image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
+        }
+      ]
+    },
+    ar: {
+      title: "باقات شرق آسيا",
+      subtitle: "اكتشف سحر شرق آسيا مع باقاتنا المميزة",
+      packages: [
+        {
+          title: "مغامرة ماليزيا",
+          duration: "10 ليالي",
+          description: "استمتع بمزيج مثالي من المدن الحديثة والمناظر الطبيعية الخلابة في ماليزيا",
+          image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
+        },
+        {
+          title: "استكشف تايلاند",
+          duration: "10 أيام",
+          description: "انغمس في الثقافة التايلندية والشواطئ والمأكولات الرائعة",
+          image: "/lovable-uploads/6c6fb04a-62d7-4ab4-8432-bb3200f4c947.png"
+        },
+        {
+          title: "اكتشف إندونيسيا",
+          duration: "12 يوم",
+          description: "رحلة عبر المناظر الطبيعية المتنوعة والثقافة الغنية في إندونيسيا",
+          image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
+        }
+      ]
+    }
+  };
+
   return (
     
     <div 
@@ -540,7 +592,63 @@ const Index = () => {
       </div>
     </section>
 
-        {/* Timeline Section */}
+        {/* East Asia Packages Section - Added Before Timeline/Europe Section */}
+        <section className="py-24 px-4 bg-gradient-to-b from-black/30 via-black/50 to-black/30 backdrop-blur-sm">
+          <div className="container mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-5xl font-tajawal font-bold text-white mb-6">
+                {isEnglish ? asiaContent.en.title : asiaContent.ar.title}
+              </h2>
+              <p className="text-2xl text-gray-200 font-tajawal">
+                {isEnglish ? asiaContent.en.subtitle : asiaContent.ar.subtitle}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {(isEnglish ? asiaContent.en.packages : asiaContent.ar.packages).map((pack, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.2 }}
+                  whileHover={{ scale: 1.05 }}
+                  className="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300"
+                >
+                  <div className="relative h-64">
+                    <motion.div
+                      className="absolute inset-0 bg-cover bg-center"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.6 }}
+                      style={{ backgroundImage: `url(${pack.image})` }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-3xl font-tajawal font-bold text-white mb-2">
+                        {pack.title}
+                      </h3>
+                      <p className="text-xl text-accent font-tajawal">
+                        {pack.duration}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <p className="text-lg text-white/90 font-tajawal mb-6">
+                      {pack.description}
+                    </p>
+                    <button 
+                      onClick={() => navigate('/contact')}
+                      className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-3 px-6 rounded-xl transition-colors"
+                    >
+                      {isEnglish ? "Book Now" : "احجز الآن"}
+                    </button>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Timeline Section (Europe Packages) */}
         <section className="py-24 px-4 bg-black/30 backdrop-blur-sm">
           <div className="container mx-auto">
             <h2 className="text-5xl font-tajawal font-bold text-white text-center mb-16">
@@ -558,107 +666,4 @@ const Index = () => {
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.2 }}
                       whileHover={{ scale: 1.05 }}
-                      className={`bg-gradient-to-br ${item.color} backdrop-blur-md rounded-2xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden`}
-                    >
-                      {/* Image Section */}
-                      <div className="relative h-48 overflow-hidden">
-                        <motion.div
-                          className="absolute inset-0 bg-cover bg-center"
-                          whileHover={{ scale: 1.1 }}
-                          style={{ backgroundImage: `url(${item.image})` }}
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/50" />
-                        <div className="absolute top-4 right-4 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
-                          <p className="text-white font-bold flex items-center gap-2">
-                            <Euro className="w-4 h-4" />
-                            {item.price}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Content Section */}
-                      <div className="p-8">
-                        <div className="flex items-center gap-4 justify-center mb-6">
-                          <div className="bg-white/10 p-3 rounded-xl">
-                            <MapPin className="w-8 h-8 text-white" />
-                          </div>
-                          <h3 className="text-3xl font-tajawal font-bold text-white">
-                            {item.country}
-                          </h3>
-                        </div>
-                        <p className="text-xl text-white/90 font-tajawal mb-4">{item.date}</p>
-                        <p className="text-lg text-white/80 font-tajawal mb-6">{item.description}</p>
-                        <Button 
-                          onClick={() => navigate('/contact')}
-                          className="w-full bg-white/10 hover:bg-white/20 text-white font-tajawal"
-                        >
-                          {isEnglish ? "Book Now" : "احجز الآن"}
-                        </Button>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Contact Section */}
-        <section className="py-24 px-4 bg-black/70">
-          <div className="container mx-auto text-center">
-            <h2 className="text-4xl font-tajawal font-bold text-white mb-8">
-              {text.contact.title}
-            </h2>
-            <p className="text-2xl text-gray-200 font-tajawal mb-12 max-w-2xl mx-auto">
-              {text.contact.subtitle}
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-              <Button 
-                onClick={() => navigate('/contact')}
-                className="bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-xl px-12 py-6 h-[72px] min-w-[240px] rounded-xl transition-colors"
-              >
-                {text.contact.button}
-              </Button>
-              
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20BA56] text-white font-tajawal font-medium text-xl px-12 py-6 h-[72px] min-w-[240px] rounded-xl transition-colors"
-              >
-                <MessageCircle className="w-6 h-6" />
-                <span>{text.contact.whatsapp}</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Social Media Icons */}
-        <footer className="fixed bottom-0 left-0 right-0 py-6 bg-gradient-to-t from-black/80 to-transparent">
-          <div className="container mx-auto">
-            <div className="flex justify-center gap-6">
-              <a
-                href="https://www.instagram.com/fursanajd/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
-              >
-                <Instagram className="w-6 h-6 text-white" />
-              </a>
-              <a
-                href="https://x.com/fursnajd"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
-              >
-                <X className="w-6 h-6 text-white" />
-              </a>
-            </div>
-          </div>
-        </footer>
-      </div>
-    </div>
-  );
-};
-
-export default Index;
+                      className={`bg-gradient-to-br ${item.color}
