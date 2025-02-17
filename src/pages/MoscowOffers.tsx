@@ -110,17 +110,21 @@ const MoscowOffers = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
-      <div className="container mx-auto px-4 py-8">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
-        >
-          <h1 className="text-4xl font-bold font-tajawal text-primary mb-4">{text.title}</h1>
-          <h2 className="text-2xl font-tajawal text-gray-600 mb-4">{text.subtitle}</h2>
-          <p className="text-gray-600 max-w-3xl mx-auto font-tajawal">{text.description}</p>
-        </motion.div>
-        
+      <div className="bg-gradient-to-r from-[#1A1F2C] to-[#9b87f5] text-white py-8 mb-8">
+        <div className="container mx-auto px-4">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center max-w-4xl mx-auto"
+          >
+            <h1 className="text-4xl font-bold font-tajawal mb-4">{text.title}</h1>
+            <h2 className="text-2xl font-tajawal mb-4 text-[#D6BCFA]">{text.subtitle}</h2>
+            <p className="text-lg font-tajawal leading-relaxed">{text.description}</p>
+          </motion.div>
+        </div>
+      </div>
+      
+      <div className="container mx-auto px-4">
         <HotelGrid 
           hotels={text.hotels}
           onBookNow={handleBookNow}
