@@ -22,6 +22,10 @@ export const HotDealsSection = ({ text }: { text: any }) => {
     navigate('/london-tour');
   };
 
+  const handleMoscowClick = () => {
+    navigate('/moscow-offers');
+  };
+
   return (
     <section className="py-16 px-4 bg-gradient-to-b from-transparent via-black/30 to-transparent backdrop-blur-sm">
       <div className="container mx-auto">
@@ -46,7 +50,9 @@ export const HotDealsSection = ({ text }: { text: any }) => {
                     ? handleParisClick 
                     : deal.title === (isEnglish ? "Cairo Nights" : "ليالي القاهرة") 
                       ? handleCairoClick 
-                      : undefined
+                      : deal.title === (isEnglish ? "Russia Beauty" : "جمال روسيا")
+                        ? handleMoscowClick
+                        : undefined
               }
             >
               <div 
