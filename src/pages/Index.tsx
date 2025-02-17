@@ -70,7 +70,7 @@ const Index = () => {
             title: "Thailand Adventure",
             price: "9,500 SAR",
             description: "10 days in the land of smiles with luxury resort and tours",
-            image: "/lovable-uploads/b2b8e129-6b12-4837-96fe-6e6c26323115.png"
+            image: "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png"
           },
           {
             title: "Malaysia Experience",
@@ -163,7 +163,7 @@ const Index = () => {
             title: "تايلند",
             price: "9,500 ريال",
             description: "10 أيام في مملكة الابتسامات مع إقامة في منتجع فاخر وجولات سياحية",
-            image: "/lovable-uploads/b2b8e129-6b12-4837-96fe-6e6c26323115.png"
+            image: "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png"
           },
           {
             title: "ماليزيا",
