@@ -77,6 +77,12 @@ const Index = () => {
             price: "7,800 SAR",
             description: "5 days in the jewel of Asia with luxury stays and attractions",
             image: "/lovable-uploads/e52fd395-0a47-46cb-bf81-9c2d1234512c.png"
+          },
+          {
+            title: "Singapore Discovery",
+            price: "8,900 SAR",
+            description: "6 days exploring the modern city-state with luxury accommodations",
+            image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
           }
         ]
       },
@@ -164,6 +170,12 @@ const Index = () => {
             price: "7,800 ريال",
             description: "5 أيام في جوهرة آسيا مع إقامة فاخرة وتذاكر المعالم السياحية",
             image: "/lovable-uploads/e52fd395-0a47-46cb-bf81-9c2d1234512c.png"
+          },
+          {
+            title: "سنغافورة",
+            price: "8,900 ريال",
+            description: "6 أيام في المدينة العصرية مع إقامة فاخرة واستكشاف المعالم",
+            image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
           }
         ]
       },
@@ -319,7 +331,7 @@ const Index = () => {
             <h2 className="text-4xl font-tajawal font-bold text-white text-center mb-16">
               {text.asiaPackages.title}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {text.asiaPackages.packages.map((pkg, index) => (
                 <div key={index} className="bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-xl hover:shadow-2xl transition-all border border-white/20">
                   <div 
