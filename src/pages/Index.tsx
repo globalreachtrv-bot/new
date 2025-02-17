@@ -94,6 +94,12 @@ const Index = () => {
             image: "https://images.unsplash.com/photo-1431274172761-fca41d930114"
           },
           {
+            title: "Russia Beauty",
+            price: "8,900 SAR",
+            description: "10 days exploring Russian landmarks",
+            image: "https://images.unsplash.com/photo-1513326738677-b964603b136d"
+          },
+          {
             title: "London Joy",
             price: "7,800 SAR",
             description: "7 days in the city of fog",
@@ -173,6 +179,12 @@ const Index = () => {
             price: "3560 ريال",
             description: "7 أيام في مدينة الحب",
             image: "https://images.unsplash.com/photo-1431274172761-fca41d930114"
+          },
+          {
+            title: "جمال روسيا",
+            price: "8900 ريال",
+            description: "10 أيام في استكشاف معالم روسيا",
+            image: "https://images.unsplash.com/photo-1513326738677-b964603b136d"
           },
           {
             title: "متعة لندن",
