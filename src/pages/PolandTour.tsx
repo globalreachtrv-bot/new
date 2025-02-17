@@ -28,26 +28,29 @@ const PolandTour = () => {
       title: "10-Day Poland Package",
       description: "Luxury travel experience including airport transfers and 5-star accommodations",
       features: [
-        "Private airport transfers",
-        "5-star hotels and luxury cottages",
+        "Car rental from airport",
+        "5-star hotels with luxury breakfast",
         "Daily breakfast included",
-        "Professional guide"
+        "5-star luxury chalets"
       ],
       hotels: [
         {
           city: "Warsaw",
           name: "InterContinental Warsaw",
-          description: "5-star luxury in the heart of Warsaw"
+          description: "5-star luxury in the heart of Warsaw",
+          image: "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"
         },
         {
           city: "Krakow",
           name: "Sheraton Grand Krakow",
-          description: "Riverside luxury with old town views"
+          description: "Riverside luxury with old town views",
+          image: "https://images.unsplash.com/photo-1518005020951-eccb494ad742"
         },
         {
           city: "Zakopane",
           name: "Aries Hotel & Spa",
-          description: "Mountain luxury with traditional Highland charm"
+          description: "Mountain luxury with traditional Highland charm",
+          image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
         }
       ],
       formLabels: {
@@ -63,26 +66,29 @@ const PolandTour = () => {
       title: "باقة بولندا - 10 أيام",
       description: "تجربة سفر فاخرة تشمل النقل من وإلى المطار والإقامة في فنادق 5 نجوم",
       features: [
-        "خدمة نقل خاصة من وإلى المطار",
-        "فنادق 5 نجوم وأكواخ فاخرة",
+        "سياره ايجار من المطار",
+        "فنادق 5 نجوم مع الافطار فاخرة",
         "إفطار يومي مشمول",
-        "مرشد سياحي محترف"
+        "اكواخ فخمه 5 نجوم"
       ],
       hotels: [
         {
           city: "وارسو",
           name: "إنتركونتيننتال وارسو",
-          description: "فندق 5 نجوم في قلب وارسو"
+          description: "فندق 5 نجوم في قلب وارسو",
+          image: "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"
         },
         {
           city: "كراكوف",
           name: "شيراتون جراند كراكوف",
-          description: "فخامة على ضفاف النهر مع إطلالات على البلدة القديمة"
+          description: "فخامة على ضفاف النهر مع إطلالات على البلدة القديمة",
+          image: "https://images.unsplash.com/photo-1518005020951-eccb494ad742"
         },
         {
           city: "زاكوباني",
           name: "آريس هوتل & سبا",
-          description: "فخامة جبلية مع سحر المرتفعات التقليدي"
+          description: "فخامة جبلية مع سحر المرتفعات التقليدي",
+          image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
         }
       ],
       formLabels: {
@@ -203,14 +209,20 @@ const PolandTour = () => {
             {/* Hotels */}
             {text.hotels.map((hotel, index) => (
               <Card key={index} className="p-6 bg-white/10 backdrop-blur-lg">
-                <div className="flex items-start gap-4">
-                  <div className="bg-purple-500 p-2 rounded-lg">
-                    <Hotel className="w-6 h-6 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-white mb-1">{hotel.city}</h3>
-                    <h4 className="text-lg text-purple-300 mb-2">{hotel.name}</h4>
-                    <p className="text-gray-300">{hotel.description}</p>
+                <div className="flex flex-col gap-4">
+                  <div 
+                    className="w-full h-48 rounded-lg bg-cover bg-center"
+                    style={{ backgroundImage: `url(${hotel.image})` }}
+                  />
+                  <div className="flex items-start gap-4">
+                    <div className="bg-purple-500 p-2 rounded-lg">
+                      <Hotel className="w-6 h-6 text-white" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-white mb-1">{hotel.city}</h3>
+                      <h4 className="text-lg text-purple-300 mb-2">{hotel.name}</h4>
+                      <p className="text-gray-300">{hotel.description}</p>
+                    </div>
                   </div>
                 </div>
               </Card>
