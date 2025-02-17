@@ -14,11 +14,8 @@ import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import VisaApplication from "./pages/VisaApplication";
 import PolandTour from "./pages/PolandTour";
-import Dashboard from "./pages/admin/Dashboard";
 import CairoHotels from "./pages/CairoHotels";
 import ParisOffer from "./pages/ParisOffer";
-import LondonOffer from "./pages/LondonOffer";
-import LondonHotels from "./pages/LondonHotels";
 import MaldivesOffer from "./pages/MaldivesOffer";
 
 const queryClient = new QueryClient();
@@ -47,11 +44,8 @@ const App = () => {
               <Route path="/cars" element={<Cars />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/poland-tour" element={<PolandTour />} />
-              <Route path="/admin" element={<Dashboard />} />
               <Route path="/cairo-hotels" element={<CairoHotels />} />
               <Route path="/paris-offer" element={<ParisOffer />} />
-              <Route path="/london-offer" element={<LondonOffer />} />
-              <Route path="/london-hotels" element={<LondonHotels />} />
               <Route path="/maldives-offer" element={<MaldivesOffer />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
