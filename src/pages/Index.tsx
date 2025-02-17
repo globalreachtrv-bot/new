@@ -1,3 +1,4 @@
+<lov-code>
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Plane, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
@@ -47,8 +48,8 @@ const Index = () => {
           desc: "Choose from thousands of hotels worldwide at the best prices"
         },
         flight: {
-          title: "Flight Booking",
-          desc: "Book your flight with top international airlines"
+          title: "Cruise Trips",
+          desc: "Enjoy a luxury cruise between worlds of beauty and luxury"
         },
         visa: {
           title: "Visas",
@@ -132,8 +133,8 @@ const Index = () => {
           desc: "اختر من بين آلاف الفنادق حول العالم بأفضل الأسعار"
         },
         flight: {
-          title: "حجز الطيران",
-          desc: "احجز رحلتك مع أفضل شركات الطيران العالمية"
+          title: "رحلات كروز",
+          desc: "استمتع برحلة بحرية فاخرة بين عوالم الجمال والرفاهية"
         },
         visa: {
           title: "التأشيرات",
@@ -205,6 +206,50 @@ const Index = () => {
         whatsapp: "راسلنا عبر الواتساب"
       }
     }
+  };
+
+  // Add East Asia packages section
+  const eastAsiaPackages = {
+    en: [
+      {
+        title: "Malaysia",
+        description: "Experience the diverse culture and modern attractions",
+        duration: "10 nights",
+        image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
+      },
+      {
+        title: "Thailand",
+        description: "Discover beautiful beaches and ancient temples",
+        duration: "10 days",
+        image: "/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"
+      },
+      {
+        title: "Indonesia",
+        description: "Explore tropical paradise and rich culture",
+        duration: "12 days",
+        image: "/lovable-uploads/3ae26d5b-0a4b-4110-b167-4c27e79b72a2.png"
+      }
+    ],
+    ar: [
+      {
+        title: "ماليزيا",
+        description: "استمتع بالثقافة المتنوعة والمعالم الحديثة",
+        duration: "10 ليالي",
+        image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
+      },
+      {
+        title: "تايلاند",
+        description: "اكتشف الشواطئ الجميلة والمعابد القديمة",
+        duration: "10 أيام",
+        image: "/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"
+      },
+      {
+        title: "إندونيسيا",
+        description: "استكشف الجنة الاستوائية والثقافة الغنية",
+        duration: "12 يوم",
+        image: "/lovable-uploads/3ae26d5b-0a4b-4110-b167-4c27e79b72a2.png"
+      }
+    ]
   };
 
   const currentLang = isEnglish ? 'en' : 'ar';
@@ -303,6 +348,24 @@ const Index = () => {
     navigate('/cairo-hotels');
   };
 
+  // Update navigation handlers
+  const handleDestinationClick = (destination: string) => {
+    switch(destination.toLowerCase()) {
+      case 'poland': navigate('/poland-tour');
+      case 'austria': navigate('/austria');
+      case 'italy': navigate('/italy');
+      case 'switzerland': navigate('/switzerland');
+      case 'spain': navigate('/spain');
+      case 'germany': navigate('/germany');
+      case 'russia': navigate('/russia');
+      case 'czech republic': navigate('/czechrepublic');
+      case 'netherlands': navigate('/netherlands');
+      case 'visas': navigate('/visas');
+      case 'cars': navigate('/cars');
+      default: navigate('/contact');
+    }
+  };
+
   return (
     <div 
       className="min-h-screen relative"
@@ -393,26 +456,31 @@ const Index = () => {
                 title={text.services.hotel.title}
                 description={text.services.hotel.desc}
                 icon={<Hotel className="w-8 h-8 text-accent" />}
+                onClick={() => {}}
               />
               <ServiceCard
                 title={text.services.flight.title}
                 description={text.services.flight.desc}
                 icon={<Plane className="w-8 h-8 text-accent" />}
+                onClick={() => {}}
               />
               <ServiceCard
                 title={text.services.visa.title}
                 description={text.services.visa.desc}
                 icon={<FileText className="w-8 h-8 text-accent" />}
+                onClick={() => handleDestinationClick('visas')}
               />
               <ServiceCard
                 title={text.services.car.title}
                 description={text.services.car.desc}
                 icon={<Car className="w-8 h-8 text-accent" />}
+                onClick={() => handleDestinationClick('cars')}
               />
               <ServiceCard
                 title={text.services.package.title}
                 description={text.services.package.desc}
                 icon={<Package className="w-8 h-8 text-accent" />}
+                onClick={() => {}}
               />
             </div>
           </div>
@@ -573,7 +641,7 @@ const Index = () => {
                         <p className="text-xl text-white/90 font-tajawal mb-4">{item.date}</p>
                         <p className="text-lg text-white/80 font-tajawal mb-6">{item.description}</p>
                         <Button 
-                          onClick={() => navigate('/contact')}
+                          onClick={() => handleDestinationClick(item.country.toLowerCase())}
                           className="w-full bg-white/10 hover:bg-white/20 text-white font-tajawal"
                         >
                           {isEnglish ? "Book Now" : "احجز الآن"}
@@ -599,50 +667,4 @@ const Index = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
               <Button 
                 onClick={() => navigate('/contact')}
-                className="bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-xl px-12 py-6 h-[72px] min-w-[240px] rounded-xl transition-colors"
-              >
-                {text.contact.button}
-              </Button>
-              
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20BA56] text-white font-tajawal font-medium text-xl px-12 py-6 h-[72px] min-w-[240px] rounded-xl transition-colors"
-              >
-                <MessageCircle className="w-6 h-6" />
-                <span>{text.contact.whatsapp}</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Social Media Icons */}
-        <footer className="fixed bottom-0 left-0 right-0 py-6 bg-gradient-to-t from-black/80 to-transparent">
-          <div className="container mx-auto">
-            <div className="flex justify-center gap-6">
-              <a
-                href="https://www.instagram.com/fursanajd/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
-              >
-                <Instagram className="w-6 h-6 text-white" />
-              </a>
-              <a
-                href="https://x.com/fursnajd"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
-              >
-                <X className="w-6 h-6 text-white" />
-              </a>
-            </div>
-          </div>
-        </footer>
-      </div>
-    </div>
-  );
-};
-
-export default Index;
+                className="bg-accent hover:bg-accent/
