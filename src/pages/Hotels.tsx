@@ -30,6 +30,42 @@ const Hotels = () => {
           description: "Experience the Red Sea luxury",
           price: "Starting from $180/night",
           image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4"
+        },
+        {
+          title: "Dubai Marina View",
+          description: "Spectacular views of Dubai Marina",
+          price: "Starting from $250/night",
+          image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
+        },
+        {
+          title: "Istanbul Historical Suite",
+          description: "Stay in the heart of historical Istanbul",
+          price: "Starting from $170/night",
+          image: "https://images.unsplash.com/photo-1473177104440-ffee2f376098"
+        },
+        {
+          title: "Cairo Nile View",
+          description: "Breathtaking views of the Nile",
+          price: "Starting from $160/night",
+          image: "https://images.unsplash.com/photo-1431576901776-e539bd916ba2"
+        },
+        {
+          title: "Beirut Seaside Hotel",
+          description: "Mediterranean charm and luxury",
+          price: "Starting from $190/night",
+          image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625"
+        },
+        {
+          title: "Muscat Beach Resort",
+          description: "Private beach access and spa services",
+          price: "Starting from $220/night",
+          image: "https://images.unsplash.com/photo-1524230572899-a752b3835840"
+        },
+        {
+          title: "Abu Dhabi Luxury Palace",
+          description: "Experience royal treatment and luxury",
+          price: "Starting from $280/night",
+          image: "https://images.unsplash.com/photo-1566073771259-6a8506099945"
         }
       ]
     },
@@ -54,6 +90,42 @@ const Hotels = () => {
           description: "استمتع بفخامة البحر الأحمر",
           price: "تبدأ من 675 ريال/ليلة",
           image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4"
+        },
+        {
+          title: "إطلالة مارينا دبي",
+          description: "مناظر خلابة على مارينا دبي",
+          price: "تبدأ من 940 ريال/ليلة",
+          image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
+        },
+        {
+          title: "سويت إسطنبول التاريخي",
+          description: "إقامة في قلب إسطنبول التاريخية",
+          price: "تبدأ من 640 ريال/ليلة",
+          image: "https://images.unsplash.com/photo-1473177104440-ffee2f376098"
+        },
+        {
+          title: "إطلالة النيل القاهرة",
+          description: "مناظر خلابة على نهر النيل",
+          price: "تبدأ من 600 ريال/ليلة",
+          image: "https://images.unsplash.com/photo-1431576901776-e539bd916ba2"
+        },
+        {
+          title: "فندق بيروت البحري",
+          description: "سحر البحر المتوسط والفخامة",
+          price: "تبدأ من 715 ريال/ليلة",
+          image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625"
+        },
+        {
+          title: "منتجع مسقط الشاطئي",
+          description: "شاطئ خاص وخدمات سبا",
+          price: "تبدأ من 825 ريال/ليلة",
+          image: "https://images.unsplash.com/photo-1524230572899-a752b3835840"
+        },
+        {
+          title: "قصر أبوظبي الفاخر",
+          description: "تجربة المعاملة الملكية والفخامة",
+          price: "تبدأ من 1,050 ريال/ليلة",
+          image: "https://images.unsplash.com/photo-1566073771259-6a8506099945"
         }
       ]
     }
