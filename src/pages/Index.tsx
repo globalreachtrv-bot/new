@@ -1,4 +1,3 @@
-<lov-code>
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Ship, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
@@ -683,4 +682,4 @@ const Index = () => {
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
               >
-                <Instagram className="w-6 h-6 text-white
+                <Instagram className="w-6 h-6 text-white" />
