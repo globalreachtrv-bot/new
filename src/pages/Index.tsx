@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
-import { Hotel, Plane, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
+import { Hotel, Ship, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -411,7 +411,7 @@ const Index = () => {
               <ServiceCard
                 title={text.services.flight.title}
                 description={text.services.flight.desc}
-                icon={<Plane className="w-8 h-8 text-accent" />}
+                icon={<Ship className="w-8 h-8 text-accent" />}
               />
               <ServiceCard
                 title={text.services.visa.title}

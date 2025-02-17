@@ -4,11 +4,6 @@ import { useState, useContext } from "react";
 import { Link } from "react-router-dom";
 import { LanguageContext } from "../App";
 
-interface NavbarProps {
-  isEnglish: boolean;
-  setIsEnglish: (value: boolean) => void;
-}
-
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { isEnglish, setIsEnglish } = useContext(LanguageContext);
@@ -19,7 +14,7 @@ export const Navbar = () => {
       menu: {
         home: "Home",
         hotels: "Hotels",
-        flights: "Flights",
+        flights: "Cruise",
         visas: "Visas",
         cars: "Cars"
       }
@@ -29,7 +24,7 @@ export const Navbar = () => {
       menu: {
         home: "الرئيسية",
         hotels: "الفنادق",
-        flights: "الطيران",
+        flights: "كروز",
         visas: "التأشيرات",
         cars: "السيارات"
       }
@@ -38,7 +33,6 @@ export const Navbar = () => {
 
   const toggleLanguage = () => {
     setIsEnglish(!isEnglish);
-    // Update HTML dir and lang attributes
     document.documentElement.dir = isEnglish ? 'rtl' : 'ltr';
     document.documentElement.lang = isEnglish ? 'ar' : 'en';
   };
@@ -68,7 +62,6 @@ export const Navbar = () => {
             <Link to="/visas" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.visas}</Link>
             <Link to="/cars" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.cars}</Link>
             
-            {/* Language Toggle Button */}
             <button 
               onClick={toggleLanguage}
               className="flex items-center gap-2 px-3 py-1 rounded-md hover:bg-gray-100 transition-colors"
@@ -82,7 +75,6 @@ export const Navbar = () => {
           </div>
           
           <div className="md:hidden flex items-center gap-4">
-            {/* Mobile Language Toggle */}
             <button 
               onClick={toggleLanguage}
               className="flex items-center gap-1"
@@ -91,7 +83,6 @@ export const Navbar = () => {
               <Globe className="w-5 h-5 text-accent" />
             </button>
             
-            {/* Mobile Menu Button */}
             <button onClick={() => setIsOpen(!isOpen)} className="text-gray-700">
               <Menu size={24} />
             </button>
