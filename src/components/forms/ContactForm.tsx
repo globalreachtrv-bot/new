@@ -1,68 +1,27 @@
 
-import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
-import * as z from "zod"
+import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "@/components/ui/button"
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form"
+import { Form } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
 import { Separator } from "@/components/ui/separator"
 import { useContext } from "react"
 import { LanguageContext } from "../../App"
 import { toast } from "sonner"
 import { supabase } from "@/integrations/supabase/client"
-
-const formSchema = z.object({
-  name: z.string().min(2, {
-    message: "Name must be at least 2 characters.",
-  }),
-  phone: z.string().min(8, {
-    message: "Phone number must be at least 8 digits.",
-  }),
-  email: z.string().email({
-    message: "Please enter a valid email address.",
-  }),
-  message: z.string().min(10, {
-    message: "Message must be at least 10 characters.",
-  }),
-})
+import { contactFormSchema, type ContactFormData } from "./contact-form/schema"
+import { contactFormTranslations } from "./contact-form/translations"
+import { PersonalInfoFields } from "./contact-form/PersonalInfoFields"
+import { MessageField } from "./contact-form/MessageField"
+import { FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form"
 
 const ContactForm = () => {
   const { isEnglish } = useContext(LanguageContext);
-
-  const content = {
-    en: {
-      name: "Name",
-      email: "Email",
-      phone: "Phone",
-      message: "Message",
-      submit: "Send Message",
-      success: "Message sent successfully! We'll get back to you soon.",
-      error: "There was an error sending your message. Please try again."
-    },
-    ar: {
-      name: "الاسم",
-      email: "البريد الإلكتروني",
-      phone: "رقم الهاتف",
-      message: "الرسالة",
-      submit: "إرسال الرسالة",
-      success: "تم إرسال رسالتك بنجاح! سنعود إليك قريباً.",
-      error: "حدث خطأ في إرسال رسالتك. يرجى المحاولة مرة أخرى."
-    }
-  };
-
   const currentLang = isEnglish ? 'en' : 'ar';
-  const text = content[currentLang];
+  const text = contactFormTranslations[currentLang];
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<ContactFormData>({
+    resolver: zodResolver(contactFormSchema),
     defaultValues: {
       name: "",
       email: "",
@@ -71,7 +30,7 @@ const ContactForm = () => {
     },
   })
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: ContactFormData) {
     try {
       const { error } = await supabase.functions.invoke('send-contact-email', {
         body: {
@@ -96,49 +55,10 @@ const ContactForm = () => {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 bg-white p-8 rounded-xl shadow-lg">
         <div className="space-y-6">
-          {/* First Section - Name and Phone */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <FormField
-              control={form.control}
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="font-tajawal text-lg font-medium text-gray-900">{text.name}</FormLabel>
-                  <FormControl>
-                    <Input 
-                      className="font-tajawal py-6 bg-white border-2 border-gray-200 focus:ring-2 focus:ring-primary focus:border-primary" 
-                      placeholder={text.name} 
-                      {...field} 
-                    />
-                  </FormControl>
-                  <FormMessage className="font-tajawal text-red-600" />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="phone"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="font-tajawal text-lg font-medium text-gray-900">{text.phone}</FormLabel>
-                  <FormControl>
-                    <Input 
-                      className="font-tajawal py-6 bg-white border-2 border-gray-200 focus:ring-2 focus:ring-primary focus:border-primary" 
-                      type="tel"
-                      placeholder={text.phone}
-                      dir="ltr"
-                      {...field} 
-                    />
-                  </FormControl>
-                  <FormMessage className="font-tajawal text-red-600" />
-                </FormItem>
-              )}
-            />
-          </div>
-
+          <PersonalInfoFields form={form} text={text} />
+          
           <Separator className="border-gray-200" />
-
-          {/* Second Section - Email */}
+          
           <FormField
             control={form.control}
             name="email"
@@ -160,25 +80,8 @@ const ContactForm = () => {
           />
 
           <Separator className="border-gray-200" />
-
-          {/* Third Section - Message */}
-          <FormField
-            control={form.control}
-            name="message"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="font-tajawal text-lg font-medium text-gray-900">{text.message}</FormLabel>
-                <FormControl>
-                  <Textarea 
-                    className="font-tajawal min-h-[150px] bg-white border-2 border-gray-200 focus:ring-2 focus:ring-primary focus:border-primary" 
-                    placeholder={text.message}
-                    {...field} 
-                  />
-                </FormControl>
-                <FormMessage className="font-tajawal text-red-600" />
-              </FormItem>
-            )}
-          />
+          
+          <MessageField form={form} text={text} />
         </div>
         
         <Button 
