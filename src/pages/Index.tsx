@@ -226,6 +226,10 @@ const Index = () => {
     }
   };
 
+  const handleSantoriniClick = () => {
+    navigate('/santorini-resorts');
+  };
+
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
   const currentOffers = isEnglish ? offersEn : offers;
@@ -514,7 +518,16 @@ const Index = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               whileHover={{ scale: 1.03 }}
               transition={{ duration: 0.4 }}
-              className="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 shadow-2xl hover:shadow-3xl transition-all"
+              className="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 shadow-2xl hover:shadow-3xl transition-all cursor-pointer"
+              onClick={() => {
+                if (package_.title === (isEnglish ? "Santorini Romance" : "رومانسية سانتوريني")) {
+                  navigate('/santorini-resorts');
+                } else if (package_.title === (isEnglish ? "Maldives Dream" : "حلم المالديف")) {
+                  navigate('/maldives-offer');
+                } else {
+                  navigate('/contact');
+                }
+              }}
             >
               <div className="aspect-square relative overflow-hidden">
                 <motion.div 
@@ -669,19 +682,4 @@ const Index = () => {
                 href="https://x.com/fursnajd"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
-              >
-                <X className="w-6 h-6 text-white" />
-              </a>
-            </div>
-            <p className="text-white/80 font-tajawal text-sm">
-              © 2025 فرسان نجد للسياحة والسفر fursnajd كل الحقوق محفوظة
-            </p>
-          </div>
-        </footer>
-      </div>
-    </div>
-  );
-};
-
-export default Index;
+                className="p-3 rounded-full bg-white/10 backdrop-blur-sm
