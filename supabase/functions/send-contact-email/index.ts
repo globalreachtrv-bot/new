@@ -48,7 +48,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     // Send confirmation email to customer
     await resend.emails.send({
-      from: "Fursan Najd Travel <onboarding@resend.dev>",
+      from: "Fursan Najd Travel <rashed.mjm@gmail.com>",
       to: [email],
       subject: "Thank you for contacting Fursan Najd Travel",
       html: `
@@ -62,8 +62,8 @@ const handler = async (req: Request): Promise<Response> => {
 
     // Send notification to business
     await resend.emails.send({
-      from: "Fursan Najd Travel <onboarding@resend.dev>",
-      to: ["info@fursnajd.com"],
+      from: "Fursan Najd Travel <rashed.mjm@gmail.com>",
+      to: ["rashed.mjm@gmail.com"],
       subject: `New ${formType} Submission from ${name}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
