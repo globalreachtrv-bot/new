@@ -19,27 +19,27 @@ const Hotels = () => {
           image: "https://images.unsplash.com/photo-1566073771259-6a8506099945"
         },
         {
-          title: "Makkah Hotel Package",
-          description: "Special rates for religious tourism",
-          price: "Starting from $150/night",
+          title: "Bosnia and Herzegovina Package - 8 Days",
+          description: "5-star hotels with breakfast, airport transfers included",
+          price: "Starting from $899/person",
           image: "https://images.unsplash.com/photo-1582719508461-905c673771fd"
         },
         {
-          title: "Jeddah Beachfront Resort",
-          description: "Experience the Red Sea luxury",
-          price: "Starting from $180/night",
+          title: "Georgia Package - 8 Days",
+          description: "5-star hotels, breakfast, daily tours, 3 cities for 2 persons",
+          price: "Starting from $999/person",
           image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4"
         },
         {
-          title: "Dubai Marina View",
-          description: "Spectacular views of Dubai Marina",
-          price: "Starting from $250/night",
+          title: "Istanbul, Bursa & Sapanca - 7 Days",
+          description: "4-star hotels with breakfast, airport transfers included",
+          price: "Starting from $699/person",
           image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
         },
         {
-          title: "Istanbul Historical Suite",
-          description: "Stay in the heart of historical Istanbul",
-          price: "Starting from $170/night",
+          title: "Dubai Luxury Stay - 4 Days",
+          description: "5-star hotel with breakfast, tax included",
+          price: "Starting from $599/person",
           image: "https://images.unsplash.com/photo-1473177104440-ffee2f376098"
         },
         {
@@ -79,27 +79,27 @@ const Hotels = () => {
           image: "https://images.unsplash.com/photo-1566073771259-6a8506099945"
         },
         {
-          title: "باقة فندق مكة",
-          description: "أسعار خاصة للسياحة الدينية",
-          price: "تبدأ من 560 ريال/ليلة",
+          title: "باكج البوسنة والهرسك - 8 أيام",
+          description: "فنادق 5 نجوم شامل الإفطار، سيارة استلام وتسليم من المطار",
+          price: "تبدأ من 3,370 ريال/شخص",
           image: "https://images.unsplash.com/photo-1582719508461-905c673771fd"
         },
         {
-          title: "منتجع جدة على البحر",
-          description: "استمتع بفخامة البحر الأحمر",
-          price: "تبدأ من 675 ريال/ليلة",
+          title: "باكج جورجيا - 8 أيام",
+          description: "فنادق 5 نجوم مع الإفطار، جولات سياحية، 3 مدن لشخصين",
+          price: "تبدأ من 3,745 ريال/شخص",
           image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4"
         },
         {
-          title: "إطلالة مارينا دبي",
-          description: "مناظر خلابة على مارينا دبي",
-          price: "تبدأ من 940 ريال/ليلة",
+          title: "اسطنبول، بورصة وسبنجة - 7 أيام",
+          description: "فنادق 4 نجوم مع الإفطار، شامل السيارة من المطار",
+          price: "تبدأ من 2,620 ريال/شخص",
           image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
         },
         {
-          title: "سويت إسطنبول التاريخي",
-          description: "إقامة في قلب إسطنبول التاريخية",
-          price: "تبدأ من 640 ريال/ليلة",
+          title: "إقامة في دبي - 4 أيام",
+          description: "فندق 5 نجوم شامل الإفطار والضريبة",
+          price: "تبدأ من 2,245 ريال/شخص",
           image: "https://images.unsplash.com/photo-1473177104440-ffee2f376098"
         },
         {
