@@ -28,6 +28,9 @@ interface ServicesSectionProps {
         desc: string;
       };
     };
+    asiaPackages?: {
+      title: string;
+    };
   };
 }
 
