@@ -74,7 +74,7 @@ const Index = () => {
             title: "Malaysia Experience",
             price: "7,800 SAR",
             description: "5 days in the jewel of Asia with luxury stays and attractions",
-            image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png"
+            image: "/lovable-uploads/e52fd395-0a47-46cb-bf81-9c2d1234512c.png"
           }
         ]
       },
@@ -155,7 +155,7 @@ const Index = () => {
             title: "ماليزيا",
             price: "7,800 ريال",
             description: "5 أيام في جوهرة آسيا مع إقامة فاخرة وتذاكر المعالم السياحية",
-            image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png"
+            image: "/lovable-uploads/e52fd395-0a47-46cb-bf81-9c2d1234512c.png"
           }
         ]
       },
