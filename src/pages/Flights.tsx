@@ -11,8 +11,8 @@ const Flights = () => {
 
   const content = {
     en: {
-      title: "Flight Bookings",
-      subtitle: "Best flight deals to your favorite destinations",
+      title: "Cruise Trips",
+      subtitle: "Enjoy luxury sea voyages to the most beautiful destinations around the world",
       deals: [
         {
           title: "Dubai Special Offer",
@@ -35,8 +35,8 @@ const Flights = () => {
       ]
     },
     ar: {
-      title: "حجوزات الطيران",
-      subtitle: "أفضل عروض الطيران إلى وجهاتك المفضلة",
+      title: "رحلات كروز",
+      subtitle: "استمتع برحلات بحرية فاخرة إلى أجمل الوجهات حول العالم",
       deals: [
         {
           title: "عرض خاص إلى دبي",
@@ -67,7 +67,7 @@ const Flights = () => {
     <div className="min-h-screen bg-gray-50">
       <Navbar />
       
-      <main className="container mx-auto px-4 pt-24 pb-12">
+      <main className="container mx-auto px-4 pt-32 pb-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
