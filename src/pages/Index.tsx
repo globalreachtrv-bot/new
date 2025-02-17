@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -60,21 +59,21 @@ const Index = () => {
         title: "Asia Packages",
         packages: [
           {
-            title: "Maldives Paradise",
+            title: "Indonesia Paradise",
             price: "12,000 SAR",
             description: "7 days in luxury water villas",
             image: "/lovable-uploads/e9a084bc-abe2-4049-aaf8-ba5caaea2a73.png"
           },
           {
-            title: "Bali Adventure",
+            title: "Thailand Adventure",
             price: "9,500 SAR",
-            description: "10 days in private villa with tours",
+            description: "10 days in the land of smiles with luxury resort and tours",
             image: "/lovable-uploads/b2b8e129-6b12-4837-96fe-6e6c26323115.png"
           },
           {
-            title: "Singapore Experience",
+            title: "Malaysia Experience",
             price: "7,800 SAR",
-            description: "5 days in modern city with attractions",
+            description: "5 days in the jewel of Asia with luxury stays and attractions",
             image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png"
           }
         ]
@@ -141,21 +140,21 @@ const Index = () => {
         title: "باقات آسيا",
         packages: [
           {
-            title: "المالديفز",
+            title: "إندونيسيا",
             price: "12,000 ريال",
-            description: "7 أيام في جزر المالديف الساحرة مع إقامة فاخرة في منتجع على الماء",
+            description: "7 أيام في جزر إندونيسيا الساحرة مع إقامة فاخرة في منتجع على الماء",
             image: "/lovable-uploads/e9a084bc-abe2-4049-aaf8-ba5caaea2a73.png"
           },
           {
-            title: "بالي",
+            title: "تايلند",
             price: "9,500 ريال",
-            description: "10 أيام في جنة بالي مع إقامة في فيلا خاصة وجولات سياحية",
+            description: "10 أيام في مملكة الابتسامات مع إقامة في منتجع فاخر وجولات سياحية",
             image: "/lovable-uploads/b2b8e129-6b12-4837-96fe-6e6c26323115.png"
           },
           {
-            title: "سنغافورة",
+            title: "ماليزيا",
             price: "7,800 ريال",
-            description: "5 أيام في المدينة العصرية مع إقامة فاخرة وتذاكر المعالم السياحية",
+            description: "5 أيام في جوهرة آسيا مع إقامة فاخرة وتذاكر المعالم السياحية",
             image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png"
           }
         ]
