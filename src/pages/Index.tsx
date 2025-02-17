@@ -1,3 +1,4 @@
+<lov-code>
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Ship, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
@@ -228,6 +229,10 @@ const Index = () => {
 
   const handleSantoriniClick = () => {
     navigate('/santorini-resorts');
+  };
+
+  const handleBaliClick = () => {
+    navigate('/bali-resorts');
   };
 
   const currentLang = isEnglish ? 'en' : 'ar';
@@ -524,6 +529,8 @@ const Index = () => {
                   navigate('/santorini-resorts');
                 } else if (package_.title === (isEnglish ? "Maldives Dream" : "حلم المالديف")) {
                   navigate('/maldives-offer');
+                } else if (package_.title === (isEnglish ? "Bali Bliss" : "نعيم بالي")) {
+                  navigate('/bali-resorts');
                 } else {
                   navigate('/contact');
                 }
@@ -676,10 +683,4 @@ const Index = () => {
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
               >
-                <Instagram className="w-6 h-6 text-white" />
-              </a>
-              <a
-                href="https://x.com/fursnajd"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-full bg-white/10 backdrop-blur-sm
+                <Instagram className="w-6 h-6 text-white

@@ -14,6 +14,7 @@ import ParisOffer from "@/pages/ParisOffer";
 import MaldivesOffer from "@/pages/MaldivesOffer";
 import PolandTour from "@/pages/PolandTour";
 import SantoriniResorts from "@/pages/SantoriniResorts";
+import BaliResorts from "@/pages/BaliResorts";
 import { createContext } from "react";
 import NotFound from "./pages/NotFound";
 
@@ -45,6 +46,7 @@ function App() {
           <Route path="/maldives-offer" element={<MaldivesOffer />} />
           <Route path="/poland-tour" element={<PolandTour />} />
           <Route path="/santorini-resorts" element={<SantoriniResorts />} />
+          <Route path="/bali-resorts" element={<BaliResorts />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
