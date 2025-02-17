@@ -1,12 +1,17 @@
 
-import { Menu, Globe } from "lucide-react";
+import { Menu, Globe, Phone } from "lucide-react";
 import { useState, useContext } from "react";
 import { Link } from "react-router-dom";
 import { LanguageContext } from "../App";
+import { motion } from "framer-motion";
+import { Button } from "./ui/button";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { isEnglish, setIsEnglish } = useContext(LanguageContext);
+
+  const whatsappNumber = "966535199242";
+  const whatsappLink = `https://wa.me/${whatsappNumber}`;
 
   const content = {
     en: {
@@ -16,7 +21,8 @@ export const Navbar = () => {
         hotels: "Hotels",
         flights: "Cruise",
         visas: "Visas",
-        cars: "Cars"
+        cars: "Cars",
+        call: "Call Us"
       }
     },
     ar: {
@@ -26,7 +32,8 @@ export const Navbar = () => {
         hotels: "الفنادق",
         flights: "كروز",
         visas: "التأشيرات",
-        cars: "السيارات"
+        cars: "السيارات",
+        call: "اتصل بنا"
       }
     }
   };
@@ -55,35 +62,108 @@ export const Navbar = () => {
             <h1 className="text-2xl font-tajawal font-bold text-primary">{text.logo}</h1>
           </div>
           
-          <div className={`hidden md:flex items-center ${isEnglish ? 'space-x-8' : 'space-x-8 space-x-reverse'}`}>
-            <Link to="/" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.home}</Link>
-            <Link to="/hotels" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.hotels}</Link>
-            <Link to="/flights" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.flights}</Link>
-            <Link to="/visas" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.visas}</Link>
-            <Link to="/cars" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.cars}</Link>
-            
-            <button 
-              onClick={toggleLanguage}
-              className="flex items-center gap-2 px-3 py-1 rounded-md hover:bg-gray-100 transition-colors"
-              title={isEnglish ? "التبديل للغة العربية" : "Switch to English"}
+          <div className={`hidden md:flex items-center ${isEnglish ? 'space-x-4' : 'space-x-4 space-x-reverse'}`}>
+            <motion.div whileHover={{ scale: 1.05 }}>
+              <Button
+                variant="outline"
+                className="font-tajawal text-gray-700 hover:bg-[#33C3F0]/10 hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors"
+                asChild
+              >
+                <Link to="/">{text.menu.home}</Link>
+              </Button>
+            </motion.div>
+
+            <motion.div whileHover={{ scale: 1.05 }}>
+              <Button
+                variant="outline"
+                className="font-tajawal text-gray-700 hover:bg-[#33C3F0]/10 hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors"
+                asChild
+              >
+                <Link to="/hotels">{text.menu.hotels}</Link>
+              </Button>
+            </motion.div>
+
+            <motion.div whileHover={{ scale: 1.05 }}>
+              <Button
+                variant="outline"
+                className="font-tajawal text-gray-700 hover:bg-[#33C3F0]/10 hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors"
+                asChild
+              >
+                <Link to="/flights">{text.menu.flights}</Link>
+              </Button>
+            </motion.div>
+
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              className="order-first md:order-none"
             >
-              <Globe className="w-5 h-5 text-accent" />
-              <span className="font-tajawal text-sm text-gray-700">
-                {isEnglish ? "العربية" : "English"}
-              </span>
-            </button>
+              <Button
+                variant="default"
+                className="font-tajawal bg-[#33C3F0] hover:bg-[#33C3F0]/90 text-white px-6 rounded-full flex items-center gap-2"
+                asChild
+              >
+                <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                  <Phone className="w-4 h-4" />
+                  0535199242
+                </a>
+              </Button>
+            </motion.div>
+
+            <motion.div whileHover={{ scale: 1.05 }}>
+              <Button
+                variant="outline"
+                className="font-tajawal text-gray-700 hover:bg-[#33C3F0]/10 hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors"
+                asChild
+              >
+                <Link to="/visas">{text.menu.visas}</Link>
+              </Button>
+            </motion.div>
+
+            <motion.div whileHover={{ scale: 1.05 }}>
+              <Button
+                variant="outline"
+                className="font-tajawal text-gray-700 hover:bg-[#33C3F0]/10 hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors"
+                asChild
+              >
+                <Link to="/cars">{text.menu.cars}</Link>
+              </Button>
+            </motion.div>
+            
+            <motion.div whileHover={{ scale: 1.05 }}>
+              <Button 
+                onClick={toggleLanguage}
+                variant="outline"
+                className="flex items-center gap-2 font-tajawal text-gray-700 hover:bg-[#33C3F0]/10 hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors"
+                title={isEnglish ? "التبديل للغة العربية" : "Switch to English"}
+              >
+                <Globe className="w-5 h-5" />
+                <span className="text-sm">
+                  {isEnglish ? "العربية" : "English"}
+                </span>
+              </Button>
+            </motion.div>
           </div>
           
           <div className="md:hidden flex items-center gap-4">
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-[#33C3F0] text-white px-4 py-2 rounded-full flex items-center gap-2"
+            >
+              <Phone className="w-4 h-4" />
+              <span className="text-sm">0535199242</span>
+            </a>
+
             <button 
               onClick={toggleLanguage}
               className="flex items-center gap-1"
               title={isEnglish ? "التبديل للغة العربية" : "Switch to English"}
             >
-              <Globe className="w-5 h-5 text-accent" />
+              <Globe className="w-5 h-5 text-[#33C3F0]" />
             </button>
             
-            <button onClick={() => setIsOpen(!isOpen)} className="text-gray-700">
+            <button onClick={() => setIsOpen(!isOpen)} className="text-[#33C3F0]">
               <Menu size={24} />
             </button>
           </div>
@@ -92,11 +172,11 @@ export const Navbar = () => {
         {isOpen && (
           <div className="md:hidden">
             <div className="flex flex-col space-y-4 pb-4">
-              <Link to="/" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.home}</Link>
-              <Link to="/hotels" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.hotels}</Link>
-              <Link to="/flights" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.flights}</Link>
-              <Link to="/visas" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.visas}</Link>
-              <Link to="/cars" className="font-tajawal text-gray-700 hover:text-accent transition-colors">{text.menu.cars}</Link>
+              <Link to="/" className="font-tajawal text-gray-700 hover:text-[#33C3F0] transition-colors">{text.menu.home}</Link>
+              <Link to="/hotels" className="font-tajawal text-gray-700 hover:text-[#33C3F0] transition-colors">{text.menu.hotels}</Link>
+              <Link to="/flights" className="font-tajawal text-gray-700 hover:text-[#33C3F0] transition-colors">{text.menu.flights}</Link>
+              <Link to="/visas" className="font-tajawal text-gray-700 hover:text-[#33C3F0] transition-colors">{text.menu.visas}</Link>
+              <Link to="/cars" className="font-tajawal text-gray-700 hover:text-[#33C3F0] transition-colors">{text.menu.cars}</Link>
             </div>
           </div>
         )}
