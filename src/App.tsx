@@ -1,57 +1,59 @@
 
-import { useState } from "react";
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import "./App.css";
-import Index from "@/pages/Index";
-import Visas from "@/pages/Visas";
-import Contact from "@/pages/Contact";
-import Cars from "@/pages/Cars";
-import Flights from "@/pages/Flights";
-import Hotels from "@/pages/Hotels";
-import VisaApplication from "@/pages/VisaApplication";
-import CairoHotels from "@/pages/CairoHotels";
-import ParisOffer from "@/pages/ParisOffer";
-import MaldivesOffer from "@/pages/MaldivesOffer";
-import PolandTour from "@/pages/PolandTour";
-import SantoriniResorts from "@/pages/SantoriniResorts";
-import BaliResorts from "@/pages/BaliResorts";
-import { createContext } from "react";
+import { createContext, useState } from "react";
+import Index from "./pages/Index";
+import Hotels from "./pages/Hotels";
+import Flights from "./pages/Flights";
+import Visas from "./pages/Visas";
+import Cars from "./pages/Cars";
+import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import VisaApplication from "./pages/VisaApplication";
+import PolandTour from "./pages/PolandTour";
+import CairoHotels from "./pages/CairoHotels";
+import ParisOffer from "./pages/ParisOffer";
+import MaldivesOffer from "./pages/MaldivesOffer";
+
+const queryClient = new QueryClient();
 
 export const LanguageContext = createContext({
   isEnglish: false,
-  toggleLanguage: () => {},
+  setIsEnglish: (value: boolean) => {}
 });
 
-function App() {
+const App = () => {
   const [isEnglish, setIsEnglish] = useState(false);
 
-  const toggleLanguage = () => {
-    setIsEnglish(!isEnglish);
-  };
-
   return (
-    <LanguageContext.Provider value={{ isEnglish, toggleLanguage }}>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/visas" element={<Visas />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/cars" element={<Cars />} />
-          <Route path="/flights" element={<Flights />} />
-          <Route path="/hotels" element={<Hotels />} />
-          <Route path="/visa-application" element={<VisaApplication />} />
-          <Route path="/cairo-hotels" element={<CairoHotels />} />
-          <Route path="/paris-offer" element={<ParisOffer />} />
-          <Route path="/maldives-offer" element={<MaldivesOffer />} />
-          <Route path="/poland-tour" element={<PolandTour />} />
-          <Route path="/santorini-resorts" element={<SantoriniResorts />} />
-          <Route path="/bali-resorts" element={<BaliResorts />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </LanguageContext.Provider>
+    <QueryClientProvider client={queryClient}>
+      <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
+        <BrowserRouter>
+          <TooltipProvider>
+            <Toaster />
+            <Sonner />
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/hotels" element={<Hotels />} />
+              <Route path="/flights" element={<Flights />} />
+              <Route path="/visas" element={<Visas />} />
+              <Route path="/visas/:visaType" element={<VisaApplication />} />
+              <Route path="/cars" element={<Cars />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/poland-tour" element={<PolandTour />} />
+              <Route path="/cairo-hotels" element={<CairoHotels />} />
+              <Route path="/paris-offer" element={<ParisOffer />} />
+              <Route path="/maldives-offer" element={<MaldivesOffer />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </TooltipProvider>
+        </BrowserRouter>
+      </LanguageContext.Provider>
+    </QueryClientProvider>
   );
-}
+};
 
 export default App;
