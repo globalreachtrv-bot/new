@@ -1,3 +1,4 @@
+<lov-code>
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Ship, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
@@ -224,6 +225,14 @@ const Index = () => {
       default:
         navigate('/contact');
     }
+  };
+
+  const handleSantoriniClick = () => {
+    navigate('/santorini-resorts');
+  };
+
+  const handleBaliClick = () => {
+    navigate('/bali-resorts');
   };
 
   const currentLang = isEnglish ? 'en' : 'ar';
@@ -675,13 +684,4 @@ const Index = () => {
               </a>
             </div>
             <p className="text-white/80 font-tajawal text-sm">
-              © 2025 فرسان نجد للسياحة والسفر fursnajd كل الحقوق محفوظة
-            </p>
-          </div>
-        </footer>
-      </div>
-    </div>
-  );
-};
-
-export default Index;
+              © 2025 فرسان نجد للسياحة والسفر fursnajd
