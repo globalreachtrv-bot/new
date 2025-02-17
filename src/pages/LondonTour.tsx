@@ -114,7 +114,7 @@ const LondonTour = () => {
   const text = content[currentLang];
 
   const handleBookNow = () => {
-    navigate('/london');
+    navigate('/contact');
   };
 
   return (

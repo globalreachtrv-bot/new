@@ -43,7 +43,7 @@ const App = () => {
               <Route path="/visas" element={<Visas />} />
               <Route path="/visas/:visaType" element={<VisaApplication />} />
               <Route path="/cars" element={<Cars />} />
-              <Route path="/london" element={<Contact />} />
+              <Route path="/contact" element={<Contact />} />
               <Route path="/london-tour" element={<LondonTour />} />
               <Route path="/poland-tour" element={<PolandTour />} />
               <Route path="/cairo-hotels" element={<CairoHotels />} />

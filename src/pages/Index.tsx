@@ -82,7 +82,8 @@ const Index = () => {
             title: "London Joy",
             price: "7,800 SAR",
             description: "7 days in the city of fog",
-            image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
+            image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
+            onClick: handleLondonClick
           }
         ]
       },
@@ -167,7 +168,8 @@ const Index = () => {
             title: "متعة لندن",
             price: "7800 ريال",
             description: "7 أيام في مدينة الضباب",
-            image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
+            image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
+            onClick: handleLondonClick
           }
         ]
       },
@@ -232,6 +234,10 @@ const Index = () => {
 
   const handleBaliClick = () => {
     navigate('/bali-resorts');
+  };
+
+  const handleLondonClick = () => {
+    navigate('/london-tour');
   };
 
   const currentLang = isEnglish ? 'en' : 'ar';
@@ -478,7 +484,7 @@ const Index = () => {
                   whileHover={{ scale: 1.03 }}
                   transition={{ duration: 0.4 }}
                   className="bg-white/10 backdrop-blur-md p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all overflow-hidden border border-white/10"
-                  onClick={deal.title === (isEnglish ? "Paris Romance" : "رومانسية باريس") ? handleParisClick : deal.title === (isEnglish ? "Cairo Nights" : "ليالي القاهرة") ? handleCairoClick : () => navigate('/contact')}
+                  onClick={deal.onClick}
                 >
                   <div 
                     className="w-full h-56 mb-6 rounded-xl overflow-hidden"
