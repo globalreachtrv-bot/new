@@ -316,6 +316,17 @@ const Index = () => {
     navigate('/cairo-hotels');
   };
 
+  const handleCountryClick = (country: string) => {
+    switch (country.toLowerCase()) {
+      case 'poland':
+      case 'بولندا':
+        navigate('/poland-tour');
+        break;
+      default:
+        navigate('/contact');
+    }
+  };
+
   return (
     
     <div 
@@ -558,7 +569,8 @@ const Index = () => {
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.2 }}
                       whileHover={{ scale: 1.05 }}
-                      className={`bg-gradient-to-br ${item.color} backdrop-blur-md rounded-2xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden`}
+                      className={`bg-gradient-to-br ${item.color} backdrop-blur-md rounded-2xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden cursor-pointer`}
+                      onClick={() => handleCountryClick(item.country)}
                     >
                       {/* Image Section */}
                       <div className="relative h-48 overflow-hidden">
