@@ -15,22 +15,22 @@ const Flights = () => {
       subtitle: "Enjoy luxury sea voyages to the most beautiful destinations around the world",
       deals: [
         {
-          title: "Dubai Special Offer",
-          description: "Direct flights to Dubai",
-          price: "Starting from $299",
-          departure: "Riyadh"
+          title: "Barcelona Cruise",
+          description: "Explore the Mediterranean Sea from Barcelona",
+          price: "Starting from $899",
+          departure: "Barcelona"
         },
         {
-          title: "London Weekend Gateway",
-          description: "Premium economy seats available",
-          price: "Starting from $699",
+          title: "Italian Cruise",
+          description: "Discover the beauty of Italian coasts",
+          price: "Starting from $799",
+          departure: "Venice"
+        },
+        {
+          title: "Saudi Cruise",
+          description: "Experience the Red Sea's hidden gems",
+          price: "Starting from $599",
           departure: "Jeddah"
-        },
-        {
-          title: "Istanbul Adventure",
-          description: "Flexible booking options",
-          price: "Starting from $399",
-          departure: "Dammam"
         }
       ]
     },
@@ -39,22 +39,22 @@ const Flights = () => {
       subtitle: "استمتع برحلات بحرية فاخرة إلى أجمل الوجهات حول العالم",
       deals: [
         {
-          title: "عرض خاص إلى دبي",
-          description: "رحلات مباشرة إلى دبي",
-          price: "تبدأ من 1,120 ريال",
-          departure: "الرياض"
+          title: "كروز من برشلونة",
+          description: "استكشف البحر المتوسط من برشلونة",
+          price: "تبدأ من 3,370 ريال",
+          departure: "برشلونة"
         },
         {
-          title: "عطلة نهاية الأسبوع في لندن",
-          description: "مقاعد الدرجة السياحية المميزة متوفرة",
-          price: "تبدأ من 2,620 ريال",
+          title: "كروز من ايطاليا",
+          description: "اكتشف جمال السواحل الإيطالية",
+          price: "تبدأ من 2,995 ريال",
+          departure: "البندقية"
+        },
+        {
+          title: "كروز السعودية",
+          description: "استمتع بجواهر البحر الأحمر الخفية",
+          price: "تبدأ من 2,245 ريال",
           departure: "جدة"
-        },
-        {
-          title: "مغامرة اسطنبول",
-          description: "خيارات حجز مرنة",
-          price: "تبدأ من 1,495 ريال",
-          departure: "الدمام"
         }
       ]
     }
