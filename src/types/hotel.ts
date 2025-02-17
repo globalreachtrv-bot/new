@@ -4,7 +4,6 @@ export interface Hotel {
   stars: number;
   description: string;
   images: string[];
-  price?: string; // جعل السعر اختيارياً عن طريق إضافة ؟
 }
 
 export interface CairoHotelsContent {
