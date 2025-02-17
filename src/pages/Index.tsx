@@ -217,7 +217,7 @@ const Index = () => {
           title: isEnglish ? "Bali Serenity" : "سحر بالي",
           description: isEnglish ? "10 days of pure relaxation" : "10 أيام من الاسترخاء",
           price: isEnglish ? "8,900 SAR" : "8,900 ريال",
-          image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+          image: "/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"
         },
         {
           title: isEnglish ? "Mauritius Magic" : "سحر موريشيوس",
