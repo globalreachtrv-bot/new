@@ -207,6 +207,19 @@ const Index = () => {
     }
   };
 
+  const handleServiceClick = (service: string) => {
+    switch (service) {
+      case 'visas':
+        navigate('/visas');
+        break;
+      case 'cars':
+        navigate('/cars');
+        break;
+      default:
+        navigate('/contact');
+    }
+  };
+
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
   const currentOffers = isEnglish ? offersEn : offers;
@@ -403,11 +416,13 @@ const Index = () => {
                 title={text.services.visa.title}
                 description={text.services.visa.desc}
                 icon={<FileText className="w-8 h-8 text-accent" />}
+                onClick={() => handleServiceClick('visas')}
               />
               <ServiceCard
                 title={text.services.car.title}
                 description={text.services.car.desc}
                 icon={<Car className="w-8 h-8 text-accent" />}
+                onClick={() => handleServiceClick('cars')}
               />
               <ServiceCard
                 title={text.services.package.title}
