@@ -8,6 +8,8 @@ import { TimelineSection } from "@/components/home/TimelineSection";
 import { ContactSection } from "@/components/home/ContactSection";
 import { FooterSection } from "@/components/home/FooterSection";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
 
 const Index = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -201,6 +203,36 @@ const Index = () => {
         whatsapp: "راسلنا عبر الواتساب"
       }
     }
+    ,
+    islandPackages: {
+      title: isEnglish ? "Island Paradise" : "جنة الجزر",
+      packages: [
+        {
+          title: isEnglish ? "Maldives Dream" : "حلم المالديف",
+          description: isEnglish ? "7 days in water villas" : "7 أيام في فلل مائية",
+          price: isEnglish ? "9,500 SAR" : "9,500 ريال",
+          image: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21"
+        },
+        {
+          title: isEnglish ? "Bali Serenity" : "سحر بالي",
+          description: isEnglish ? "10 days of pure relaxation" : "10 أيام من الاسترخاء",
+          price: isEnglish ? "8,900 SAR" : "8,900 ريال",
+          image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+        },
+        {
+          title: isEnglish ? "Mauritius Magic" : "سحر موريشيوس",
+          description: isEnglish ? "5 days in paradise" : "5 أيام في الجنة",
+          price: isEnglish ? "7,200 SAR" : "7,200 ريال",
+          image: "https://images.unsplash.com/photo-1518877593221-1f28583780b4"
+        },
+        {
+          title: isEnglish ? "Seychelles Wonder" : "روعة السيشل",
+          description: isEnglish ? "8 days of luxury" : "8 أيام من الفخامة",
+          price: isEnglish ? "10,500 SAR" : "10,500 ريال",
+          image: "https://images.unsplash.com/photo-1438565434616-3ef039228b15"
+        }
+      ]
+    },
   };
 
   const currentLang = isEnglish ? 'en' : 'ar';
@@ -225,6 +257,62 @@ const Index = () => {
         <HeroSection text={text} />
         <ServicesSection text={text} />
         <HotDealsSection text={text} />
+
+        {/* Island Packages Section */}
+        <section className="py-16 px-4">
+          <div className="container mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <h2 className="text-4xl font-tajawal font-bold text-white text-center mb-12">
+                {content.islandPackages.title}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {content.islandPackages.packages.map((pkg, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    whileHover={{ scale: 1.03 }}
+                    transition={{ duration: 0.4, delay: index * 0.1 }}
+                    className="bg-white/10 backdrop-blur-md rounded-xl overflow-hidden shadow-xl border border-white/10"
+                  >
+                    <div 
+                      className="h-48 w-full"
+                      style={{
+                        backgroundImage: `url(${pkg.image})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center'
+                      }}
+                    />
+                    <div className="p-4">
+                      <h3 className="text-xl font-tajawal font-bold text-white mb-2">
+                        {pkg.title}
+                      </h3>
+                      <p className="text-gray-300 font-tajawal mb-3 text-sm">
+                        {pkg.description}
+                      </p>
+                      <div className="flex justify-between items-center">
+                        <p className="text-xl font-bold text-accent">
+                          {pkg.price}
+                        </p>
+                        <Button 
+                          variant="outline"
+                          className="text-white hover:text-accent border-white hover:border-accent"
+                        >
+                          {isEnglish ? "Book Now" : "احجز الآن"}
+                        </Button>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
         {/* Asia Packages Section */}
         <section className="py-24 px-4">
           <div className="container mx-auto">
@@ -246,6 +334,7 @@ const Index = () => {
             </div>
           </div>
         </section>
+
         <TimelineSection />
         <ContactSection text={text} />
         <FooterSection />
