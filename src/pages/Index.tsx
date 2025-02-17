@@ -47,8 +47,8 @@ const Index = () => {
           desc: "Choose from thousands of hotels worldwide at the best prices"
         },
         flight: {
-          title: "Flight Booking",
-          desc: "Book your flight with top international airlines"
+          title: "Cruise Trips",
+          desc: "Enjoy a luxury cruise between worlds of beauty and luxury"
         },
         visa: {
           title: "Visas",
@@ -132,8 +132,8 @@ const Index = () => {
           desc: "اختر من بين آلاف الفنادق حول العالم بأفضل الأسعار"
         },
         flight: {
-          title: "حجز الطيران",
-          desc: "احجز رحلتك مع أفضل شركات الطيران العالمية"
+          title: "رحلات كروز",
+          desc: "استمتع برحلة بحرية فاخرة بين عوالم الجمال والرفاهية"
         },
         visa: {
           title: "التأشيرات",
@@ -317,6 +317,7 @@ const Index = () => {
   };
 
   return (
+    
     <div 
       className="min-h-screen relative"
       style={{
