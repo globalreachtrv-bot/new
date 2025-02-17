@@ -30,7 +30,7 @@ export const HotDealsSection = ({ text }: { text: any }) => {
             {text.hotDeals.title}
           </h2>
         </div>
-        <div className="flex flex-nowrap overflow-x-auto gap-4 pb-4 px-2">
+        <div className="flex flex-nowrap justify-center overflow-x-auto gap-4 pb-4 px-2">
           {text.hotDeals.packages.map((deal: any, index: number) => (
             <motion.div
               key={index}
