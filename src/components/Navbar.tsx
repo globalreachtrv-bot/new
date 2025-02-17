@@ -83,7 +83,7 @@ export const Navbar = () => {
             <motion.div whileHover={{ scale: 1.05 }}>
               <Button
                 variant="outline"
-                className="font-tajawal text-gray-700 hover:bg-[#33C3F0]/10 hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors"
+                className="font-tajawal text-gray-700 hover:bg-transparent hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors bg-transparent"
                 asChild
               >
                 <Link to="/">{text.menu.home}</Link>
@@ -93,7 +93,7 @@ export const Navbar = () => {
             <motion.div whileHover={{ scale: 1.05 }}>
               <Button
                 variant="outline"
-                className="font-tajawal text-gray-700 hover:bg-[#33C3F0]/10 hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors"
+                className="font-tajawal text-gray-700 hover:bg-transparent hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors bg-transparent"
                 asChild
               >
                 <Link to="/hotels">{text.menu.hotels}</Link>
@@ -103,7 +103,7 @@ export const Navbar = () => {
             <motion.div whileHover={{ scale: 1.05 }}>
               <Button
                 variant="outline"
-                className="font-tajawal text-gray-700 hover:bg-[#33C3F0]/10 hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors"
+                className="font-tajawal text-gray-700 hover:bg-transparent hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors bg-transparent"
                 asChild
               >
                 <Link to="/flights">{text.menu.flights}</Link>
@@ -113,7 +113,7 @@ export const Navbar = () => {
             <motion.div whileHover={{ scale: 1.05 }}>
               <Button
                 variant="outline"
-                className="font-tajawal text-gray-700 hover:bg-[#33C3F0]/10 hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors"
+                className="font-tajawal text-gray-700 hover:bg-transparent hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors bg-transparent"
                 asChild
               >
                 <Link to="/visas">{text.menu.visas}</Link>
@@ -123,7 +123,7 @@ export const Navbar = () => {
             <motion.div whileHover={{ scale: 1.05 }}>
               <Button
                 variant="outline"
-                className="font-tajawal text-gray-700 hover:bg-[#33C3F0]/10 hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors"
+                className="font-tajawal text-gray-700 hover:bg-transparent hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors bg-transparent"
                 asChild
               >
                 <Link to="/cars">{text.menu.cars}</Link>
@@ -134,7 +134,7 @@ export const Navbar = () => {
               <Button 
                 onClick={toggleLanguage}
                 variant="outline"
-                className="flex items-center gap-2 font-tajawal text-gray-700 hover:bg-[#33C3F0]/10 hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors"
+                className="flex items-center gap-2 font-tajawal text-gray-700 hover:bg-transparent hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors bg-transparent"
                 title={isEnglish ? "التبديل للغة العربية" : "Switch to English"}
               >
                 <Globe className="w-5 h-5" />
