@@ -1,212 +1,14 @@
+
 import { Navbar } from "@/components/Navbar";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { LanguageContext } from "../App";
 import { ServicesList } from "@/components/home/ServicesList";
 import { AsiaPackages } from "@/components/home/AsiaPackages";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Hotel, Ship, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
 
 const Index = () => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
-
-  const whatsappNumber = "966535199242";
-  const whatsappLink = `https://wa.me/${whatsappNumber}`;
-
-  const offers = [
-    "الخطوط الإيطالية: 1600 ريال من الرياض إلى روما",
-    "الخطوط القطرية: 2000 ريال إلى بانكوك وبالي",
-    "الخطوط البولندية: إلى وارسو من الرياض بـ 1900 ريال",
-    "باكيج شهر عسل ماليزيا 5 نجوم لمدة 10 أيام: 8400 ريال (سلنغور - بينانغ - كوالالمبور)",
-    "تأجير سيارات فان 7 ركاب من مطار ميونخ",
-    "باكجات شهر عسل إلى المالديف لمدة 6 أيام تبدأ من 13 ألف ريال",
-    "فنادق القاهرة: كونراد - سوفيتيل الجزيرة - ماريوت عمر الخيام - فيرمونت النيل"
-  ];
-
-  const offersEn = [
-    "Italian Airlines: SAR 1600 from Riyadh to Rome",
-    "Qatar Airways: SAR 2000 to Bangkok and Bali",
-    "Polish Airlines: SAR 1900 from Riyadh to Warsaw",
-    "Malaysia Honeymoon Package 5-star for 10 days: SAR 8400 (Selangor - Penang - Kuala Lumpur)",
-    "7-seater van rental from Munich Airport",
-    "Maldives Honeymoon Packages for 6 days starting from SAR 13,000",
-    "Cairo Hotels: Conrad - Sofitel El Gezirah - Marriott Omar Khayyam - Fairmont Nile"
-  ];
-
-  const content = {
-    en: {
-      hero: {
-        title: "Discover the World with Us",
-        subtitle: "We provide comprehensive travel services for an unforgettable journey"
-      },
-      services: {
-        title: "Our Services",
-        hotel: {
-          title: "Hotel Booking",
-          desc: "Choose from thousands of hotels worldwide at the best prices"
-        },
-        flight: {
-          title: "Cruise Trips",
-          desc: "Enjoy a luxury cruise between worlds of beauty and luxury"
-        },
-        visa: {
-          title: "Visas",
-          desc: "We help you obtain travel visas easily"
-        },
-        car: {
-          title: "Car Rental",
-          desc: "Rent your favorite car anywhere in the world"
-        },
-        package: {
-          title: "Travel Packages",
-          desc: "Complete travel packages including flights, hotels, and activities"
-        }
-      },
-      hotDeals: {
-        title: "Deal Of Month",
-        packages: [
-          {
-            title: "Cairo Nights",
-            price: "5,000 SAR",
-            description: "5 days in 5-star hotels",
-            image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
-          },
-          {
-            title: "Paris Romance",
-            price: "3,560 SAR",
-            description: "7 days in the city of love",
-            image: "https://images.unsplash.com/photo-1431274172761-fca41d930114"
-          },
-          {
-            title: "London Joy",
-            price: "7,800 SAR",
-            description: "7 days in the city of fog",
-            image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
-          }
-        ]
-      },
-      honeymoon: {
-        title: "Special Island Honeymoon Packages",
-        subtitle: "Begin your forever with an unforgettable journey",
-        packages: [
-          {
-            title: "Maldives Dream",
-            price: "$2499",
-            duration: "7 days",
-            description: "Crystal clear waters, private villa, romantic dinners",
-            image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
-          },
-          {
-            title: "Santorini Romance",
-            price: "$2199",
-            duration: "6 days",
-            description: "Sunset views, luxury spa, wine tasting",
-            image: "/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"
-          },
-          {
-            title: "Bali Bliss",
-            price: "$1999",
-            duration: "8 days",
-            description: "Private beach, cultural tours, couples massage",
-            image: "/lovable-uploads/3ae26d5b-0a4b-4110-b167-4c27e79b72a2.png"
-          }
-        ]
-      },
-      contact: {
-        title: "Contact Us",
-        subtitle: "We're here to help you plan your next trip",
-        button: "Contact Us",
-        whatsapp: "Chat with us on WhatsApp"
-      }
-    },
-    ar: {
-      hero: {
-        title: "اكتشف العالم معنا",
-        subtitle: "نقدم لك خدمات سفر متكاملة لتستمتع برحلة لا تُنسى"
-      },
-      services: {
-        title: "خدماتنا",
-        hotel: {
-          title: "حجز الفنادق",
-          desc: "اختر من بين آلاف الفنادق حول العالم بأفضل الأسعار"
-        },
-        flight: {
-          title: "رحلات كروز",
-          desc: "استمتع برحلة بحرية فاخرة بين عوالم الجمال والرفاهية"
-        },
-        visa: {
-          title: "التأشيرات",
-          desc: "نساعدك في الحصول على تأشيرات السفر بسهولة"
-        },
-        car: {
-          title: "تأجير السيارات",
-          desc: "استأجر سيارتك المفضلة في أي مكان حول العالم"
-        },
-        package: {
-          title: "الباقات السياحية",
-          desc: "باقات سفر متكاملة تشمل الطيران والفنادق والأنشطة"
-        }
-      },
-      hotDeals: {
-        title: "عرض الشهر",
-        packages: [
-          {
-            title: "ليالي القاهرة",
-            price: "5000 ريال",
-            description: "5 أيام في فنادق 5 نجوم",
-            image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
-          },
-          {
-            title: "رومانسية باريس",
-            price: "3560 ريال",
-            description: "7 أيام في مدينة الحب",
-            image: "https://images.unsplash.com/photo-1431274172761-fca41d930114"
-          },
-          {
-            title: "متعة لندن",
-            price: "7800 ريال",
-            description: "7 أيام في مدينة الضباب",
-            image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
-          }
-        ]
-      },
-      honeymoon: {
-        title: "عروض خاصة شهر العسل جزر",
-        subtitle: "ابدأ حياتكم معاً برحلة لا تُنسى",
-        packages: [
-          {
-            title: "حلم المالديف",
-            price: "$2499",
-            duration: "7 أيام",
-            description: "مياه صافية، فيلا خاصة، عشاء رومانسي",
-            image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
-          },
-          {
-            title: "رومانسية سانتوريني",
-            price: "$2199",
-            duration: "6 أيام",
-            description: "مناظر الغروب، سبا فاخر، تذوق النبيذ",
-            image: "/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"
-          },
-          {
-            title: "نعيم بالي",
-            price: "$1999",
-            duration: "8 أيام",
-            description: "شاطئ خاص، جولات ثقافية، مساج للزوجين",
-            image: "/lovable-uploads/3ae26d5b-0a4b-4110-b167-4c27e79b72a2.png"
-          }
-        ]
-      },
-      contact: {
-        title: "تواصل معنا",
-        subtitle: "نحن هنا لمساعدتك في تخطيط رحلتك القادمة",
-        button: "اتصل بنا",
-        whatsapp: "راسلنا عبر الواتساب"
-      }
-    }
-  };
 
   const handleServiceClick = (service: string) => {
     switch (service) {
@@ -221,102 +23,6 @@ const Index = () => {
     }
   };
 
-  const handleParisClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    navigate('/paris-offer');
-  };
-
-  const handleCairoClick = () => {
-    navigate('/cairo-hotels');
-  };
-
-  const currentLang = isEnglish ? 'en' : 'ar';
-  const text = content[currentLang];
-  const currentOffers = isEnglish ? offersEn : offers;
-
-  const timelineItems = [
-    { 
-      country: isEnglish ? "Poland" : "بولندا", 
-      date: "10 May",
-      color: "from-blue-500/20 to-purple-500/20",
-      description: isEnglish ? "Experience the rich history and culture" : "اكتشف التاريخ والثقافة الغنية",
-      image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e",
-      price: "899€"
-    },
-    { 
-      country: isEnglish ? "Austria" : "النمسا", 
-      date: "15 May",
-      color: "from-red-500/20 to-pink-500/20",
-      description: isEnglish ? "Discover alpine beauty and classical music" : "اكتشف جمال جبال الألب والموسيقى الكلاسيكية",
-      image: "https://images.unsplash.com/photo-1482938289607-e9573fc25ebb",
-      price: "1099€"
-    },
-    { 
-      country: isEnglish ? "Italy" : "إيطاليا", 
-      date: "20 May",
-      color: "from-green-500/20 to-emerald-500/20",
-      description: isEnglish ? "Savor authentic cuisine and art" : "استمتع بالمطبخ الأصيل والفن",
-      image: "https://images.unsplash.com/photo-1472396961693-142e6e269027",
-      price: "999€"
-    },
-    { 
-      country: isEnglish ? "Switzerland" : "سويسرا", 
-      date: "25 May",
-      color: "from-indigo-500/20 to-sky-500/20",
-      description: isEnglish ? "Adventure in the Swiss Alps" : "مغامرة في جبال الألب السويسرية",
-      image: "https://images.unsplash.com/photo-1501854140801-50d01698950b",
-      price: "1299€"
-    },
-    { 
-      country: isEnglish ? "Spain" : "إسبانيا", 
-      date: "30 May",
-      color: "from-amber-500/20 to-yellow-500/20",
-      description: isEnglish ? "Immerse in vibrant culture" : "انغمس في الثقافة النابضة بالحياة",
-      image: "https://images.unsplash.com/photo-1426604966848-d7adac402bff",
-      price: "949€"
-    },
-    { 
-      country: isEnglish ? "Germany" : "ألمانيا", 
-      date: "5 June",
-      color: "from-teal-500/20 to-cyan-500/20",
-      description: isEnglish ? "Explore medieval castles" : "اكتشف القلاع القديمة",
-      image: "https://images.unsplash.com/photo-1501854140801-50d01698950b",
-      price: "1199€"
-    },
-    { 
-      country: isEnglish ? "Russia" : "روسيا",
-      date: "10 June",
-      color: "from-red-500/20 to-orange-500/20",
-      description: isEnglish ? "Discover the rich history and architecture" : "اكتشف التاريخ والعمارة الغنية",
-      image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625",
-      price: "1099€"
-    },
-    { 
-      country: isEnglish ? "Czech Republic" : "جمهورية التشيك",
-      date: "15 June",
-      color: "from-blue-500/20 to-indigo-500/20",
-      description: isEnglish ? "Experience medieval charm and modern culture" : "استمتع بالسحر القروسطي والثقافة الحديثة",
-      image: "https://images.unsplash.com/photo-1527576539890-dfa815648363",
-      price: "899€"
-    },
-    { 
-      country: isEnglish ? "Netherlands" : "هولندا",
-      date: "20 June",
-      color: "from-orange-500/20 to-yellow-500/20",
-      description: isEnglish ? "Explore canals, art, and tulip fields" : "اكتشف القنوات والفن وحقول التوليب",
-      image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833",
-      price: "999€"
-    }
-  ];
-
-  // Split items into groups of 3
-  const groupedItems = timelineItems.reduce((acc, item, index) => {
-    const groupIndex = Math.floor(index / 3);
-    if (!acc[groupIndex]) acc[groupIndex] = [];
-    acc[groupIndex].push(item);
-    return acc;
-  }, [] as typeof timelineItems[]);
-
   const asiaContent = {
     en: {
       title: "East Asia Packages",
@@ -326,21 +32,21 @@ const Index = () => {
           title: "Malaysia Adventure",
           price: "8,400 SAR",
           duration: "10 Days",
-          description: "Experience the perfect blend of modern cities and natural wonders in Malaysia",
+          description: "Experience the perfect blend of modern cities and natural wonders across Selangor, Penang, and Kuala Lumpur",
           image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
         },
         {
           title: "Thailand Explorer",
           price: "7,500 SAR",
           duration: "10 Days",
-          description: "Immerse yourself in Thai culture, beaches, and incredible cuisine",
+          description: "Immerse yourself in Thai culture, pristine beaches, and incredible cuisine in Bangkok and Phuket",
           image: "/lovable-uploads/6c6fb04a-62d7-4ab4-8432-bb3200f4c947.png"
         },
         {
           title: "Indonesia Discovery",
           price: "9,200 SAR",
           duration: "12 Days",
-          description: "Journey through the diverse landscapes and rich culture of Indonesia",
+          description: "Journey through the diverse landscapes and rich culture of Bali and Jakarta",
           image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
         }
       ]
@@ -353,21 +59,21 @@ const Index = () => {
           title: "مغامرة ماليزيا",
           price: "8,400 ريال",
           duration: "10 أيام",
-          description: "استمتع بمزيج مثالي من المدن الحديثة والمناظر الطبيعية الخلابة في ماليزيا",
+          description: "استمتع بمزيج مثالي من المدن الحديثة والمناظر الطبيعية الخلابة في سيلانجور وبينانج وكوالالمبور",
           image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
         },
         {
-          title: "استكشف تايلاند",
+          title: "استكشف تايلند",
           price: "7,500 ريال",
           duration: "10 أيام",
-          description: "انغمس في الثقافة التايلندية والشواطئ والمأكولات الرائعة",
+          description: "انغمس في الثقافة التايلندية والشواطئ الخلابة والمأكولات الرائعة في بانكوك وبوكيت",
           image: "/lovable-uploads/6c6fb04a-62d7-4ab4-8432-bb3200f4c947.png"
         },
         {
           title: "اكتشف إندونيسيا",
           price: "9,200 ريال",
           duration: "12 يوم",
-          description: "رحلة عبر المناظر الطبيعية المتنوعة والثقافة الغنية في إندونيسيا",
+          description: "رحلة عبر المناظر الطبيعية المتنوعة والثقافة الغنية في بالي وجاكرتا",
           image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
         }
       ]
@@ -393,270 +99,15 @@ const Index = () => {
         
         <ServicesList isEnglish={isEnglish} onServiceClick={handleServiceClick} />
         
-        {/* Hero Section */}
-        <section className="pt-40 pb-32 px-4">
-          <div className="container mx-auto text-center">
-            <motion.h1 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              className="text-5xl md:text-6xl font-tajawal font-bold text-white mb-8 leading-tight"
-            >
-              {text.hero.title}
-            </motion.h1>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-xl md:text-2xl text-gray-100 font-tajawal max-w-3xl mx-auto mb-6 leading-relaxed"
-            >
-              {text.hero.subtitle}
-            </motion.p>
-
-            {/* News Ticker */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="relative w-full max-w-5xl mx-auto bg-white/10 backdrop-blur-md rounded-xl p-4 overflow-hidden"
-            >
-              <div className="flex items-center gap-2 animate-[slide_60s_linear_infinite]">
-                {currentOffers.map((offer, index) => (
-                  <div 
-                    key={index}
-                    className="flex-shrink-0 whitespace-nowrap px-4"
-                  >
-                    <span className="text-[#ea384c] font-bold text-xl bg-gradient-to-r from-[#ea384c] to-[#F97316] bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(234,56,76,0.5)] animate-pulse">
-                      {isEnglish ? "Offers" : "عروض"}
-                    </span>
-                    <span className="text-white text-lg mr-2">{offer}</span>
-                    {index !== currentOffers.length - 1 && (
-                      <span className="text-accent mx-4">|</span>
-                    )}
-                  </div>
-                ))}
-                {/* Duplicate for seamless loop */}
-                {currentOffers.map((offer, index) => (
-                  <div 
-                    key={`duplicate-${index}`}
-                    className="flex-shrink-0 whitespace-nowrap px-4"
-                  >
-                    <span className="text-[#ea384c] font-bold text-xl bg-gradient-to-r from-[#ea384c] to-[#F97316] bg-clip-text text-transparent drop-shadow-[0_0_8px_rgba(234,56,76,0.5)] animate-pulse">
-                      {isEnglish ? "Offers" : "عروض"}
-                    </span>
-                    <span className="text-white text-lg mr-2">{offer}</span>
-                    {index !== currentOffers.length - 1 && (
-                      <span className="text-accent mx-4">|</span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Deal of Month Section */}
-        <section className="py-24 px-4 bg-gradient-to-b from-transparent via-black/30 to-transparent backdrop-blur-sm">
-          <div className="container mx-auto">
-            <div className="flex items-center justify-center gap-6 mb-16">
-              <h2 className="text-4xl font-tajawal font-bold text-white text-center">
-                {text.hotDeals.title}
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-              {text.hotDeals.packages.map((deal, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  whileHover={{ scale: 1.03 }}
-                  transition={{ duration: 0.4 }}
-                  className="bg-white/10 backdrop-blur-md p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all overflow-hidden border border-white/10"
-                  onClick={deal.title === (isEnglish ? "Paris Romance" : "رومانسية باريس") ? handleParisClick : deal.title === (isEnglish ? "Cairo Nights" : "ليالي القاهرة") ? handleCairoClick : () => navigate('/contact')}
-                >
-                  <div 
-                    className="w-full h-56 mb-6 rounded-xl overflow-hidden"
-                    style={{
-                      backgroundImage: `url(${deal.image})`,
-                      backgroundSize: 'cover',
-                      backgroundPosition: 'center'
-                    }}
-                  />
-                  <h3 className="text-3xl font-tajawal font-bold text-white mb-4">{deal.title}</h3>
-                  <p className="text-gray-200 font-tajawal mb-6 text-lg">{deal.description}</p>
-                  <p className="text-4xl font-bold text-accent mb-6">{deal.price}</p>
-                  <Button 
-                    className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
-                  >
-                    {isEnglish ? "Book Now" : "احجز الآن"}
-                  </Button>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Honeymoon Section */}
-        <section className="py-24 px-4 bg-gradient-to-b from-transparent via-black/30 to-transparent backdrop-blur-sm">
-          <div className="container mx-auto">
-            <div className="flex flex-col items-center justify-center mb-16">
-              <h2 className="text-5xl font-tajawal font-bold text-white text-center mb-6">
-                {text.honeymoon.title}
-              </h2>
-              <p className="text-2xl text-gray-200 font-tajawal max-w-3xl text-center leading-relaxed">
-                {text.honeymoon.subtitle}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {text.honeymoon.packages.map((package_, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  whileHover={{ scale: 1.03 }}
-                  transition={{ duration: 0.4 }}
-                  className="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 shadow-2xl hover:shadow-3xl transition-all"
-                >
-                  <div className="aspect-square relative overflow-hidden">
-                    <motion.div 
-                      className="absolute inset-0 bg-cover bg-center"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.6 }}
-                      style={{ 
-                        backgroundImage: `url(${package_.image})`,
-                        backgroundPosition: 'center'
-                      }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                    <div className="absolute bottom-0 left-0 right-0 p-6">
-                      <h3 className="text-3xl font-tajawal font-bold text-white mb-2">
-                        {package_.title}
-                      </h3>
-                      <p className="text-xl text-accent font-tajawal">
-                        {package_.duration}
-                      </p>
-                    </div>
-                  </div>
-                  
-                  <div className="p-6">
-                    <p className="text-xl text-gray-200 font-tajawal mb-6 leading-relaxed">
-                      {package_.description}
-                    </p>
-                    <div className="space-y-4">
-                      <p className="text-4xl font-bold text-accent text-center">
-                        {package_.price}
-                      </p>
-                      <Button 
-                        onClick={() => navigate('/maldives-offer')}
-                        className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 rounded-xl transition-colors"
-                      >
-                        {isEnglish ? "Book Your Honeymoon" : "احجز شهر العسل"}
-                      </Button>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-        
         <AsiaPackages 
           isEnglish={isEnglish}
           packages={currentContent.packages}
           title={currentContent.title}
           subtitle={currentContent.subtitle}
         />
+      </div>
+    </div>
+  );
+};
 
-        {/* European Timeline Section */}
-        <section className="py-24 px-4 bg-gradient-to-b from-black/30 via-black/50 to-black/30 backdrop-blur-sm">
-          <div className="container mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-5xl font-tajawal font-bold text-white mb-6">
-                {isEnglish ? "Discover Europe" : "اكتشف أوروبا"}
-              </h2>
-              <p className="text-2xl text-gray-200 font-tajawal">
-                {isEnglish ? "Explore the most beautiful destinations in Europe with our exclusive timeline." : "استكشف أجمل الوجهات في أوروبا مع جدولنا الزمني الحصري."}
-              </p>
-            </div>
-
-            {groupedItems.map((group, groupIndex) => (
-              <div key={groupIndex} className="flex justify-center mb-12">
-                <div className="flex gap-8">
-                  {group.map((item, index) => (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, y: 50 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.7, delay: index * 0.2 }}
-                      className="relative w-80 h-96 bg-white/5 backdrop-blur-md rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-white/10"
-                    >
-                      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${item.image})` }} />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                      <div className="absolute top-4 left-4 text-white font-bold text-xl font-tajawal">{item.country}</div>
-                      <div className="absolute bottom-4 left-4 right-4">
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="text-accent font-medium font-tajawal">{item.date}</span>
-                          <span className="text-white font-bold font-tajawal">{item.price}</span>
-                        </div>
-                        <p className="text-gray-200 font-tajawal text-sm leading-relaxed">{item.description}</p>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Contact Section */}
-        <section className="py-24 px-4">
-          <div className="container mx-auto text-center">
-            <div className="max-w-3xl mx-auto">
-              <motion.h2 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-                className="text-5xl font-tajawal font-bold text-white mb-6"
-              >
-                {text.contact.title}
-              </motion.h2>
-              <motion.p 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="text-2xl text-gray-200 font-tajawal mb-12 leading-relaxed"
-              >
-                {text.contact.subtitle}
-              </motion.p>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-              >
-                <Button 
-                  onClick={() => navigate('/contact')}
-                  className="bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 px-12 rounded-xl transition-colors"
-                >
-                  {text.contact.button}
-                </Button>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-                className="mt-8"
-              >
-                <a 
-                  href={whatsappLink} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center bg-green-500 hover:bg-green-600 text-white font-tajawal font-medium text-lg py-3 px-6 rounded-xl transition-colors"
-                >
-                  <MessageCircle className="mr-2 w-5 h-5" />
-                  {text.contact.whatsapp}
-                </a>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity:
+export default Index;
