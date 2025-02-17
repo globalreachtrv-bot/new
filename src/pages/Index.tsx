@@ -1,3 +1,4 @@
+<lov-code>
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Ship, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
@@ -13,6 +14,58 @@ const Index = () => {
 
   const whatsappNumber = "966535199242";
   const whatsappLink = `https://wa.me/${whatsappNumber}`;
+
+  // تعريف كل الدوال أولاً
+  const handleServiceClick = (service: string) => {
+    switch (service) {
+      case 'hotels':
+        navigate('/hotels');
+        break;
+      case 'flights':
+        navigate('/flights');
+        break;
+      case 'visas':
+        navigate('/visas');
+        break;
+      case 'cars':
+        navigate('/cars');
+        break;
+      default:
+        navigate('/contact');
+    }
+  };
+
+  const handleSantoriniClick = () => {
+    navigate('/santorini-resorts');
+  };
+
+    const handleBaliClick = () => {
+    navigate('/bali-resorts');
+  };
+
+  const handleLondonClick = () => {
+    navigate('/london-tour');
+  };
+
+  const handleParisClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigate('/paris-offer');
+  };
+
+  const handleCairoClick = () => {
+    navigate('/cairo-hotels');
+  };
+
+  const handleCountryClick = (country: string) => {
+    switch (country.toLowerCase()) {
+      case 'poland':
+      case 'بولندا':
+        navigate('/poland-tour');
+        break;
+      default:
+        navigate('/contact');
+    }
+  };
 
   const offers = [
     "الخطوط الإيطالية: 1600 ريال من الرياض إلى روما",
@@ -34,6 +87,7 @@ const Index = () => {
     "Cairo Hotels: Conrad - Sofitel El Gezirah - Marriott Omar Khayyam - Fairmont Nile"
   ];
 
+  // تعريف المحتوى بعد تعريف الدوال
   const content = {
     en: {
       hero: {
@@ -70,13 +124,15 @@ const Index = () => {
             title: "Cairo Nights",
             price: "5,000 SAR",
             description: "5 days in 5-star hotels",
-            image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
+            image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
+            onClick: handleCairoClick
           },
           {
             title: "Paris Romance",
             price: "3,560 SAR",
             description: "7 days in the city of love",
-            image: "https://images.unsplash.com/photo-1431274172761-fca41d930114"
+            image: "https://images.unsplash.com/photo-1431274172761-fca41d930114",
+            onClick: handleParisClick
           },
           {
             title: "London Joy",
@@ -156,13 +212,15 @@ const Index = () => {
             title: "ليالي القاهرة",
             price: "5000 ريال",
             description: "5 أيام في فنادق 5 نجوم",
-            image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
+            image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
+            onClick: handleCairoClick
           },
           {
             title: "رومانسية باريس",
             price: "3560 ريال",
             description: "7 أيام في مدينة الحب",
-            image: "https://images.unsplash.com/photo-1431274172761-fca41d930114"
+            image: "https://images.unsplash.com/photo-1431274172761-fca41d930114",
+            onClick: handleParisClick
           },
           {
             title: "متعة لندن",
@@ -207,37 +265,6 @@ const Index = () => {
         whatsapp: "راسلنا عبر الواتساب"
       }
     }
-  };
-
-  const handleServiceClick = (service: string) => {
-    switch (service) {
-      case 'hotels':
-        navigate('/hotels');
-        break;
-      case 'flights':
-        navigate('/flights');
-        break;
-      case 'visas':
-        navigate('/visas');
-        break;
-      case 'cars':
-        navigate('/cars');
-        break;
-      default:
-        navigate('/contact');
-    }
-  };
-
-  const handleSantoriniClick = () => {
-    navigate('/santorini-resorts');
-  };
-
-  const handleBaliClick = () => {
-    navigate('/bali-resorts');
-  };
-
-  const handleLondonClick = () => {
-    navigate('/london-tour');
   };
 
   const currentLang = isEnglish ? 'en' : 'ar';
@@ -326,26 +353,6 @@ const Index = () => {
     acc[groupIndex].push(item);
     return acc;
   }, [] as typeof timelineItems[]);
-
-  const handleParisClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    navigate('/paris-offer');
-  };
-
-  const handleCairoClick = () => {
-    navigate('/cairo-hotels');
-  };
-
-  const handleCountryClick = (country: string) => {
-    switch (country.toLowerCase()) {
-      case 'poland':
-      case 'بولندا':
-        navigate('/poland-tour');
-        break;
-      default:
-        navigate('/contact');
-    }
-  };
 
   return (
     <div 
@@ -688,14 +695,4 @@ const Index = () => {
                 <X className="w-6 h-6 text-white" />
               </a>
             </div>
-            <p className="text-white/80 font-tajawal text-sm">
-              © 2025 فرسان نجد للسياحة والسفر fursnajd
-            </p>
-          </div>
-        </footer>
-      </div>
-    </div>
-  );
-};
-
-export default Index;
+            <p className="text-white/8
