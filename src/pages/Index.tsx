@@ -56,6 +56,29 @@ const Index = () => {
           desc: "Complete travel packages including flights, hotels, and activities"
         }
       },
+      asiaPackages: {
+        title: "Asia Packages",
+        packages: [
+          {
+            title: "Maldives Paradise",
+            price: "12,000 SAR",
+            description: "7 days in luxury water villas",
+            image: "/lovable-uploads/e9a084bc-abe2-4049-aaf8-ba5caaea2a73.png"
+          },
+          {
+            title: "Bali Adventure",
+            price: "9,500 SAR",
+            description: "10 days in private villa with tours",
+            image: "/lovable-uploads/b2b8e129-6b12-4837-96fe-6e6c26323115.png"
+          },
+          {
+            title: "Singapore Experience",
+            price: "7,800 SAR",
+            description: "5 days in modern city with attractions",
+            image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png"
+          }
+        ]
+      },
       hotDeals: {
         title: "Deal Of Month",
         packages: [
@@ -114,6 +137,29 @@ const Index = () => {
           desc: "باقات سفر متكاملة تشمل الطيران والفنادق والأنشطة"
         }
       },
+      asiaPackages: {
+        title: "باقات آسيا",
+        packages: [
+          {
+            title: "المالديفز",
+            price: "12,000 ريال",
+            description: "7 أيام في جزر المالديف الساحرة مع إقامة فاخرة في منتجع على الماء",
+            image: "/lovable-uploads/e9a084bc-abe2-4049-aaf8-ba5caaea2a73.png"
+          },
+          {
+            title: "بالي",
+            price: "9,500 ريال",
+            description: "10 أيام في جنة بالي مع إقامة في فيلا خاصة وجولات سياحية",
+            image: "/lovable-uploads/b2b8e129-6b12-4837-96fe-6e6c26323115.png"
+          },
+          {
+            title: "سنغافورة",
+            price: "7,800 ريال",
+            description: "5 أيام في المدينة العصرية مع إقامة فاخرة وتذاكر المعالم السياحية",
+            image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png"
+          }
+        ]
+      },
       hotDeals: {
         title: "عرض الشهر",
         packages: [
@@ -168,6 +214,27 @@ const Index = () => {
         <HeroSection text={text} />
         <ServicesSection text={text} />
         <HotDealsSection text={text} />
+        {/* Asia Packages Section */}
+        <section className="py-24 px-4">
+          <div className="container mx-auto">
+            <h2 className="text-4xl font-tajawal font-bold text-white text-center mb-16">
+              {text.asiaPackages.title}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {text.asiaPackages.packages.map((pkg, index) => (
+                <div key={index} className="bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-xl hover:shadow-2xl transition-all border border-white/20">
+                  <div 
+                    className="h-48 rounded-lg mb-4 bg-cover bg-center"
+                    style={{ backgroundImage: `url(${pkg.image})` }}
+                  />
+                  <h3 className="text-2xl font-tajawal font-bold text-primary mb-2">{pkg.title}</h3>
+                  <p className="text-gray-600 mb-4">{pkg.description}</p>
+                  <p className="text-xl font-bold text-accent">{pkg.price}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
         <TimelineSection />
         <ContactSection text={text} />
         <FooterSection />
