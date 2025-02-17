@@ -1,3 +1,4 @@
+<lov-code>
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Ship, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
@@ -323,18 +324,21 @@ const Index = () => {
       packages: [
         {
           title: "Malaysia Adventure",
-          duration: "10 Nights",
+          price: "8,400 SAR",
+          duration: "10 Days",
           description: "Experience the perfect blend of modern cities and natural wonders in Malaysia",
           image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
         },
         {
           title: "Thailand Explorer",
+          price: "7,500 SAR",
           duration: "10 Days",
           description: "Immerse yourself in Thai culture, beaches, and incredible cuisine",
           image: "/lovable-uploads/6c6fb04a-62d7-4ab4-8432-bb3200f4c947.png"
         },
         {
           title: "Indonesia Discovery",
+          price: "9,200 SAR",
           duration: "12 Days",
           description: "Journey through the diverse landscapes and rich culture of Indonesia",
           image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
@@ -347,18 +351,21 @@ const Index = () => {
       packages: [
         {
           title: "مغامرة ماليزيا",
-          duration: "10 ليالي",
+          price: "8,400 ريال",
+          duration: "10 أيام",
           description: "استمتع بمزيج مثالي من المدن الحديثة والمناظر الطبيعية الخلابة في ماليزيا",
           image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
         },
         {
           title: "استكشف تايلاند",
+          price: "7,500 ريال",
           duration: "10 أيام",
           description: "انغمس في الثقافة التايلندية والشواطئ والمأكولات الرائعة",
           image: "/lovable-uploads/6c6fb04a-62d7-4ab4-8432-bb3200f4c947.png"
         },
         {
           title: "اكتشف إندونيسيا",
+          price: "9,200 ريال",
           duration: "12 يوم",
           description: "رحلة عبر المناظر الطبيعية المتنوعة والثقافة الغنية في إندونيسيا",
           image: "/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"
@@ -606,4 +613,57 @@ const Index = () => {
               {(isEnglish ? asiaContent.en.packages : asiaContent.ar.packages).map((pack, index) => (
                 <motion.div
                   key={index}
-                  initial
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.2 }}
+                  whileHover={{ scale: 1.05 }}
+                  className="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300"
+                >
+                  <div className="relative h-64">
+                    <motion.div
+                      className="absolute inset-0 bg-cover bg-center"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.6 }}
+                      style={{ backgroundImage: `url(${pack.image})` }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-3xl font-tajawal font-bold text-white mb-2">
+                        {pack.title}
+                      </h3>
+                      <div className="flex justify-between items-center">
+                        <p className="text-xl text-accent font-tajawal">
+                          {pack.duration}
+                        </p>
+                        <p className="text-2xl font-bold text-accent">
+                          {pack.price}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <p className="text-lg text-white/90 font-tajawal mb-6">
+                      {pack.description}
+                    </p>
+                    <Button
+                      onClick={() => navigate('/contact')}
+                      className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-3 px-6 rounded-xl transition-colors"
+                    >
+                      {isEnglish ? "Book Now" : "احجز الآن"}
+                    </Button>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* European Timeline Section */}
+        <section className="py-24 px-4 bg-gradient-to-b from-black/30 via-black/50 to-black/30 backdrop-blur-sm">
+          <div className="container mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-5xl font-tajawal font-bold text-white mb-6">
+                {isEnglish ? "Discover Europe" : "اكتشف أوروبا"}
+              </h2>
+              <p className="text-2xl text-gray-200 font-tajawal">
+                {isEnglish ? "
