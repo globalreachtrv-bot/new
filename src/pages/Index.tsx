@@ -209,6 +209,9 @@ const Index = () => {
 
   const handleServiceClick = (service: string) => {
     switch (service) {
+      case 'hotels':
+        navigate('/hotels');
+        break;
       case 'visas':
         navigate('/visas');
         break;
@@ -417,6 +420,7 @@ const Index = () => {
                 title={text.services.hotel.title}
                 description={text.services.hotel.desc}
                 icon={<Hotel className="w-8 h-8 text-accent" />}
+                onClick={() => handleServiceClick('hotels')}
               />
               <ServiceCard
                 title={text.services.flight.title}
@@ -439,6 +443,7 @@ const Index = () => {
                 title={text.services.package.title}
                 description={text.services.package.desc}
                 icon={<Package className="w-8 h-8 text-accent" />}
+                onClick={() => handleServiceClick('hotels')}
               />
             </div>
           </div>
