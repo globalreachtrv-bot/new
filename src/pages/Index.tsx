@@ -212,6 +212,9 @@ const Index = () => {
       case 'hotels':
         navigate('/hotels');
         break;
+      case 'flights':
+        navigate('/flights');
+        break;
       case 'visas':
         navigate('/visas');
         break;
@@ -426,6 +429,7 @@ const Index = () => {
                 title={text.services.flight.title}
                 description={text.services.flight.desc}
                 icon={<Ship className="w-8 h-8 text-accent" />}
+                onClick={() => handleServiceClick('flights')}
               />
               <ServiceCard
                 title={text.services.visa.title}
