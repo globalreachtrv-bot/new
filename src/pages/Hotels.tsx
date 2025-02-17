@@ -10,7 +10,7 @@ const Hotels = () => {
 
   const content = {
     en: {
-      title: "Hotels & Accommodations",
+      title: "Packages Around the World",
       subtitle: "Discover our best hotel deals",
       deals: [
         {
@@ -34,7 +34,7 @@ const Hotels = () => {
       ]
     },
     ar: {
-      title: "الفنادق والإقامة",
+      title: "باكجات حول العالم",
       subtitle: "اكتشف أفضل عروض الفنادق لدينا",
       deals: [
         {
