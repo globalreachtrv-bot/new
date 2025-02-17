@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -54,6 +53,9 @@ const Index = () => {
         package: {
           title: "Travel Packages",
           desc: "Complete travel packages including flights, hotels, and activities"
+        },
+        asiaPackages: {
+          title: "Asia Packages"
         }
       },
       hotDeals: {
@@ -112,6 +114,9 @@ const Index = () => {
         package: {
           title: "الباقات السياحية",
           desc: "باقات سفر متكاملة تشمل الطيران والفنادق والأنشطة"
+        },
+        asiaPackages: {
+          title: "باقات آسيا"
         }
       },
       hotDeals: {
