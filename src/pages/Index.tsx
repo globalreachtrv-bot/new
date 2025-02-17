@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -7,9 +8,24 @@ import { HotDealsSection } from "@/components/home/HotDealsSection";
 import { TimelineSection } from "@/components/home/TimelineSection";
 import { ContactSection } from "@/components/home/ContactSection";
 import { FooterSection } from "@/components/home/FooterSection";
+import { useNavigate } from "react-router-dom";
 
 const Index = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const navigate = useNavigate();
+
+  const handleParisClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigate('/paris-offer');
+  };
+
+  const handleCairoClick = () => {
+    navigate('/cairo-hotels');
+  };
+
+  const handleLondonClick = () => {
+    navigate('/london-tour');
+  };
 
   const content = {
     en: {
@@ -60,33 +76,6 @@ const Index = () => {
             price: "7,800 SAR",
             description: "7 days in the city of fog",
             image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
-          }
-        ]
-      },
-      honeymoon: {
-        title: "Special Island Honeymoon Packages",
-        subtitle: "Begin your forever with an unforgettable journey",
-        packages: [
-          {
-            title: "Maldives Dream",
-            price: "$2499",
-            duration: "7 days",
-            description: "Crystal clear waters, private villa, romantic dinners",
-            image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
-          },
-          {
-            title: "Santorini Romance",
-            price: "$2199",
-            duration: "6 days",
-            description: "Sunset views, luxury spa, wine tasting",
-            image: "/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"
-          },
-          {
-            title: "Bali Bliss",
-            price: "$1999",
-            duration: "8 days",
-            description: "Private beach, cultural tours, couples massage",
-            image: "/lovable-uploads/3ae26d5b-0a4b-4110-b167-4c27e79b72a2.png"
           }
         ]
       },
@@ -145,33 +134,6 @@ const Index = () => {
             price: "7800 ريال",
             description: "7 أيام في مدينة الضباب",
             image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
-          }
-        ]
-      },
-      honeymoon: {
-        title: "عروض خاصة شهر العسل جزر",
-        subtitle: "ابدأ حياتكم معاً برحلة لا تُنسى",
-        packages: [
-          {
-            title: "حلم المالديف",
-            price: "$2499",
-            duration: "7 أيام",
-            description: "مياه صافية، فيلا خاصة، عشاء رومانسي",
-            image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
-          },
-          {
-            title: "رومانسية سانتوريني",
-            price: "$2199",
-            duration: "6 أيام",
-            description: "مناظر الغروب، سبا فاخر، تذوق النبيذ",
-            image: "/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"
-          },
-          {
-            title: "نعيم بالي",
-            price: "$1999",
-            duration: "8 أيام",
-            description: "شاطئ خاص، جولات ثقافية، مساج للزوجين",
-            image: "/lovable-uploads/3ae26d5b-0a4b-4110-b167-4c27e79b72a2.png"
           }
         ]
       },
