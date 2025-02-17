@@ -1,11 +1,14 @@
+
 import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LanguageContext } from "../App";
+import { useNavigate } from "react-router-dom";
 
 const Hotels = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const navigate = useNavigate();
 
   const content = {
     en: {
@@ -133,6 +136,12 @@ const Hotels = () => {
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
 
+  const handleCardClick = (title: string) => {
+    if (title.includes("London") || title.includes("لندن")) {
+      navigate('/london-tour');
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
@@ -158,6 +167,8 @@ const Hotels = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
+              onClick={() => handleCardClick(deal.title)}
+              className="cursor-pointer"
             >
               <Card className="overflow-hidden hover:shadow-lg transition-shadow">
                 <img 
