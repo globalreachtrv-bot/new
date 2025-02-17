@@ -211,7 +211,7 @@ const Index = () => {
           title: isEnglish ? "Maldives Dream" : "حلم المالديف",
           description: isEnglish ? "7 days in water villas" : "7 أيام في فلل مائية",
           price: isEnglish ? "9,500 SAR" : "9,500 ريال",
-          image: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21"
+          image: "/lovable-uploads/c32f7916-1d6e-4ce7-bc0c-8970a76a0f2d.png"
         },
         {
           title: isEnglish ? "Bali Serenity" : "سحر بالي",
