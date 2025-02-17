@@ -61,13 +61,15 @@ const Index = () => {
             title: "Ritz-Carlton, Riyadh",
             stars: 5,
             description: "Experience unparalleled luxury in the heart of Riyadh.",
-            images: ["/lovable-uploads/099a999f-8a04-4692-833a-0005c4699999.png"]
+            images: ["/lovable-uploads/099a999f-8a04-4692-833a-0005c4699999.png"],
+            price: "1,500 SAR"
           },
           {
             title: "Four Seasons Hotel Cairo at Nile Plaza",
             stars: 5,
             description: "Enjoy breathtaking views of the Nile from this iconic hotel.",
-            images: ["/lovable-uploads/69431513-7a99-499d-bb41-926969133293.png"]
+            images: ["/lovable-uploads/69431513-7a99-499d-bb41-926969133293.png"],
+            price: "2,000 SAR"
           }
         ]
       },
@@ -155,13 +157,15 @@ const Index = () => {
             title: "فندق ريتز كارلتون، الرياض",
             stars: 5,
             description: "استمتع بفخامة لا مثيل لها في قلب الرياض.",
-            images: ["/lovable-uploads/099a999f-8a04-4692-833a-0005c4699999.png"]
+            images: ["/lovable-uploads/099a999f-8a04-4692-833a-0005c4699999.png"],
+            price: "1,500 ريال"
           },
           {
             title: "فندق فور سيزونز القاهرة في نايل بلازا",
             stars: 5,
             description: "استمتع بإطلالات خلابة على النيل من هذا الفندق الشهير.",
-            images: ["/lovable-uploads/69431513-7a99-499d-bb41-926969133293.png"]
+            images: ["/lovable-uploads/69431513-7a99-499d-bb41-926969133293.png"],
+            price: "2,000 ريال"
           }
         ]
       },
