@@ -1,12 +1,12 @@
-<lov-code>
 import { Navbar } from "@/components/Navbar";
-import { ServiceCard } from "@/components/ServiceCard";
-import { Hotel, Ship, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 import { LanguageContext } from "../App";
+import { ServicesList } from "@/components/home/ServicesList";
+import { AsiaPackages } from "@/components/home/AsiaPackages";
 import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Hotel, Ship, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
 
 const Index = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -374,6 +374,8 @@ const Index = () => {
     }
   };
 
+  const currentContent = isEnglish ? asiaContent.en : asiaContent.ar;
+
   return (
     <div 
       className="min-h-screen relative"
@@ -384,12 +386,12 @@ const Index = () => {
         backgroundAttachment: 'fixed'
       }}
     >
-      {/* Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70" />
       
-      {/* Content */}
       <div className="relative">
         <Navbar />
+        
+        <ServicesList isEnglish={isEnglish} onServiceClick={handleServiceClick} />
         
         {/* Hero Section */}
         <section className="pt-40 pb-32 px-4">
@@ -450,44 +452,6 @@ const Index = () => {
                 ))}
               </div>
             </motion.div>
-          </div>
-        </section>
-
-        {/* Services Section */}
-        <section className="py-24 px-4 bg-white/5 backdrop-blur-md">
-          <div className="container mx-auto">
-            <h2 className="text-4xl font-tajawal font-bold text-white text-center mb-16">
-              {text.services.title}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-              <ServiceCard
-                title={text.services.hotel.title}
-                description={text.services.hotel.desc}
-                icon={<Hotel className="w-8 h-8 text-accent" />}
-              />
-              <ServiceCard
-                title={text.services.flight.title}
-                description={text.services.flight.desc}
-                icon={<Ship className="w-8 h-8 text-accent" />}
-              />
-              <ServiceCard
-                title={text.services.visa.title}
-                description={text.services.visa.desc}
-                icon={<FileText className="w-8 h-8 text-accent" />}
-                onClick={() => handleServiceClick('visas')}
-              />
-              <ServiceCard
-                title={text.services.car.title}
-                description={text.services.car.desc}
-                icon={<Car className="w-8 h-8 text-accent" />}
-                onClick={() => handleServiceClick('cars')}
-              />
-              <ServiceCard
-                title={text.services.package.title}
-                description={text.services.package.desc}
-                icon={<Package className="w-8 h-8 text-accent" />}
-              />
-            </div>
           </div>
         </section>
 
@@ -596,67 +560,13 @@ const Index = () => {
             </div>
           </div>
         </section>
-
-        {/* East Asia Packages Section */}
-        <section className="py-24 px-4 bg-gradient-to-b from-black/30 via-black/50 to-black/30 backdrop-blur-sm">
-          <div className="container mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-5xl font-tajawal font-bold text-white mb-6">
-                {isEnglish ? asiaContent.en.title : asiaContent.ar.title}
-              </h2>
-              <p className="text-2xl text-gray-200 font-tajawal">
-                {isEnglish ? asiaContent.en.subtitle : asiaContent.ar.subtitle}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {(isEnglish ? asiaContent.en.packages : asiaContent.ar.packages).map((pack, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.2 }}
-                  whileHover={{ scale: 1.05 }}
-                  className="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300"
-                >
-                  <div className="relative h-64">
-                    <motion.div
-                      className="absolute inset-0 bg-cover bg-center"
-                      whileHover={{ scale: 1.1 }}
-                      transition={{ duration: 0.6 }}
-                      style={{ backgroundImage: `url(${pack.image})` }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-                    <div className="absolute bottom-4 left-4 right-4">
-                      <h3 className="text-3xl font-tajawal font-bold text-white mb-2">
-                        {pack.title}
-                      </h3>
-                      <div className="flex justify-between items-center">
-                        <p className="text-xl text-accent font-tajawal">
-                          {pack.duration}
-                        </p>
-                        <p className="text-2xl font-bold text-accent">
-                          {pack.price}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <p className="text-lg text-white/90 font-tajawal mb-6">
-                      {pack.description}
-                    </p>
-                    <Button
-                      onClick={() => navigate('/contact')}
-                      className="w-full bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-3 px-6 rounded-xl transition-colors"
-                    >
-                      {isEnglish ? "Book Now" : "احجز الآن"}
-                    </Button>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
+        
+        <AsiaPackages 
+          isEnglish={isEnglish}
+          packages={currentContent.packages}
+          title={currentContent.title}
+          subtitle={currentContent.subtitle}
+        />
 
         {/* European Timeline Section */}
         <section className="py-24 px-4 bg-gradient-to-b from-black/30 via-black/50 to-black/30 backdrop-blur-sm">
@@ -666,4 +576,87 @@ const Index = () => {
                 {isEnglish ? "Discover Europe" : "اكتشف أوروبا"}
               </h2>
               <p className="text-2xl text-gray-200 font-tajawal">
-                {isEnglish ? "
+                {isEnglish ? "Explore the most beautiful destinations in Europe with our exclusive timeline." : "استكشف أجمل الوجهات في أوروبا مع جدولنا الزمني الحصري."}
+              </p>
+            </div>
+
+            {groupedItems.map((group, groupIndex) => (
+              <div key={groupIndex} className="flex justify-center mb-12">
+                <div className="flex gap-8">
+                  {group.map((item, index) => (
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, y: 50 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.7, delay: index * 0.2 }}
+                      className="relative w-80 h-96 bg-white/5 backdrop-blur-md rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-white/10"
+                    >
+                      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${item.image})` }} />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                      <div className="absolute top-4 left-4 text-white font-bold text-xl font-tajawal">{item.country}</div>
+                      <div className="absolute bottom-4 left-4 right-4">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-accent font-medium font-tajawal">{item.date}</span>
+                          <span className="text-white font-bold font-tajawal">{item.price}</span>
+                        </div>
+                        <p className="text-gray-200 font-tajawal text-sm leading-relaxed">{item.description}</p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Contact Section */}
+        <section className="py-24 px-4">
+          <div className="container mx-auto text-center">
+            <div className="max-w-3xl mx-auto">
+              <motion.h2 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                className="text-5xl font-tajawal font-bold text-white mb-6"
+              >
+                {text.contact.title}
+              </motion.h2>
+              <motion.p 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="text-2xl text-gray-200 font-tajawal mb-12 leading-relaxed"
+              >
+                {text.contact.subtitle}
+              </motion.p>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+              >
+                <Button 
+                  onClick={() => navigate('/contact')}
+                  className="bg-accent hover:bg-accent/90 text-white font-tajawal font-medium text-lg py-6 px-12 rounded-xl transition-colors"
+                >
+                  {text.contact.button}
+                </Button>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.6 }}
+                className="mt-8"
+              >
+                <a 
+                  href={whatsappLink} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center bg-green-500 hover:bg-green-600 text-white font-tajawal font-medium text-lg py-3 px-6 rounded-xl transition-colors"
+                >
+                  <MessageCircle className="mr-2 w-5 h-5" />
+                  {text.contact.whatsapp}
+                </a>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity:
