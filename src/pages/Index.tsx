@@ -1,4 +1,3 @@
-<lov-code>
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Ship, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
@@ -666,4 +665,4 @@ const Index = () => {
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.2 }}
                       whileHover={{ scale: 1.05 }}
-                      className={`bg-gradient-to-br ${item.color}
+                      className={`bg-gradient-to-br ${item.color} rounded-3
