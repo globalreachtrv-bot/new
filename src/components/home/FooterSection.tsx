@@ -1,5 +1,5 @@
 
-import { Instagram, Twitter, Snapchat } from "lucide-react";
+import { Instagram, Twitter } from "lucide-react";
 
 export const FooterSection = () => {
   return (
@@ -51,7 +51,17 @@ export const FooterSection = () => {
             className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
             aria-label="سناب شات"
           >
-            <Snapchat className="w-6 h-6 text-white" />
+            <svg
+              className="w-6 h-6 text-white"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.7 14.78c-.12.28-.29.53-.49.74-.2.21-.45.38-.73.5-.28.12-.58.18-.89.18-.31 0-.61-.06-.89-.18-.28-.12-.53-.29-.73-.5-.2-.21-.37-.46-.49-.74-.12-.28-.18-.58-.18-.89 0-.31.06-.61.18-.89.12-.28.29-.53.49-.74.2-.21.45-.38.73-.5.28-.12.58-.18.89-.18.31 0 .61.06.89.18.28.12.53.29.73.5.2.21.37.46.49.74.12.28.18.58.18.89 0 .31-.06.61-.18.89z"/>
+            </svg>
           </a>
           <a
             href="https://tiktok.com/@fursnajd"
