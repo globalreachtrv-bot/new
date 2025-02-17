@@ -1,4 +1,4 @@
-<lov-code>
+
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Ship, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
@@ -329,7 +329,6 @@ const Index = () => {
   };
 
   return (
-    
     <div 
       className="min-h-screen relative"
       style={{
@@ -678,4 +677,27 @@ const Index = () => {
           <div className="container mx-auto">
             <div className="flex justify-center gap-6 pointer-events-auto">
               <a
-                href="https://www.
+                href="https://www.instagram.com/fursanajd/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
+              >
+                <Instagram className="w-6 h-6 text-white" />
+              </a>
+              <a
+                href="https://x.com/fursnajd"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-colors"
+              >
+                <X className="w-6 h-6 text-white" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Index;
