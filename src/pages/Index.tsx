@@ -1,4 +1,3 @@
-<lov-code>
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Ship, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
@@ -39,21 +38,20 @@ const Index = () => {
     navigate('/santorini-resorts');
   };
 
-    const handleBaliClick = () => {
-    navigate('/bali-resorts');
-  };
-
   const handleLondonClick = () => {
     navigate('/london-tour');
   };
 
-  const handleParisClick = (e: React.MouseEvent) => {
-    e.preventDefault();
+  const handleParisClick = () => {
     navigate('/paris-offer');
   };
 
   const handleCairoClick = () => {
     navigate('/cairo-hotels');
+  };
+
+  const handleBaliClick = () => {
+    navigate('/bali-resorts');
   };
 
   const handleCountryClick = (country: string) => {
@@ -121,11 +119,11 @@ const Index = () => {
         title: "Deal Of Month",
         packages: [
           {
-            title: "Cairo Nights",
-            price: "5,000 SAR",
-            description: "5 days in 5-star hotels",
-            image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
-            onClick: handleCairoClick
+            title: "London Joy",
+            price: "7,800 SAR",
+            description: "7 days in the city of fog",
+            image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
+            onClick: handleLondonClick
           },
           {
             title: "Paris Romance",
@@ -135,11 +133,11 @@ const Index = () => {
             onClick: handleParisClick
           },
           {
-            title: "London Joy",
-            price: "7,800 SAR",
-            description: "7 days in the city of fog",
-            image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
-            onClick: handleLondonClick
+            title: "Cairo Nights",
+            price: "5,000 SAR",
+            description: "5 days in 5-star hotels",
+            image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
+            onClick: handleCairoClick
           }
         ]
       },
@@ -209,11 +207,11 @@ const Index = () => {
         title: "عرض الشهر",
         packages: [
           {
-            title: "ليالي القاهرة",
-            price: "5000 ريال",
-            description: "5 أيام في فنادق 5 نجوم",
-            image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
-            onClick: handleCairoClick
+            title: "متعة لندن",
+            price: "7800 ريال",
+            description: "7 أيام في مدينة الضباب",
+            image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
+            onClick: handleLondonClick
           },
           {
             title: "رومانسية باريس",
@@ -223,11 +221,11 @@ const Index = () => {
             onClick: handleParisClick
           },
           {
-            title: "متعة لندن",
-            price: "7800 ريال",
-            description: "7 أيام في مدينة الضباب",
-            image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
-            onClick: handleLondonClick
+            title: "ليالي القاهرة",
+            price: "5000 ريال",
+            description: "5 أيام في فنادق 5 نجوم",
+            image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
+            onClick: handleCairoClick
           }
         ]
       },
@@ -695,4 +693,5 @@ const Index = () => {
                 <X className="w-6 h-6 text-white" />
               </a>
             </div>
-            <p className="text-white/8
+            <p className="text-white/80 font-tajawal">
+              {isEnglish ? "©
