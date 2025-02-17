@@ -73,24 +73,15 @@ const ContactForm = () => {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
-      const { data: { publicUrl } } = await supabase
-        .from('send-contact-email')
-        .select('url')
-        .single();
-
-      const response = await fetch(`${publicUrl}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
+      const { error } = await supabase.functions.invoke('send-contact-email', {
+        body: {
           ...values,
           formType: 'Contact Form'
-        }),
+        }
       });
 
-      if (!response.ok) {
-        throw new Error('Failed to send message');
+      if (error) {
+        throw error;
       }
 
       toast.success(text.success);
