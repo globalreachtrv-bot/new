@@ -17,6 +17,7 @@ import { Separator } from "@/components/ui/separator"
 import { useContext } from "react"
 import { LanguageContext } from "../../App"
 import { toast } from "sonner"
+import { supabase } from "@/integrations/supabase/client"
 
 const formSchema = z.object({
   name: z.string().min(2, {
@@ -27,7 +28,7 @@ const formSchema = z.object({
   }),
   email: z.string().email({
     message: "Please enter a valid email address.",
-  }).optional().or(z.literal("")),
+  }),
   message: z.string().min(10, {
     message: "Message must be at least 10 characters.",
   }),
@@ -39,19 +40,21 @@ const ContactForm = () => {
   const content = {
     en: {
       name: "Name",
-      email: "Email (Optional)",
+      email: "Email",
       phone: "Phone",
       message: "Message",
       submit: "Send Message",
-      success: "Message sent successfully!"
+      success: "Message sent successfully! We'll get back to you soon.",
+      error: "There was an error sending your message. Please try again."
     },
     ar: {
       name: "الاسم",
-      email: "البريد الإلكتروني (اختياري)",
+      email: "البريد الإلكتروني",
       phone: "رقم الهاتف",
       message: "الرسالة",
       submit: "إرسال الرسالة",
-      success: "تم إرسال الرسالة بنجاح!"
+      success: "تم إرسال رسالتك بنجاح! سنعود إليك قريباً.",
+      error: "حدث خطأ في إرسال رسالتك. يرجى المحاولة مرة أخرى."
     }
   };
 
@@ -68,10 +71,34 @@ const ContactForm = () => {
     },
   })
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values)
-    toast.success(text.success)
-    form.reset()
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    try {
+      const { data: { publicUrl } } = await supabase
+        .from('send-contact-email')
+        .select('url')
+        .single();
+
+      const response = await fetch(`${publicUrl}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          ...values,
+          formType: 'Contact Form'
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+
+      toast.success(text.success);
+      form.reset();
+    } catch (error) {
+      console.error('Error sending message:', error);
+      toast.error(text.error);
+    }
   }
 
   return (
