@@ -1,4 +1,3 @@
-<lov-code>
 import { Navbar } from "@/components/Navbar";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Hotel, Ship, FileText, Car, Package, Heart, MessageCircle, Instagram, X, MapPin, Euro } from "lucide-react";
@@ -685,3 +684,4 @@ const Index = () => {
             </div>
             <p className="text-white/80 font-tajawal text-sm">
               © 2025 فرسان نجد للسياحة والسفر fursnajd
+            </
