@@ -52,28 +52,28 @@ const MoscowOffers = () => {
         },
         {
           title: "St. Regis Moscow",
-          stars: 5,
+          stars: 4,
           description: "Elegant luxury hotel\nButler service available\nFine dining experience",
           price: "1,400 SAR/night",
           images: ["https://images.unsplash.com/photo-1496417263034-38ec4f0b665a"]
         },
         {
           title: "Park Hyatt Moscow",
-          stars: 5,
+          stars: 4,
           description: "Premium location\nWorld-class amenities\nSignature restaurants",
           price: "1,250 SAR/night",
           images: ["https://images.unsplash.com/photo-1444201983204-c43cbd584d93"]
         },
         {
           title: "Hilton Moscow",
-          stars: 5,
+          stars: 4,
           description: "Business district location\nExecutive lounge\nConference facilities",
           price: "1,150 SAR/night",
           images: ["https://images.unsplash.com/photo-1445019980597-93fa8acb246c"]
         },
         {
           title: "InterContinental Moscow",
-          stars: 5,
+          stars: 4,
           description: "City center location\nLuxury shopping nearby\nPremium dining options",
           price: "1,350 SAR/night",
           images: ["https://images.unsplash.com/photo-1496417263034-38ec4f0b665a"]
@@ -116,28 +116,28 @@ const MoscowOffers = () => {
         },
         {
           title: "سانت ريجيس موسكو",
-          stars: 5,
+          stars: 4,
           description: "فندق فاخر أنيق\nخدمة كبير الخدم\nتجربة طعام راقية",
           price: "1,400 ريال/ليلة",
           images: ["https://images.unsplash.com/photo-1496417263034-38ec4f0b665a"]
         },
         {
           title: "بارك حياة موسكو",
-          stars: 5,
+          stars: 4,
           description: "موقع متميز\nمرافق عالمية المستوى\nمطاعم مميزة",
           price: "1,250 ريال/ليلة",
           images: ["https://images.unsplash.com/photo-1444201983204-c43cbd584d93"]
         },
         {
           title: "هيلتون موسكو",
-          stars: 5,
+          stars: 4,
           description: "موقع في حي الأعمال\nصالة تنفيذية\nقاعات مؤتمرات",
           price: "1,150 ريال/ليلة",
           images: ["https://images.unsplash.com/photo-1445019980597-93fa8acb246c"]
         },
         {
           title: "إنتركونتيننتال موسكو",
-          stars: 5,
+          stars: 4,
           description: "موقع في وسط المدينة\nتسوق فاخر بالقرب\nخيارات طعام متميزة",
           price: "1,350 ريال/ليلة",
           images: ["https://images.unsplash.com/photo-1496417263034-38ec4f0b665a"]
