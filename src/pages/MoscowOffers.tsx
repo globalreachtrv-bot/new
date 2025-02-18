@@ -3,7 +3,6 @@ import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { HotelGrid } from "@/components/hotels/HotelGrid";
-import { TimelineSection } from "@/components/home/TimelineSection";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
@@ -167,9 +166,7 @@ const MoscowOffers = () => {
         </div>
       </div>
       
-      <TimelineSection />
-      
-      <div className="container mx-auto px-4 mt-8">
+      <div className="container mx-auto px-4">
         <HotelGrid 
           hotels={text.hotels}
           onBookNow={handleBookNow}
@@ -181,4 +178,3 @@ const MoscowOffers = () => {
 };
 
 export default MoscowOffers;
-
