@@ -38,6 +38,8 @@ const Index = () => {
       navigate('/thailand-packages');
     } else if (packageTitle === (isEnglish ? "Malaysia Experience" : "ماليزيا")) {
       navigate('/malaysia-packages');
+    } else if (packageTitle === (isEnglish ? "Singapore Discovery" : "سنغافورة")) {
+      navigate('/singapore-packages');
     }
   };
 
