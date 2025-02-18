@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -79,6 +80,7 @@ const Index = () => {
           packages={content.asiaPackages.packages}
           buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
           className="bg-white/10"
+          onPackageClick={handlePackageClick}
         />
 
         <TimelineSection />
