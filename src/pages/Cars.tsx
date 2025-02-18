@@ -1,4 +1,3 @@
-
 import * as React from "react";
 import { useContext, useState } from "react";
 import { Navbar } from "@/components/Navbar";
@@ -153,6 +152,29 @@ const Cars: React.FC = () => {
     );
   };
 
+  const airports = [
+    { value: "cmn", label: isEnglish ? "Casablanca Airport" : "مطار الدار البيضاء" },
+    { value: "tun", label: isEnglish ? "Tunis Airport" : "مطار تونس" },
+    { value: "cdg", label: isEnglish ? "Paris Charles de Gaulle Airport" : "مطار شارل ديغول باريس" },
+    { value: "bcn", label: isEnglish ? "Barcelona Airport" : "مطار برشلونة" },
+    { value: "agp", label: isEnglish ? "Malaga Airport" : "مطار ملقا" },
+    { value: "mad", label: isEnglish ? "Madrid Airport" : "مطار مدريد" },
+    { value: "waw", label: isEnglish ? "Warsaw Airport" : "مطار وارسو" },
+    { value: "hrk", label: isEnglish ? "Kharkiv Airport" : "مطار خاركوف" },
+    { value: "vie", label: isEnglish ? "Vienna Airport" : "مطار فيينا" },
+    { value: "szg", label: isEnglish ? "Salzburg Airport" : "مطار سالزبورغ" },
+    { value: "muc", label: isEnglish ? "Munich Airport" : "مطار ميونخ" },
+    { value: "fra", label: isEnglish ? "Frankfurt Airport" : "مطار فرانكفورت" },
+    { value: "ams", label: isEnglish ? "Amsterdam Airport" : "مطار أمستردام" },
+    { value: "prg", label: isEnglish ? "Prague Airport" : "مطار براغ" },
+    { value: "gva", label: isEnglish ? "Geneva Airport" : "مطار جنيف" },
+    { value: "fco", label: isEnglish ? "Rome Airport" : "مطار روما" },
+    { value: "mxp", label: isEnglish ? "Milan Airport" : "مطار ميلانو" },
+    { value: "vlc", label: isEnglish ? "Valencia Airport" : "مطار فالنسيا" },
+    { value: "bud", label: isEnglish ? "Budapest Airport" : "مطار بودابست" },
+    { value: "dxb", label: isEnglish ? "Dubai Airport" : "مطار دبي" }
+  ];
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
@@ -189,18 +211,11 @@ const Cars: React.FC = () => {
                       <SelectValue placeholder={text.form.placeholder.pickupAirport} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="cdg">
-                        {isEnglish ? "Paris Charles de Gaulle Airport (CDG)" : "مطار شارل ديغول - باريس"}
-                      </SelectItem>
-                      <SelectItem value="lhr">
-                        {isEnglish ? "London Heathrow Airport (LHR)" : "مطار هيثرو - لندن"}
-                      </SelectItem>
-                      <SelectItem value="fra">
-                        {isEnglish ? "Frankfurt Airport (FRA)" : "مطار فرانكفورت"}
-                      </SelectItem>
-                      <SelectItem value="ams">
-                        {isEnglish ? "Amsterdam Airport Schiphol (AMS)" : "مطار سخيبول - أمستردام"}
-                      </SelectItem>
+                      {airports.map((airport) => (
+                        <SelectItem key={airport.value} value={airport.value}>
+                          {airport.label}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
 
@@ -211,18 +226,11 @@ const Cars: React.FC = () => {
                       <SelectValue placeholder={text.form.placeholder.returnAirport} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="cdg">
-                        {isEnglish ? "Paris Charles de Gaulle Airport (CDG)" : "مطار شارل ديغول - باريس"}
-                      </SelectItem>
-                      <SelectItem value="lhr">
-                        {isEnglish ? "London Heathrow Airport (LHR)" : "مطار هيثرو - لندن"}
-                      </SelectItem>
-                      <SelectItem value="fra">
-                        {isEnglish ? "Frankfurt Airport (FRA)" : "مطار فرانكفورت"}
-                      </SelectItem>
-                      <SelectItem value="ams">
-                        {isEnglish ? "Amsterdam Airport Schiphol (AMS)" : "مطار سخيبول - أمستردام"}
-                      </SelectItem>
+                      {airports.map((airport) => (
+                        <SelectItem key={airport.value} value={airport.value}>
+                          {airport.label}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
 
