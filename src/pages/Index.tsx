@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -29,6 +28,8 @@ const Index = () => {
       navigate('/maldives-offer');
     } else if (packageTitle === (isEnglish ? "Bali Serenity" : "سحر بالي")) {
       navigate('/bali-magic');
+    } else if (packageTitle === (isEnglish ? "Mauritius Magic" : "سحر موريشيوس")) {
+      navigate('/mauritius-magic');
     }
   };
 
