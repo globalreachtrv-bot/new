@@ -74,14 +74,6 @@ export const TimelineSection = () => {
       description: isEnglish ? "Explore canals, art, and tulip fields" : "اكتشف القنوات والفن وحقول التوليب",
       image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833",
       price: "999€"
-    },
-    { 
-      country: isEnglish ? "Germany" : "ألمانيا", 
-      date: "5 June",
-      color: "from-teal-500/20 to-cyan-500/20",
-      description: isEnglish ? "Explore medieval castles" : "اكتشف القلاع القديمة",
-      image: "https://images.unsplash.com/photo-1501854140801-50d01698950b",
-      price: "1199€"
     }
   ];
 
