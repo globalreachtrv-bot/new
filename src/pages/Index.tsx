@@ -53,7 +53,7 @@ const Index = () => {
           title={content.asiaPackages.title}
           packages={content.asiaPackages.packages}
           buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
-          className="bg-white/70"
+          className="bg-white/10"
         />
 
         <TimelineSection />
