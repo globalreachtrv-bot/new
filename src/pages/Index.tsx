@@ -25,6 +25,8 @@ const Index = () => {
       navigate('/moscow-offers');
     } else if (packageTitle === (isEnglish ? "London Joy" : "متعة لندن")) {
       navigate('/london-tour');
+    } else if (packageTitle === (isEnglish ? "Maldives Dream" : "حلم المالديف")) {
+      navigate('/maldives-offer');
     }
   };
 
@@ -60,6 +62,7 @@ const Index = () => {
           packages={islandPackages.packages}
           buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
           className="bg-white/10"
+          onPackageClick={handlePackageClick}
         />
 
         <PackageGrid
