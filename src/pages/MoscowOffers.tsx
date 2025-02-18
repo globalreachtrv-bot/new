@@ -1,12 +1,11 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
-import { Star, Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
+import { MoscowHeader } from "@/components/moscow/MoscowHeader";
+import { MoscowHotelsGrid } from "@/components/moscow/MoscowHotelsGrid";
 
 const MoscowOffers = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -237,83 +236,16 @@ const MoscowOffers = () => {
           animate={{ opacity: 1, y: 0 }}
           className="max-w-7xl mx-auto"
         >
-          <div className="text-center mb-12">
-            <h1 className="text-4xl font-tajawal font-bold text-primary mb-6">
-              {text.pageTitle}
-            </h1>
-            <p className="text-lg text-gray-700 font-tajawal leading-relaxed max-w-4xl mx-auto">
-              {text.tourDescription}
-            </p>
-          </div>
+          <MoscowHeader 
+            title={text.pageTitle}
+            description={text.tourDescription}
+          />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {text.hotels.map((hotel, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-2xl overflow-hidden shadow-xl"
-              >
-                <div className="h-[150px] overflow-hidden">
-                  <img 
-                    src={hotel.image}
-                    alt={hotel.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                <div className="p-4">
-                  <div className="flex flex-wrap items-center gap-1 mb-2">
-                    <h2 className="text-base font-tajawal font-bold">
-                      {hotel.title}
-                    </h2>
-                    <div className="flex items-center gap-0.5">
-                      {[...Array(hotel.stars)].map((_, i) => (
-                        <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                      ))}
-                    </div>
-                  </div>
-
-                  <p className="text-gray-600 font-tajawal text-xs mb-3 line-clamp-3">
-                    {hotel.description}
-                  </p>
-
-                  <div className="space-y-1.5 mb-3">
-                    <div className="flex items-center gap-2 text-gray-600">
-                      <Calendar className="w-3 h-3" />
-                      <span className="text-xs font-tajawal">{hotel.nights}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-gray-600">
-                      <BedDouble className="w-3 h-3" />
-                      <span className="text-xs font-tajawal">{hotel.room}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-gray-600">
-                      <Coffee className="w-3 h-3" />
-                      <span className="text-xs font-tajawal">{hotel.breakfast}</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-gray-600">
-                      <Receipt className="w-3 h-3" />
-                      <span className="text-xs font-tajawal">{hotel.tax}</span>
-                    </div>
-                  </div>
-
-                  <div className="mb-3">
-                    <p className="text-[#ea384c] font-tajawal text-lg font-bold">
-                      {hotel.price}
-                    </p>
-                  </div>
-
-                  <Button 
-                    onClick={handleBookNow}
-                    className="w-full py-1.5 text-xs font-tajawal"
-                  >
-                    {isEnglish ? "Book Now" : "احجز الآن"}
-                  </Button>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          <MoscowHotelsGrid 
+            hotels={text.hotels}
+            buttonText={isEnglish ? "Book Now" : "احجز الآن"}
+            onBookNow={handleBookNow}
+          />
         </motion.div>
       </main>
     </div>
