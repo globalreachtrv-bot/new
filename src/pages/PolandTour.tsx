@@ -1,29 +1,22 @@
-import { Navbar } from "@/components/Navbar";
+
 import { useContext, useEffect, useRef, useState } from "react";
 import { LanguageContext } from "../App";
+import { Navbar } from "@/components/Navbar";
+import { HotelGrid } from "@/components/hotels/HotelGrid";
+import { Card } from "@/components/ui/card";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
-import { CalendarDays, MapPin, Car, Coffee, Hotel, Star, Check } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
-import { motion } from "framer-motion";
-import { toast } from "react-hot-toast";
-import { HotelGrid } from "@/components/hotels/HotelGrid";
+import { toast } from "sonner";
+import { HeroSection } from "@/components/poland-tour/HeroSection";
+import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
+import { BookingForm } from "@/components/poland-tour/BookingForm";
+import { BookingsTable } from "@/components/poland-tour/BookingsTable";
 
 const PolandTour = () => {
   const { isEnglish } = useContext(LanguageContext);
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
   const [bookings, setBookings] = useState<any[]>([]);
-  const [formData, setFormData] = useState({
-    name: "",
-    people: "",
-    date: "",
-    mobile: "",
-    email: ""
-  });
 
   const content = {
     en: {
@@ -110,16 +103,8 @@ const PolandTour = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = (formData: any) => {
     setBookings([...bookings, formData]);
-    setFormData({
-      name: "",
-      people: "",
-      date: "",
-      mobile: "",
-      email: ""
-    });
   };
 
   useEffect(() => {
@@ -188,47 +173,13 @@ const PolandTour = () => {
     <div className="min-h-screen bg-gradient-to-b from-gray-900 via-purple-900 to-gray-900">
       <Navbar />
       
-      {/* Hero Section with Improved Design */}
       <div className="relative pt-24 pb-16">
         <div className="absolute inset-0 z-0 opacity-20 bg-[url('/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png')] bg-cover bg-center"></div>
         <div className="relative z-10 container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-16"
-          >
-            <h1 className="text-6xl font-tajawal font-bold text-white mb-8">
-              {text.title}
-            </h1>
-            <p className="text-2xl text-gray-200 max-w-3xl mx-auto leading-relaxed font-tajawal">
-              {text.description}
-            </p>
-          </motion.div>
+          <HeroSection title={text.title} description={text.description} />
+          <FeaturesGrid features={text.features} />
 
-          {/* Features Section */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
-            {text.features.map((feature, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300"
-              >
-                <div className="flex flex-col items-center gap-4 text-center">
-                  {index === 0 ? <Car className="w-8 h-8 text-purple-400" /> :
-                   index === 1 ? <Hotel className="w-8 h-8 text-purple-400" /> :
-                   index === 2 ? <Coffee className="w-8 h-8 text-purple-400" /> :
-                   <MapPin className="w-8 h-8 text-purple-400" />}
-                  <p className="text-lg text-white font-medium font-tajawal">{feature}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Main Content Grid */}
           <div className="grid lg:grid-cols-2 gap-12">
-            {/* Hotels Section */}
             <div className="space-y-8">
               <h2 className="text-3xl font-bold text-white mb-8 text-center font-tajawal">
                 {isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
@@ -240,7 +191,6 @@ const PolandTour = () => {
               />
             </div>
 
-            {/* Map and Booking Form Section */}
             <div className="space-y-8 lg:sticky lg:top-24 h-fit">
               <Card className="overflow-hidden border border-white/10 bg-white/5 backdrop-blur-lg">
                 <div className="h-[400px] rounded-lg overflow-hidden">
@@ -252,94 +202,18 @@ const PolandTour = () => {
                 <h3 className="text-2xl font-bold text-white mb-6 text-center font-tajawal">
                   {isEnglish ? "Book Your Trip" : "احجز رحلتك"}
                 </h3>
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <Input
-                    placeholder={text.formLabels.name}
-                    value={formData.name}
-                    onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    required
-                    className="bg-white/5 border-white/10 text-white h-12 text-lg font-tajawal"
-                  />
-                  <Input
-                    type="number"
-                    placeholder={text.formLabels.people}
-                    value={formData.people}
-                    onChange={(e) => setFormData({...formData, people: e.target.value})}
-                    required
-                    className="bg-white/5 border-white/10 text-white h-12 text-lg font-tajawal"
-                  />
-                  <Input
-                    type="date"
-                    placeholder={text.formLabels.date}
-                    value={formData.date}
-                    onChange={(e) => setFormData({...formData, date: e.target.value})}
-                    required
-                    className="bg-white/5 border-white/10 text-white h-12 text-lg font-tajawal"
-                  />
-                  <Input
-                    type="tel"
-                    placeholder={text.formLabels.mobile}
-                    value={formData.mobile}
-                    onChange={(e) => setFormData({...formData, mobile: e.target.value})}
-                    required
-                    className="bg-white/5 border-white/10 text-white h-12 text-lg font-tajawal"
-                  />
-                  <Input
-                    type="email"
-                    placeholder={text.formLabels.email}
-                    value={formData.email}
-                    onChange={(e) => setFormData({...formData, email: e.target.value})}
-                    className="bg-white/5 border-white/10 text-white h-12 text-lg font-tajawal"
-                  />
-                  <Button 
-                    type="submit" 
-                    className="w-full h-12 text-lg bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 transition-all duration-300 font-tajawal"
-                  >
-                    {text.formLabels.submit}
-                  </Button>
-                </form>
+                <BookingForm
+                  formLabels={text.formLabels}
+                  onSubmit={handleSubmit}
+                />
               </Card>
             </div>
           </div>
 
-          {/* Bookings Table */}
-          {bookings.length > 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-16"
-            >
-              <Card className="p-8 bg-white/5 backdrop-blur-lg border border-white/10">
-                <h3 className="text-2xl font-bold text-white mb-6 font-tajawal">
-                  {isEnglish ? "Current Bookings" : "الحجوزات الحالية"}
-                </h3>
-                <div className="overflow-x-auto">
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead className="text-white font-semibold font-tajawal">{text.formLabels.name}</TableHead>
-                        <TableHead className="text-white font-semibold font-tajawal">{text.formLabels.people}</TableHead>
-                        <TableHead className="text-white font-semibold font-tajawal">{text.formLabels.date}</TableHead>
-                        <TableHead className="text-white font-semibold font-tajawal">{text.formLabels.mobile}</TableHead>
-                        <TableHead className="text-white font-semibold font-tajawal">{text.formLabels.email}</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {bookings.map((booking, index) => (
-                        <TableRow key={index} className="hover:bg-white/5 transition-colors">
-                          <TableCell className="text-gray-300 font-tajawal">{booking.name}</TableCell>
-                          <TableCell className="text-gray-300 font-tajawal">{booking.people}</TableCell>
-                          <TableCell className="text-gray-300 font-tajawal">{booking.date}</TableCell>
-                          <TableCell className="text-gray-300 font-tajawal">{booking.mobile}</TableCell>
-                          <TableCell className="text-gray-300 font-tajawal">{booking.email}</TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              </Card>
-            </motion.div>
-          )}
+          <BookingsTable
+            bookings={bookings}
+            formLabels={text.formLabels}
+          />
         </div>
       </div>
     </div>
