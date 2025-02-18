@@ -311,10 +311,10 @@ const Index = () => {
                           {pkg.price}
                         </p>
                         <Button 
-                          variant="outline"
-                          className="text-white hover:text-accent border-white hover:border-accent"
+                          variant="default"
+                          className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-semibold px-6 py-2 rounded-lg transition-all duration-300"
                         >
-                          {isEnglish ? "Book Now" : "احجز الآن"}
+                          {isEnglish ? "Discover Now" : "اكتشف الآن"}
                         </Button>
                       </div>
                     </div>
