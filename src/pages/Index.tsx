@@ -23,6 +23,8 @@ const Index = () => {
       navigate('/paris-offer');
     } else if (packageTitle === (isEnglish ? "Russia Beauty" : "جمال روسيا")) {
       navigate('/moscow-offers');
+    } else if (packageTitle === (isEnglish ? "London Joy" : "متعة لندن")) {
+      navigate('/london-tour');
     }
   };
 
