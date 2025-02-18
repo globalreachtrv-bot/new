@@ -1,6 +1,7 @@
 
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface HotelCardProps {
   title: string;
@@ -20,44 +21,40 @@ export const HotelCard = ({
   price, 
   images, 
   onBookNow, 
-  bookNowText, 
+  bookNowText,
   index 
 }: HotelCardProps) => {
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="bg-white rounded-lg shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden w-full max-w-xs"
+      transition={{ duration: 0.4, delay: index * 0.1 }}
+      className="bg-white/10 backdrop-blur-md rounded-xl overflow-hidden border border-white/20 hover:bg-white/20 transition-all duration-300 w-full"
     >
-      <div className="relative h-48">
+      <div className="relative h-40">
         <img 
           src={images[0]}
           alt={title}
           className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
         />
-        <div className="absolute top-2 right-2 flex items-center gap-0.5 bg-white/90 rounded-full px-3 py-1">
+        <div className="absolute top-2 right-2 flex items-center gap-0.5 bg-black/50 backdrop-blur-sm rounded-full px-3 py-1">
           {[...Array(stars)].map((_, i) => (
             <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
           ))}
         </div>
       </div>
       <div className="p-4">
-        <h3 className="text-lg font-bold font-tajawal text-primary mb-2 text-center">{title}</h3>
-        <div className="text-xs text-gray-600 font-tajawal space-y-1">
-          {description.split('\n').map((line, i) => (
-            <p key={i} className="text-center">{line}</p>
-          ))}
-          <p className="text-[#ea384c] font-bold text-lg mt-2 text-center">{price}</p>
+        <h3 className="text-xl font-bold font-tajawal text-white mb-2">{title}</h3>
+        <p className="text-sm text-gray-300 font-tajawal mb-3">{description}</p>
+        <div className="flex justify-between items-center">
+          <p className="text-lg font-bold text-purple-400">{price}</p>
+          <Button
+            onClick={onBookNow}
+            className="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-tajawal transition-colors duration-300"
+          >
+            {bookNowText}
+          </Button>
         </div>
-        <motion.button
-          onClick={onBookNow}
-          className="mt-4 w-full bg-[#ea384c] hover:bg-[#ea384c]/90 text-white font-bold py-2 px-4 rounded-md transition duration-300 text-sm"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-        >
-          {bookNowText}
-        </motion.button>
       </div>
     </motion.div>
   );
