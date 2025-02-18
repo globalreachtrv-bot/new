@@ -1,6 +1,6 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { SmtpClient } from "https://deno.land/x/smtp@v0.7.0/mod.ts";
+import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -15,21 +15,31 @@ serve(async (req) => {
 
   try {
     const { name, email, phone, message, formType } = await req.json();
+    console.log("Received form submission:", { name, email, phone, formType });
 
-    const client = new SmtpClient();
+    const client = new SMTPClient({
+      connection: {
+        hostname: Deno.env.get("SMTP_HOSTNAME") || "",
+        port: Number(Deno.env.get("SMTP_PORT")) || 587,
+        tls: true,
+        auth: {
+          username: Deno.env.get("SMTP_USERNAME") || "",
+          password: Deno.env.get("SMTP_PASSWORD") || "",
+        },
+      },
+    });
 
-    // Configure SMTP client
-    await client.connectTLS({
-      hostname: Deno.env.get("SMTP_HOSTNAME") || "",
-      port: Number(Deno.env.get("SMTP_PORT")) || 587,
-      username: Deno.env.get("SMTP_USERNAME") || "",
-      password: Deno.env.get("SMTP_PASSWORD") || "",
+    console.log("SMTP Client configured with:", {
+      hostname: Deno.env.get("SMTP_HOSTNAME"),
+      port: Deno.env.get("SMTP_PORT"),
+      username: Deno.env.get("SMTP_USERNAME"),
+      // Not logging password for security
     });
 
     // Send notification email to admin
     await client.send({
       from: Deno.env.get("SMTP_USERNAME") || "",
-      to: Deno.env.get("SMTP_USERNAME") || "", // Admin receives at same email
+      to: Deno.env.get("SMTP_USERNAME") || "",
       subject: `New ${formType} Submission`,
       content: `
         New form submission received:
@@ -43,6 +53,8 @@ serve(async (req) => {
         Time: ${new Date().toLocaleString()}
       `,
     });
+
+    console.log("Admin notification email sent successfully");
 
     // Send confirmation email to customer
     await client.send({
@@ -71,7 +83,10 @@ serve(async (req) => {
       `,
     });
 
+    console.log("Customer confirmation email sent successfully");
+
     await client.close();
+    console.log("SMTP connection closed");
 
     return new Response(
       JSON.stringify({ message: "Emails sent successfully" }),
@@ -84,9 +99,17 @@ serve(async (req) => {
       }
     );
   } catch (error) {
-    console.error('Error:', error);
+    console.error('Error in send-contact-email function:', error);
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ 
+        error: error.message,
+        details: {
+          hostname: Deno.env.get("SMTP_HOSTNAME"),
+          port: Deno.env.get("SMTP_PORT"),
+          username: Deno.env.get("SMTP_USERNAME"),
+          // Not including password for security
+        }
+      }),
       { 
         headers: { 
           ...corsHeaders,
