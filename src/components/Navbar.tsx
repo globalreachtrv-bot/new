@@ -1,3 +1,4 @@
+
 import { Menu, Globe, Phone } from "lucide-react";
 import { useState, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -22,7 +23,6 @@ export const Navbar = () => {
         flights: "Cruise",
         visas: "Visas",
         cars: "Cars",
-        news: "News Manager",
         call: "Call Us"
       }
     },
@@ -34,7 +34,6 @@ export const Navbar = () => {
         flights: "كروز",
         visas: "التأشيرات",
         cars: "السيارات",
-        news: "إدارة الأخبار",
         call: "اتصل بنا"
       }
     }
@@ -132,16 +131,6 @@ export const Navbar = () => {
                 onClick={() => navigateToPage("/cars")}
               >
                 {text.menu.cars}
-              </Button>
-            </motion.div>
-
-            <motion.div whileHover={{ scale: 1.05 }}>
-              <Button
-                variant="outline"
-                className="font-tajawal text-gray-700 hover:bg-transparent hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors bg-transparent"
-                onClick={() => navigateToPage("/news-manager")}
-              >
-                {text.menu.news}
               </Button>
             </motion.div>
             
