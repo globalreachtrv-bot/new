@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -115,29 +114,23 @@ const PolandTour = () => {
           <HeroSection title={text.title} description={text.description} />
           <FeaturesGrid features={text.features} />
 
-          <div className="grid lg:grid-cols-2 gap-12">
-            <div className="space-y-8">
-              <h2 className="text-3xl font-bold text-white mb-8 text-center font-tajawal">
-                {isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
-              </h2>
-              <HotelGrid
-                hotels={text.hotels}
-                onBookNow={() => toast.success(isEnglish ? "Booking request sent!" : "تم إرسال طلب الحجز!")}
-                bookNowText={isEnglish ? "Book Now" : "احجز الآن"}
-              />
-            </div>
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-3xl font-bold text-white mb-8 text-center font-tajawal">
+              {isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
+            </h2>
+            <HotelGrid hotels={text.hotels} />
+          </div>
 
-            <div className="space-y-8 lg:sticky lg:top-24 h-fit">
-              <Card className="p-8 bg-white/5 backdrop-blur-lg border border-white/10">
-                <h3 className="text-2xl font-bold text-white mb-6 text-center font-tajawal">
-                  {isEnglish ? "Book Your Trip" : "احجز رحلتك"}
-                </h3>
-                <BookingForm
-                  formLabels={text.formLabels}
-                  onSubmit={handleSubmit}
-                />
-              </Card>
-            </div>
+          <div className="max-w-lg mx-auto mt-12">
+            <Card className="p-8 bg-white/5 backdrop-blur-lg border border-white/10">
+              <h3 className="text-2xl font-bold text-white mb-6 text-center font-tajawal">
+                {isEnglish ? "Book Your Trip" : "احجز رحلتك"}
+              </h3>
+              <BookingForm
+                formLabels={text.formLabels}
+                onSubmit={handleSubmit}
+              />
+            </Card>
           </div>
 
           <BookingsTable

@@ -1,16 +1,12 @@
 
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 interface HotelCardProps {
   title: string;
   stars: number;
   description: string;
-  price: string;
   images: string[];
-  onBookNow: () => void;
-  bookNowText: string;
   index: number;
 }
 
@@ -18,10 +14,7 @@ export const HotelCard = ({
   title, 
   stars, 
   description, 
-  price, 
   images, 
-  onBookNow, 
-  bookNowText,
   index 
 }: HotelCardProps) => {
   return (
@@ -45,16 +38,7 @@ export const HotelCard = ({
       </div>
       <div className="p-4">
         <h3 className="text-xl font-bold font-tajawal text-white mb-2">{title}</h3>
-        <p className="text-sm text-gray-300 font-tajawal mb-3">{description}</p>
-        <div className="flex justify-between items-center">
-          <p className="text-lg font-bold text-purple-400">{price}</p>
-          <Button
-            onClick={onBookNow}
-            className="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-tajawal transition-colors duration-300"
-          >
-            {bookNowText}
-          </Button>
-        </div>
+        <p className="text-sm text-gray-300 font-tajawal">{description}</p>
       </div>
     </motion.div>
   );
