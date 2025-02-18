@@ -63,8 +63,6 @@ const Index = () => {
       <div className="relative">
         <Navbar />
         <HeroSection text={content} />
-        <PromotionalBanner text="عروض الخطوط السعودية إلى دبي - أسعار تبدأ من 700 ريال" />
-        <VisaNewsTicker />
         <ServicesSection text={content} />
         
         <PackageGrid
