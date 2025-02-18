@@ -181,6 +181,7 @@ const Cars: React.FC = () => {
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* مكان استلام وتسليم السيارة */}
                   <Select 
                     onValueChange={(value) => setFormData({...formData, pickupAirport: value})}
                   >
@@ -188,8 +189,17 @@ const Cars: React.FC = () => {
                       <SelectValue placeholder={text.form.placeholder.pickupAirport} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="all">
-                        {isEnglish ? "All European Airports" : "جميع مطارات أوروبا"}
+                      <SelectItem value="cdg">
+                        {isEnglish ? "Paris Charles de Gaulle Airport (CDG)" : "مطار شارل ديغول - باريس"}
+                      </SelectItem>
+                      <SelectItem value="lhr">
+                        {isEnglish ? "London Heathrow Airport (LHR)" : "مطار هيثرو - لندن"}
+                      </SelectItem>
+                      <SelectItem value="fra">
+                        {isEnglish ? "Frankfurt Airport (FRA)" : "مطار فرانكفورت"}
+                      </SelectItem>
+                      <SelectItem value="ams">
+                        {isEnglish ? "Amsterdam Airport Schiphol (AMS)" : "مطار سخيبول - أمستردام"}
                       </SelectItem>
                     </SelectContent>
                   </Select>
@@ -201,20 +211,22 @@ const Cars: React.FC = () => {
                       <SelectValue placeholder={text.form.placeholder.returnAirport} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="all">
-                        {isEnglish ? "All European Airports" : "جميع مطارات أوروبا"}
+                      <SelectItem value="cdg">
+                        {isEnglish ? "Paris Charles de Gaulle Airport (CDG)" : "مطار شارل ديغول - باريس"}
+                      </SelectItem>
+                      <SelectItem value="lhr">
+                        {isEnglish ? "London Heathrow Airport (LHR)" : "مطار هيثرو - لندن"}
+                      </SelectItem>
+                      <SelectItem value="fra">
+                        {isEnglish ? "Frankfurt Airport (FRA)" : "مطار فرانكفورت"}
+                      </SelectItem>
+                      <SelectItem value="ams">
+                        {isEnglish ? "Amsterdam Airport Schiphol (AMS)" : "مطار سخيبول - أمستردام"}
                       </SelectItem>
                     </SelectContent>
                   </Select>
 
-                  <Input
-                    type="number"
-                    placeholder={text.form.placeholder.passengers}
-                    value={formData.passengers}
-                    onChange={(e) => setFormData({...formData, passengers: e.target.value})}
-                    className="font-tajawal"
-                  />
-
+                  {/* تواريخ الاستلام والتسليم */}
                   <Popover>
                     <PopoverTrigger asChild>
                       <Button
@@ -255,6 +267,15 @@ const Cars: React.FC = () => {
                     </PopoverContent>
                   </Popover>
 
+                  {/* عدد الركاب والاسم */}
+                  <Input
+                    type="number"
+                    placeholder={text.form.placeholder.passengers}
+                    value={formData.passengers}
+                    onChange={(e) => setFormData({...formData, passengers: e.target.value})}
+                    className="font-tajawal"
+                  />
+
                   <Input
                     placeholder={text.form.placeholder.name}
                     value={formData.name}
@@ -262,6 +283,7 @@ const Cars: React.FC = () => {
                     className="font-tajawal"
                   />
 
+                  {/* رقم الجوال والبريد الإلكتروني */}
                   <Input
                     type="tel"
                     placeholder={text.form.placeholder.mobile}
