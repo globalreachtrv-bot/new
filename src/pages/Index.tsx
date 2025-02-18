@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -10,8 +9,6 @@ import { FooterSection } from "@/components/home/FooterSection";
 import { useNavigate } from "react-router-dom";
 import { PackageGrid } from "@/components/home/PackageGrid";
 import { useHomeContent } from "@/data/homeContent";
-import { PromotionalBanner } from "@/components/announcements/PromotionalBanner";
-import { VisaNewsTicker } from "@/components/announcements/VisaNewsTicker";
 
 const Index = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -62,8 +59,6 @@ const Index = () => {
       {/* Content */}
       <div className="relative">
         <Navbar />
-        <PromotionalBanner text="عروض الخطوط السعودية إلى دبي - أسعار تبدأ من 700 ريال" />
-        <VisaNewsTicker />
         <HeroSection text={content} />
         <ServicesSection text={content} />
         
