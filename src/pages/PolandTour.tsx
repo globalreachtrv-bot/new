@@ -1,7 +1,9 @@
+
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { HotelGrid } from "@/components/hotels/HotelGrid";
+import { HotelCard } from "@/components/hotels/HotelCard";
 import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 import { HeroSection } from "@/components/poland-tour/HeroSection";
