@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { useContext, useEffect, useRef, useState } from "react";
 import { LanguageContext } from "../App";
@@ -10,6 +9,8 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 import { motion } from "framer-motion";
+import { toast } from "react-hot-toast";
+import { HotelGrid } from "@/components/hotels/HotelGrid";
 
 const PolandTour = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -36,22 +37,25 @@ const PolandTour = () => {
       ],
       hotels: [
         {
-          city: "Warsaw",
-          name: "InterContinental Warsaw",
+          title: "InterContinental Warsaw",
+          stars: 5,
           description: "5-star luxury in the heart of Warsaw",
-          image: "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"
+          price: "$200/night",
+          images: ["https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"]
         },
         {
-          city: "Krakow",
-          name: "Sheraton Grand Krakow",
+          title: "Sheraton Grand Krakow",
+          stars: 5,
           description: "Riverside luxury with old town views",
-          image: "https://images.unsplash.com/photo-1518005020951-eccb494ad742"
+          price: "$180/night",
+          images: ["https://images.unsplash.com/photo-1518005020951-eccb494ad742"]
         },
         {
-          city: "Zakopane",
-          name: "Aries Hotel & Spa",
+          title: "Aries Hotel & Spa",
+          stars: 5,
           description: "Mountain luxury with traditional Highland charm",
-          image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
+          price: "$220/night",
+          images: ["https://images.unsplash.com/photo-1496307653780-42ee777d4833"]
         }
       ],
       formLabels: {
@@ -74,22 +78,25 @@ const PolandTour = () => {
       ],
       hotels: [
         {
-          city: "وارسو",
-          name: "إنتركونتيننتال وارسو",
+          title: "إنتركونتيننتال وارسو",
+          stars: 5,
           description: "فندق 5 نجوم في قلب وارسو",
-          image: "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"
+          price: "$200/ليلة",
+          images: ["https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"]
         },
         {
-          city: "كراكوف",
-          name: "شيراتون جراند كراكوف",
+          title: "شيراتون جراند كراكوف",
+          stars: 5,
           description: "فخامة على ضفاف النهر مع إطلالات على البلدة القديمة",
-          image: "https://images.unsplash.com/photo-1518005020951-eccb494ad742"
+          price: "$180/ليلة",
+          images: ["https://images.unsplash.com/photo-1518005020951-eccb494ad742"]
         },
         {
-          city: "زاكوباني",
-          name: "آريس هوتل & سبا",
+          title: "آريس هوتل & سبا",
+          stars: 5,
           description: "فخامة جبلية مع سحر المرتفعات التقليدي",
-          image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
+          price: "$220/ليلة",
+          images: ["https://images.unsplash.com/photo-1496307653780-42ee777d4833"]
         }
       ],
       formLabels: {
@@ -226,39 +233,11 @@ const PolandTour = () => {
               <h2 className="text-3xl font-bold text-white mb-8 text-center font-tajawal">
                 {isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
               </h2>
-              {text.hotels.map((hotel, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.2 }}
-                >
-                  <Card className="overflow-hidden bg-white/5 backdrop-blur-lg border border-white/10 hover:bg-white/10 transition-all duration-300">
-                    <div className="relative">
-                      <div 
-                        className="h-64 bg-cover bg-center transform hover:scale-105 transition-transform duration-500"
-                        style={{ backgroundImage: `url(${hotel.image})` }}
-                      />
-                      <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-md px-4 py-2 rounded-full">
-                        <div className="flex items-center gap-1">
-                          {[...Array(5)].map((_, i) => (
-                            <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="p-8">
-                      <div className="flex items-start gap-6">
-                        <div className="flex-1">
-                          <h3 className="text-2xl font-bold text-white mb-2 font-tajawal">{hotel.city}</h3>
-                          <h4 className="text-xl text-purple-300 mb-4 font-tajawal">{hotel.name}</h4>
-                          <p className="text-gray-300 text-lg leading-relaxed font-tajawal">{hotel.description}</p>
-                        </div>
-                      </div>
-                    </div>
-                  </Card>
-                </motion.div>
-              ))}
+              <HotelGrid
+                hotels={text.hotels}
+                onBookNow={() => toast.success(isEnglish ? "Booking request sent!" : "تم إرسال طلب الحجز!")}
+                bookNowText={isEnglish ? "Book Now" : "احجز الآن"}
+              />
             </div>
 
             {/* Map and Booking Form Section */}
