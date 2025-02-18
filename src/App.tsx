@@ -1,63 +1,55 @@
 
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useState } from 'react'
+import './App.css'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { createContext, useState } from "react";
-import Index from "./pages/Index";
-import Hotels from "./pages/Hotels";
-import Flights from "./pages/Flights";
-import Visas from "./pages/Visas";
-import Cars from "./pages/Cars";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
-import VisaApplication from "./pages/VisaApplication";
-import PolandTour from "./pages/PolandTour";
-import CairoHotels from "./pages/CairoHotels";
-import ParisOffer from "./pages/ParisOffer";
-import MaldivesOffer from "./pages/MaldivesOffer";
-import LondonTour from "./pages/LondonTour";
-import MoscowOffers from "./pages/MoscowOffers";
-
-const queryClient = new QueryClient();
+import Index from './pages/Index';
+import Hotels from './pages/Hotels';
+import Flights from './pages/Flights';
+import Cars from './pages/Cars';
+import Visas from './pages/Visas';
+import Contact from './pages/Contact';
+import VisaApplication from './pages/VisaApplication';
+import NotFound from './pages/NotFound';
+import CairoHotels from './pages/CairoHotels';
+import ParisOffer from './pages/ParisOffer';
+import MoscowOffers from './pages/MoscowOffers';
+import LondonTour from './pages/LondonTour';
+import PolandTour from './pages/PolandTour';
+import MaldivesOffer from './pages/MaldivesOffer';
+import BaliMagic from './pages/BaliMagic';
+import { createContext } from 'react';
 
 export const LanguageContext = createContext({
-  isEnglish: false,
-  setIsEnglish: (value: boolean) => {}
+  isEnglish: true,
+  setIsEnglish: (value: boolean) => {},
 });
 
-const App = () => {
-  const [isEnglish, setIsEnglish] = useState(false);
+function App() {
+  const [isEnglish, setIsEnglish] = useState(true);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
-        <BrowserRouter>
-          <TooltipProvider>
-            <Toaster />
-            <Sonner />
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/hotels" element={<Hotels />} />
-              <Route path="/flights" element={<Flights />} />
-              <Route path="/visas" element={<Visas />} />
-              <Route path="/visas/:visaType" element={<VisaApplication />} />
-              <Route path="/cars" element={<Cars />} />
-              <Route path="/london" element={<Contact />} />
-              <Route path="/london-tour" element={<LondonTour />} />
-              <Route path="/poland-tour" element={<PolandTour />} />
-              <Route path="/cairo-hotels" element={<CairoHotels />} />
-              <Route path="/paris-offer" element={<ParisOffer />} />
-              <Route path="/maldives-offer" element={<MaldivesOffer />} />
-              <Route path="/moscow-offers" element={<MoscowOffers />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </TooltipProvider>
-        </BrowserRouter>
-      </LanguageContext.Provider>
-    </QueryClientProvider>
-  );
-};
+    <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/hotels" element={<Hotels />} />
+          <Route path="/flights" element={<Flights />} />
+          <Route path="/cars" element={<Cars />} />
+          <Route path="/visas" element={<Visas />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/visa-application" element={<VisaApplication />} />
+          <Route path="/cairo-hotels" element={<CairoHotels />} />
+          <Route path="/paris-offer" element={<ParisOffer />} />
+          <Route path="/moscow-offers" element={<MoscowOffers />} />
+          <Route path="/london-tour" element={<LondonTour />} />
+          <Route path="/poland-tour" element={<PolandTour />} />
+          <Route path="/maldives-offer" element={<MaldivesOffer />} />
+          <Route path="/bali-magic" element={<BaliMagic />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </LanguageContext.Provider>
+  )
+}
 
-export default App;
+export default App
