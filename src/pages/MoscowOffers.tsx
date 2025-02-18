@@ -1,8 +1,10 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
-import { HotelGrid } from "@/components/hotels/HotelGrid";
 import { motion } from "framer-motion";
+import { Star, Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
@@ -12,134 +14,115 @@ const MoscowOffers = () => {
 
   const handleBookNow = () => {
     toast.success(isEnglish ? "Booking request sent!" : "تم إرسال طلب الحجز!");
+    navigate('/contact');
   };
 
   const content = {
     en: {
-      title: "Moscow Tour Package",
-      subtitle: "Discover the beauty of Russian landmarks",
-      description: "Experience the magic of Moscow with our 10-day luxury tour package. Visit iconic landmarks, enjoy traditional Russian cuisine, and immerse yourself in the rich cultural heritage.",
-      bookNow: "Book Now",
+      pageTitle: "Magic of Moscow",
+      tourDescription: "Experience the magic of Moscow with our exclusive 10-day luxury tour package. Explore iconic landmarks, enjoy traditional Russian cuisine, and immerse yourself in the rich cultural heritage. Our carefully curated package includes luxury accommodations, guided tours, and unforgettable experiences.",
       hotels: [
         {
           title: "Moscow Marriott Royal Aurora Hotel",
           stars: 5,
-          description: "Located in the heart of Moscow\nLuxury rooms with city views\nGourmet restaurants and spa facilities",
-          price: "1,200 SAR/night",
-          images: ["https://images.unsplash.com/photo-1470813740244-df37b8c1edcb"]
+          description: "Located in the heart of Moscow with luxury rooms offering stunning city views. Featuring gourmet restaurants and premium spa facilities for an unforgettable stay.",
+          price: "1,200 SAR",
+          nights: "9 Nights",
+          days: "10 Days",
+          room: "Deluxe Room",
+          breakfast: "Breakfast Included",
+          tax: "Tax Included",
+          image: "https://images.unsplash.com/photo-1470813740244-df37b8c1edcb"
         },
         {
           title: "Ritz-Carlton Moscow",
           stars: 5,
-          description: "Overlooking the Red Square\nRooftop terrace with panoramic views\nMichelin-starred restaurant",
-          price: "1,500 SAR/night",
-          images: ["https://images.unsplash.com/photo-1458668383970-8ddd3927deed"]
+          description: "Overlooking the Red Square with a rooftop terrace offering panoramic views. Experience luxury with Michelin-starred dining and world-class amenities.",
+          price: "1,500 SAR",
+          nights: "9 Nights",
+          days: "10 Days",
+          room: "Premium Suite",
+          breakfast: "Breakfast Included",
+          tax: "Tax Included",
+          image: "https://images.unsplash.com/photo-1458668383970-8ddd3927deed"
         },
         {
           title: "Four Seasons Hotel Moscow",
           stars: 5,
-          description: "Historic building near Kremlin\nIndoor pool and luxury spa\nAuthentic Russian hospitality",
-          price: "1,300 SAR/night",
-          images: ["https://images.unsplash.com/photo-1472396961693-142e6e269027"]
+          description: "Historic building near Kremlin with indoor pool and luxury spa. Experience authentic Russian hospitality in the heart of Moscow.",
+          price: "1,300 SAR",
+          nights: "9 Nights",
+          days: "10 Days",
+          room: "Luxury Room",
+          breakfast: "Breakfast Included",
+          tax: "Tax Included",
+          image: "https://images.unsplash.com/photo-1472396961693-142e6e269027"
         },
         {
           title: "Lotte Hotel Moscow",
           stars: 5,
-          description: "Modern luxury in the city center\nJapanese and European restaurants\nPremium wellness center",
-          price: "1,100 SAR/night",
-          images: ["https://images.unsplash.com/photo-1513836279014-a89f7a76ae86"]
-        },
-        {
-          title: "St. Regis Moscow",
-          stars: 4,
-          description: "Elegant luxury hotel\nButler service available\nFine dining experience",
-          price: "1,400 SAR/night",
-          images: ["https://images.unsplash.com/photo-1496417263034-38ec4f0b665a"]
-        },
-        {
-          title: "Park Hyatt Moscow",
-          stars: 4,
-          description: "Premium location\nWorld-class amenities\nSignature restaurants",
-          price: "1,250 SAR/night",
-          images: ["https://images.unsplash.com/photo-1444201983204-c43cbd584d93"]
-        },
-        {
-          title: "Hilton Moscow",
-          stars: 4,
-          description: "Business district location\nExecutive lounge\nConference facilities",
-          price: "1,150 SAR/night",
-          images: ["https://images.unsplash.com/photo-1445019980597-93fa8acb246c"]
-        },
-        {
-          title: "InterContinental Moscow",
-          stars: 4,
-          description: "City center location\nLuxury shopping nearby\nPremium dining options",
-          price: "1,350 SAR/night",
-          images: ["https://images.unsplash.com/photo-1496417263034-38ec4f0b665a"]
+          description: "Modern luxury in the city center featuring Japanese and European restaurants and a premium wellness center.",
+          price: "1,100 SAR",
+          nights: "9 Nights",
+          days: "10 Days",
+          room: "Executive Room",
+          breakfast: "Breakfast Included",
+          tax: "Tax Included",
+          image: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86"
         }
       ]
     },
     ar: {
-      title: "باقة جولة موسكو",
-      subtitle: "اكتشف جمال المعالم الروسية",
-      description: "استمتع بسحر موسكو مع باقتنا السياحية الفاخرة لمدة 10 أيام. قم بزيارة المعالم الشهيرة، وتذوق المأكولات الروسية التقليدية، وانغمس في التراث الثقافي الغني.",
-      bookNow: "احجز الآن",
+      pageTitle: "سحر موسكو",
+      tourDescription: "استمتع بسحر موسكو مع باقتنا السياحية الفاخرة لمدة 10 أيام. قم بزيارة المعالم الشهيرة، وتذوق المأكولات الروسية التقليدية، وانغمس في التراث الثقافي الغني. تشمل باقتنا المختارة بعناية إقامة فاخرة وجولات مع مرشد سياحي وتجارب لا تُنسى.",
       hotels: [
         {
           title: "فندق ماريوت رويال أورورا موسكو",
           stars: 5,
-          description: "يقع في قلب موسكو\nغرف فاخرة مع إطلالات على المدينة\nمطاعم راقية ومرافق سبا",
-          price: "1,200 ريال/ليلة",
-          images: ["https://images.unsplash.com/photo-1470813740244-df37b8c1edcb"]
+          description: "يقع في قلب موسكو مع غرف فاخرة تطل على المدينة. يضم مطاعم راقية ومرافق سبا متميزة لإقامة لا تُنسى.",
+          price: "1,200 ريال",
+          nights: "٩ ليالي",
+          days: "١٠ أيام",
+          room: "غرفة ديلوكس",
+          breakfast: "شامل الفطار",
+          tax: "شامل الضريبة",
+          image: "https://images.unsplash.com/photo-1470813740244-df37b8c1edcb"
         },
         {
           title: "ريتز كارلتون موسكو",
           stars: 5,
-          description: "يطل على الساحة الحمراء\nتراس على السطح مع إطلالات بانورامية\nمطعم حائز على نجمة ميشلان",
-          price: "1,500 ريال/ليلة",
-          images: ["https://images.unsplash.com/photo-1458668383970-8ddd3927deed"]
+          description: "يطل على الساحة الحمراء مع تراس على السطح يوفر إطلالات بانورامية. استمتع بالفخامة مع مطعم حائز على نجمة ميشلان ومرافق عالمية المستوى.",
+          price: "1,500 ريال",
+          nights: "٩ ليالي",
+          days: "١٠ أيام",
+          room: "جناح بريميوم",
+          breakfast: "شامل الفطار",
+          tax: "شامل الضريبة",
+          image: "https://images.unsplash.com/photo-1458668383970-8ddd3927deed"
         },
         {
           title: "فندق فور سيزونز موسكو",
           stars: 5,
-          description: "مبنى تاريخي بالقرب من الكرملين\nحمام سباحة داخلي وسبا فاخر\nضيافة روسية أصيلة",
-          price: "1,300 ريال/ليلة",
-          images: ["https://images.unsplash.com/photo-1472396961693-142e6e269027"]
+          description: "مبنى تاريخي بالقرب من الكرملين مع حمام سباحة داخلي وسبا فاخر. استمتع بالضيافة الروسية الأصيلة في قلب موسكو.",
+          price: "1,300 ريال",
+          nights: "٩ ليالي",
+          days: "١٠ أيام",
+          room: "غرفة فاخرة",
+          breakfast: "شامل الفطار",
+          tax: "شامل الضريبة",
+          image: "https://images.unsplash.com/photo-1472396961693-142e6e269027"
         },
         {
           title: "فندق لوت موسكو",
           stars: 5,
-          description: "فخامة عصرية في وسط المدينة\nمطاعم يابانية وأوروبية\nمركز عافية متميز",
-          price: "1,100 ريال/ليلة",
-          images: ["https://images.unsplash.com/photo-1513836279014-a89f7a76ae86"]
-        },
-        {
-          title: "سانت ريجيس موسكو",
-          stars: 4,
-          description: "فندق فاخر أنيق\nخدمة كبير الخدم\nتجربة طعام راقية",
-          price: "1,400 ريال/ليلة",
-          images: ["https://images.unsplash.com/photo-1496417263034-38ec4f0b665a"]
-        },
-        {
-          title: "بارك حياة موسكو",
-          stars: 4,
-          description: "موقع متميز\nمرافق عالمية المستوى\nمطاعم مميزة",
-          price: "1,250 ريال/ليلة",
-          images: ["https://images.unsplash.com/photo-1444201983204-c43cbd584d93"]
-        },
-        {
-          title: "هيلتون موسكو",
-          stars: 4,
-          description: "موقع في حي الأعمال\nصالة تنفيذية\nقاعات مؤتمرات",
-          price: "1,150 ريال/ليلة",
-          images: ["https://images.unsplash.com/photo-1445019980597-93fa8acb246c"]
-        },
-        {
-          title: "إنتركونتيننتال موسكو",
-          stars: 4,
-          description: "موقع في وسط المدينة\nتسوق فاخر بالقرب\nخيارات طعام متميزة",
-          price: "1,350 ريال/ليلة",
-          images: ["https://images.unsplash.com/photo-1496417263034-38ec4f0b665a"]
+          description: "فخامة عصرية في وسط المدينة تضم مطاعم يابانية وأوروبية ومركز عافية متميز.",
+          price: "1,100 ريال",
+          nights: "٩ ليالي",
+          days: "١٠ أيام",
+          room: "غرفة تنفيذية",
+          breakfast: "شامل الفطار",
+          tax: "شامل الضريبة",
+          image: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86"
         }
       ]
     }
@@ -151,23 +134,92 @@ const MoscowOffers = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
-      <div className="bg-gradient-to-r from-[#1A1F2C] to-[#9b87f5] text-white py-8 mb-8">
-        <div className="container mx-auto px-4">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center max-w-4xl mx-auto"
-          >
-            <h1 className="text-4xl font-bold font-tajawal mb-4">{text.title}</h1>
-            <h2 className="text-2xl font-tajawal mb-4 text-[#D6BCFA]">{text.subtitle}</h2>
-            <p className="text-lg font-tajawal leading-relaxed">{text.description}</p>
-          </motion.div>
-        </div>
-      </div>
       
-      <div className="container mx-auto px-4">
-        <HotelGrid hotels={text.hotels} />
-      </div>
+      <main className="container mx-auto px-4 pt-24 pb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="max-w-6xl mx-auto"
+        >
+          <div className="text-center mb-12">
+            <h1 className="text-4xl font-tajawal font-bold text-primary mb-6">
+              {text.pageTitle}
+            </h1>
+            <p className="text-lg text-gray-700 font-tajawal leading-relaxed max-w-4xl mx-auto">
+              {text.tourDescription}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+            {text.hotels.map((hotel, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className="bg-white rounded-2xl overflow-hidden shadow-xl"
+              >
+                <div className="h-[200px] overflow-hidden">
+                  <img 
+                    src={hotel.image}
+                    alt={hotel.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                <div className="p-6">
+                  <div className="flex flex-wrap items-center gap-2 mb-4">
+                    <h2 className="text-xl font-tajawal font-bold">
+                      {hotel.title}
+                    </h2>
+                    <div className="flex items-center gap-1">
+                      {[...Array(hotel.stars)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                      ))}
+                    </div>
+                  </div>
+
+                  <p className="text-gray-600 font-tajawal text-sm mb-4">
+                    {hotel.description}
+                  </p>
+
+                  <div className="space-y-2 mb-4">
+                    <div className="flex items-center gap-2 text-gray-600">
+                      <Calendar className="w-4 h-4" />
+                      <span className="text-sm font-tajawal">{hotel.nights}</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-gray-600">
+                      <BedDouble className="w-4 h-4" />
+                      <span className="text-sm font-tajawal">{hotel.room}</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-gray-600">
+                      <Coffee className="w-4 h-4" />
+                      <span className="text-sm font-tajawal">{hotel.breakfast}</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-gray-600">
+                      <Receipt className="w-4 h-4" />
+                      <span className="text-sm font-tajawal">{hotel.tax}</span>
+                    </div>
+                  </div>
+
+                  <div className="mb-4">
+                    <p className="text-[#ea384c] font-tajawal text-xl font-bold">
+                      {hotel.price}
+                    </p>
+                  </div>
+
+                  <Button 
+                    onClick={handleBookNow}
+                    className="w-full py-2 text-sm font-tajawal"
+                  >
+                    {isEnglish ? "Book Now" : "احجز الآن"}
+                  </Button>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </main>
     </div>
   );
 };
