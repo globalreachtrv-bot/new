@@ -1,4 +1,3 @@
-
 import { LanguageContext } from "../App";
 import { useContext } from "react";
 
@@ -133,25 +132,25 @@ export const useHomeContent = () => {
           {
             title: "إندونيسيا",
             price: "12,000 ريال",
-            description: "7 أيام في جزر إندونيسيا الساحرة مع إقامة فاخرة في منتجع على الماء",
+            description: "7 أيام في فيلات فاخرة على الماء",
             image: "/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"
           },
           {
             title: "تايلند",
             price: "9,500 ريال",
-            description: "10 أيام في مملكة الابتسامات مع إقامة في منتجع فاخر وجولات سياحية",
+            description: "10 أيام في أرض الابتسامات مع منتجع فاخر وجولات",
             image: "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png"
           },
           {
             title: "ماليزيا",
             price: "7,800 ريال",
-            description: "5 أيام في جوهرة آسيا مع إقامة فاخرة وتذاكر المعالم السياحية",
+            description: "5 أيام في جوهرة آسيا مع إقامة فاخرة ومعالم سياحية",
             image: "/lovable-uploads/e52fd395-0a47-46cb-bf81-9c2d1234512c.png"
           },
           {
             title: "سنغافورة",
             price: "8,900 ريال",
-            description: "6 أيام في المدينة العصرية مع إقامة فاخرة واستكشاف المعالم",
+            description: "6 أيام في استكشاف المدينة العصرية مع إقامة فاخرة",
             image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png"
           }
         ]

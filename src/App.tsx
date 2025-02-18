@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -24,6 +23,7 @@ import MauritiusMagic from "./pages/MauritiusMagic";
 import SeychellesMagic from "./pages/SeychellesMagic";
 import IndonesiaPackages from "./pages/IndonesiaPackages";
 import ThailandPackages from "./pages/ThailandPackages";
+import MalaysiaPackages from "./pages/MalaysiaPackages";
 
 const queryClient = new QueryClient();
 
@@ -61,6 +61,7 @@ const App = () => {
               <Route path="/seychelles-magic" element={<SeychellesMagic />} />
               <Route path="/indonesia-packages" element={<IndonesiaPackages />} />
               <Route path="/thailand-packages" element={<ThailandPackages />} />
+              <Route path="/malaysia-packages" element={<MalaysiaPackages />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </TooltipProvider>
