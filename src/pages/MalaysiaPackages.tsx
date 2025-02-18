@@ -12,57 +12,66 @@ const MalaysiaPackages = () => {
     {
       title: isEnglish ? "Kuala Lumpur City Break" : "عطلة كوالالمبور",
       description: isEnglish 
-        ? "5 Days - Luxury Hotels\nDomestic Flights\nTransfers Included\nCity Tours" 
-        : "5 أيام - فنادق فاخرة\nطيران داخلي\nاستقبال وتوصيل\nجولات في المدينة",
+        ? "5 Days\nLuxury Hotels\nCity Tours\nAll Transfers" 
+        : "5 أيام\nفنادق فاخرة\nجولات في المدينة\nجميع التنقلات",
       price: isEnglish ? "From $700" : "من 700 دولار",
       image: "/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png"
     },
     {
       title: isEnglish ? "Langkawi Paradise" : "جنة لانكاوي",
       description: isEnglish 
-        ? "7 Days - Beach Resort\nDomestic Flights\nAirport Transfers\nIsland Tours" 
-        : "7 أيام - منتجع شاطئي\nطيران داخلي\nنقل من وإلى المطار\nجولات في الجزر",
+        ? "7 Days\nBeach Resort\nIsland Tours\nAll Inclusive" 
+        : "7 أيام\nمنتجع شاطئي\nجولات في الجزر\nإقامة شاملة",
       price: isEnglish ? "From $900" : "من 900 دولار",
       image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
     },
     {
       title: isEnglish ? "Penang Heritage" : "تراث بينانج",
       description: isEnglish 
-        ? "6 Days - Cultural Experience\nDomestic Flights\nAll Transfers\nTemple Tours" 
-        : "6 أيام - تجربة ثقافية\nطيران داخلي\nجميع التنقلات\nجولات المعابد",
+        ? "6 Days\nCultural Tours\nTemple Visits\nFood Tours" 
+        : "6 أيام\nجولات ثقافية\nزيارات المعابد\nجولات طعام",
       price: isEnglish ? "From $750" : "من 750 دولار",
       image: "/lovable-uploads/ee6c4306-aea2-4201-b176-0c797a1fc984.png"
     },
     {
       title: isEnglish ? "Borneo Adventure" : "مغامرة بورنيو",
       description: isEnglish 
-        ? "8 Days - Nature Resort\nDomestic Flights\nPrivate Transfers\nWildlife Tours" 
-        : "8 أيام - منتجع طبيعي\nطيران داخلي\nنقل خاص\nجولات برية",
+        ? "8 Days\nNature Resort\nWildlife Tours\nPrivate Guide" 
+        : "8 أيام\nمنتجع طبيعي\nجولات برية\nمرشد خاص",
       price: isEnglish ? "From $1,100" : "من 1,100 دولار",
       image: "/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"
     }
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-900 via-green-800 to-green-900">
+    <div className="min-h-screen bg-gray-50">
       <Navbar />
-      <div className="container mx-auto px-4 py-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12"
-        >
-          <h1 className="text-4xl font-bold text-white mb-4 font-tajawal">
-            {isEnglish ? "Malaysia Packages" : "باقات ماليزيا"}
-          </h1>
-          <p className="text-lg text-gray-200 max-w-3xl mx-auto font-tajawal leading-relaxed">
-            {isEnglish 
-              ? "Explore the diversity of Malaysia with our all-inclusive packages featuring domestic flights and transfers"
-              : "اكتشف تنوع ماليزيا مع باقاتنا الشاملة للطيران الداخلي وخدمات النقل"}
-          </p>
-        </motion.div>
+      
+      <div className="w-full h-[300px] relative overflow-hidden">
+        <img 
+          src={packages[0].image}
+          alt="Malaysia Packages Banner"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 flex items-center justify-center">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center"
+          >
+            <h1 className="text-4xl md:text-5xl font-bold text-white font-tajawal mb-4">
+              {isEnglish ? "Malaysia Packages" : "باقات ماليزيا"}
+            </h1>
+            <p className="text-xl text-white/90 font-tajawal">
+              {isEnglish 
+                ? "Discover the diversity of Malaysia" 
+                : "اكتشف تنوع ماليزيا"}
+            </p>
+          </motion.div>
+        </div>
+      </div>
 
+      <main className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {packages.map((pkg, index) => (
             <PackageCard
@@ -74,7 +83,7 @@ const MalaysiaPackages = () => {
             />
           ))}
         </div>
-      </div>
+      </main>
     </div>
   );
 };

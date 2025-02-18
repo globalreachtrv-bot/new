@@ -12,41 +12,50 @@ const IndonesiaPackages = () => {
     {
       title: isEnglish ? "Bali Paradise Package" : "باقة جنة بالي",
       description: isEnglish 
-        ? "7 Days - Luxury Resort, Tours & Activities" 
-        : "7 أيام - منتجع فاخر وجولات سياحية ونشاطات",
+        ? "7 Days\nLuxury Resort\nPrivate Tours & Activities\nAll Transfers Included" 
+        : "7 أيام\nمنتجع فاخر\nجولات ونشاطات خاصة\nجميع التنقلات مشمولة",
       price: isEnglish ? "From $1,200" : "من 1,200 دولار",
       image: "/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"
     },
     {
       title: isEnglish ? "Java & Bali Adventure" : "مغامرة جاوة وبالي",
       description: isEnglish 
-        ? "10 Days - Cultural Tours & Beach Resort" 
-        : "10 أيام - جولات ثقافية ومنتجع شاطئي",
+        ? "10 Days\nCultural Tours\nBeach Resort\nFull Board Package" 
+        : "10 أيام\nجولات ثقافية\nمنتجع شاطئي\nإقامة كاملة",
       price: isEnglish ? "From $1,500" : "من 1,500 دولار",
       image: "/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"
     }
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-900 via-green-800 to-green-900">
+    <div className="min-h-screen bg-gray-50">
       <Navbar />
-      <div className="container mx-auto px-4 py-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12"
-        >
-          <h1 className="text-4xl font-bold text-white mb-4 font-tajawal">
-            {isEnglish ? "Indonesia Packages" : "باقات إندونيسيا"}
-          </h1>
-          <p className="text-lg text-gray-200 max-w-3xl mx-auto font-tajawal leading-relaxed">
-            {isEnglish 
-              ? "Discover the magic of Indonesia with our carefully curated packages"
-              : "اكتشف سحر إندونيسيا مع باقاتنا المختارة بعناية"}
-          </p>
-        </motion.div>
+      
+      <div className="w-full h-[300px] relative overflow-hidden">
+        <img 
+          src={packages[0].image}
+          alt="Indonesia Packages Banner"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 flex items-center justify-center">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center"
+          >
+            <h1 className="text-4xl md:text-5xl font-bold text-white font-tajawal mb-4">
+              {isEnglish ? "Indonesia Packages" : "باقات إندونيسيا"}
+            </h1>
+            <p className="text-xl text-white/90 font-tajawal">
+              {isEnglish 
+                ? "Discover the magic of Indonesia" 
+                : "اكتشف سحر إندونيسيا"}
+            </p>
+          </motion.div>
+        </div>
+      </div>
 
+      <main className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {packages.map((pkg, index) => (
             <PackageCard
@@ -58,7 +67,7 @@ const IndonesiaPackages = () => {
             />
           ))}
         </div>
-      </div>
+      </main>
     </div>
   );
 };
