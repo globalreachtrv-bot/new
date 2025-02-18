@@ -32,7 +32,7 @@ export const TimelineSection = () => {
       date: "20 May",
       color: "from-green-500/20 to-emerald-500/20",
       description: isEnglish ? "Savor authentic cuisine and art" : "استمتع بالمطبخ الأصيل والفن",
-      image: "https://images.unsplash.com/photo-1472396961693-142e6e269027",
+      image: "/lovable-uploads/a983bfde-fee8-417e-9133-e9397d7f2e1a.png",
       price: "999€"
     },
     { 
