@@ -1,5 +1,5 @@
 
-import { Passport } from "lucide-react";
+import { Ticket } from "lucide-react";
 
 const visaNews = [
   "اسبانيا: مواعيد متوفرة وخدمة سريعة VIP",
@@ -12,7 +12,7 @@ export const VisaNewsTicker = () => {
   return (
     <div className="bg-[#1a237e] text-white py-2 overflow-hidden">
       <div className="flex items-center justify-center space-x-2">
-        <Passport className="w-5 h-5 animate-pulse" />
+        <Ticket className="w-5 h-5 animate-pulse" />
         <div className="whitespace-nowrap animate-slide">
           <span className="text-lg font-tajawal mr-2">التأشيرات:</span>
           {visaNews.map((news, index) => (
@@ -24,7 +24,7 @@ export const VisaNewsTicker = () => {
             </span>
           ))}
         </div>
-        <Passport className="w-5 h-5 animate-pulse" />
+        <Ticket className="w-5 h-5 animate-pulse" />
       </div>
     </div>
   );
