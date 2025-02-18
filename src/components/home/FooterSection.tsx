@@ -1,5 +1,5 @@
 
-import { Facebook, Instagram, Twitter, Snapchat } from "lucide-react";
+import { Facebook, Instagram, Twitter } from "lucide-react";
 
 export const FooterSection = () => {
   return (
@@ -31,14 +31,6 @@ export const FooterSection = () => {
               className="text-white/80 hover:text-white transition-colors"
             >
               <Instagram size={24} />
-            </a>
-            <a 
-              href="https://snapchat.com" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-white/80 hover:text-white transition-colors"
-            >
-              <Snapchat size={24} />
             </a>
           </div>
 
