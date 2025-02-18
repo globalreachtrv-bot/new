@@ -14,6 +14,14 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { format } from "date-fns";
 import { ar } from "date-fns/locale";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 const Cars: React.FC = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -27,6 +35,7 @@ const Cars: React.FC = () => {
     mobile: "",
     email: ""
   });
+  const [bookings, setBookings] = useState<Array<typeof formData & { pickupDate: Date; returnDate: Date }>>([]);
 
   const content = {
     en: {
@@ -132,7 +141,11 @@ const Cars: React.FC = () => {
       toast.error(isEnglish ? "Please select dates" : "الرجاء اختيار التواريخ");
       return;
     }
-    // Here you would typically send the data to your backend
+    
+    // Add the new booking to the table
+    setBookings([...bookings, { ...formData, pickupDate, returnDate }]);
+    
+    // Show success message
     toast.success(
       isEnglish 
         ? "Booking request sent successfully!" 
@@ -276,7 +289,7 @@ const Cars: React.FC = () => {
           </Card>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
           {text.deals.map((deal, index) => (
             <motion.div
               key={index}
@@ -307,6 +320,52 @@ const Cars: React.FC = () => {
             </motion.div>
           ))}
         </div>
+
+        {bookings.length > 0 && (
+          <div className="max-w-6xl mx-auto">
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-tajawal text-2xl">
+                  {isEnglish ? "Booking Requests" : "طلبات الحجز"}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="font-tajawal">{text.form.name}</TableHead>
+                      <TableHead className="font-tajawal">{text.form.pickupAirport}</TableHead>
+                      <TableHead className="font-tajawal">{text.form.returnAirport}</TableHead>
+                      <TableHead className="font-tajawal">{text.form.pickupDate}</TableHead>
+                      <TableHead className="font-tajawal">{text.form.returnDate}</TableHead>
+                      <TableHead className="font-tajawal">{text.form.passengers}</TableHead>
+                      <TableHead className="font-tajawal">{text.form.mobile}</TableHead>
+                      <TableHead className="font-tajawal">{text.form.email}</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {bookings.map((booking, index) => (
+                      <TableRow key={index}>
+                        <TableCell className="font-tajawal">{booking.name}</TableCell>
+                        <TableCell className="font-tajawal">{booking.pickupAirport}</TableCell>
+                        <TableCell className="font-tajawal">{booking.returnAirport}</TableCell>
+                        <TableCell className="font-tajawal">
+                          {format(booking.pickupDate, "PPP", { locale: !isEnglish ? ar : undefined })}
+                        </TableCell>
+                        <TableCell className="font-tajawal">
+                          {format(booking.returnDate, "PPP", { locale: !isEnglish ? ar : undefined })}
+                        </TableCell>
+                        <TableCell className="font-tajawal">{booking.passengers}</TableCell>
+                        <TableCell className="font-tajawal">{booking.mobile}</TableCell>
+                        <TableCell className="font-tajawal">{booking.email}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </CardContent>
+            </Card>
+          </div>
+        )}
       </main>
     </div>
   );
