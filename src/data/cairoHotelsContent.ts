@@ -8,12 +8,12 @@ export const cairoHotelsContent: CairoHotelsData = {
     bookNow: "Book Now",
     hotels: [
       {
-        title: "Conrad Cairo Hotel",
+        title: "Conrad Cairo Hotel - Sofitel Cairo Downtown Nile",
         stars: 5,
         description: "Experience luxury living at Conrad Cairo. Located in the heart of the city with stunning Nile views.\n\nDeluxe room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 5,000 SAR",
         images: [
-          "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
-          "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
+          "/lovable-uploads/8328f71b-ab5b-4792-9db7-06db85f41e02.png",
+          "/lovable-uploads/e36ff51a-66d1-4db2-8a2b-eff17280f8e2.png"
         ]
       },
       {
@@ -51,7 +51,7 @@ export const cairoHotelsContent: CairoHotelsData = {
     bookNow: "احجز الآن",
     hotels: [
       {
-        title: "فندق كونراد القاهرة",
+        title: "فندق كونراد القاهرة - Sofitel Cairo Downtown Nile",
         stars: 5,
         description: "استمتع بالإقامة الفاخرة في كونراد القاهرة. يقع في قلب المدينة مع إطلالات خلابة على النيل\n\n"
         + "غرفة ديلوكس لشخصين\n"
@@ -60,8 +60,8 @@ export const cairoHotelsContent: CairoHotelsData = {
         + "لمدة 5 أيام\n\n"
         + "السعر: 5000 ريال",
         images: [
-          "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
-          "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
+          "/lovable-uploads/8328f71b-ab5b-4792-9db7-06db85f41e02.png",
+          "/lovable-uploads/e36ff51a-66d1-4db2-8a2b-eff17280f8e2.png"
         ]
       },
       {
