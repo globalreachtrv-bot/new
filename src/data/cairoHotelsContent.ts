@@ -39,8 +39,8 @@ export const cairoHotelsContent: CairoHotelsData = {
         stars: 5,
         description: "Modern luxury hotel offering breathtaking views of the Nile river and premium amenities.\n\nDouble room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 5,000 SAR",
         images: [
-          "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
-          "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
+          "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png",
+          "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png"
         ]
       }
     ]
@@ -102,8 +102,8 @@ export const cairoHotelsContent: CairoHotelsData = {
         + "لمدة 5 أيام\n\n"
         + "السعر: 5000 ريال",
         images: [
-          "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
-          "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
+          "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png",
+          "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png"
         ]
       }
     ]
