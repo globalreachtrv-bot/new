@@ -333,15 +333,29 @@ const Index = () => {
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {text.asiaPackages.packages.map((pkg, index) => (
-                <div key={index} className="bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-xl hover:shadow-2xl transition-all border border-white/20">
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-xl hover:shadow-2xl transition-all border border-white/20 flex flex-col"
+                >
                   <div 
                     className="h-48 rounded-lg mb-4 bg-cover bg-center"
                     style={{ backgroundImage: `url(${pkg.image})` }}
                   />
                   <h3 className="text-2xl font-tajawal font-bold text-primary mb-2">{pkg.title}</h3>
-                  <p className="text-gray-600 mb-4">{pkg.description}</p>
-                  <p className="text-xl font-bold text-accent">{pkg.price}</p>
-                </div>
+                  <p className="text-gray-600 mb-4 flex-grow">{pkg.description}</p>
+                  <div className="flex justify-between items-center">
+                    <p className="text-xl font-bold text-accent">{pkg.price}</p>
+                    <Button 
+                      variant="default"
+                      className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-semibold px-6 py-2 rounded-lg transition-all duration-300"
+                    >
+                      {isEnglish ? "Discover Now" : "اكتشف الآن"}
+                    </Button>
+                  </div>
+                </motion.div>
               ))}
             </div>
           </div>
