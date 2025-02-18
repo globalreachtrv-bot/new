@@ -27,6 +27,8 @@ const Index = () => {
       navigate('/london-tour');
     } else if (packageTitle === (isEnglish ? "Maldives Dream" : "حلم المالديف")) {
       navigate('/maldives-offer');
+    } else if (packageTitle === (isEnglish ? "Bali Serenity" : "سحر بالي")) {
+      navigate('/bali-magic');
     }
   };
 
