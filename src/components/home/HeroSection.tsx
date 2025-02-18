@@ -3,8 +3,6 @@ import { useContext } from "react";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../../App";
 import { NewsTicker } from "./NewsTicker";
-import { PromotionalBanner } from "../announcements/PromotionalBanner";
-import { VisaNewsTicker } from "../announcements/VisaNewsTicker";
 
 export const HeroSection = ({ text }: { text: any }) => {
   const { isEnglish } = useContext(LanguageContext);
@@ -29,8 +27,6 @@ export const HeroSection = ({ text }: { text: any }) => {
           {text.hero.subtitle}
         </motion.p>
         <NewsTicker />
-        <PromotionalBanner text="عروض الخطوط السعودية إلى دبي - أسعار تبدأ من 700 ريال" />
-        <VisaNewsTicker />
       </div>
     </section>
   );
