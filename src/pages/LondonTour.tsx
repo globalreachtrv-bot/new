@@ -1,14 +1,21 @@
-import { Navbar } from "@/components/Navbar";
-import { motion } from "framer-motion";
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
-import { HotelGrid } from "@/components/hotels/HotelGrid";
-import { PromotionalBanner } from "@/components/announcements/PromotionalBanner";
+import { Navbar } from "@/components/Navbar";
+import { motion } from "framer-motion";
+import { Star, Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 
 const LondonTour = () => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
+
+  const handleBookNow = () => {
+    toast.success(isEnglish ? "Booking request sent!" : "تم إرسال طلب الحجز!");
+    navigate('/contact');
+  };
 
   const content = {
     en: {
@@ -121,26 +128,92 @@ const LondonTour = () => {
         backgroundBlendMode: 'overlay'
       }}
     >
-      <PromotionalBanner text={text.promotionalText} />
       <Navbar />
       
-      <main className="container mx-auto px-4 py-8">
-        <motion.div 
+      <main className="container mx-auto px-4 pt-24 pb-12">
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-8"
+          className="max-w-7xl mx-auto"
         >
-          <h1 className="text-4xl md:text-5xl font-bold text-primary font-tajawal mb-4">
-            {text.title}
-          </h1>
-          <p className="text-lg md:text-xl text-gray-700 font-tajawal">
-            {text.subtitle}
-          </p>
-        </motion.div>
+          <div className="text-center mb-12">
+            <h1 className="text-4xl font-tajawal font-bold text-primary mb-6">
+              {text.title}
+            </h1>
+            <p className="text-lg text-gray-700 font-tajawal leading-relaxed max-w-4xl mx-auto">
+              {text.subtitle}
+            </p>
+          </div>
 
-        <div className="max-w-4xl mx-auto">
-          <HotelGrid hotels={text.hotels} />
-        </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {text.hotels.map((hotel, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className="bg-white/90 backdrop-blur-sm rounded-2xl overflow-hidden shadow-xl"
+              >
+                <div className="h-[150px] overflow-hidden">
+                  <img 
+                    src={hotel.images[0]}
+                    alt={hotel.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                <div className="p-4">
+                  <div className="flex flex-wrap items-center gap-1 mb-2">
+                    <h2 className="text-base font-tajawal font-bold text-primary">
+                      {hotel.title}
+                    </h2>
+                    <div className="flex items-center gap-0.5">
+                      {[...Array(hotel.stars)].map((_, i) => (
+                        <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                      ))}
+                    </div>
+                  </div>
+
+                  <p className="text-gray-600 font-tajawal text-xs mb-3 line-clamp-3">
+                    {hotel.description}
+                  </p>
+
+                  <div className="space-y-1.5 mb-3">
+                    <div className="flex items-center gap-2 text-gray-600">
+                      <Calendar className="w-3 h-3" />
+                      <span className="text-xs font-tajawal">7 Days</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-gray-600">
+                      <BedDouble className="w-3 h-3" />
+                      <span className="text-xs font-tajawal">Luxury Room</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-gray-600">
+                      <Coffee className="w-3 h-3" />
+                      <span className="text-xs font-tajawal">Breakfast Included</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-gray-600">
+                      <Receipt className="w-3 h-3" />
+                      <span className="text-xs font-tajawal">Tax Included</span>
+                    </div>
+                  </div>
+
+                  <div className="mb-3">
+                    <p className="text-[#ea384c] font-tajawal text-lg font-bold">
+                      {hotel.price}
+                    </p>
+                  </div>
+
+                  <Button 
+                    onClick={handleBookNow}
+                    className="w-full py-1.5 text-xs font-tajawal"
+                  >
+                    {isEnglish ? "Book Now" : "احجز الآن"}
+                  </Button>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
       </main>
     </div>
   );
