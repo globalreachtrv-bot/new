@@ -21,6 +21,8 @@ const Index = () => {
       navigate('/cairo-hotels');
     } else if (packageTitle === (isEnglish ? "Romance in Paris" : "رومانسية باريس")) {
       navigate('/paris-offer');
+    } else if (packageTitle === (isEnglish ? "Russia Beauty" : "جمال روسيا")) {
+      navigate('/moscow-offers');
     }
   };
 
