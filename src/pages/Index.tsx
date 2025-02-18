@@ -34,6 +34,8 @@ const Index = () => {
       navigate('/seychelles-magic');
     } else if (packageTitle === (isEnglish ? "Indonesia Paradise" : "إندونيسيا")) {
       navigate('/indonesia-packages');
+    } else if (packageTitle === (isEnglish ? "Thailand Adventure" : "تايلند")) {
+      navigate('/thailand-packages');
     }
   };
 
