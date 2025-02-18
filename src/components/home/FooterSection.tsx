@@ -12,6 +12,7 @@ export const FooterSection = () => {
               href="https://facebook.com" 
               target="_blank" 
               rel="noopener noreferrer"
+              aria-label="فيسبوك"
               className="text-white/80 hover:text-white transition-colors"
             >
               <Facebook size={24} />
@@ -20,6 +21,7 @@ export const FooterSection = () => {
               href="https://twitter.com" 
               target="_blank" 
               rel="noopener noreferrer"
+              aria-label="تويتر"
               className="text-white/80 hover:text-white transition-colors"
             >
               <Twitter size={24} />
@@ -28,6 +30,7 @@ export const FooterSection = () => {
               href="https://instagram.com" 
               target="_blank" 
               rel="noopener noreferrer"
+              aria-label="انستغرام"
               className="text-white/80 hover:text-white transition-colors"
             >
               <Instagram size={24} />
