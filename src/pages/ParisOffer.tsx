@@ -268,7 +268,7 @@ const ParisOffer = () => {
             >
               <div className="h-[200px] overflow-hidden">
                 <img 
-                  src="/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png"
+                  src="/lovable-uploads/aee5b3a3-0917-4cd7-a1fc-67c2e225c556.png"
                   alt="The Peninsula Paris"
                   className="w-full h-full object-cover"
                 />
@@ -389,3 +389,4 @@ const ParisOffer = () => {
 };
 
 export default ParisOffer;
+
