@@ -40,7 +40,7 @@ export const TimelineSection = () => {
       date: "10 June",
       color: "from-red-500/20 to-orange-500/20",
       description: isEnglish ? "Discover the rich history and architecture" : "اكتشف التاريخ والعمارة الغنية",
-      image: "https://images.unsplash.com/photo-1487958449943-2429e8be8625",
+      image: "/lovable-uploads/a987e292-c472-4109-a5ea-4817d46d2f28.png",
       price: "1099€"
     },
     { 
