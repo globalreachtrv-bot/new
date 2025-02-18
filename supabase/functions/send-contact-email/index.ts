@@ -1,15 +1,22 @@
 
 import { serve } from "https://deno.fresh.dev/std@v1/http/server.ts";
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.38.4';
 import { SmtpClient } from "https://deno.land/x/smtp@v0.7.0/mod.ts";
 
-const adminEmail = "your-email@example.com"; // Replace with your email
-
-const client = new SmtpClient();
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+}
 
 serve(async (req) => {
+  // Handle CORS preflight requests
+  if (req.method === 'OPTIONS') {
+    return new Response(null, { headers: corsHeaders });
+  }
+
   try {
     const { name, email, phone, message, formType } = await req.json();
+
+    const client = new SmtpClient();
 
     // Configure SMTP client
     await client.connectTLS({
@@ -22,7 +29,7 @@ serve(async (req) => {
     // Send notification email to admin
     await client.send({
       from: Deno.env.get("SMTP_USERNAME") || "",
-      to: adminEmail,
+      to: Deno.env.get("SMTP_USERNAME") || "", // Admin receives at same email
       subject: `New ${formType} Submission`,
       content: `
         New form submission received:
@@ -57,7 +64,7 @@ serve(async (req) => {
 
         If you have any urgent inquiries, please don't hesitate to contact us:
         - WhatsApp: +966535199242
-        - Email: info@fursannajd.com
+        - Email: ${Deno.env.get("SMTP_USERNAME")}
 
         Best regards,
         Fursan Najd Travel & Tourism Team
@@ -66,37 +73,25 @@ serve(async (req) => {
 
     await client.close();
 
-    // Store the submission in the database
-    const supabaseClient = createClient(
-      Deno.env.get('SUPABASE_URL') ?? '',
-      Deno.env.get('SUPABASE_ANON_KEY') ?? ''
-    );
-
-    await supabaseClient
-      .from('form_submissions')
-      .insert([
-        {
-          name,
-          email,
-          phone,
-          message,
-          form_type: formType
-        }
-      ]);
-
     return new Response(
       JSON.stringify({ message: "Emails sent successfully" }),
-      {
-        headers: { "Content-Type": "application/json" },
+      { 
+        headers: { 
+          ...corsHeaders,
+          "Content-Type": "application/json" 
+        },
         status: 200,
       }
     );
   } catch (error) {
     console.error('Error:', error);
     return new Response(
-      JSON.stringify({ error: "Failed to send emails" }),
-      {
-        headers: { "Content-Type": "application/json" },
+      JSON.stringify({ error: error.message }),
+      { 
+        headers: { 
+          ...corsHeaders,
+          "Content-Type": "application/json" 
+        },
         status: 500,
       }
     );
