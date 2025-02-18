@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -74,13 +73,6 @@ const Contact = () => {
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
 
-  const handleBookNow = () => {
-    const contactForm = document.getElementById('contact-form');
-    if (contactForm) {
-      contactForm.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <div 
       className="min-h-screen bg-cover bg-center bg-fixed"
@@ -107,11 +99,9 @@ const Contact = () => {
           </p>
         </motion.div>
 
-        <HotelGrid 
-          hotels={text.hotels}
-          onBookNow={handleBookNow}
-          bookNowText={text.bookNow}
-        />
+        <div className="max-w-4xl mx-auto">
+          <HotelGrid hotels={text.hotels} />
+        </div>
 
         <div id="contact-form" className="max-w-2xl mx-auto bg-white/95 p-6 rounded-lg shadow-lg">
           <h2 className="text-2xl font-bold font-tajawal text-center mb-6">{text.formTitle}</h2>

@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -113,10 +112,6 @@ const LondonTour = () => {
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
 
-  const handleBookNow = () => {
-    navigate('/london');
-  };
-
   return (
     <div 
       className="min-h-screen bg-cover bg-center bg-fixed"
@@ -143,11 +138,9 @@ const LondonTour = () => {
           </p>
         </motion.div>
 
-        <HotelGrid 
-          hotels={text.hotels}
-          onBookNow={handleBookNow}
-          bookNowText={text.bookNow}
-        />
+        <div className="max-w-4xl mx-auto">
+          <HotelGrid hotels={text.hotels} />
+        </div>
       </main>
     </div>
   );

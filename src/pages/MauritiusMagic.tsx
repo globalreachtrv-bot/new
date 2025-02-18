@@ -53,19 +53,20 @@ const MauritiusMagic = () => {
           </h1>
           <p className="text-lg text-gray-200 max-w-3xl mx-auto font-tajawal leading-relaxed">
             {isEnglish 
-              ? "Get ready for a unique experience in one of the world's most beautiful islands, featuring pristine beaches, turquoise waters, and captivating nature that steals hearts."
-              : "استعدّ لتجربة فريدة في واحدة من أجمل الجزر في العالم، حيث الشواطئ البكر، والمياه الفيروزية، والطبيعة الخلابة التي تأسر القلوب"}
+              ? "Get ready for a unique experience in one of the world's most beautiful islands."
+              : "استعدّ لتجربة فريدة في واحدة من أجمل الجزر في العالم."}
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-6 max-w-4xl mx-auto">
           {hotels.map((hotel, index) => (
             <HotelCard
               key={index}
-              {...hotel}
+              title={hotel.title}
+              stars={hotel.stars}
+              description={hotel.description}
+              images={hotel.images}
               index={index}
-              onBookNow={() => console.log(`Booking ${hotel.title}`)}
-              bookNowText={isEnglish ? "Book Now" : "احجز الآن"}
             />
           ))}
         </div>

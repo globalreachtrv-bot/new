@@ -15,7 +15,6 @@ const BaliMagic = () => {
       description: isEnglish 
         ? "Luxury beachfront villas\nPrivate infinity pools\nAuthentic Balinese spa" 
         : "فلل فاخرة على الشاطئ\nمسابح خاصة لا متناهية\nسبا بالي أصيل",
-      price: isEnglish ? "Starting from $800/night" : "يبدأ من 800 دولار/ليلة",
       images: ["/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"],
     },
     {
@@ -67,14 +66,15 @@ const BaliMagic = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 gap-6 max-w-4xl mx-auto">
           {hotels.map((hotel, index) => (
             <HotelCard
               key={index}
-              {...hotel}
+              title={hotel.title}
+              stars={hotel.stars}
+              description={hotel.description}
+              images={hotel.images}
               index={index}
-              onBookNow={() => console.log(`Booking ${hotel.title}`)}
-              bookNowText={isEnglish ? "Book Now" : "احجز الآن"}
             />
           ))}
         </div>

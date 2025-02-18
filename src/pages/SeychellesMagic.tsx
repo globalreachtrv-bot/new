@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -39,9 +38,7 @@ const SeychellesMagic = () => {
   ];
 
   return (
-    <div 
-      className="min-h-screen bg-gradient-to-b from-cyan-900 via-cyan-800 to-cyan-900"
-    >
+    <div className="min-h-screen bg-gradient-to-b from-cyan-900 via-cyan-800 to-cyan-900">
       <Navbar />
       <div className="container mx-auto px-4 py-8">
         <motion.div
@@ -60,14 +57,15 @@ const SeychellesMagic = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-6 max-w-4xl mx-auto">
           {hotels.map((hotel, index) => (
             <HotelCard
               key={index}
-              {...hotel}
+              title={hotel.title}
+              stars={hotel.stars}
+              description={hotel.description}
+              images={hotel.images}
               index={index}
-              onBookNow={() => console.log(`Booking ${hotel.title}`)}
-              bookNowText={isEnglish ? "Book Now" : "احجز الآن"}
             />
           ))}
         </div>

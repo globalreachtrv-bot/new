@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -167,11 +166,7 @@ const MoscowOffers = () => {
       </div>
       
       <div className="container mx-auto px-4">
-        <HotelGrid 
-          hotels={text.hotels}
-          onBookNow={handleBookNow}
-          bookNowText={text.bookNow}
-        />
+        <HotelGrid hotels={text.hotels} />
       </div>
     </div>
   );
