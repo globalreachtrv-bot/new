@@ -24,7 +24,7 @@ export const TimelineSection = () => {
       date: "15 May",
       color: "from-red-500/20 to-pink-500/20",
       description: isEnglish ? "Discover alpine beauty and classical music" : "اكتشف جمال جبال الألب والموسيقى الكلاسيكية",
-      image: "https://images.unsplash.com/photo-1482938289607-e9573fc25ebb",
+      image: "/lovable-uploads/0e7cd1a8-a9e7-49f0-a748-55dcb53bcb16.png",
       price: "1099€"
     },
     { 
