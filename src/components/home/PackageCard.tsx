@@ -10,6 +10,7 @@ interface PackageCardProps {
   index: number;
   buttonText: string;
   className?: string;
+  onButtonClick?: () => void;
 }
 
 export const PackageCard = ({
@@ -19,7 +20,8 @@ export const PackageCard = ({
   image,
   index,
   buttonText,
-  className = "bg-white/10"
+  className = "bg-white/10",
+  onButtonClick
 }: PackageCardProps) => {
   return (
     <motion.div
@@ -45,6 +47,7 @@ export const PackageCard = ({
           <Button 
             variant="default"
             className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-semibold px-6 py-2 rounded-lg transition-all duration-300"
+            onClick={onButtonClick}
           >
             {buttonText}
           </Button>

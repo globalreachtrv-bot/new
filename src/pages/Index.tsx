@@ -16,6 +16,12 @@ const Index = () => {
   const navigate = useNavigate();
   const { content, islandPackages } = useHomeContent();
 
+  const handlePackageClick = (packageTitle: string) => {
+    if (packageTitle === (isEnglish ? "Cairo Nights" : "ليالي القاهرة")) {
+      navigate('/cairo-hotels');
+    }
+  };
+
   return (
     <div 
       className="min-h-screen relative"
@@ -40,6 +46,7 @@ const Index = () => {
           packages={content.hotDeals.packages}
           buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
           className="bg-white/10"
+          onPackageClick={handlePackageClick}
         />
 
         <PackageGrid

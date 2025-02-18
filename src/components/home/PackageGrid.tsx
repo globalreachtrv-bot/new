@@ -14,9 +14,10 @@ interface PackageGridProps {
   packages: Package[];
   buttonText: string;
   className?: string;
+  onPackageClick?: (packageTitle: string) => void;
 }
 
-export const PackageGrid = ({ title, packages, buttonText, className }: PackageGridProps) => {
+export const PackageGrid = ({ title, packages, buttonText, className, onPackageClick }: PackageGridProps) => {
   return (
     <section className="py-16 px-4">
       <div className="container mx-auto">
@@ -36,6 +37,7 @@ export const PackageGrid = ({ title, packages, buttonText, className }: PackageG
                 index={index}
                 buttonText={buttonText}
                 className={className}
+                onButtonClick={() => onPackageClick?.(pkg.title)}
               />
             ))}
           </div>
