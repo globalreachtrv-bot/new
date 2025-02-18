@@ -1,10 +1,9 @@
-import { useContext, useEffect, useRef, useState } from "react";
+
+import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { HotelGrid } from "@/components/hotels/HotelGrid";
 import { Card } from "@/components/ui/card";
-import mapboxgl from "mapbox-gl";
-import "mapbox-gl/dist/mapbox-gl.css";
 import { toast } from "sonner";
 import { HeroSection } from "@/components/poland-tour/HeroSection";
 import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
@@ -13,8 +12,6 @@ import { BookingsTable } from "@/components/poland-tour/BookingsTable";
 
 const PolandTour = () => {
   const { isEnglish } = useContext(LanguageContext);
-  const mapContainer = useRef<HTMLDivElement>(null);
-  const map = useRef<mapboxgl.Map | null>(null);
   const [bookings, setBookings] = useState<any[]>([]);
 
   const content = {
@@ -106,66 +103,6 @@ const PolandTour = () => {
     setBookings([...bookings, formData]);
   };
 
-  useEffect(() => {
-    if (!mapContainer.current) return;
-
-    mapboxgl.accessToken = "YOUR_MAPBOX_PUBLIC_TOKEN";
-    
-    map.current = new mapboxgl.Map({
-      container: mapContainer.current,
-      style: "mapbox://styles/mapbox/streets-v12",
-      center: [20.0, 52.0],
-      zoom: 6
-    });
-
-    const cities: [string, [number, number]][] = [
-      ["Warsaw", [21.0122, 52.2297]],
-      ["Krakow", [19.9449, 50.0647]],
-      ["Zakopane", [19.9495, 49.2992]]
-    ];
-
-    map.current.on("load", () => {
-      if (!map.current) return;
-
-      cities.forEach(([name, coordinates]) => {
-        new mapboxgl.Marker()
-          .setLngLat(coordinates)
-          .setPopup(new mapboxgl.Popup().setHTML(name))
-          .addTo(map.current!);
-      });
-
-      map.current.addSource("route", {
-        type: "geojson",
-        data: {
-          type: "Feature",
-          properties: {},
-          geometry: {
-            type: "LineString",
-            coordinates: cities.map(([_, coords]) => coords)
-          }
-        }
-      });
-
-      map.current.addLayer({
-        id: "route",
-        type: "line",
-        source: "route",
-        layout: {
-          "line-join": "round",
-          "line-cap": "round"
-        },
-        paint: {
-          "line-color": "#8B5CF6",
-          "line-width": 4
-        }
-      });
-    });
-
-    return () => {
-      map.current?.remove();
-    };
-  }, []);
-
   const text = isEnglish ? content.en : content.ar;
 
   return (
@@ -191,12 +128,6 @@ const PolandTour = () => {
             </div>
 
             <div className="space-y-8 lg:sticky lg:top-24 h-fit">
-              <Card className="overflow-hidden border border-white/10 bg-white/5 backdrop-blur-lg">
-                <div className="h-[400px] rounded-lg overflow-hidden">
-                  <div ref={mapContainer} className="w-full h-full" />
-                </div>
-              </Card>
-
               <Card className="p-8 bg-white/5 backdrop-blur-lg border border-white/10">
                 <h3 className="text-2xl font-bold text-white mb-6 text-center font-tajawal">
                   {isEnglish ? "Book Your Trip" : "احجز رحلتك"}
