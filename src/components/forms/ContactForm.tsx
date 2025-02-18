@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Form } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
-import { useContext } from "react"
+import { useContext, useState } from "react"
 import { LanguageContext } from "../../App"
 import { toast } from "sonner"
 import { supabase } from "@/integrations/supabase/client"
@@ -17,6 +17,7 @@ import { FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/comp
 
 const ContactForm = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = contactFormTranslations[currentLang];
 
@@ -31,7 +32,10 @@ const ContactForm = () => {
   })
 
   async function onSubmit(values: ContactFormData) {
+    setIsSubmitting(true);
     try {
+      toast.info(isEnglish ? "Sending your message..." : "جاري إرسال رسالتك...");
+      
       const { error } = await supabase.functions.invoke('send-contact-email', {
         body: {
           ...values,
@@ -48,6 +52,8 @@ const ContactForm = () => {
     } catch (error) {
       console.error('Error sending message:', error);
       toast.error(text.error);
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -87,8 +93,9 @@ const ContactForm = () => {
         <Button 
           type="submit" 
           className="w-full py-6 font-tajawal text-lg bg-primary hover:bg-primary/90 transition-colors"
+          disabled={isSubmitting}
         >
-          {text.submit}
+          {isSubmitting ? (isEnglish ? "Sending..." : "جاري الإرسال...") : text.submit}
         </Button>
       </form>
     </Form>

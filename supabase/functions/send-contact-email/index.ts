@@ -1,96 +1,102 @@
 
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { serve } from "https://deno.fresh.dev/std@v1/http/server.ts";
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.38.4';
 import { SmtpClient } from "https://deno.land/x/smtp@v0.7.0/mod.ts";
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-};
+const adminEmail = "your-email@example.com"; // Replace with your email
 
-interface EmailPayload {
-  name: string;
-  email: string;
-  phone: string;
-  message: string;
-  formType: string;
-}
+const client = new SmtpClient();
 
 serve(async (req) => {
-  // Handle CORS preflight requests
-  if (req.method === 'OPTIONS') {
-    return new Response(null, { headers: corsHeaders });
-  }
-
   try {
-    console.log('Starting email sending process...');
-    const payload: EmailPayload = await req.json();
-    console.log('Received payload:', payload);
+    const { name, email, phone, message, formType } = await req.json();
 
-    const client = new SmtpClient();
-    console.log('SMTP client created');
-
-    // Connect to SMTP server using environment variables
-    const smtpConfig = {
+    // Configure SMTP client
+    await client.connectTLS({
       hostname: Deno.env.get("SMTP_HOSTNAME") || "",
       port: Number(Deno.env.get("SMTP_PORT")) || 587,
       username: Deno.env.get("SMTP_USERNAME") || "",
       password: Deno.env.get("SMTP_PASSWORD") || "",
-    };
-    console.log('SMTP configuration:', { ...smtpConfig, password: '***' });
+    });
 
-    await client.connectTLS(smtpConfig);
-    console.log('Connected to SMTP server');
+    // Send notification email to admin
+    await client.send({
+      from: Deno.env.get("SMTP_USERNAME") || "",
+      to: adminEmail,
+      subject: `New ${formType} Submission`,
+      content: `
+        New form submission received:
+        
+        Form Type: ${formType}
+        Name: ${name}
+        Email: ${email}
+        Phone: ${phone || 'Not provided'}
+        Message: ${message}
+        
+        Time: ${new Date().toLocaleString()}
+      `,
+    });
 
-    // Prepare email content
-    const emailContent = `
-      New Message from ${payload.formType}
-      
-      Name: ${payload.name}
-      Email: ${payload.email}
-      Phone: ${payload.phone}
-      
-      Message:
-      ${payload.message}
-    `;
+    // Send confirmation email to customer
+    await client.send({
+      from: Deno.env.get("SMTP_USERNAME") || "",
+      to: email,
+      subject: "Thank you for contacting Fursan Najd Travel & Tourism",
+      content: `
+        Dear ${name},
 
-    const emailConfig = {
-      from: Deno.env.get("SMTP_FROM") || "",
-      to: Deno.env.get("SMTP_TO") || "",
-      subject: `New Message from ${payload.formType} - ${payload.name}`,
-      content: emailContent,
-    };
-    console.log('Email configuration:', { ...emailConfig, content: '***' });
+        Thank you for reaching out to Fursan Najd Travel & Tourism. We have received your message and our team will get back to you shortly.
 
-    // Send email
-    await client.send(emailConfig);
-    console.log('Email sent successfully');
+        Here's a summary of your submission:
+        - Name: ${name}
+        - Email: ${email}
+        - Phone: ${phone || 'Not provided'}
+        - Message: ${message}
+
+        We typically respond within 24 hours during business days.
+
+        If you have any urgent inquiries, please don't hesitate to contact us:
+        - WhatsApp: +966535199242
+        - Email: info@fursannajd.com
+
+        Best regards,
+        Fursan Najd Travel & Tourism Team
+      `,
+    });
 
     await client.close();
-    console.log('SMTP connection closed');
+
+    // Store the submission in the database
+    const supabaseClient = createClient(
+      Deno.env.get('SUPABASE_URL') ?? '',
+      Deno.env.get('SUPABASE_ANON_KEY') ?? ''
+    );
+
+    await supabaseClient
+      .from('form_submissions')
+      .insert([
+        {
+          name,
+          email,
+          phone,
+          message,
+          form_type: formType
+        }
+      ]);
 
     return new Response(
-      JSON.stringify({ message: "Email sent successfully" }),
+      JSON.stringify({ message: "Emails sent successfully" }),
       {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" },
         status: 200,
       }
     );
-
   } catch (error) {
-    console.error("Error sending email:", error);
-    console.error("Error details:", {
-      name: error.name,
-      message: error.message,
-      stack: error.stack,
-    });
-    
+    console.error('Error:', error);
     return new Response(
-      JSON.stringify({ 
-        error: error.message,
-        details: error.stack 
-      }),
+      JSON.stringify({ error: "Failed to send emails" }),
       {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json" },
         status: 500,
       }
     );
