@@ -1,8 +1,10 @@
+
+import * as React from "react";
 import { useContext, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Car } from "lucide-react";
+import { Car, CalendarIcon } from "lucide-react";
 import { LanguageContext } from "../App";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
@@ -11,10 +13,9 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { format } from "date-fns";
 import { ar } from "date-fns/locale";
-import { CalendarIcon } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
-const Cars = () => {
+const Cars: React.FC = () => {
   const { isEnglish } = useContext(LanguageContext);
   const [pickupDate, setPickupDate] = useState<Date>();
   const [returnDate, setReturnDate] = useState<Date>();
