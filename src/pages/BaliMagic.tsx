@@ -13,56 +13,65 @@ const BaliMagic = () => {
       title: isEnglish ? "Four Seasons Resort Bali at Jimbaran Bay" : "فور سيزونز ريزورت بالي في خليج جيمباران",
       stars: 5,
       description: isEnglish 
-        ? "Luxury beachfront villas\nPrivate infinity pools\nAuthentic Balinese spa" 
-        : "فلل فاخرة على الشاطئ\nمسابح خاصة لا متناهية\nسبا بالي أصيل",
+        ? "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program" 
+        : "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"],
     },
     {
       title: isEnglish ? "The Ritz-Carlton Bali, Nusa Dua" : "ريتز كارلتون بالي، نوسا دوا",
       stars: 5,
       description: isEnglish 
-        ? "Oceanfront luxury suites\nPrivate beach access\nGourmet dining experiences" 
-        : "أجنحة فاخرة تطل على المحيط\nشاطئ خاص\nتجارب طعام راقية",
+        ? "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program" 
+        : "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png"],
     },
     {
       title: isEnglish ? "Mandapa, a Ritz-Carlton Reserve" : "ماندابا، ريتز كارلتون ريزيرف",
       stars: 5,
       description: isEnglish 
-        ? "Tropical forest villas\nRiver view suites\nTraditional ceremonies" 
-        : "فلل وسط الغابات الاستوائية\nأجنحة تطل على النهر\nطقوس تقليدية",
+        ? "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program" 
+        : "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"],
     },
     {
       title: isEnglish ? "Amankila Luxury Resort" : "أمانكيلا المنتجع الفاخر",
       stars: 5,
       description: isEnglish 
-        ? "Cliffside ocean suites\nInfinity pools\nCultural immersion" 
-        : "أجنحة على المنحدرات تطل على المحيط\nمسابح لا متناهية\nتجربة ثقافية غامرة",
+        ? "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program" 
+        : "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/e52fd395-0a47-46cb-bf81-9c2d1234512c.png"],
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-purple-900 via-purple-800 to-purple-900">
+    <div className="min-h-screen bg-gray-50">
       <Navbar />
-      <div className="container mx-auto px-4 py-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12"
-        >
-          <h1 className="text-4xl font-bold text-white mb-4 font-tajawal">
-            {isEnglish ? "Bali Magic: 10 Days of Relaxation" : "سحر بالي: 10 أيام من الاسترخاء"}
-          </h1>
-          <p className="text-lg text-gray-200 max-w-3xl mx-auto font-tajawal leading-relaxed">
-            {isEnglish 
-              ? "Luxury Accommodation: in prestigious resorts overlooking golden beaches or lush tropical forests"
-              : "الإقامة الفاخرة: في منتجعات فاخرة تطل على الشواطئ الذهبية أو الغابات الاستوائية الخضراء"}
-          </p>
-        </motion.div>
+      
+      <div className="w-full h-[300px] relative overflow-hidden">
+        <img 
+          src={hotels[0].images[0]}
+          alt="Bali Hotels Banner"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 flex items-center justify-center">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center"
+          >
+            <h1 className="text-4xl md:text-5xl font-bold text-white font-tajawal mb-4">
+              {isEnglish ? "Bali Magic: 10 Days of Relaxation" : "سحر بالي: 10 أيام من الاسترخاء"}
+            </h1>
+            <p className="text-xl text-white/90 font-tajawal">
+              {isEnglish 
+                ? "Luxury Accommodation in prestigious resorts" 
+                : "إقامة فاخرة في منتجعات مرموقة"}
+            </p>
+          </motion.div>
+        </div>
+      </div>
 
+      <main className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-7xl mx-auto">
           {hotels.map((hotel, index) => (
             <HotelCard
@@ -75,7 +84,7 @@ const BaliMagic = () => {
             />
           ))}
         </div>
-      </div>
+      </main>
     </div>
   );
 };
