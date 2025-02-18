@@ -1,12 +1,59 @@
 
+import { Facebook, Instagram, Twitter, Snapchat } from "lucide-react";
+
 export const FooterSection = () => {
   return (
     <footer className="py-12 bg-black/80">
       <div className="container mx-auto">
-        <div className="text-center">
-          <p className="text-white/80 font-tajawal text-sm">
-            © 2025 فرسان نجد للسياحة والسفر fursnajd
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 px-4">
+          {/* Social Media Icons */}
+          <div className="flex items-center gap-4 order-3 md:order-1">
+            <a 
+              href="https://facebook.com" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-white/80 hover:text-white transition-colors"
+            >
+              <Facebook size={24} />
+            </a>
+            <a 
+              href="https://twitter.com" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-white/80 hover:text-white transition-colors"
+            >
+              <Twitter size={24} />
+            </a>
+            <a 
+              href="https://instagram.com" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-white/80 hover:text-white transition-colors"
+            >
+              <Instagram size={24} />
+            </a>
+            <a 
+              href="https://snapchat.com" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-white/80 hover:text-white transition-colors"
+            >
+              <Snapchat size={24} />
+            </a>
+          </div>
+
+          {/* Copyright Text */}
+          <p className="text-white/80 font-tajawal text-sm order-2">
+            © جميع الحقوق محفوظة لوكالة فرسان نجد للسفر والسياحة 2025
           </p>
+
+          {/* Terms and Conditions */}
+          <a 
+            href="#" 
+            className="text-white/80 hover:text-white font-tajawal text-sm transition-colors order-1 md:order-3"
+          >
+            الشروط والأحكام
+          </a>
         </div>
       </div>
     </footer>
