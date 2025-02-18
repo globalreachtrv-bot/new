@@ -139,7 +139,7 @@ const MoscowOffers = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-6xl mx-auto"
+          className="max-w-7xl mx-auto"
         >
           <div className="text-center mb-12">
             <h1 className="text-4xl font-tajawal font-bold text-primary mb-6">
@@ -150,7 +150,7 @@ const MoscowOffers = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {text.hotels.map((hotel, index) => (
               <motion.div
                 key={index}
@@ -159,7 +159,7 @@ const MoscowOffers = () => {
                 transition={{ delay: index * 0.1 }}
                 className="bg-white rounded-2xl overflow-hidden shadow-xl"
               >
-                <div className="h-[200px] overflow-hidden">
+                <div className="h-[150px] overflow-hidden">
                   <img 
                     src={hotel.image}
                     alt={hotel.title}
@@ -167,50 +167,50 @@ const MoscowOffers = () => {
                   />
                 </div>
 
-                <div className="p-6">
-                  <div className="flex flex-wrap items-center gap-2 mb-4">
-                    <h2 className="text-xl font-tajawal font-bold">
+                <div className="p-4">
+                  <div className="flex flex-wrap items-center gap-1 mb-2">
+                    <h2 className="text-base font-tajawal font-bold">
                       {hotel.title}
                     </h2>
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-0.5">
                       {[...Array(hotel.stars)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                        <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
                       ))}
                     </div>
                   </div>
 
-                  <p className="text-gray-600 font-tajawal text-sm mb-4">
+                  <p className="text-gray-600 font-tajawal text-xs mb-3 line-clamp-3">
                     {hotel.description}
                   </p>
 
-                  <div className="space-y-2 mb-4">
+                  <div className="space-y-1.5 mb-3">
                     <div className="flex items-center gap-2 text-gray-600">
-                      <Calendar className="w-4 h-4" />
-                      <span className="text-sm font-tajawal">{hotel.nights}</span>
+                      <Calendar className="w-3 h-3" />
+                      <span className="text-xs font-tajawal">{hotel.nights}</span>
                     </div>
                     <div className="flex items-center gap-2 text-gray-600">
-                      <BedDouble className="w-4 h-4" />
-                      <span className="text-sm font-tajawal">{hotel.room}</span>
+                      <BedDouble className="w-3 h-3" />
+                      <span className="text-xs font-tajawal">{hotel.room}</span>
                     </div>
                     <div className="flex items-center gap-2 text-gray-600">
-                      <Coffee className="w-4 h-4" />
-                      <span className="text-sm font-tajawal">{hotel.breakfast}</span>
+                      <Coffee className="w-3 h-3" />
+                      <span className="text-xs font-tajawal">{hotel.breakfast}</span>
                     </div>
                     <div className="flex items-center gap-2 text-gray-600">
-                      <Receipt className="w-4 h-4" />
-                      <span className="text-sm font-tajawal">{hotel.tax}</span>
+                      <Receipt className="w-3 h-3" />
+                      <span className="text-xs font-tajawal">{hotel.tax}</span>
                     </div>
                   </div>
 
-                  <div className="mb-4">
-                    <p className="text-[#ea384c] font-tajawal text-xl font-bold">
+                  <div className="mb-3">
+                    <p className="text-[#ea384c] font-tajawal text-lg font-bold">
                       {hotel.price}
                     </p>
                   </div>
 
                   <Button 
                     onClick={handleBookNow}
-                    className="w-full py-2 text-sm font-tajawal"
+                    className="w-full py-1.5 text-xs font-tajawal"
                   >
                     {isEnglish ? "Book Now" : "احجز الآن"}
                   </Button>
