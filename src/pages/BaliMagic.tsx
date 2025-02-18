@@ -23,7 +23,6 @@ const BaliMagic = () => {
       description: isEnglish 
         ? "Oceanfront luxury suites\nPrivate beach access\nGourmet dining experiences" 
         : "أجنحة فاخرة تطل على المحيط\nشاطئ خاص\nتجارب طعام راقية",
-      price: isEnglish ? "Starting from $650/night" : "يبدأ من 650 دولار/ليلة",
       images: ["/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png"],
     },
     {
@@ -32,7 +31,6 @@ const BaliMagic = () => {
       description: isEnglish 
         ? "Tropical forest villas\nRiver view suites\nTraditional ceremonies" 
         : "فلل وسط الغابات الاستوائية\nأجنحة تطل على النهر\nطقوس تقليدية",
-      price: isEnglish ? "Starting from $900/night" : "يبدأ من 900 دولار/ليلة",
       images: ["/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"],
     },
     {
@@ -41,7 +39,6 @@ const BaliMagic = () => {
       description: isEnglish 
         ? "Cliffside ocean suites\nInfinity pools\nCultural immersion" 
         : "أجنحة على المنحدرات تطل على المحيط\nمسابح لا متناهية\nتجربة ثقافية غامرة",
-      price: isEnglish ? "Starting from $750/night" : "يبدأ من 750 دولار/ليلة",
       images: ["/lovable-uploads/e52fd395-0a47-46cb-bf81-9c2d1234512c.png"],
     },
   ];
@@ -66,7 +63,7 @@ const BaliMagic = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-6 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-7xl mx-auto">
           {hotels.map((hotel, index) => (
             <HotelCard
               key={index}
