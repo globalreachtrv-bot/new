@@ -19,6 +19,8 @@ const Index = () => {
   const handlePackageClick = (packageTitle: string) => {
     if (packageTitle === (isEnglish ? "Cairo Nights" : "ليالي القاهرة")) {
       navigate('/cairo-hotels');
+    } else if (packageTitle === (isEnglish ? "Romance in Paris" : "رومانسية باريس")) {
+      navigate('/paris-offer');
     }
   };
 
