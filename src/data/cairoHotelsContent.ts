@@ -21,8 +21,8 @@ export const cairoHotelsContent: CairoHotelsData = {
         stars: 5,
         description: "Luxury hotel on the banks of the Nile, offering exceptional views and world-class service.\n\nPremium room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 5,500 SAR",
         images: [
-          "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
-          "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
+          "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png",
+          "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png"
         ]
       },
       {
@@ -74,8 +74,8 @@ export const cairoHotelsContent: CairoHotelsData = {
         + "لمدة 5 أيام\n\n"
         + "السعر: 5500 ريال",
         images: [
-          "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
-          "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
+          "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png",
+          "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png"
         ]
       },
       {
