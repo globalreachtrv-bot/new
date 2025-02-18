@@ -12,6 +12,21 @@ const NewsManager = () => {
   const { isEnglish } = useContext(LanguageContext);
   const [newOffer, setNewOffer] = useState("");
 
+  // Define default offers
+  const offersEn = [
+    "Special offer: 5-day trip to Cairo starting from 1500 SAR",
+    "Paris romance package: 7 days starting from 2800 SAR",
+    "Moscow tour package: 10 days starting from 1800 SAR",
+    "London adventure: 7 days starting from 3560 SAR"
+  ];
+
+  const offers = [
+    "عرض خاص: رحلة 5 أيام إلى القاهرة تبدأ من 1500 ريال",
+    "باقة رومانسية باريس: 7 أيام تبدأ من 2800 ريال",
+    "باقة جولة موسكو: 10 أيام تبدأ من 1800 ريال",
+    "مغامرة لندن: 7 أيام تبدأ من 3560 ريال"
+  ];
+
   const handleAddOffer = () => {
     if (newOffer.trim()) {
       // In a real application, this would connect to a backend
