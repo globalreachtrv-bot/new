@@ -1,18 +1,55 @@
-
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Car } from "lucide-react";
 import { LanguageContext } from "../App";
+import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { format } from "date-fns";
+import { ar } from "date-fns/locale";
+import { CalendarIcon } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const Cars = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const [pickupDate, setPickupDate] = useState<Date>();
+  const [returnDate, setReturnDate] = useState<Date>();
+  const [formData, setFormData] = useState({
+    pickupAirport: "",
+    returnAirport: "",
+    passengers: "",
+    name: "",
+    mobile: "",
+    email: ""
+  });
 
   const content = {
     en: {
       title: "Car Rentals",
       subtitle: "Explore our wide range of vehicles for rent",
+      form: {
+        pickupAirport: "Pickup Airport",
+        returnAirport: "Return Airport",
+        passengers: "Number of Passengers",
+        pickupDate: "Pickup Date",
+        returnDate: "Return Date",
+        name: "Full Name",
+        mobile: "Mobile Number",
+        email: "Email",
+        submit: "Book Now",
+        placeholder: {
+          pickupAirport: "Select pickup airport",
+          returnAirport: "Select return airport",
+          passengers: "Enter number of passengers",
+          name: "Enter your full name",
+          mobile: "Enter your mobile number",
+          email: "Enter your email"
+        }
+      },
       deals: [
         {
           title: "Car Rental in Morocco & Tunisia",
@@ -40,6 +77,25 @@ const Cars = () => {
     ar: {
       title: "تأجير السيارات",
       subtitle: "اكتشف مجموعتنا الواسعة من السيارات للإيجار",
+      form: {
+        pickupAirport: "مطار الاستلام",
+        returnAirport: "مطار التسليم",
+        passengers: "عدد الركاب",
+        pickupDate: "تاريخ الاستلام",
+        returnDate: "تاريخ التسليم",
+        name: "الاسم الكامل",
+        mobile: "رقم الجوال",
+        email: "البريد الإلكتروني",
+        submit: "احجز الآن",
+        placeholder: {
+          pickupAirport: "اختر مطار الاستلام",
+          returnAirport: "اختر مطار التسليم",
+          passengers: "أدخل عدد الركاب",
+          name: "أدخل اسمك الكامل",
+          mobile: "أدخل رقم جوالك",
+          email: "أدخل بريدك الإلكتروني"
+        }
+      },
       deals: [
         {
           title: "تأجير سيارات في المغرب وتونس",
@@ -69,6 +125,20 @@ const Cars = () => {
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!pickupDate || !returnDate) {
+      toast.error(isEnglish ? "Please select dates" : "الرجاء اختيار التواريخ");
+      return;
+    }
+    // Here you would typically send the data to your backend
+    toast.success(
+      isEnglish 
+        ? "Booking request sent successfully!" 
+        : "تم إرسال طلب الحجز بنجاح!"
+    );
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
@@ -86,6 +156,124 @@ const Cars = () => {
             {text.subtitle}
           </p>
         </motion.div>
+
+        <div className="max-w-4xl mx-auto mb-16">
+          <Card>
+            <CardHeader>
+              <CardTitle className="font-tajawal text-2xl">
+                {isEnglish ? "Car Booking Form" : "نموذج حجز السيارة"}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Select 
+                    onValueChange={(value) => setFormData({...formData, pickupAirport: value})}
+                  >
+                    <SelectTrigger className="font-tajawal">
+                      <SelectValue placeholder={text.form.placeholder.pickupAirport} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">
+                        {isEnglish ? "All European Airports" : "جميع مطارات أوروبا"}
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+
+                  <Select
+                    onValueChange={(value) => setFormData({...formData, returnAirport: value})}
+                  >
+                    <SelectTrigger className="font-tajawal">
+                      <SelectValue placeholder={text.form.placeholder.returnAirport} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">
+                        {isEnglish ? "All European Airports" : "جميع مطارات أوروبا"}
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+
+                  <Input
+                    type="number"
+                    placeholder={text.form.placeholder.passengers}
+                    value={formData.passengers}
+                    onChange={(e) => setFormData({...formData, passengers: e.target.value})}
+                    className="font-tajawal"
+                  />
+
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button
+                        variant="outline"
+                        className={`w-full justify-start text-right font-tajawal ${!pickupDate && "text-muted-foreground"}`}
+                      >
+                        <CalendarIcon className="ml-2 h-4 w-4" />
+                        {pickupDate ? format(pickupDate, "PPP", { locale: !isEnglish ? ar : undefined }) : text.form.pickupDate}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={pickupDate}
+                        onSelect={setPickupDate}
+                        initialFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
+
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <Button
+                        variant="outline"
+                        className={`w-full justify-start text-right font-tajawal ${!returnDate && "text-muted-foreground"}`}
+                      >
+                        <CalendarIcon className="ml-2 h-4 w-4" />
+                        {returnDate ? format(returnDate, "PPP", { locale: !isEnglish ? ar : undefined }) : text.form.returnDate}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={returnDate}
+                        onSelect={setReturnDate}
+                        initialFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
+
+                  <Input
+                    placeholder={text.form.placeholder.name}
+                    value={formData.name}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    className="font-tajawal"
+                  />
+
+                  <Input
+                    type="tel"
+                    placeholder={text.form.placeholder.mobile}
+                    value={formData.mobile}
+                    onChange={(e) => setFormData({...formData, mobile: e.target.value})}
+                    className="font-tajawal"
+                    dir="ltr"
+                  />
+
+                  <Input
+                    type="email"
+                    placeholder={text.form.placeholder.email}
+                    value={formData.email}
+                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    className="font-tajawal"
+                    dir="ltr"
+                  />
+                </div>
+
+                <Button type="submit" className="w-full font-tajawal text-lg">
+                  {text.form.submit}
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {text.deals.map((deal, index) => (
