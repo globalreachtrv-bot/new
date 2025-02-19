@@ -38,16 +38,16 @@ export const ParisHotelCard = ({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="bg-white rounded-xl shadow-lg overflow-hidden"
+      className="bg-white rounded-xl shadow-lg overflow-hidden h-[400px] flex flex-col"
     >
-      <div className="h-[150px] overflow-hidden">
+      <div className="h-[150px] overflow-hidden flex-shrink-0">
         <img 
           src={images[0]}
           alt={title}
           className="w-full h-full object-cover"
         />
       </div>
-      <div className="p-4">
+      <div className="p-4 flex flex-col flex-grow">
         <div className="flex flex-wrap items-center gap-1 mb-2">
           <h2 className="text-base font-tajawal font-bold text-primary">
             {title}
@@ -63,7 +63,7 @@ export const ParisHotelCard = ({
           {description}
         </p>
 
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 flex-grow">
           <div className="flex items-center gap-2 text-gray-600">
             <Calendar className="w-3 h-3" />
             <span className="text-xs font-tajawal">
@@ -90,8 +90,8 @@ export const ParisHotelCard = ({
           </div>
         </div>
 
-        <div className="mt-4 text-right">
-          <p className="text-[#ea384c] font-bold font-tajawal text-lg">
+        <div className="mt-auto pt-2 border-t">
+          <p className="text-[#ea384c] font-bold font-tajawal text-lg text-center">
             {hotelPrices[title]} {isEnglish ? "SAR" : "ريال"}
           </p>
         </div>
