@@ -100,7 +100,7 @@ const Hotels = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {text.deals.map((deal, index) => (
             <motion.div
               key={index}
@@ -110,18 +110,24 @@ const Hotels = () => {
               onClick={() => handleCardClick(deal.title)}
               className="cursor-pointer"
             >
-              <Card className="overflow-hidden hover:shadow-lg transition-shadow h-full">
-                <img 
-                  src={deal.image} 
-                  alt={deal.title}
-                  className="w-full h-64 object-cover"
-                />
-                <CardHeader>
-                  <CardTitle className="font-tajawal text-2xl">{deal.title}</CardTitle>
+              <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300 h-full">
+                <div className="h-72 overflow-hidden">
+                  <img 
+                    src={deal.image} 
+                    alt={deal.title}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <CardHeader className="p-6">
+                  <CardTitle className="font-tajawal text-2xl font-bold text-primary">{deal.title}</CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 font-tajawal mb-4 whitespace-pre-line text-lg leading-relaxed">{deal.description}</p>
-                  <p className="text-accent font-tajawal font-bold text-xl">{deal.price}</p>
+                <CardContent className="p-6 pt-0">
+                  <p className="text-gray-600 font-tajawal mb-6 whitespace-pre-line text-lg leading-relaxed">
+                    {deal.description}
+                  </p>
+                  <p className="text-accent font-tajawal font-bold text-xl bg-accent/5 p-3 rounded-lg inline-block">
+                    {deal.price}
+                  </p>
                 </CardContent>
               </Card>
             </motion.div>
