@@ -64,7 +64,7 @@ export const TimelineSection = () => {
       date: "15 June",
       color: "from-blue-500/20 to-indigo-500/20",
       description: isEnglish ? "Experience medieval charm and modern culture" : "استمتع بالسحر القروسطي والثقافة الحديثة",
-      image: "https://images.unsplash.com/photo-1527576539890-dfa815648363",
+      image: "/lovable-uploads/62f9c641-8d83-4e44-8f9f-03d25c8643bd.png",
       price: "899€"
     },
     { 
