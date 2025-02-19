@@ -2,7 +2,6 @@
 import { Hotel } from "@/types/hotel";
 import { motion } from "framer-motion";
 import { Star, Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 interface CairoHotelCardProps extends Hotel {
   onBookNow: () => void;
@@ -15,8 +14,6 @@ export const CairoHotelCard = ({
   stars, 
   description, 
   images, 
-  onBookNow, 
-  bookNowText, 
   index 
 }: CairoHotelCardProps) => {
   return (
@@ -49,7 +46,7 @@ export const CairoHotelCard = ({
           {description}
         </p>
 
-        <div className="space-y-1.5 mb-3">
+        <div className="space-y-1.5">
           <div className="flex items-center gap-2 text-gray-600">
             <Calendar className="w-3 h-3" />
             <span className="text-xs font-tajawal">5 Days</span>
@@ -67,14 +64,7 @@ export const CairoHotelCard = ({
             <span className="text-xs font-tajawal">Tax Included</span>
           </div>
         </div>
-
-        <Button 
-          onClick={onBookNow}
-          className="w-full py-1.5 text-xs font-tajawal"
-        >
-          {bookNowText}
-        </Button>
       </div>
     </motion.div>
   );
-};
+}

@@ -47,8 +47,8 @@ const CairoHotels = () => {
             <CairoHotelCard
               key={index}
               {...hotel}
-              onBookNow={() => navigate('/contact')}
-              bookNowText={text.bookNow}
+              onBookNow={() => {}}
+              bookNowText=""
               index={index}
             />
           ))}
@@ -56,7 +56,7 @@ const CairoHotels = () => {
 
         <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold text-center mb-8 font-tajawal">
-            {isEnglish ? "Book Your Stay" : "احجز إقامتك"}
+            {isEnglish ? "Book Your 4 Nights Stay" : "احجز إقامتك 4 ليالي"}
           </h2>
           <HotelBookingForm />
         </div>
