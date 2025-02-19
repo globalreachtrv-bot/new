@@ -1,10 +1,9 @@
-
 import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../App";
 import { Button } from "@/components/ui/button";
-import { CalendarDays, Users, Ship, Timer, Utensils, Waves } from "lucide-react";
+import { CalendarDays, Users, Ship, Timer, Utensils, Waves, ChevronDown } from "lucide-react";
 
 const BarcelonaCruise = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -41,7 +40,17 @@ const BarcelonaCruise = () => {
         "Spa treatments",
         "Specialty dining venues"
       ],
-      buttonText: "Book Now"
+      buttonText: "Book Now",
+      itinerary: [
+        { day: "Day 1", location: "Barcelona, Spain" },
+        { day: "Day 2", location: "At Sea" },
+        { day: "Day 3", location: "Gibraltar" },
+        { day: "Day 4", location: "At Sea" },
+        { day: "Day 5", location: "Marseille (Provence), France" },
+        { day: "Day 6", location: "Genoa, Italy" },
+        { day: "Day 7", location: "La Spezia (Florence/Pisa), Italy" },
+        { day: "Day 8", location: "Civitavecchia (Rome), Italy" }
+      ]
     },
     ar: {
       title: "كروز البحر المتوسط - برنسيس كروزس",
@@ -74,7 +83,17 @@ const BarcelonaCruise = () => {
         "علاجات السبا",
         "المطاعم المتخصصة"
       ],
-      buttonText: "احجز الآن"
+      buttonText: "احجز الآن",
+      itinerary: [
+        { day: "اليوم الأول", location: "برشلونة، إسبانيا" },
+        { day: "اليوم الثاني", location: "يوم في البحر" },
+        { day: "اليوم الثالث", location: "جبل طارق" },
+        { day: "اليوم الرابع", location: "يوم في البحر" },
+        { day: "اليوم الخامس", location: "مرسيليا (بروفانس)، فرنسا" },
+        { day: "اليوم السادس", location: "جنوة، إيطاليا" },
+        { day: "اليوم السابع", location: "لا سبيتسيا (لزيارة فلورنسا/بيزا)، إيطاليا" },
+        { day: "اليوم الثامن", location: "تشيفيتافيكيا (لزيارة روما)، إيطاليا" }
+      ]
     }
   };
 
@@ -197,6 +216,49 @@ const BarcelonaCruise = () => {
                 </ul>
               </div>
             </div>
+
+          {/* Itinerary Section */}
+          <div className="max-w-4xl mx-auto mb-16">
+            <div className="bg-white/95 rounded-xl p-8 shadow-xl">
+              <h2 className="text-3xl font-tajawal font-bold text-primary mb-8 text-center">
+                {isEnglish ? "Cruise Itinerary" : "مسار الرحلة"}
+              </h2>
+              
+              <div className="relative">
+                {/* Vertical Line */}
+                <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-accent"></div>
+                
+                {/* Itinerary Items */}
+                <div className="space-y-8">
+                  {text.itinerary.map((stop, index) => (
+                    <div key={index} className="relative">
+                      {/* Circle Point */}
+                      <div className="absolute left-4 md:left-1/2 -translate-x-2 w-4 h-4 bg-accent rounded-full"></div>
+                      
+                      {/* Content */}
+                      <div className={`flex flex-col md:flex-row ${isEnglish ? 'md:items-center' : 'md:items-center md:flex-row-reverse'} gap-8 ml-12 md:ml-0`}>
+                        <div className={`md:w-1/2 ${isEnglish ? 'md:text-right md:pr-8' : 'md:text-left md:pl-8'}`}>
+                          <h3 className="text-xl font-tajawal font-bold text-primary">
+                            {stop.day}
+                          </h3>
+                        </div>
+                        <div className={`md:w-1/2 ${isEnglish ? 'md:text-left md:pl-8' : 'md:text-right md:pr-8'}`}>
+                          <p className="text-gray-700 font-tajawal">
+                            {stop.location}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Expandable Section (for future content) */}
+                      <button className="mt-2 flex items-center text-accent hover:text-accent/80 transition-colors ml-12 md:ml-0 md:justify-center">
+                        <ChevronDown className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
 
             {/* Book Now Button */}
             <motion.div
