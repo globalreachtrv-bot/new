@@ -1,6 +1,8 @@
 
 import { motion } from "framer-motion";
 import { Star, Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
+import { useContext } from "react";
+import { LanguageContext } from "../../App";
 
 interface MoscowHotelCardProps {
   title: string;
@@ -17,6 +19,8 @@ export const MoscowHotelCard = ({
   image,
   index,
 }: MoscowHotelCardProps) => {
+  const { isEnglish } = useContext(LanguageContext);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -50,25 +54,33 @@ export const MoscowHotelCard = ({
         <div className="space-y-1.5 mb-3">
           <div className="flex items-center gap-2 text-gray-600">
             <Calendar className="w-3 h-3" />
-            <span className="text-xs font-tajawal">4 Nights</span>
+            <span className="text-xs font-tajawal">
+              {isEnglish ? "7 Nights" : "٧ ليالي"}
+            </span>
           </div>
           <div className="flex items-center gap-2 text-gray-600">
             <BedDouble className="w-3 h-3" />
-            <span className="text-xs font-tajawal">Deluxe Room</span>
+            <span className="text-xs font-tajawal">
+              {isEnglish ? "Deluxe Room" : "غرفة ديلوكس"}
+            </span>
           </div>
           <div className="flex items-center gap-2 text-gray-600">
             <Coffee className="w-3 h-3" />
-            <span className="text-xs font-tajawal">Breakfast Included</span>
+            <span className="text-xs font-tajawal">
+              {isEnglish ? "Breakfast Included" : "إفطار مجاني"}
+            </span>
           </div>
           <div className="flex items-center gap-2 text-gray-600">
             <Receipt className="w-3 h-3" />
-            <span className="text-xs font-tajawal">Tax Included</span>
+            <span className="text-xs font-tajawal">
+              {isEnglish ? "Tax Included" : "شامل الضريبة"}
+            </span>
           </div>
         </div>
 
         <div className="mt-auto text-right">
           <p className="text-[#ea384c] font-bold font-tajawal text-lg">
-            {stars === 5 ? "$500" : "$300"} / night
+            {stars === 5 ? "1875" : "1125"} {isEnglish ? "SAR" : "ريال"}
           </p>
         </div>
       </div>

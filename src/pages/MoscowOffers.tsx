@@ -87,7 +87,7 @@ const MoscowOffers = () => {
         <MoscowHotelsGrid hotels={hotels} />
         <div className="max-w-3xl mx-auto mt-16">
           <h2 className="text-3xl font-bold text-center mb-8 font-tajawal">
-            {isEnglish ? "Book Your 4 Nights Stay" : "احجز إقامتك 4 ليالي"}
+            {isEnglish ? "Book Your 7 Nights Stay" : "احجز إقامتك ٧ ليالي"}
           </h2>
           <MoscowHotelBookingForm />
         </div>
