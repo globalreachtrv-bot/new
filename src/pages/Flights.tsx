@@ -24,9 +24,8 @@ const Flights = () => {
         },
         {
           title: "Italian Cruise",
-          description: "Discover the beauty of Italian coasts",
-          price: "Starting from $799",
-          departure: "Venice"
+          description: "Royal Caribbean Cruise\n7 Nights Mediterranean Sea\nInside Cabin: Starting from SAR 10,095 for two\nOutside Cabin: Starting from SAR 10,500 for two\nBalcony Cabin: Starting from SAR 11,250 for two",
+          departure: "Rome"
         },
         {
           title: "Saudi Cruise",
@@ -47,8 +46,8 @@ const Flights = () => {
         },
         {
           title: "كروز من ايطاليا",
-          description: "اكتشف جمال السواحل الإيطالية",
-          departure: "البندقية"
+          description: "رويال كاريبيان كروز\n7 ليال البحر الأبيض المتوسط\nكابينة داخليه : ابتداء من 10,095 للشخصين SAR\nكابينة خارجية : ابتداء من 10,500 للشخصين SAR\nكابينة مع بلكونه : ابتداء من 11,250 للشخصين SAR",
+          departure: "روما"
         },
         {
           title: "كروز السعودية",
@@ -65,6 +64,9 @@ const Flights = () => {
   const handleCardClick = (title: string) => {
     if (title === "Barcelona Cruise" || title === "كروز من برشلونة") {
       navigate('/barcelona-cruise');
+    }
+    if (title === "Italian Cruise" || title === "كروز من ايطاليا") {
+      navigate('/italy-cruise');
     }
   };
 
