@@ -34,6 +34,7 @@ export function HotelBookingForm() {
     defaultValues: {
       email: "",
       price: "",
+      hotel: "",
     },
   });
 
@@ -86,7 +87,7 @@ export function HotelBookingForm() {
                           />
                         </SelectTrigger>
                       </FormControl>
-                      <SelectContent className="bg-white">
+                      <SelectContent className="bg-white font-tajawal">
                         {hotels.map((hotel, index) => (
                           <SelectItem 
                             key={index} 
@@ -100,7 +101,7 @@ export function HotelBookingForm() {
                     </Select>
                   </div>
                   {selectedHotelPrice && (
-                    <div className="bg-primary text-white px-4 py-2 rounded-lg shadow-md">
+                    <div className="bg-primary text-white px-4 py-2 rounded-lg shadow-md whitespace-nowrap">
                       <span className="font-tajawal font-bold text-sm">
                         {selectedHotelPrice} {isEnglish ? "SAR" : "ريال"}
                       </span>
