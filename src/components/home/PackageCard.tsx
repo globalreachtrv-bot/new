@@ -44,16 +44,18 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
           className="w-full h-full object-cover"
         />
       </div>
-      <div className="p-6">
+      <div className="p-6 flex flex-col h-[calc(100%-12rem)]">
         <h3 className="text-2xl font-tajawal font-bold text-primary mb-2">{pkg.title}</h3>
         <p className="text-gray-600 font-tajawal mb-4">{pkg.description}</p>
         {pkg.price && <p className="text-accent font-tajawal font-bold mb-4">{pkg.price}</p>}
-        <Button 
-          onClick={handleClick}
-          className="w-full font-tajawal"
-        >
-          {buttonText}
-        </Button>
+        <div className="mt-auto">
+          <Button 
+            onClick={handleClick}
+            className="w-full font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white"
+          >
+            {buttonText}
+          </Button>
+        </div>
       </div>
     </motion.div>
   );

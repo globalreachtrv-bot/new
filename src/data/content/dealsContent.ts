@@ -16,9 +16,9 @@ export const getHotDealsContent = (isEnglish: boolean) => ({
       image: "https://images.unsplash.com/photo-1431274172761-fca41d930114"
     },
     {
-      title: isEnglish ? "Russia Beauty" : "جمال روسيا",
+      title: isEnglish ? "Moscow Beauty" : "جمال موسكو",
       price: isEnglish ? "Starting from 1,800 SAR" : "تبدأ من 1800 ريال",
-      description: isEnglish ? "10 days exploring Russian landmarks" : "10 أيام في استكشاف معالم روسيا",
+      description: isEnglish ? "8 days exploring Moscow landmarks" : "8 أيام في استكشاف معالم موسكو",
       image: "https://images.unsplash.com/photo-1513326738677-b964603b136d"
     },
     {
