@@ -11,7 +11,7 @@ interface PersonalInfoFieldsProps {
 
 export const PersonalInfoFields = ({ form, isEnglish }: PersonalInfoFieldsProps) => {
   return (
-    <>
+    <div className="space-y-6">
       <FormField
         control={form.control}
         name="fullName"
@@ -32,48 +32,50 @@ export const PersonalInfoFields = ({ form, isEnglish }: PersonalInfoFieldsProps)
         )}
       />
 
-      <FormField
-        control={form.control}
-        name="guests"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel className="font-tajawal">
-              {isEnglish ? "Number of Guests" : "عدد الضيوف"}
-            </FormLabel>
-            <FormControl>
-              <Input 
-                type="number" 
-                min="1" 
-                placeholder={isEnglish ? "Number of Guests" : "عدد الضيوف"} 
-                className="font-tajawal bg-white" 
-                {...field} 
-              />
-            </FormControl>
-            <FormMessage className="font-tajawal" />
-          </FormItem>
-        )}
-      />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <FormField
+          control={form.control}
+          name="guests"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className="font-tajawal">
+                {isEnglish ? "Number of Guests" : "عدد الضيوف"}
+              </FormLabel>
+              <FormControl>
+                <Input 
+                  type="number" 
+                  min="1" 
+                  placeholder={isEnglish ? "Number of Guests" : "عدد الضيوف"} 
+                  className="font-tajawal bg-white" 
+                  {...field} 
+                />
+              </FormControl>
+              <FormMessage className="font-tajawal" />
+            </FormItem>
+          )}
+        />
 
-      <FormField
-        control={form.control}
-        name="phone"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel className="font-tajawal">
-              {isEnglish ? "Phone Number" : "رقم الجوال"}
-            </FormLabel>
-            <FormControl>
-              <Input 
-                type="tel" 
-                placeholder={isEnglish ? "Phone Number" : "رقم الجوال"} 
-                className="font-tajawal bg-white" 
-                {...field} 
-              />
-            </FormControl>
-            <FormMessage className="font-tajawal" />
-          </FormItem>
-        )}
-      />
+        <FormField
+          control={form.control}
+          name="phone"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className="font-tajawal">
+                {isEnglish ? "Phone Number" : "رقم الجوال"}
+              </FormLabel>
+              <FormControl>
+                <Input 
+                  type="tel" 
+                  placeholder={isEnglish ? "Phone Number" : "رقم الجوال"} 
+                  className="font-tajawal bg-white" 
+                  {...field} 
+                />
+              </FormControl>
+              <FormMessage className="font-tajawal" />
+            </FormItem>
+          )}
+        />
+      </div>
 
       <FormField
         control={form.control}
@@ -95,6 +97,6 @@ export const PersonalInfoFields = ({ form, isEnglish }: PersonalInfoFieldsProps)
           </FormItem>
         )}
       />
-    </>
+    </div>
   );
 };

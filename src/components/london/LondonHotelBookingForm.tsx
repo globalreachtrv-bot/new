@@ -31,12 +31,8 @@ export function LondonHotelBookingForm() {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 bg-white/95 p-6 rounded-xl shadow-lg">
         <HotelSelect form={form} isEnglish={isEnglish} />
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <DatePicker form={form} isEnglish={isEnglish} />
-          <PersonalInfoFields form={form} isEnglish={isEnglish} />
-        </div>
-
+        <DatePicker form={form} isEnglish={isEnglish} />
+        <PersonalInfoFields form={form} isEnglish={isEnglish} />
         <SubmitButton isEnglish={isEnglish} />
       </form>
     </Form>
