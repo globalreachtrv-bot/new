@@ -16,7 +16,7 @@ const Flights = () => {
       deals: [
         {
           title: "Barcelona Cruise",
-          description: "Explore the Mediterranean Sea from Barcelona",
+          description: "Princess Cruises\n7 Nights Mediterranean Sea\nInside Cabin: Starting from SAR 9,888 for two\nOutside Cabin: Starting from SAR 10,333 for two\nBalcony Cabin: Starting from SAR 13,777 for two",
           price: "Starting from $899",
           departure: "Barcelona"
         },
@@ -40,7 +40,7 @@ const Flights = () => {
       deals: [
         {
           title: "كروز من برشلونة",
-          description: "استكشف البحر المتوسط من برشلونة",
+          description: "الأميرة كروز لاين (Princess Cruises)\n7 ليال البحر الأبيض المتوسط\nكابينة داخليه : ابتداء من 9,888 للشخصين SAR\nكابينة خارجية : ابتداء من 10,333 للشخصين SAR\nكابينة مع بلكونه : ابتداء من 13,777 للشخصين SAR",
           price: "تبدأ من 3,370 ريال",
           departure: "برشلونة"
         },
@@ -97,7 +97,7 @@ const Flights = () => {
                   <CardTitle className="font-tajawal">{deal.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-600 font-tajawal mb-2">{deal.description}</p>
+                  <p className="text-gray-600 font-tajawal mb-2 whitespace-pre-line">{deal.description}</p>
                   <p className="text-gray-600 font-tajawal mb-4">
                     {isEnglish ? "From: " : "من: "}{deal.departure}
                   </p>
