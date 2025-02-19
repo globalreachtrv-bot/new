@@ -10,7 +10,7 @@ export const cairoHotelsContent: CairoHotelsData = {
       {
         title: "Conrad Cairo Hotel - Sofitel Cairo Downtown Nile",
         stars: 5,
-        description: "Experience luxury living at Conrad Cairo. Located in the heart of the city with stunning Nile views.\n\nDeluxe room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 5,000 SAR",
+        description: "Experience luxury living at Conrad Cairo. Located in the heart of the city with stunning Nile views.\n\nDeluxe room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 3,600 SAR",
         images: [
           "/lovable-uploads/8328f71b-ab5b-4792-9db7-06db85f41e02.png",
           "/lovable-uploads/e36ff51a-66d1-4db2-8a2b-eff17280f8e2.png"
@@ -19,7 +19,7 @@ export const cairoHotelsContent: CairoHotelsData = {
       {
         title: "Sofitel El Gezirah",
         stars: 5,
-        description: "Luxury hotel on the banks of the Nile, offering exceptional views and world-class service.\n\nPremium room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 5,500 SAR",
+        description: "Luxury hotel on the banks of the Nile, offering exceptional views and world-class service.\n\nPremium room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 3,800 SAR",
         images: [
           "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png",
           "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png"
@@ -28,7 +28,7 @@ export const cairoHotelsContent: CairoHotelsData = {
       {
         title: "Cairo Marriott Hotel Omar Khayyam",
         stars: 5,
-        description: "Historic palace turned luxury hotel with beautiful gardens and Nile views.\n\nDouble room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 3,500 SAR",
+        description: "Historic palace turned luxury hotel with beautiful gardens and Nile views.\n\nDouble room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 3,560 SAR",
         images: [
           "/lovable-uploads/ee6c4306-aea2-4201-b176-0c797a1fc984.png",
           "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png"
@@ -37,7 +37,7 @@ export const cairoHotelsContent: CairoHotelsData = {
       {
         title: "Fairmont Nile City",
         stars: 5,
-        description: "Modern luxury hotel offering breathtaking views of the Nile river and premium amenities.\n\nDouble room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 5,000 SAR",
+        description: "Modern luxury hotel offering breathtaking views of the Nile river and premium amenities.\n\nDouble room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 4,800 SAR",
         images: [
           "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png",
           "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png"
@@ -58,7 +58,7 @@ export const cairoHotelsContent: CairoHotelsData = {
         + "مع الإفطار\n"
         + "شامل الضريبة\n"
         + "لمدة 5 أيام\n\n"
-        + "السعر: 5000 ريال",
+        + "السعر: 3600 ريال",
         images: [
           "/lovable-uploads/8328f71b-ab5b-4792-9db7-06db85f41e02.png",
           "/lovable-uploads/e36ff51a-66d1-4db2-8a2b-eff17280f8e2.png"
@@ -72,7 +72,7 @@ export const cairoHotelsContent: CairoHotelsData = {
         + "مع الإفطار\n"
         + "شامل الضريبة\n"
         + "لمدة 5 أيام\n\n"
-        + "السعر: 5500 ريال",
+        + "السعر: 3800 ريال",
         images: [
           "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png",
           "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png"
@@ -86,7 +86,7 @@ export const cairoHotelsContent: CairoHotelsData = {
         + "شامل الإفطار\n"
         + "شامل الضريبة\n"
         + "لمدة 5 أيام\n\n"
-        + "السعر: 3500 ريال",
+        + "السعر: 3560 ريال",
         images: [
           "/lovable-uploads/ee6c4306-aea2-4201-b176-0c797a1fc984.png",
           "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png"
@@ -100,7 +100,7 @@ export const cairoHotelsContent: CairoHotelsData = {
         + "شامل الإفطار\n"
         + "شامل الضريبة\n"
         + "لمدة 5 أيام\n\n"
-        + "السعر: 5000 ريال",
+        + "السعر: 4800 ريال",
         images: [
           "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png",
           "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png"
