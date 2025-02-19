@@ -26,6 +26,7 @@ import IndonesiaPackages from "./pages/IndonesiaPackages";
 import ThailandPackages from "./pages/ThailandPackages";
 import MalaysiaPackages from "./pages/MalaysiaPackages";
 import SingaporePackages from "./pages/SingaporePackages";
+import BarcelonaCruise from "./pages/BarcelonaCruise";
 
 const queryClient = new QueryClient();
 
@@ -65,6 +66,7 @@ const App = () => {
               <Route path="/thailand-packages" element={<ThailandPackages />} />
               <Route path="/malaysia-packages" element={<MalaysiaPackages />} />
               <Route path="/singapore-packages" element={<SingaporePackages />} />
+              <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </TooltipProvider>

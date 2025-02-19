@@ -5,9 +5,11 @@ import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plane } from "lucide-react";
 import { LanguageContext } from "../App";
+import { useNavigate } from "react-router-dom";
 
 const Flights = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const navigate = useNavigate();
 
   const content = {
     en: {
@@ -60,6 +62,12 @@ const Flights = () => {
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
 
+  const handleCardClick = (title: string) => {
+    if (title === "Barcelona Cruise" || title === "كروز من برشلونة") {
+      navigate('/barcelona-cruise');
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
@@ -85,6 +93,8 @@ const Flights = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
+              onClick={() => handleCardClick(deal.title)}
+              className="cursor-pointer"
             >
               <Card className="hover:shadow-lg transition-shadow">
                 <CardHeader>
