@@ -72,7 +72,7 @@ export const TimelineSection = () => {
       date: "20 June",
       color: "from-orange-500/20 to-yellow-500/20",
       description: isEnglish ? "Explore canals, art, and tulip fields" : "اكتشف القنوات والفن وحقول التوليب",
-      image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833",
+      image: "/lovable-uploads/0f0ad459-42eb-456f-ac39-49ed4f9cfa5b.png",
       price: "999€"
     }
   ];
