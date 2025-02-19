@@ -44,13 +44,18 @@ export function HotelBookingForm() {
   // استخراج السعر من وصف الفندق
   const getPrice = (description: string) => {
     const priceMatch = description.match(/Price: (\d+,?\d*) SAR|السعر: (\d+,?\d*) ريال/);
+    console.log('Price Match:', priceMatch); // سجل نتيجة البحث عن السعر
     return priceMatch ? (priceMatch[1] || priceMatch[2]) : "";
   };
 
   const handleHotelChange = (hotelTitle: string) => {
+    console.log('Selected Hotel Title:', hotelTitle); // سجل عنوان الفندق المختار
     const selectedHotel = hotels.find(hotel => hotel.title === hotelTitle);
+    console.log('Found Hotel:', selectedHotel); // سجل الفندق الذي تم العثور عليه
+    
     if (selectedHotel) {
       const price = getPrice(selectedHotel.description);
+      console.log('Extracted Price:', price); // سجل السعر المستخرج
       setSelectedHotelPrice(price);
       form.setValue("hotel", hotelTitle);
       form.setValue("price", price);
