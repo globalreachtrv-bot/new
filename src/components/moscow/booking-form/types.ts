@@ -1,0 +1,45 @@
+
+import { z } from "zod";
+
+export const formSchema = z.object({
+  hotel: z.string({
+    required_error: "Please select a hotel",
+  }),
+  date: z.date({
+    required_error: "Please select a date",
+  }),
+  fullName: z.string().min(2, {
+    message: "Name must be at least 2 characters",
+  }),
+  guests: z.string().min(1, {
+    message: "Please enter number of guests",
+  }),
+  phone: z.string().min(10, {
+    message: "Phone number must be at least 10 digits",
+  }),
+  email: z.string().email({ message: "Please enter a valid email" }).optional().or(z.literal("")),
+});
+
+export type FormValues = z.infer<typeof formSchema>;
+
+export const hotels = [
+  "Marriott Royal Aurora Moscow",
+  "Ritz-Carlton Moscow",
+  "Four Seasons Hotel Moscow",
+  "Lotte Hotel Moscow",
+  "National Hotel Moscow",
+  "Crowne Plaza Moscow",
+  "Novotel Moscow Centre",
+  "Holiday Inn Moscow"
+];
+
+export const hotelsAr = [
+  "فندق ماريوت رويال أورورا موسكو",
+  "ريتز كارلتون موسكو",
+  "فندق فور سيزونز موسكو",
+  "فندق لوت موسكو",
+  "فندق ناشيونال موسكو",
+  "كراون بلازا موسكو",
+  "نوفوتيل موسكو سنتر",
+  "هوليداي إن موسكو"
+];
