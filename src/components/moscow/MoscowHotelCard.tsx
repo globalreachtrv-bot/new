@@ -65,6 +65,12 @@ export const MoscowHotelCard = ({
             <span className="text-xs font-tajawal">Tax Included</span>
           </div>
         </div>
+
+        <div className="mt-4 text-center">
+          <p className="text-[#ea384c] font-bold font-tajawal">
+            {stars === 5 ? "$500" : "$300"} / night
+          </p>
+        </div>
       </div>
     </motion.div>
   );
