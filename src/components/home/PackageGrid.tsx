@@ -5,8 +5,9 @@ import { motion } from "framer-motion";
 interface Package {
   title: string;
   description: string;
-  price: string;
+  price?: string;
   image: string;
+  link?: string;
 }
 
 interface PackageGridProps {
@@ -33,11 +34,9 @@ export const PackageGrid = ({ title, packages, buttonText, className, onPackageC
             {packages.map((pkg, index) => (
               <PackageCard
                 key={index}
-                {...pkg}
-                index={index}
+                package={pkg}
                 buttonText={buttonText}
-                className={className}
-                onButtonClick={() => onPackageClick?.(pkg.title)}
+                onClick={() => onPackageClick?.(pkg.title)}
               />
             ))}
           </div>

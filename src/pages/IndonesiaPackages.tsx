@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -60,10 +59,9 @@ const IndonesiaPackages = () => {
           {packages.map((pkg, index) => (
             <PackageCard
               key={index}
-              {...pkg}
-              index={index}
+              package={pkg}
               buttonText={isEnglish ? "Book Now" : "احجز الآن"}
-              onButtonClick={() => console.log(`Booking ${pkg.title}`)}
+              onClick={() => console.log(`Booking ${pkg.title}`)}
             />
           ))}
         </div>
