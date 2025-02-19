@@ -80,7 +80,6 @@ export const BookingForm = () => {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
-      // Here you would typically send the form data to your backend
       console.log(values);
       toast.success(text.success);
       form.reset();
@@ -97,149 +96,154 @@ export const BookingForm = () => {
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <FormField
-            control={form.control}
-            name="name"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="font-tajawal">{text.name}</FormLabel>
-                <FormControl>
-                  <Input className="font-tajawal" {...field} />
-                </FormControl>
-                <FormMessage className="font-tajawal" />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="email"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="font-tajawal">{text.email}</FormLabel>
-                <FormControl>
-                  <Input type="email" className="font-tajawal" dir="ltr" {...field} />
-                </FormControl>
-                <FormMessage className="font-tajawal" />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="phone"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="font-tajawal">{text.phone}</FormLabel>
-                <FormControl>
-                  <Input 
-                    type="tel"
-                    dir="ltr"
-                    className="font-tajawal"
-                    placeholder="+966 51 234 5678"
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage className="font-tajawal" />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="numPersons"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="font-tajawal">{text.numPersons}</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Name and Email */}
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="font-tajawal">{text.name}</FormLabel>
                   <FormControl>
-                    <SelectTrigger className="font-tajawal bg-white">
-                      <SelectValue />
-                    </SelectTrigger>
+                    <Input className="font-tajawal" {...field} />
                   </FormControl>
-                  <SelectContent className="font-tajawal bg-white">
-                    {[1, 2, 3, 4, 5, 6].map((num) => (
-                      <SelectItem key={num} value={num.toString()}>
-                        {num.toString()}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <FormMessage className="font-tajawal" />
-              </FormItem>
-            )}
-          />
+                  <FormMessage className="font-tajawal" />
+                </FormItem>
+              )}
+            />
 
-          <FormField
-            control={form.control}
-            name="cabinType"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="font-tajawal">{text.cabinType}</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="font-tajawal">{text.email}</FormLabel>
                   <FormControl>
-                    <SelectTrigger className="font-tajawal bg-white">
-                      <SelectValue />
-                    </SelectTrigger>
+                    <Input type="email" className="font-tajawal" dir="ltr" {...field} />
                   </FormControl>
-                  <SelectContent className="font-tajawal bg-white">
-                    <SelectItem value="inside">
-                      {isEnglish ? "Inside Cabin" : "كابينة داخلية"}
-                    </SelectItem>
-                    <SelectItem value="outside">
-                      {isEnglish ? "Outside Cabin" : "كابينة خارجية"}
-                    </SelectItem>
-                    <SelectItem value="balcony">
-                      {isEnglish ? "Balcony Cabin" : "كابينة مع شرفة"}
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-                <FormMessage className="font-tajawal" />
-              </FormItem>
-            )}
-          />
+                  <FormMessage className="font-tajawal" />
+                </FormItem>
+              )}
+            />
 
-          <FormField
-            control={form.control}
-            name="travelDate"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel className="font-tajawal">{text.travelDate}</FormLabel>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <FormControl>
-                      <Button
-                        variant={"outline"}
-                        className={cn(
-                          "w-full pl-3 text-left font-normal bg-white",
-                          !field.value && "text-muted-foreground"
-                        )}
-                      >
-                        {field.value ? (
-                          format(field.value, "PPP")
-                        ) : (
-                          <span>{text.selectDate}</span>
-                        )}
-                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                      </Button>
-                    </FormControl>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar
-                      mode="single"
-                      selected={field.value}
-                      onSelect={field.onChange}
-                      disabled={(date) =>
-                        date < new Date() || date > new Date(2025, 12, 31)
-                      }
-                      initialFocus
+            {/* Phone and Number of Persons */}
+            <FormField
+              control={form.control}
+              name="phone"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="font-tajawal">{text.phone}</FormLabel>
+                  <FormControl>
+                    <Input 
+                      type="tel"
+                      dir="ltr"
+                      className="font-tajawal"
+                      placeholder="+966 51 234 5678"
+                      {...field}
                     />
-                  </PopoverContent>
-                </Popover>
-                <FormMessage className="font-tajawal" />
-              </FormItem>
-            )}
-          />
+                  </FormControl>
+                  <FormMessage className="font-tajawal" />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="numPersons"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="font-tajawal">{text.numPersons}</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="font-tajawal bg-white">
+                        <SelectValue />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent className="font-tajawal bg-white">
+                      {[1, 2, 3, 4, 5, 6].map((num) => (
+                        <SelectItem key={num} value={num.toString()}>
+                          {num.toString()}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage className="font-tajawal" />
+                </FormItem>
+              )}
+            />
+
+            {/* Cabin Type and Travel Date */}
+            <FormField
+              control={form.control}
+              name="cabinType"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="font-tajawal">{text.cabinType}</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="font-tajawal bg-white">
+                        <SelectValue />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent className="font-tajawal bg-white">
+                      <SelectItem value="inside">
+                        {isEnglish ? "Inside Cabin" : "كابينة داخلية"}
+                      </SelectItem>
+                      <SelectItem value="outside">
+                        {isEnglish ? "Outside Cabin" : "كابينة خارجية"}
+                      </SelectItem>
+                      <SelectItem value="balcony">
+                        {isEnglish ? "Balcony Cabin" : "كابينة مع شرفة"}
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage className="font-tajawal" />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="travelDate"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="font-tajawal">{text.travelDate}</FormLabel>
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <FormControl>
+                        <Button
+                          variant={"outline"}
+                          className={cn(
+                            "w-full pl-3 text-left font-normal bg-white",
+                            !field.value && "text-muted-foreground"
+                          )}
+                        >
+                          {field.value ? (
+                            format(field.value, "PPP")
+                          ) : (
+                            <span>{text.selectDate}</span>
+                          )}
+                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                        </Button>
+                      </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={field.value}
+                        onSelect={field.onChange}
+                        disabled={(date) =>
+                          date < new Date() || date > new Date(2025, 12, 31)
+                        }
+                        initialFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
+                  <FormMessage className="font-tajawal" />
+                </FormItem>
+              )}
+            />
+          </div>
 
           <FormField
             control={form.control}
