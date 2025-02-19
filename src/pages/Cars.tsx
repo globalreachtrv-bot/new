@@ -1,3 +1,4 @@
+
 import * as React from "react";
 import { useContext, useState } from "react";
 import { Navbar } from "@/components/Navbar";
@@ -81,7 +82,7 @@ const Cars: React.FC = () => {
           features: "Automatic, 5 Seats, Full Options",
           image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80"
         }
-      ],
+      ]
     },
     ar: {
       title: "تأجير السيارات",
@@ -176,77 +177,68 @@ const Cars: React.FC = () => {
   ];
 
   return (
-    <div 
-      className="min-h-screen bg-[#0EA5E9] bg-opacity-90"
-      style={{
-        backgroundImage: `url('https://images.unsplash.com/photo-1521715193253-c4839cc49da7')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundBlendMode: 'overlay',
-      }}
-    >
-      <div className="bg-black/10 min-h-screen">
-        <Navbar />
-        
-        <main className="container mx-auto px-4 pt-24 pb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-12"
-          >
-            <h1 className="text-4xl font-tajawal font-bold text-white mb-4">
-              {text.title}
-            </h1>
-            <p className="text-xl text-white/90 font-tajawal">
-              {text.subtitle}
-            </p>
-          </motion.div>
+    <div className="min-h-screen bg-gray-50">
+      <Navbar />
+      
+      <main className="container mx-auto px-4 pt-24 pb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-12"
+        >
+          <h1 className="text-4xl font-tajawal font-bold text-primary mb-4">
+            {text.title}
+          </h1>
+          <p className="text-xl text-gray-600 font-tajawal">
+            {text.subtitle}
+          </p>
+        </motion.div>
 
-          {/* بطاقات العروض */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-            {text.deals.map((deal, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <Card className="hover:shadow-lg transition-shadow bg-white/95">
-                  <div className="bg-transparent">
-                    <img 
-                      src={deal.image} 
-                      alt={deal.title}
-                      className="w-full h-48 object-contain rounded-t-lg"
-                    />
+        {/* بطاقات العروض */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+          {text.deals.map((deal, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
+            >
+              <Card className="hover:shadow-lg transition-shadow">
+                <div className="bg-transparent">
+                  <img 
+                    src={deal.image} 
+                    alt={deal.title}
+                    className="w-full h-48 object-contain rounded-t-lg"
+                  />
+                </div>
+                <CardHeader>
+                  <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mb-4">
+                    <Car className="w-6 h-6 text-accent" />
                   </div>
-                  <CardHeader>
-                    <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mb-4">
-                      <Car className="w-6 h-6 text-accent" />
-                    </div>
-                    <CardTitle className="font-tajawal text-primary">{deal.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-gray-600 font-tajawal mb-2">{deal.description}</p>
-                    <p className="text-gray-600 font-tajawal mb-4">{deal.features}</p>
-                    <p className="text-accent font-tajawal font-bold">{deal.price}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
+                  <CardTitle className="font-tajawal">{deal.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-600 font-tajawal mb-2">{deal.description}</p>
+                  <p className="text-gray-600 font-tajawal mb-4">{deal.features}</p>
+                  <p className="text-accent font-tajawal font-bold">{deal.price}</p>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
 
-          {/* نموذج الحجز */}
-          <div className="max-w-4xl mx-auto mb-16">
-            <Card className="bg-white/95">
-              <CardHeader>
-                <CardTitle className="font-tajawal text-2xl text-primary">
-                  {isEnglish ? "Car Booking Form" : "نموذج حجز السيارة"}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {/* مكان استلام وتسليم السيارة */}
+        {/* نموذج الحجز */}
+        <div className="max-w-4xl mx-auto mb-16">
+          <Card>
+            <CardHeader>
+              <CardTitle className="font-tajawal text-2xl">
+                {isEnglish ? "Car Booking Form" : "نموذج حجز السيارة"}
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* مكان استلام وتسليم السيارة */}
                   <Select 
                     onValueChange={(value) => setFormData({...formData, pickupAirport: value})}
                   >
@@ -354,62 +346,61 @@ const Cars: React.FC = () => {
                   />
                 </div>
 
-                  <Button type="submit" className="w-full font-tajawal text-lg">
-                    {text.form.submit}
-                  </Button>
-                </form>
+                <Button type="submit" className="w-full font-tajawal text-lg">
+                  {text.form.submit}
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* جدول الحجوزات */}
+        {bookings.length > 0 && (
+          <div className="max-w-6xl mx-auto">
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-tajawal text-2xl">
+                  {isEnglish ? "Booking Requests" : "طلبات الحجز"}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead className="font-tajawal">{text.form.name}</TableHead>
+                      <TableHead className="font-tajawal">{text.form.pickupAirport}</TableHead>
+                      <TableHead className="font-tajawal">{text.form.returnAirport}</TableHead>
+                      <TableHead className="font-tajawal">{text.form.pickupDate}</TableHead>
+                      <TableHead className="font-tajawal">{text.form.returnDate}</TableHead>
+                      <TableHead className="font-tajawal">{text.form.passengers}</TableHead>
+                      <TableHead className="font-tajawal">{text.form.mobile}</TableHead>
+                      <TableHead className="font-tajawal">{text.form.email}</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {bookings.map((booking, index) => (
+                      <TableRow key={index}>
+                        <TableCell className="font-tajawal">{booking.name}</TableCell>
+                        <TableCell className="font-tajawal">{booking.pickupAirport}</TableCell>
+                        <TableCell className="font-tajawal">{booking.returnAirport}</TableCell>
+                        <TableCell className="font-tajawal">
+                          {format(booking.pickupDate, "PPP", { locale: !isEnglish ? ar : undefined })}
+                        </TableCell>
+                        <TableCell className="font-tajawal">
+                          {format(booking.returnDate, "PPP", { locale: !isEnglish ? ar : undefined })}
+                        </TableCell>
+                        <TableCell className="font-tajawal">{booking.passengers}</TableCell>
+                        <TableCell className="font-tajawal">{booking.mobile}</TableCell>
+                        <TableCell className="font-tajawal">{booking.email}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
               </CardContent>
             </Card>
           </div>
-
-          {/* جدول الحجوزات */}
-          {bookings.length > 0 && (
-            <div className="max-w-6xl mx-auto">
-              <Card className="bg-white/95">
-                <CardHeader>
-                  <CardTitle className="font-tajawal text-2xl text-primary">
-                    {isEnglish ? "Booking Requests" : "طلبات الحجز"}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead className="font-tajawal">{text.form.name}</TableHead>
-                        <TableHead className="font-tajawal">{text.form.pickupAirport}</TableHead>
-                        <TableHead className="font-tajawal">{text.form.returnAirport}</TableHead>
-                        <TableHead className="font-tajawal">{text.form.pickupDate}</TableHead>
-                        <TableHead className="font-tajawal">{text.form.returnDate}</TableHead>
-                        <TableHead className="font-tajawal">{text.form.passengers}</TableHead>
-                        <TableHead className="font-tajawal">{text.form.mobile}</TableHead>
-                        <TableHead className="font-tajawal">{text.form.email}</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {bookings.map((booking, index) => (
-                        <TableRow key={index}>
-                          <TableCell className="font-tajawal">{booking.name}</TableCell>
-                          <TableCell className="font-tajawal">{booking.pickupAirport}</TableCell>
-                          <TableCell className="font-tajawal">{booking.returnAirport}</TableCell>
-                          <TableCell className="font-tajawal">
-                            {format(booking.pickupDate, "PPP", { locale: !isEnglish ? ar : undefined })}
-                          </TableCell>
-                          <TableCell className="font-tajawal">
-                            {format(booking.returnDate, "PPP", { locale: !isEnglish ? ar : undefined })}
-                          </TableCell>
-                          <TableCell className="font-tajawal">{booking.passengers}</TableCell>
-                          <TableCell className="font-tajawal">{booking.mobile}</TableCell>
-                          <TableCell className="font-tajawal">{booking.email}</TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </CardContent>
-              </Card>
-            </div>
-          )}
-        </main>
-      </div>
+        )}
+      </main>
     </div>
   );
 };

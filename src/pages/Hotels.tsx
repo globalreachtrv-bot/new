@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
@@ -131,67 +130,57 @@ const Hotels = () => {
   };
 
   return (
-    <div 
-      className="min-h-screen bg-[#0EA5E9] bg-opacity-90"
-      style={{
-        backgroundImage: `url('https://images.unsplash.com/photo-1521715193253-c4839cc49da7')`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundBlendMode: 'overlay',
-      }}
-    >
-      <div className="bg-black/10 min-h-screen">
-        <Navbar />
-        
-        <main className="container mx-auto px-4 pt-24 pb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-12"
-          >
-            <h1 className="text-4xl font-tajawal font-bold text-white mb-4">
-              {text.title}
-            </h1>
-            <p className="text-xl text-white/90 font-tajawal">
-              {text.subtitle}
-            </p>
-          </motion.div>
+    <div className="min-h-screen bg-gray-50">
+      <Navbar />
+      
+      <main className="container mx-auto px-4 pt-24 pb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-12"
+        >
+          <h1 className="text-4xl font-tajawal font-bold text-primary mb-4">
+            {text.title}
+          </h1>
+          <p className="text-xl text-gray-600 font-tajawal">
+            {text.subtitle}
+          </p>
+        </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-[1400px] mx-auto">
-            {text.deals.map((deal, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                onClick={() => handleCardClick(deal.title)}
-                className="cursor-pointer"
-              >
-                <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300 h-full bg-white/95">
-                  <div className="h-48 overflow-hidden">
-                    <img 
-                      src={deal.image} 
-                      alt={deal.title}
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <CardHeader className="p-4">
-                    <CardTitle className="font-tajawal text-xl font-bold text-primary">{deal.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="p-4 pt-0">
-                    <p className="text-gray-600 font-tajawal mb-4 whitespace-pre-line text-base leading-relaxed">
-                      {deal.description}
-                    </p>
-                    <p className="text-accent font-tajawal font-bold text-lg bg-accent/5 p-2 rounded-lg inline-block">
-                      {deal.price}
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </main>
-      </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-[1400px] mx-auto">
+          {text.deals.map((deal, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
+              onClick={() => handleCardClick(deal.title)}
+              className="cursor-pointer"
+            >
+              <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300 h-full">
+                <div className="h-48 overflow-hidden">
+                  <img 
+                    src={deal.image} 
+                    alt={deal.title}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <CardHeader className="p-4">
+                  <CardTitle className="font-tajawal text-xl font-bold text-primary">{deal.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="p-4 pt-0">
+                  <p className="text-gray-600 font-tajawal mb-4 whitespace-pre-line text-base leading-relaxed">
+                    {deal.description}
+                  </p>
+                  <p className="text-accent font-tajawal font-bold text-lg bg-accent/5 p-2 rounded-lg inline-block">
+                    {deal.price}
+                  </p>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
+      </main>
     </div>
   );
 };
