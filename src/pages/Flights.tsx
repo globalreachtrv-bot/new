@@ -41,19 +41,16 @@ const Flights = () => {
         {
           title: "كروز من برشلونة",
           description: "الأميرة كروز لاين (Princess Cruises)\n7 ليال البحر الأبيض المتوسط\nكابينة داخليه : ابتداء من 9,888 للشخصين SAR\nكابينة خارجية : ابتداء من 10,333 للشخصين SAR\nكابينة مع بلكونه : ابتداء من 13,777 للشخصين SAR",
-          price: "تبدأ من 3,370 ريال",
           departure: "برشلونة"
         },
         {
           title: "كروز من ايطاليا",
           description: "اكتشف جمال السواحل الإيطالية",
-          price: "تبدأ من 2,995 ريال",
           departure: "البندقية"
         },
         {
           title: "كروز السعودية",
           description: "استمتع بجواهر البحر الأحمر الخفية",
-          price: "تبدأ من 2,245 ريال",
           departure: "جدة"
         }
       ]
@@ -101,7 +98,7 @@ const Flights = () => {
                   <p className="text-gray-600 font-tajawal mb-4">
                     {isEnglish ? "From: " : "من: "}{deal.departure}
                   </p>
-                  <p className="text-accent font-tajawal font-bold">{deal.price}</p>
+                  {deal.price && <p className="text-accent font-tajawal font-bold">{deal.price}</p>}
                 </CardContent>
               </Card>
             </motion.div>
