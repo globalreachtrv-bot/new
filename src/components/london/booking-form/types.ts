@@ -5,6 +5,7 @@ export const formSchema = z.object({
   hotel: z.string({
     required_error: "Please select a hotel",
   }),
+  price: z.string(),
   date: z.date({
     required_error: "Please select a date",
   }),
@@ -23,15 +24,39 @@ export const formSchema = z.object({
 export type FormValues = z.infer<typeof formSchema>;
 
 export const hotels = [
-  "The Savoy Hotel",
-  "The Ritz London",
-  "Shangri-La The Shard",
-  "Mandarin Oriental Hyde Park"
+  {
+    name: "The Savoy Hotel",
+    price: "2100"
+  },
+  {
+    name: "The Ritz London",
+    price: "2100"
+  },
+  {
+    name: "Shangri-La The Shard",
+    price: "2100"
+  },
+  {
+    name: "Mandarin Oriental Hyde Park",
+    price: "2100"
+  }
 ];
 
 export const hotelsAr = [
-  "فندق سافوي",
-  "فندق ريتز لندن",
-  "شانغريلا ذا شارد",
-  "ماندارين أورينتال هايد بارك"
+  {
+    name: "فندق سافوي",
+    price: "2100"
+  },
+  {
+    name: "فندق ريتز لندن",
+    price: "2100"
+  },
+  {
+    name: "شانغريلا ذا شارد",
+    price: "2100"
+  },
+  {
+    name: "ماندارين أورينتال هايد بارك",
+    price: "2100"
+  }
 ];
