@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
@@ -22,9 +21,9 @@ const Hotels = () => {
           image: "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"
         },
         {
-          title: "Thailand Package",
-          description: "Bangkok - Phuket\n10 days for 2 persons\n5-star hotels with breakfast\nDomestic flights included",
-          price: "Starting from $1,227",
+          title: "Istanbul Package - 10 Days",
+          description: "Istanbul - Bursa - Sapanca\nIncludes airport transfers\n4-star hotels with breakfast\nTouristic tours included",
+          price: "Starting from $2,293",
           image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4"
         },
         {
@@ -76,9 +75,9 @@ const Hotels = () => {
           image: "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"
         },
         {
-          title: "باكج تايلند",
-          description: "بانكوك - بوكيت\n10 ايام لشخصين\nاقامه 5 نجوم مع الافطار\nشامل الطيران الداخلي",
-          price: "ابتداء من 4600 ريال",
+          title: "باكج اسطنبول 10 ايام",
+          description: "اسطنبول - بورصه - سبنجه\nشامل الاستقبال والتوصيل\nفنادق 4 نجوم مع الافطار\nجولات سياحيه",
+          price: "ابتداء من 8600 ريال",
           image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4"
         },
         {
