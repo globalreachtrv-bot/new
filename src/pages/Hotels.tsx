@@ -16,8 +16,8 @@ const Hotels = () => {
       subtitle: "Discover our best hotel deals",
       deals: [
         {
-          title: "Russia Package",
-          description: "10 days between Moscow & St. Petersburg\n4-star hotels with breakfast for 2 persons\nTrain tickets included",
+          title: "Bosnia and Herzegovina Package",
+          description: "10 days between Sarajevo & Mostar\n4-star hotels with breakfast for 2 persons\nAll transfers included",
           price: "Starting from $1,733",
           image: "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"
         },
@@ -38,6 +38,30 @@ const Hotels = () => {
           description: "Trabzon - Uzungol\n11 days\nIncludes:\nAirport transfers\n5-star hotels with breakfast",
           price: "Starting from $1,947",
           image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
+        },
+        {
+          title: "Georgia Package",
+          description: "Tbilisi & Batumi\n8 days tour\n4-star hotels with breakfast\nAll transfers included",
+          price: "Starting from $1,500",
+          image: "https://images.unsplash.com/photo-1565109298090-5a4951624745"
+        },
+        {
+          title: "Armenia Package",
+          description: "Yerevan & Lake Sevan\n7 days tour\n4-star hotels with breakfast\nAll transfers included",
+          price: "Starting from $1,600",
+          image: "https://images.unsplash.com/photo-1589998059171-988d887df646"
+        },
+        {
+          title: "Albania Package",
+          description: "Tirana & Albanian Riviera\n9 days tour\n4-star hotels with breakfast\nAll transfers included",
+          price: "Starting from $1,400",
+          image: "https://images.unsplash.com/photo-1601232391536-69f73c0bb55e"
+        },
+        {
+          title: "Serbia Package",
+          description: "Belgrade & Novi Sad\n8 days tour\n4-star hotels with breakfast\nAll transfers included",
+          price: "Starting from $1,350",
+          image: "https://images.unsplash.com/photo-1608821664580-8886a929d6a8"
         }
       ]
     },
@@ -46,8 +70,8 @@ const Hotels = () => {
       subtitle: "اكتشف أفضل عروض الفنادق لدينا",
       deals: [
         {
-          title: "باكج روسيا",
-          description: "10 أيام بين موسكو و سانت بطرسبرغ\nفنادق 4 نجوم مع الافطار لشخصين\nشامل تذاكر القطار",
+          title: "باكج البوسنة والهرسك",
+          description: "10 أيام بين سراييفو وموستار\nفنادق 4 نجوم مع الافطار لشخصين\nشامل جميع التنقلات",
           price: "ابتداء من 6500 ريال",
           image: "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"
         },
@@ -68,6 +92,30 @@ const Hotels = () => {
           description: "طربزون - ازنقول\n11 يوم\nيشمل على:\nسياره استلام وتسليم من المطار\nفنادق 5 نجوم مع الافطار",
           price: "ابتداء من 7300 ريال",
           image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
+        },
+        {
+          title: "باكج جورجيا",
+          description: "تبليسي وباتومي\n8 أيام\nفنادق 4 نجوم مع الافطار\nشامل جميع التنقلات",
+          price: "ابتداء من 5600 ريال",
+          image: "https://images.unsplash.com/photo-1565109298090-5a4951624745"
+        },
+        {
+          title: "باكج ارمينيا",
+          description: "يريفان وبحيرة سيفان\n7 أيام\nفنادق 4 نجوم مع الافطار\nشامل جميع التنقلات",
+          price: "ابتداء من 6000 ريال",
+          image: "https://images.unsplash.com/photo-1589998059171-988d887df646"
+        },
+        {
+          title: "باكج البانيا",
+          description: "تيرانا والريفيرا الألبانية\n9 أيام\nفنادق 4 نجوم مع الافطار\nشامل جميع التنقلات",
+          price: "ابتداء من 5250 ريال",
+          image: "https://images.unsplash.com/photo-1601232391536-69f73c0bb55e"
+        },
+        {
+          title: "باكج صربيا",
+          description: "بلغراد ونوفي ساد\n8 أيام\nفنادق 4 نجوم مع الافطار\nشامل جميع التنقلات",
+          price: "ابتداء من 5050 ريال",
+          image: "https://images.unsplash.com/photo-1608821664580-8886a929d6a8"
         }
       ]
     }
@@ -100,7 +148,7 @@ const Hotels = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-[1400px] mx-auto">
           {text.deals.map((deal, index) => (
             <motion.div
               key={index}
@@ -111,21 +159,21 @@ const Hotels = () => {
               className="cursor-pointer"
             >
               <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300 h-full">
-                <div className="h-72 overflow-hidden">
+                <div className="h-48 overflow-hidden">
                   <img 
                     src={deal.image} 
                     alt={deal.title}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </div>
-                <CardHeader className="p-6">
-                  <CardTitle className="font-tajawal text-2xl font-bold text-primary">{deal.title}</CardTitle>
+                <CardHeader className="p-4">
+                  <CardTitle className="font-tajawal text-xl font-bold text-primary">{deal.title}</CardTitle>
                 </CardHeader>
-                <CardContent className="p-6 pt-0">
-                  <p className="text-gray-600 font-tajawal mb-6 whitespace-pre-line text-lg leading-relaxed">
+                <CardContent className="p-4 pt-0">
+                  <p className="text-gray-600 font-tajawal mb-4 whitespace-pre-line text-base leading-relaxed">
                     {deal.description}
                   </p>
-                  <p className="text-accent font-tajawal font-bold text-xl bg-accent/5 p-3 rounded-lg inline-block">
+                  <p className="text-accent font-tajawal font-bold text-lg bg-accent/5 p-2 rounded-lg inline-block">
                     {deal.price}
                   </p>
                 </CardContent>
