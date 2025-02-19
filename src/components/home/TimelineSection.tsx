@@ -48,7 +48,7 @@ export const TimelineSection = () => {
       date: "30 May",
       color: "from-amber-500/20 to-yellow-500/20",
       description: isEnglish ? "Immerse in vibrant culture" : "انغمس في الثقافة النابضة بالحياة",
-      image: "https://images.unsplash.com/photo-1426604966848-d7adac402bff",
+      image: "/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png",
       price: "949€"
     },
     { 
