@@ -61,6 +61,16 @@ const Flights = () => {
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
 
+  const getBackgroundImage = (title: string) => {
+    if (title === "Barcelona Cruise" || title === "كروز من برشلونة") {
+      return "url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21')";
+    }
+    if (title === "Italian Cruise" || title === "كروز من ايطاليا") {
+      return "url('https://images.unsplash.com/photo-1605218074967-441d46ce4f66')";
+    }
+    return "";
+  };
+
   const handleCardClick = (title: string) => {
     if (title === "Barcelona Cruise" || title === "كروز من برشلونة") {
       navigate('/barcelona-cruise');
@@ -98,20 +108,30 @@ const Flights = () => {
               onClick={() => handleCardClick(deal.title)}
               className="cursor-pointer"
             >
-              <Card className="hover:shadow-lg transition-shadow bg-[#800020]/80">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-4">
-                    <Plane className="w-6 h-6 text-white" />
-                  </div>
-                  <CardTitle className="font-tajawal text-white">{deal.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-white/90 font-tajawal mb-2 whitespace-pre-line">{deal.description}</p>
-                  <p className="text-white/90 font-tajawal mb-4">
-                    {isEnglish ? "From: " : "من: "}{deal.departure}
-                  </p>
-                  {deal.price && <p className="text-white font-tajawal font-bold">{deal.price}</p>}
-                </CardContent>
+              <Card 
+                className="hover:shadow-lg transition-shadow bg-[#800020]/80 relative overflow-hidden"
+                style={{
+                  backgroundImage: getBackgroundImage(deal.title),
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center'
+                }}
+              >
+                <div className="absolute inset-0 bg-[#800020]/80"></div>
+                <div className="relative z-10">
+                  <CardHeader>
+                    <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-4">
+                      <Plane className="w-6 h-6 text-white" />
+                    </div>
+                    <CardTitle className="font-tajawal text-white">{deal.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-white/90 font-tajawal mb-2 whitespace-pre-line">{deal.description}</p>
+                    <p className="text-white/90 font-tajawal mb-4">
+                      {isEnglish ? "From: " : "من: "}{deal.departure}
+                    </p>
+                    {deal.price && <p className="text-white font-tajawal font-bold">{deal.price}</p>}
+                  </CardContent>
+                </div>
               </Card>
             </motion.div>
           ))}
