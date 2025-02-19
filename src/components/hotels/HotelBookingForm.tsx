@@ -2,7 +2,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Form } from "@/components/ui/form";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { LanguageContext } from "../../App";
 import { toast } from "sonner";
 import { FormValues, formSchema } from "../../components/london/booking-form/types";
@@ -27,6 +27,8 @@ import { cairoHotelsContent } from "@/data/cairoHotelsContent";
 
 export function HotelBookingForm() {
   const { isEnglish } = useContext(LanguageContext);
+  const [selectedHotelPrice, setSelectedHotelPrice] = useState<string>("");
+  
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -38,48 +40,78 @@ export function HotelBookingForm() {
   const currentLang = isEnglish ? 'en' : 'ar';
   const hotels = cairoHotelsContent[currentLang].hotels;
 
+  // استخراج السعر من وصف الفندق
+  const getPrice = (description: string) => {
+    const priceMatch = description.match(/Price: (\d+,?\d*) SAR|السعر: (\d+,?\d*) ريال/);
+    return priceMatch ? (priceMatch[1] || priceMatch[2]) : "";
+  };
+
+  const handleHotelChange = (hotelTitle: string) => {
+    const selectedHotel = hotels.find(hotel => hotel.title === hotelTitle);
+    if (selectedHotel) {
+      const price = getPrice(selectedHotel.description);
+      setSelectedHotelPrice(price);
+      form.setValue("hotel", hotelTitle);
+      form.setValue("price", price);
+    }
+  };
+
   function onSubmit(values: FormValues) {
     console.log(values);
     toast.success(isEnglish ? "Booking request sent successfully!" : "تم إرسال طلب الحجز بنجاح!");
     form.reset();
+    setSelectedHotelPrice("");
   }
 
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 bg-white/95 p-6 rounded-xl shadow-lg">
-        <FormField
-          control={form.control}
-          name="hotel"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="font-tajawal">
-                {isEnglish ? "Select Hotel" : "اختر الفندق"}
-              </FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
-                <FormControl>
-                  <SelectTrigger className="bg-white">
-                    <SelectValue 
-                      placeholder={isEnglish ? "Select a hotel" : "اختر فندقاً"} 
-                      className="font-tajawal"
-                    />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent className="bg-white">
-                  {hotels.map((hotel, index) => (
-                    <SelectItem 
-                      key={index} 
-                      value={hotel.title}
-                      className="font-tajawal"
-                    >
-                      {hotel.title}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <div className="flex flex-col space-y-4">
+          <FormField
+            control={form.control}
+            name="hotel"
+            render={({ field }) => (
+              <FormItem className="flex-1">
+                <FormLabel className="font-tajawal">
+                  {isEnglish ? "Select Hotel" : "اختر الفندق"}
+                </FormLabel>
+                <div className="flex items-center gap-4">
+                  <div className="flex-1">
+                    <Select onValueChange={handleHotelChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger className="bg-white">
+                          <SelectValue 
+                            placeholder={isEnglish ? "Select a hotel" : "اختر فندقاً"} 
+                            className="font-tajawal"
+                          />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent className="bg-white">
+                        {hotels.map((hotel, index) => (
+                          <SelectItem 
+                            key={index} 
+                            value={hotel.title}
+                            className="font-tajawal"
+                          >
+                            {hotel.title}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  {selectedHotelPrice && (
+                    <div className="bg-primary text-white px-4 py-2 rounded-lg shadow-md">
+                      <span className="font-tajawal font-bold text-sm">
+                        {selectedHotelPrice} {isEnglish ? "SAR" : "ريال"}
+                      </span>
+                    </div>
+                  )}
+                </div>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
         <DatePicker form={form} isEnglish={isEnglish} />
         <PersonalInfoFields form={form} isEnglish={isEnglish} />
         <SubmitButton isEnglish={isEnglish} />
