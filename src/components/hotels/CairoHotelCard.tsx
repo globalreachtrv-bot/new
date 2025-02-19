@@ -20,9 +20,9 @@ export const CairoHotelCard = ({
 }: CairoHotelCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
 
-  // استخراج السعر من وصف الفندق
+  // استخراج السعر من وصف الفندق بشكل أكثر دقة
   const getPrice = (description: string) => {
-    const priceMatch = description.match(/Price: (\d+,\d+) SAR|السعر: (\d+,\d+) ريال/);
+    const priceMatch = description.match(/Price: (\d+,?\d*) SAR|السعر: (\d+,?\d*) ريال/);
     return priceMatch ? (priceMatch[1] || priceMatch[2]) : "";
   };
 
@@ -33,7 +33,7 @@ export const CairoHotelCard = ({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="bg-white rounded-xl shadow-lg overflow-hidden relative"
+      className="bg-white rounded-xl shadow-lg overflow-hidden relative min-h-[380px]"
     >
       <div className="h-[150px] overflow-hidden">
         <img 
@@ -42,7 +42,7 @@ export const CairoHotelCard = ({
           className="w-full h-full object-cover"
         />
       </div>
-      <div className="p-4">
+      <div className="p-4 pb-16"> {/* إضافة padding-bottom لترك مساحة للسعر */}
         <div className="flex flex-wrap items-center gap-1 mb-2">
           <h2 className="text-base font-tajawal font-bold text-primary">
             {title}
@@ -85,8 +85,8 @@ export const CairoHotelCard = ({
           </div>
         </div>
 
-        {/* عرض السعر */}
-        <div className="absolute bottom-3 right-3 bg-primary/90 text-white px-3 py-1 rounded-full">
+        {/* تحديث تنسيق السعر */}
+        <div className="absolute bottom-4 right-4 bg-primary text-white px-4 py-2 rounded-lg shadow-md">
           <span className="text-sm font-tajawal font-bold">
             {price} {isEnglish ? "SAR" : "ريال"}
           </span>
