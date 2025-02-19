@@ -56,7 +56,7 @@ export const TimelineSection = () => {
       date: "25 May",
       color: "from-indigo-500/20 to-sky-500/20",
       description: isEnglish ? "Adventure in the Swiss Alps" : "مغامرة في جبال الألب السويسرية",
-      image: "/lovable-uploads/2001d6a1-931d-4a36-bc4e-27d321d86685.png",
+      image: "/lovable-uploads/274ede50-29ee-4c7a-a8a6-76e180fda31b.png",
       price: "1299€"
     },
     { 
