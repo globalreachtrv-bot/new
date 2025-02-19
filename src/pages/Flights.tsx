@@ -98,19 +98,19 @@ const Flights = () => {
               onClick={() => handleCardClick(deal.title)}
               className="cursor-pointer"
             >
-              <Card className="hover:shadow-lg transition-shadow">
+              <Card className="hover:shadow-lg transition-shadow bg-[#800020]/80">
                 <CardHeader>
-                  <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mb-4">
-                    <Plane className="w-6 h-6 text-accent" />
+                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-4">
+                    <Plane className="w-6 h-6 text-white" />
                   </div>
-                  <CardTitle className="font-tajawal">{deal.title}</CardTitle>
+                  <CardTitle className="font-tajawal text-white">{deal.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-600 font-tajawal mb-2 whitespace-pre-line">{deal.description}</p>
-                  <p className="text-gray-600 font-tajawal mb-4">
+                  <p className="text-white/90 font-tajawal mb-2 whitespace-pre-line">{deal.description}</p>
+                  <p className="text-white/90 font-tajawal mb-4">
                     {isEnglish ? "From: " : "من: "}{deal.departure}
                   </p>
-                  {deal.price && <p className="text-accent font-tajawal font-bold">{deal.price}</p>}
+                  {deal.price && <p className="text-white font-tajawal font-bold">{deal.price}</p>}
                 </CardContent>
               </Card>
             </motion.div>
