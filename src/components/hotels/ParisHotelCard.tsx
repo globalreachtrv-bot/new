@@ -1,6 +1,8 @@
 
 import { motion } from "framer-motion";
 import { Star, Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
+import { useContext } from "react";
+import { LanguageContext } from "../../App";
 
 interface ParisHotelCardProps {
   title: string;
@@ -17,6 +19,20 @@ export const ParisHotelCard = ({
   images, 
   index 
 }: ParisHotelCardProps) => {
+  const { isEnglish } = useContext(LanguageContext);
+
+  // قائمة الأسعار للفنادق
+  const hotelPrices: { [key: string]: number } = {
+    "Warwick Paris Hotel": 4562,
+    "فندق وارويك باريس": 4562,
+    "Armoni Paris Hotel": 4300,
+    "فندق أرموني باريس": 4300,
+    "The Peninsula Paris": 3905,
+    "ذا بنينسولا باريس": 3905,
+    "Shangri-La Paris": 5890,
+    "شانغريلا باريس": 5890
+  };
+
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
@@ -50,20 +66,34 @@ export const ParisHotelCard = ({
         <div className="space-y-1.5">
           <div className="flex items-center gap-2 text-gray-600">
             <Calendar className="w-3 h-3" />
-            <span className="text-xs font-tajawal">5 Days</span>
+            <span className="text-xs font-tajawal">
+              {isEnglish ? "5 Days" : "٥ أيام"}
+            </span>
           </div>
           <div className="flex items-center gap-2 text-gray-600">
             <BedDouble className="w-3 h-3" />
-            <span className="text-xs font-tajawal">Deluxe Room</span>
+            <span className="text-xs font-tajawal">
+              {isEnglish ? "Deluxe Room" : "غرفة ديلوكس"}
+            </span>
           </div>
           <div className="flex items-center gap-2 text-gray-600">
             <Coffee className="w-3 h-3" />
-            <span className="text-xs font-tajawal">Breakfast Included</span>
+            <span className="text-xs font-tajawal">
+              {isEnglish ? "Breakfast Included" : "شامل الإفطار"}
+            </span>
           </div>
           <div className="flex items-center gap-2 text-gray-600">
             <Receipt className="w-3 h-3" />
-            <span className="text-xs font-tajawal">Tax Included</span>
+            <span className="text-xs font-tajawal">
+              {isEnglish ? "Tax Included" : "شامل الضريبة"}
+            </span>
           </div>
+        </div>
+
+        <div className="mt-4 text-right">
+          <p className="text-[#ea384c] font-bold font-tajawal text-lg">
+            {hotelPrices[title]} {isEnglish ? "SAR" : "ريال"}
+          </p>
         </div>
       </div>
     </motion.div>
