@@ -18,7 +18,7 @@ const BarcelonaCruise = () => {
     <div 
       className="min-h-screen bg-[#1EAEDB] bg-opacity-90"
       style={{
-        backgroundImage: `url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21')`,
+        backgroundImage: `url('/lovable-uploads/fafdd5bb-7d91-4a38-98f3-a0b79a972bd3.png')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundBlendMode: 'overlay',
@@ -48,7 +48,7 @@ const BarcelonaCruise = () => {
               className="rounded-xl overflow-hidden mb-8 shadow-xl"
             >
               <img 
-                src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21"
+                src="/lovable-uploads/fafdd5bb-7d91-4a38-98f3-a0b79a972bd3.png"
                 alt="Barcelona Cruise"
                 className="w-full h-[400px] object-cover"
               />
