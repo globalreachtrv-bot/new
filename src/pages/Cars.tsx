@@ -3,31 +3,18 @@ import * as React from "react";
 import { useContext, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Car, CalendarIcon } from "lucide-react";
 import { LanguageContext } from "../App";
-import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { format } from "date-fns";
-import { ar } from "date-fns/locale";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { CarDeals } from "@/components/cars/CarDeals";
+import { CarBookingForm } from "@/components/cars/CarBookingForm";
+import { BookingsTable } from "@/components/cars/BookingsTable";
+import { FormData, Booking } from "@/components/cars/types";
 
 const Cars: React.FC = () => {
   const { isEnglish } = useContext(LanguageContext);
   const [pickupDate, setPickupDate] = useState<Date>();
   const [returnDate, setReturnDate] = useState<Date>();
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<FormData>({
     pickupAirport: "",
     returnAirport: "",
     passengers: "",
@@ -35,7 +22,7 @@ const Cars: React.FC = () => {
     mobile: "",
     email: ""
   });
-  const [bookings, setBookings] = useState<Array<typeof formData & { pickupDate: Date; returnDate: Date }>>([]);
+  const [bookings, setBookings] = useState<Booking[]>([]);
 
   const content = {
     en: {
@@ -142,10 +129,8 @@ const Cars: React.FC = () => {
       return;
     }
     
-    // Add the new booking to the table
     setBookings([...bookings, { ...formData, pickupDate, returnDate }]);
     
-    // Show success message
     toast.success(
       isEnglish 
         ? "Booking request sent successfully!" 
@@ -194,212 +179,26 @@ const Cars: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* بطاقات العروض */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {text.deals.map((deal, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-            >
-              <Card className="hover:shadow-lg transition-shadow">
-                <div className="bg-transparent">
-                  <img 
-                    src={deal.image} 
-                    alt={deal.title}
-                    className="w-full h-48 object-contain rounded-t-lg"
-                  />
-                </div>
-                <CardHeader>
-                  <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mb-4">
-                    <Car className="w-6 h-6 text-accent" />
-                  </div>
-                  <CardTitle className="font-tajawal">{deal.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 font-tajawal mb-2">{deal.description}</p>
-                  <p className="text-gray-600 font-tajawal mb-4">{deal.features}</p>
-                  <p className="text-accent font-tajawal font-bold">{deal.price}</p>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
+        <CarDeals deals={text.deals} />
+        
+        <CarBookingForm
+          text={text}
+          isEnglish={isEnglish}
+          airports={airports}
+          formData={formData}
+          pickupDate={pickupDate}
+          returnDate={returnDate}
+          onSubmit={handleSubmit}
+          setFormData={setFormData}
+          setPickupDate={setPickupDate}
+          setReturnDate={setReturnDate}
+        />
 
-        {/* نموذج الحجز */}
-        <div className="max-w-4xl mx-auto mb-16">
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-tajawal text-2xl">
-                {isEnglish ? "Car Booking Form" : "نموذج حجز السيارة"}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* مكان استلام وتسليم السيارة */}
-                  <Select 
-                    onValueChange={(value) => setFormData({...formData, pickupAirport: value})}
-                  >
-                    <SelectTrigger className="font-tajawal">
-                      <SelectValue placeholder={text.form.placeholder.pickupAirport} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {airports.map((airport) => (
-                        <SelectItem key={airport.value} value={airport.value}>
-                          {airport.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-
-                  <Select
-                    onValueChange={(value) => setFormData({...formData, returnAirport: value})}
-                  >
-                    <SelectTrigger className="font-tajawal">
-                      <SelectValue placeholder={text.form.placeholder.returnAirport} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {airports.map((airport) => (
-                        <SelectItem key={airport.value} value={airport.value}>
-                          {airport.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-
-                  {/* تواريخ الاستلام والتسليم */}
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <Button
-                        variant="outline"
-                        className={`w-full justify-start text-right font-tajawal ${!pickupDate && "text-muted-foreground"}`}
-                      >
-                        <CalendarIcon className="ml-2 h-4 w-4" />
-                        {pickupDate ? format(pickupDate, "PPP", { locale: !isEnglish ? ar : undefined }) : text.form.pickupDate}
-                      </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar
-                        mode="single"
-                        selected={pickupDate}
-                        onSelect={setPickupDate}
-                        initialFocus
-                      />
-                    </PopoverContent>
-                  </Popover>
-
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <Button
-                        variant="outline"
-                        className={`w-full justify-start text-right font-tajawal ${!returnDate && "text-muted-foreground"}`}
-                      >
-                        <CalendarIcon className="ml-2 h-4 w-4" />
-                        {returnDate ? format(returnDate, "PPP", { locale: !isEnglish ? ar : undefined }) : text.form.returnDate}
-                      </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar
-                        mode="single"
-                        selected={returnDate}
-                        onSelect={setReturnDate}
-                        initialFocus
-                      />
-                    </PopoverContent>
-                  </Popover>
-
-                  {/* عدد الركاب والاسم */}
-                  <Input
-                    type="number"
-                    placeholder={text.form.placeholder.passengers}
-                    value={formData.passengers}
-                    onChange={(e) => setFormData({...formData, passengers: e.target.value})}
-                    className="font-tajawal"
-                  />
-
-                  <Input
-                    placeholder={text.form.placeholder.name}
-                    value={formData.name}
-                    onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    className="font-tajawal"
-                  />
-
-                  {/* رقم الجوال والبريد الإلكتروني */}
-                  <Input
-                    type="tel"
-                    placeholder={text.form.placeholder.mobile}
-                    value={formData.mobile}
-                    onChange={(e) => setFormData({...formData, mobile: e.target.value})}
-                    className="font-tajawal"
-                    dir="ltr"
-                  />
-
-                  <Input
-                    type="email"
-                    placeholder={text.form.placeholder.email}
-                    value={formData.email}
-                    onChange={(e) => setFormData({...formData, email: e.target.value})}
-                    className="font-tajawal"
-                    dir="ltr"
-                  />
-                </div>
-
-                <Button type="submit" className="w-full font-tajawal text-lg">
-                  {text.form.submit}
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* جدول الحجوزات */}
-        {bookings.length > 0 && (
-          <div className="max-w-6xl mx-auto">
-            <Card>
-              <CardHeader>
-                <CardTitle className="font-tajawal text-2xl">
-                  {isEnglish ? "Booking Requests" : "طلبات الحجز"}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead className="font-tajawal">{text.form.name}</TableHead>
-                      <TableHead className="font-tajawal">{text.form.pickupAirport}</TableHead>
-                      <TableHead className="font-tajawal">{text.form.returnAirport}</TableHead>
-                      <TableHead className="font-tajawal">{text.form.pickupDate}</TableHead>
-                      <TableHead className="font-tajawal">{text.form.returnDate}</TableHead>
-                      <TableHead className="font-tajawal">{text.form.passengers}</TableHead>
-                      <TableHead className="font-tajawal">{text.form.mobile}</TableHead>
-                      <TableHead className="font-tajawal">{text.form.email}</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {bookings.map((booking, index) => (
-                      <TableRow key={index}>
-                        <TableCell className="font-tajawal">{booking.name}</TableCell>
-                        <TableCell className="font-tajawal">{booking.pickupAirport}</TableCell>
-                        <TableCell className="font-tajawal">{booking.returnAirport}</TableCell>
-                        <TableCell className="font-tajawal">
-                          {format(booking.pickupDate, "PPP", { locale: !isEnglish ? ar : undefined })}
-                        </TableCell>
-                        <TableCell className="font-tajawal">
-                          {format(booking.returnDate, "PPP", { locale: !isEnglish ? ar : undefined })}
-                        </TableCell>
-                        <TableCell className="font-tajawal">{booking.passengers}</TableCell>
-                        <TableCell className="font-tajawal">{booking.mobile}</TableCell>
-                        <TableCell className="font-tajawal">{booking.email}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </CardContent>
-            </Card>
-          </div>
-        )}
+        <BookingsTable
+          bookings={bookings}
+          text={text}
+          isEnglish={isEnglish}
+        />
       </main>
     </div>
   );
