@@ -8,6 +8,7 @@ import { Features } from "@/components/cruise/Features";
 import { Prices } from "@/components/cruise/Prices";
 import { Itinerary } from "@/components/cruise/Itinerary";
 import { Includes } from "@/components/cruise/Includes";
+import { BookingForm } from "@/components/cruise/BookingForm";
 import { cruiseContent } from "@/data/cruiseContent";
 
 const BarcelonaCruise = () => {
@@ -72,19 +73,8 @@ const BarcelonaCruise = () => {
               stops={text.itinerary}
               isEnglish={isEnglish}
             />
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-center"
-            >
-              <Button
-                size="lg"
-                className="bg-accent hover:bg-accent/90 text-white font-tajawal text-xl px-12 py-6"
-              >
-                {text.buttonText}
-              </Button>
-            </motion.div>
+            
+            <BookingForm />
           </div>
         </main>
       </div>
