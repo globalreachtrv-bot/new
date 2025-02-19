@@ -22,7 +22,7 @@ export const MoscowHotelCard = ({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="bg-white rounded-xl shadow-lg overflow-hidden"
+      className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col"
     >
       <div className="h-[200px] overflow-hidden">
         <img
@@ -31,7 +31,7 @@ export const MoscowHotelCard = ({
           className="w-full h-full object-cover"
         />
       </div>
-      <div className="p-4">
+      <div className="p-4 flex-1 flex flex-col">
         <div className="flex flex-wrap items-center gap-1 mb-2">
           <h2 className="text-base font-tajawal font-bold text-primary">
             {title}
@@ -47,7 +47,7 @@ export const MoscowHotelCard = ({
           {description}
         </p>
 
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 mb-3">
           <div className="flex items-center gap-2 text-gray-600">
             <Calendar className="w-3 h-3" />
             <span className="text-xs font-tajawal">4 Nights</span>
@@ -66,8 +66,8 @@ export const MoscowHotelCard = ({
           </div>
         </div>
 
-        <div className="mt-4 text-center">
-          <p className="text-[#ea384c] font-bold font-tajawal">
+        <div className="mt-auto text-right">
+          <p className="text-[#ea384c] font-bold font-tajawal text-lg">
             {stars === 5 ? "$500" : "$300"} / night
           </p>
         </div>
