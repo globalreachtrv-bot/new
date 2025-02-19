@@ -1,57 +1,59 @@
 
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { Button } from "../ui/button";
+import { LanguageContext } from "../../App";
+import { useContext } from "react";
 
-interface PackageCardProps {
+interface Package {
   title: string;
+  price?: string;
   description: string;
-  price: string;
   image: string;
-  index: number;
-  buttonText: string;
-  className?: string;
-  onButtonClick?: () => void;
+  link?: string;
 }
 
-export const PackageCard = ({
-  title,
-  description,
-  price,
-  image,
-  index,
-  buttonText,
-  className = "bg-white/10",
-  onButtonClick
-}: PackageCardProps) => {
+interface PackageCardProps {
+  package: Package;
+  onClick?: () => void;
+  buttonText: string;
+}
+
+export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardProps) => {
+  const { isEnglish } = useContext(LanguageContext);
+
+  const handleClick = () => {
+    if (pkg.link) {
+      window.location.href = pkg.link;
+    } else if (onClick) {
+      onClick();
+    }
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{ scale: 1.03 }}
-      transition={{ duration: 0.4, delay: index * 0.1 }}
-      className={`${className} backdrop-blur-md rounded-xl overflow-hidden shadow-xl border border-white/10`}
+      whileHover={{ scale: 1.05 }}
+      transition={{ duration: 0.3 }}
+      className="bg-white/80 backdrop-blur-sm rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition-all border border-white/20"
     >
-      <div 
-        className="h-48 w-full"
-        style={{
-          backgroundImage: `url(${image})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center'
-        }}
-      />
-      <div className="p-4">
-        <h3 className="text-xl font-tajawal font-bold text-white mb-2">{title}</h3>
-        <p className="text-gray-300 font-tajawal mb-3 text-sm">{description}</p>
-        <div className="flex justify-between items-center">
-          <p className="text-xl font-bold text-accent">{price}</p>
-          <Button 
-            variant="default"
-            className="bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-semibold px-6 py-2 rounded-lg transition-all duration-300"
-            onClick={onButtonClick}
-          >
-            {buttonText}
-          </Button>
-        </div>
+      <div className="relative h-48">
+        <img 
+          src={pkg.image} 
+          alt={pkg.title}
+          className="w-full h-full object-cover"
+        />
+      </div>
+      <div className="p-6">
+        <h3 className="text-2xl font-tajawal font-bold text-primary mb-2">{pkg.title}</h3>
+        <p className="text-gray-600 font-tajawal mb-4">{pkg.description}</p>
+        {pkg.price && <p className="text-accent font-tajawal font-bold mb-4">{pkg.price}</p>}
+        <Button 
+          onClick={handleClick}
+          className="w-full font-tajawal"
+        >
+          {buttonText}
+        </Button>
       </div>
     </motion.div>
   );
