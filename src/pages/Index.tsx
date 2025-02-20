@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -15,31 +16,9 @@ const Index = () => {
   const navigate = useNavigate();
   const { content, islandPackages } = useHomeContent();
 
-  const handlePackageClick = (packageTitle: string) => {
-    if (packageTitle === (isEnglish ? "Cairo Nights" : "ليالي القاهرة")) {
-      navigate('/cairo-hotels');
-    } else if (packageTitle === (isEnglish ? "Romance in Paris" : "رومانسية باريس")) {
-      navigate('/paris-offer');
-    } else if (packageTitle === (isEnglish ? "Russia Beauty" : "جمال روسيا")) {
-      navigate('/moscow-offers');
-    } else if (packageTitle === (isEnglish ? "London Joy" : "متعة لندن")) {
-      navigate('/london-tour');
-    } else if (packageTitle === (isEnglish ? "Maldives Dream" : "حلم المالديف")) {
-      navigate('/maldives-offer');
-    } else if (packageTitle === (isEnglish ? "Bali Serenity" : "سحر بالي")) {
-      navigate('/bali-magic');
-    } else if (packageTitle === (isEnglish ? "Mauritius Magic" : "سحر موريشيوس")) {
-      navigate('/mauritius-magic');
-    } else if (packageTitle === (isEnglish ? "Seychelles Wonder" : "روعة السيشل")) {
-      navigate('/seychelles-magic');
-    } else if (packageTitle === (isEnglish ? "Indonesia Paradise" : "إندونيسيا")) {
-      navigate('/indonesia-packages');
-    } else if (packageTitle === (isEnglish ? "Thailand Adventure" : "تايلند")) {
-      navigate('/thailand-packages');
-    } else if (packageTitle === (isEnglish ? "Malaysia Experience" : "ماليزيا")) {
-      navigate('/malaysia-packages');
-    } else if (packageTitle === (isEnglish ? "Singapore Discovery" : "سنغافورة")) {
-      navigate('/singapore-packages');
+  const handlePackageClick = (packageData: any) => {
+    if (packageData.link) {
+      navigate(packageData.link);
     }
   };
 
@@ -53,10 +32,8 @@ const Index = () => {
         backgroundAttachment: 'fixed'
       }}
     >
-      {/* Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70" />
       
-      {/* Content */}
       <div className="relative">
         <Navbar />
         <HeroSection text={content} />

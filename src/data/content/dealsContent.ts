@@ -13,7 +13,8 @@ export const getHotDealsContent = (isEnglish: boolean) => ({
       title: isEnglish ? "Paris Romance" : "رومانسية باريس",
       price: isEnglish ? "Starting from 2,800 SAR" : "تبدأ من 2800 ريال",
       description: isEnglish ? "7 days in the city of love" : "7 أيام في مدينة الحب",
-      image: "https://images.unsplash.com/photo-1431274172761-fca41d930114"
+      image: "https://images.unsplash.com/photo-1431274172761-fca41d930114",
+      link: "/paris-offer"
     },
     {
       title: isEnglish ? "Moscow Beauty" : "جمال موسكو",
@@ -26,7 +27,8 @@ export const getHotDealsContent = (isEnglish: boolean) => ({
       title: isEnglish ? "London Joy" : "متعة لندن",
       price: isEnglish ? "Starting from 3,560 SAR" : "تبدأ من 3560 ريال",
       description: isEnglish ? "7 days in the city of fog" : "7 أيام في مدينة الضباب",
-      image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"
+      image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
+      link: "/london-tour"
     }
   ]
 });
