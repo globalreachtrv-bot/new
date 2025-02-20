@@ -21,6 +21,25 @@ export const LondonHotelCard = ({
 }: LondonHotelCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
 
+  const getPrice = (hotelTitle: string): string => {
+    switch (hotelTitle) {
+      case "The Savoy Hotel":
+      case "فندق سافوي":
+        return "4500";
+      case "The Ritz London":
+      case "فندق ريتز لندن":
+        return "3900";
+      case "Shangri-La The Shard":
+      case "شانغريلا ذا شارد":
+        return "5600";
+      case "Mandarin Oriental Hyde Park":
+      case "ماندارين أورينتال هايد بارك":
+        return "5900";
+      default:
+        return "3200";
+    }
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -80,7 +99,7 @@ export const LondonHotelCard = ({
 
         <div className="mt-auto text-right">
           <p className="text-[#ea384c] font-bold font-tajawal text-lg">
-            {stars === 5 ? "2100" : "1500"} {isEnglish ? "SAR" : "ريال"}
+            {getPrice(title)} {isEnglish ? "SAR" : "ريال"}
           </p>
         </div>
       </div>

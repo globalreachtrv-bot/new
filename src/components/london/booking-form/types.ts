@@ -26,37 +26,37 @@ export type FormValues = z.infer<typeof formSchema>;
 export const hotels = [
   {
     name: "The Savoy Hotel",
-    price: "2100"
+    price: "4500"
   },
   {
     name: "The Ritz London",
-    price: "2100"
+    price: "3900"
   },
   {
     name: "Shangri-La The Shard",
-    price: "2100"
+    price: "5600"
   },
   {
     name: "Mandarin Oriental Hyde Park",
-    price: "2100"
+    price: "5900"
   }
 ];
 
 export const hotelsAr = [
   {
     name: "فندق سافوي",
-    price: "2100"
+    price: "4500"
   },
   {
     name: "فندق ريتز لندن",
-    price: "2100"
+    price: "3900"
   },
   {
     name: "شانغريلا ذا شارد",
-    price: "2100"
+    price: "5600"
   },
   {
     name: "ماندارين أورينتال هايد بارك",
-    price: "2100"
+    price: "5900"
   }
 ];
