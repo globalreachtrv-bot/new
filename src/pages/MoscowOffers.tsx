@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { MoscowHeader } from "@/components/moscow/MoscowHeader";
 import { MoscowHotelsGrid } from "@/components/moscow/MoscowHotelsGrid";
@@ -48,7 +47,7 @@ const MoscowOffers = () => {
       description: isEnglish 
         ? "Historic luxury in central Moscow" 
         : "فخامة تاريخية في وسط موسكو",
-      image: "/lovable-uploads/aee5b3a3-0917-4cd7-a1fc-67c2e225c556.png"
+      image: "/lovable-uploads/4d789b22-424d-4316-b4ab-709390fb88a5.png"
     },
     {
       title: isEnglish ? "Crowne Plaza Moscow" : "كراون بلازا موسكو",
