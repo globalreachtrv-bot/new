@@ -12,8 +12,8 @@ export const ServicesSection = ({ text }: { text: any }) => {
   const handleServiceClick = (service: string) => {
     console.log('Clicked service:', service);
     switch (service) {
-      case 'hotels':
-        navigate('/hotels');
+      case 'special-requests':
+        navigate('/special-requests');
         break;
       case 'cruises':
         navigate('/barcelona-cruise');
@@ -43,7 +43,7 @@ export const ServicesSection = ({ text }: { text: any }) => {
             title={text.services.hotel.title}
             description={text.services.hotel.desc}
             icon={<Hotel className="w-8 h-8 text-accent" />}
-            onClick={() => handleServiceClick('hotels')}
+            onClick={() => handleServiceClick('special-requests')}
           />
           <ServiceCard
             title={text.services.flight.title}
