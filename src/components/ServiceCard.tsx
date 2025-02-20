@@ -1,5 +1,5 @@
 
-import { motion as m } from "framer-motion";
+import { motion } from "framer-motion";
 import React from "react";
 
 interface ServiceCardProps {
@@ -9,9 +9,15 @@ interface ServiceCardProps {
   onClick?: () => void;
 }
 
+const MotionDiv = motion.div;
+
 export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardProps) => {
   return (
-    <div
+    <MotionDiv
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ scale: 1.05 }}
+      transition={{ duration: 0.3 }}
       onClick={onClick}
       className="bg-white/80 backdrop-blur-sm p-8 rounded-xl shadow-xl hover:shadow-2xl transition-all border border-white/20 cursor-pointer flex flex-col"
     >
@@ -40,6 +46,6 @@ export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardPr
           )}
         </span>
       </div>
-    </div>
+    </MotionDiv>
   );
 };
