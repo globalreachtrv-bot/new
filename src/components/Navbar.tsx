@@ -55,7 +55,7 @@ export const Navbar = () => {
       <div className="container mx-auto px-6">
         <div className="flex items-center h-20 justify-between">
           {/* Left section with navigation menu and language toggle */}
-          <div className="hidden md:flex items-center space-x-6">
+          <div className="hidden md:flex items-center space-x-8">
             <NavigationMenu menuItems={text.menu} />
             <div className="h-8 w-[1px] bg-gray-200"></div>
             <motion.div whileHover={{ scale: 1.05 }}>
@@ -112,10 +112,12 @@ export const Navbar = () => {
           <div className="md:hidden animate-fade-up">
             <div className="flex flex-col space-y-5 py-6 border-t border-gray-100">
               <SearchBar placeholder={text.search} isMobile />
-              <NavigationMenu 
-                menuItems={text.menu} 
-                onItemClick={() => setIsOpen(false)} 
-              />
+              <div className="px-2">
+                <NavigationMenu 
+                  menuItems={text.menu} 
+                  onItemClick={() => setIsOpen(false)} 
+                />
+              </div>
               <div className="h-[1px] w-full bg-gray-100"></div>
               <Button 
                 onClick={toggleLanguage}
