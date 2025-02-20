@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { MoscowHeader } from "@/components/moscow/MoscowHeader";
 import { MoscowHotelsGrid } from "@/components/moscow/MoscowHotelsGrid";
@@ -63,7 +64,7 @@ const MoscowOffers = () => {
       description: isEnglish 
         ? "Modern comfort in Moscow's heart" 
         : "راحة عصرية في قلب موسكو",
-      image: "/lovable-uploads/a983bfde-fee8-417e-9133-e9397d7f2e1a.png"
+      image: "/lovable-uploads/9c33b5a1-e237-4ff0-b166-252db33a8650.png"
     },
     {
       title: isEnglish ? "Holiday Inn Moscow" : "هوليداي إن موسكو",
