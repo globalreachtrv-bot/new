@@ -1,0 +1,44 @@
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { Form } from "@/components/ui/form";
+import { useContext } from "react";
+import { LanguageContext } from "../../App";
+import { toast } from "sonner";
+import { FormValues, formSchema } from "./booking-form/types";
+import { ResortSelect } from "./booking-form/ResortSelect";
+import { DatePicker } from "../london/booking-form/DatePicker";
+import { PersonalInfoFields } from "../london/booking-form/PersonalInfoFields";
+
+export function SeychellesBookingForm() {
+  const { isEnglish } = useContext(LanguageContext);
+  const form = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      email: "",
+      price: "",
+    },
+  });
+
+  function onSubmit(values: FormValues) {
+    console.log(values);
+    toast.success(isEnglish ? "Booking request sent successfully!" : "تم إرسال طلب الحجز بنجاح!");
+    form.reset();
+  }
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 bg-white/95 p-6 rounded-xl shadow-lg">
+        <ResortSelect form={form} isEnglish={isEnglish} />
+        <DatePicker form={form} isEnglish={isEnglish} />
+        <PersonalInfoFields form={form} isEnglish={isEnglish} />
+        <button 
+          type="submit" 
+          className="w-full bg-[#ea384c] hover:bg-[#ea384c]/90 text-white rounded-md py-3 font-tajawal text-lg transition-colors"
+        >
+          {isEnglish ? "Send Request" : "إرسال الطلب"}
+        </button>
+      </form>
+    </Form>
+  );
+}
