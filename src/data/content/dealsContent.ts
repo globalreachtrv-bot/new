@@ -7,7 +7,7 @@ export const getHotDealsContent = (isEnglish: boolean) => ({
       price: isEnglish ? "Starting from 1,500 SAR" : "تبدأ من 1500 ريال",
       description: isEnglish ? "5 days in Cairo & Sharm El Sheikh hotels" : "5 أيام في فنادق القاهرة - شرم الشيخ",
       image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
-      link: "https://preview--fursan.lovable.app/cairo-hotels"
+      link: "/cairo-hotels"
     },
     {
       title: isEnglish ? "Paris Romance" : "رومانسية باريس",
@@ -19,7 +19,8 @@ export const getHotDealsContent = (isEnglish: boolean) => ({
       title: isEnglish ? "Moscow Beauty" : "جمال موسكو",
       price: isEnglish ? "Starting from 1,800 SAR" : "تبدأ من 1800 ريال",
       description: isEnglish ? "8 days exploring Moscow landmarks" : "8 أيام في استكشاف معالم موسكو",
-      image: "https://images.unsplash.com/photo-1513326738677-b964603b136d"
+      image: "https://images.unsplash.com/photo-1513326738677-b964603b136d",
+      link: "/moscow-offers"
     },
     {
       title: isEnglish ? "London Joy" : "متعة لندن",
