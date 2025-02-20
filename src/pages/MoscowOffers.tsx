@@ -67,7 +67,7 @@ const MoscowOffers = () => {
       image: "/lovable-uploads/9c33b5a1-e237-4ff0-b166-252db33a8650.png"
     },
     {
-      title: isEnglish ? "Holiday Inn Moscow" : "هوليداي إن موسكو",
+      title: isEnglish ? "Penta Hotel Moscow, Arbat" : "فندق بنتا موسكو، أربات",
       stars: 4,
       description: isEnglish 
         ? "Comfortable stay in Moscow" 
