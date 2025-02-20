@@ -10,13 +10,13 @@ export const ServicesSection = ({ text }: { text: any }) => {
   const navigate = useNavigate();
 
   const handleServiceClick = (service: string) => {
-    console.log('Clicked service:', service); // للتأكد من أن الوظيفة تعمل
+    console.log('Clicked service:', service);
     switch (service) {
-      case 'special-requests':
-        navigate('/special-requests');
+      case 'hotels':
+        navigate('/hotels');
         break;
-      case 'flights':
-        navigate('/flights');
+      case 'cruises':
+        navigate('/barcelona-cruise');
         break;
       case 'visas':
         navigate('/visas');
@@ -25,7 +25,7 @@ export const ServicesSection = ({ text }: { text: any }) => {
         navigate('/cars');
         break;
       case 'packages':
-        navigate('/special-requests');
+        navigate('/indonesia-packages');
         break;
       default:
         navigate('/contact');
@@ -43,13 +43,13 @@ export const ServicesSection = ({ text }: { text: any }) => {
             title={text.services.hotel.title}
             description={text.services.hotel.desc}
             icon={<Hotel className="w-8 h-8 text-accent" />}
-            onClick={() => handleServiceClick('special-requests')}
+            onClick={() => handleServiceClick('hotels')}
           />
           <ServiceCard
             title={text.services.flight.title}
             description={text.services.flight.desc}
             icon={<Ship className="w-8 h-8 text-accent" />}
-            onClick={() => handleServiceClick('flights')}
+            onClick={() => handleServiceClick('cruises')}
           />
           <ServiceCard
             title={text.services.visa.title}
