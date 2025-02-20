@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { HotelCard } from "@/components/hotels/HotelCard";
 import { motion } from "framer-motion";
 import { BaliBookingForm } from "@/components/bali/BaliBookingForm";
+import { Star } from "lucide-react";
 
 const BaliMagic = () => {
   const { isEnglish } = useContext(LanguageContext);
