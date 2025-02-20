@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { MoscowHeader } from "@/components/moscow/MoscowHeader";
 import { MoscowHotelsGrid } from "@/components/moscow/MoscowHotelsGrid";
@@ -18,12 +19,12 @@ const MoscowOffers = () => {
       image: "/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png"
     },
     {
-      title: isEnglish ? "Ritz-Carlton Moscow" : "ريتز كارلتون موسكو",
+      title: isEnglish ? "Hyatt Regency Moscow Petrovsky Park" : "حياة ريجنسي موسكو بتروفسكي بارك",
       stars: 5,
       description: isEnglish 
         ? "Iconic luxury hotel with stunning views" 
         : "فندق فاخر مميز مع إطلالات خلابة",
-      image: "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png"
+      image: "/lovable-uploads/2de9565f-d413-4b19-bf20-26f25b32d5bf.png"
     },
     {
       title: isEnglish ? "Four Seasons Hotel Moscow" : "فندق فور سيزونز موسكو",
