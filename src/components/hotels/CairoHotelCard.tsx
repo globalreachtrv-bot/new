@@ -85,7 +85,7 @@ export const CairoHotelCard = ({
           </div>
         </div>
 
-        <div className="mt-auto pt-2">
+        <div className="mt-auto">
           <p className="text-[#ea384c] font-bold font-tajawal text-lg text-center">
             {price} {isEnglish ? "SAR" : "ريال"}
           </p>
