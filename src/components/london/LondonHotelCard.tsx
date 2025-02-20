@@ -23,8 +23,8 @@ export const LondonHotelCard = ({
 
   const getPrice = (hotelTitle: string): string => {
     switch (hotelTitle) {
-      case "The Savoy Hotel":
-      case "فندق سافوي":
+      case "The Royal Garden Hotel":
+      case "فندق رويال جاردن":
         return "4500";
       case "The Cumberland London":
       case "فندق كمبرلاند لندن":

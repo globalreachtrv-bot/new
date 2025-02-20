@@ -10,12 +10,12 @@ const LondonTour = () => {
 
   const hotels = [
     {
-      title: isEnglish ? "The Savoy Hotel" : "فندق سافوي",
+      title: isEnglish ? "The Royal Garden Hotel" : "فندق رويال جاردن",
       stars: 5,
       description: isEnglish 
         ? "Experience luxury in the heart of London" 
         : "استمتع بالفخامة في قلب لندن",
-      image: "/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png"
+      image: "/lovable-uploads/0f3b5823-b516-4b60-a880-60aa2fe2a124.png"
     },
     {
       title: isEnglish ? "The Cumberland London" : "فندق كمبرلاند لندن",
