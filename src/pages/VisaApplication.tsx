@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
@@ -106,8 +105,8 @@ const VisaApplication = () => {
     try {
       let photoPath = "";
 
+      // Only attempt upload if a file was selected
       if (uploadedFile) {
-        // First, upload the photo
         const formData = new FormData();
         formData.append('file', uploadedFile);
 
@@ -128,12 +127,12 @@ const VisaApplication = () => {
         }
       }
 
-      // Now send the email with all the data including the photo path
+      // Send the email with all the data, including photo path if available
       const submissionData = {
         ...formData,
         visaType,
         travelDate: date?.toISOString(),
-        passportPhotoPath: photoPath,
+        passportPhotoPath: photoPath, // Will be empty string if no file was uploaded
         formType: 'Visa Application'
       };
 
@@ -325,7 +324,6 @@ const VisaApplication = () => {
                         className="sr-only"
                         accept="image/*,.pdf"
                         onChange={handleFileChange}
-                        required
                       />
                     </label>
                   </div>
