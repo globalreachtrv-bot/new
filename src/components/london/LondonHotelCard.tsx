@@ -29,8 +29,8 @@ export const LondonHotelCard = ({
       case "The Cumberland London":
       case "فندق كمبرلاند لندن":
         return "3900";
-      case "Shangri-La The Shard":
-      case "شانغريلا ذا شارد":
+      case "The Beau Tree Hotel":
+      case "فندق ذا بو تري":
         return "5600";
       case "Mandarin Oriental Hyde Park":
       case "ماندارين أورينتال هايد بارك":

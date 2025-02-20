@@ -33,7 +33,7 @@ export const hotels = [
     price: "3900"
   },
   {
-    name: "Shangri-La The Shard",
+    name: "The Beau Tree Hotel",
     price: "5600"
   },
   {
@@ -52,7 +52,7 @@ export const hotelsAr = [
     price: "3900"
   },
   {
-    name: "شانغريلا ذا شارد",
+    name: "فندق ذا بو تري",
     price: "5600"
   },
   {

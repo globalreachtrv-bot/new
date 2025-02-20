@@ -26,12 +26,12 @@ const LondonTour = () => {
       image: "/lovable-uploads/7e4f0ca8-bf79-4873-8c70-f115ce5d435e.png"
     },
     {
-      title: isEnglish ? "Shangri-La The Shard" : "شانغريلا ذا شارد",
+      title: isEnglish ? "The Beau Tree Hotel" : "فندق ذا بو تري",
       stars: 5,
       description: isEnglish 
-        ? "Modern luxury in London's tallest building" 
-        : "فخامة عصرية في أطول مبنى في لندن",
-      image: "/lovable-uploads/e36ff51a-66d1-4db2-8a2b-eff17280f8e2.png"
+        ? "Modern luxury in London's finest location" 
+        : "فخامة عصرية في أفضل موقع بلندن",
+      image: "/lovable-uploads/f82e419c-6b38-4df0-b387-955a3dce147c.png"
     },
     {
       title: isEnglish ? "Mandarin Oriental Hyde Park" : "ماندارين أورينتال هايد بارك",
