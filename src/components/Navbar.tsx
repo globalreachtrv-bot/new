@@ -5,14 +5,12 @@ import { Link } from "react-router-dom";
 import { LanguageContext } from "../App";
 import { motion } from "framer-motion";
 import { Button } from "./ui/button";
-import { SearchBar } from "./navbar/SearchBar";
 import { NavigationMenu } from "./navbar/NavigationMenu";
 import { ContactButton } from "./navbar/ContactButton";
 
 const content = {
   en: {
     logo: "Fursan Najd Travel & Tourism",
-    search: "Search packages, visas, hotels...",
     menu: {
       home: "Home",
       hotels: "Packages",
@@ -24,7 +22,6 @@ const content = {
   },
   ar: {
     logo: "فرسان نجد للسياحة والسفر",
-    search: "ابحث عن الباقات والتأشيرات والفنادق...",
     menu: {
       home: "الرئيسية",
       hotels: "الباقات",
@@ -79,11 +76,8 @@ export const Navbar = () => {
             </button>
           </div>
 
-          {/* Center section with search and phone number */}
+          {/* Center section with phone number */}
           <div className="flex items-center gap-4 flex-1 justify-center">
-            <div className="hidden md:block max-w-xs w-full">
-              <SearchBar placeholder={text.search} />
-            </div>
             <ContactButton whatsappNumber={whatsappNumber} />
           </div>
 
@@ -104,7 +98,6 @@ export const Navbar = () => {
         {isOpen && (
           <div className="md:hidden">
             <div className="flex flex-col space-y-4 pb-4">
-              <SearchBar placeholder={text.search} isMobile />
               <NavigationMenu 
                 menuItems={text.menu} 
                 onItemClick={() => setIsOpen(false)} 
