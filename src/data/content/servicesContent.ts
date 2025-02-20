@@ -2,10 +2,10 @@
 export const getServicesContent = (isEnglish: boolean) => ({
   title: isEnglish ? "Our Services" : "خدماتنا",
   hotel: {
-    title: isEnglish ? "Hotel Booking" : "حجز الفنادق",
+    title: isEnglish ? "Special Requests" : "طلبات خاصة",
     desc: isEnglish 
-      ? "Choose from thousands of hotels worldwide at the best prices"
-      : "اختر من بين آلاف الفنادق حول العالم بأفضل الأسعار"
+      ? "Marbella Villas - Resorts - Country Houses - Cottages"
+      : "فلل ماربيا - منتجعات - بيوت ريفيه - كوخ"
   },
   flight: {
     title: isEnglish ? "Cruise Trips" : "رحلات كروز",
