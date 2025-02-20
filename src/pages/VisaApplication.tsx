@@ -12,13 +12,25 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { format } from "date-fns";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { CalendarIcon, Upload } from "lucide-react";
+import { CalendarIcon, Loader2, Upload } from "lucide-react";
 import { LanguageContext } from "../App";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 const VisaApplication = () => {
   const { visaType } = useParams();
   const { isEnglish } = useContext(LanguageContext);
   const [date, setDate] = useState<Date>();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    numberOfTravellers: "",
+    nationality: "",
+    phone: "",
+    email: "",
+  });
 
   const content = {
     en: {
@@ -76,9 +88,80 @@ const VisaApplication = () => {
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { id, value } = e.target;
+    setFormData(prev => ({ ...prev, [id]: value }));
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      setUploadedFile(e.target.files[0]);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission logic here
+    setIsSubmitting(true);
+
+    try {
+      let photoPath = "";
+
+      if (uploadedFile) {
+        const formData = new FormData();
+        formData.append('file', uploadedFile);
+
+        const { data: uploadData, error: uploadError } = await supabase.functions.invoke('upload-passport-photo', {
+          body: formData,
+        });
+
+        if (uploadError) throw uploadError;
+        photoPath = uploadData.filePath;
+      }
+
+      const submissionData = {
+        ...formData,
+        visaType,
+        travelDate: date,
+        passportPhotoPath: photoPath,
+        formType: 'Visa Application'
+      };
+
+      const { error: emailError } = await supabase.functions.invoke('send-booking-email', {
+        body: submissionData
+      });
+
+      if (emailError) throw emailError;
+
+      toast.success(isEnglish ? 
+        "Visa application submitted successfully!" : 
+        "تم تقديم طلب التأشيرة بنجاح!"
+      );
+
+      // Reset form
+      setFormData({
+        firstName: "",
+        lastName: "",
+        numberOfTravellers: "",
+        nationality: "",
+        phone: "",
+        email: "",
+      });
+      setDate(undefined);
+      setUploadedFile(null);
+      
+      // Reset file input
+      const fileInput = document.getElementById('passport-upload') as HTMLInputElement;
+      if (fileInput) fileInput.value = '';
+
+    } catch (error) {
+      console.error('Error submitting visa application:', error);
+      toast.error(isEnglish ? 
+        "Error submitting application. Please try again." : 
+        "خطأ في تقديم الطلب. يرجى المحاولة مرة أخرى."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -100,12 +183,24 @@ const VisaApplication = () => {
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
               <Label htmlFor="firstName">{text.firstName}</Label>
-              <Input id="firstName" className="font-tajawal" required />
+              <Input 
+                id="firstName" 
+                className="font-tajawal" 
+                required 
+                value={formData.firstName}
+                onChange={handleInputChange}
+              />
             </div>
 
             <div className="space-y-2">
               <Label htmlFor="lastName">{text.lastName}</Label>
-              <Input id="lastName" className="font-tajawal" required />
+              <Input 
+                id="lastName" 
+                className="font-tajawal" 
+                required 
+                value={formData.lastName}
+                onChange={handleInputChange}
+              />
             </div>
 
             <div className="space-y-2">
@@ -116,6 +211,8 @@ const VisaApplication = () => {
                 min="1" 
                 className="font-tajawal" 
                 required 
+                value={formData.numberOfTravellers}
+                onChange={handleInputChange}
               />
             </div>
 
@@ -148,7 +245,11 @@ const VisaApplication = () => {
 
             <div className="space-y-2">
               <Label>{text.nationality}</Label>
-              <Select required>
+              <Select 
+                required
+                onValueChange={(value) => setFormData(prev => ({ ...prev, nationality: value }))}
+                value={formData.nationality}
+              >
                 <SelectTrigger className="w-full font-tajawal bg-white">
                   <SelectValue placeholder={text.selectNationality} />
                 </SelectTrigger>
@@ -173,6 +274,8 @@ const VisaApplication = () => {
                 type="tel" 
                 className="font-tajawal" 
                 required 
+                value={formData.phone}
+                onChange={handleInputChange}
               />
             </div>
 
@@ -183,6 +286,8 @@ const VisaApplication = () => {
                 type="email" 
                 className="font-tajawal" 
                 required 
+                value={formData.email}
+                onChange={handleInputChange}
               />
             </div>
 
@@ -203,16 +308,29 @@ const VisaApplication = () => {
                         type="file"
                         className="sr-only"
                         accept="image/*,.pdf"
+                        onChange={handleFileChange}
                         required
                       />
                     </label>
                   </div>
                   <p className="text-xs leading-5 text-gray-600">{text.uploadFormat}</p>
+                  {uploadedFile && (
+                    <p className="mt-2 text-sm text-gray-600">
+                      {uploadedFile.name}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
 
-            <Button type="submit" className="w-full font-tajawal">
+            <Button 
+              type="submit" 
+              className="w-full font-tajawal"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : null}
               {text.submit}
             </Button>
           </form>
