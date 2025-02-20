@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { MoscowHeader } from "@/components/moscow/MoscowHeader";
 import { MoscowHotelsGrid } from "@/components/moscow/MoscowHotelsGrid";
@@ -40,7 +39,7 @@ const MoscowOffers = () => {
       description: isEnglish 
         ? "Contemporary elegance in Moscow" 
         : "أناقة معاصرة في موسكو",
-      image: "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png"
+      image: "/lovable-uploads/ff8e45af-4216-40d3-a1de-839396bfb647.png"
     },
     {
       title: isEnglish ? "National Hotel Moscow" : "فندق ناشيونال موسكو",
