@@ -72,7 +72,7 @@ const MoscowOffers = () => {
       description: isEnglish 
         ? "Comfortable stay in Moscow" 
         : "إقامة مريحة في موسكو",
-      image: "/lovable-uploads/a7b40a38-3398-4bd7-9db8-9bfd26f3ddfa.png"
+      image: "/lovable-uploads/57b6e0b9-c9ee-4ad5-ad8c-25f3f3b14369.png"
     }
   ];
 
