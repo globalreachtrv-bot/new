@@ -16,16 +16,21 @@ import { LanguageContext } from "../App";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
+interface UploadedFile {
+  file: File;
+  travelerId: number;
+}
+
 const VisaApplication = () => {
   const { visaType } = useParams();
   const { isEnglish } = useContext(LanguageContext);
   const [date, setDate] = useState<Date>();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [uploadedFile, setUploadedFile] = useState<File | null>(null);
+  const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
-    numberOfTravellers: "",
+    numberOfTravellers: "1",
     nationality: "",
     phone: "",
     email: "",
@@ -90,11 +95,22 @@ const VisaApplication = () => {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { id, value } = e.target;
     setFormData(prev => ({ ...prev, [id]: value }));
+    
+    // Reset uploaded files when number of travelers changes
+    if (id === 'numberOfTravellers') {
+      setUploadedFiles([]);
+    }
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, travelerId: number) => {
     if (e.target.files && e.target.files[0]) {
-      setUploadedFile(e.target.files[0]);
+      const newFile = e.target.files[0];
+      
+      setUploadedFiles(prev => {
+        // Remove any existing file for this traveler
+        const filtered = prev.filter(f => f.travelerId !== travelerId);
+        return [...filtered, { file: newFile, travelerId }];
+      });
     }
   };
 
@@ -103,36 +119,38 @@ const VisaApplication = () => {
     setIsSubmitting(true);
 
     try {
-      let photoPath = "";
+      const photoPaths: string[] = [];
 
-      // Only attempt upload if a file was selected
-      if (uploadedFile) {
-        const formData = new FormData();
-        formData.append('file', uploadedFile);
+      // Upload each passport photo
+      for (const uploadedFile of uploadedFiles) {
+        if (uploadedFile.file) {
+          const formData = new FormData();
+          formData.append('file', uploadedFile.file);
 
-        const { data, error: uploadError } = await supabase.functions.invoke('upload-passport-photo', {
-          body: formData,
-          headers: {
-            'Content-Type': 'multipart/form-data',
-          },
-        });
+          const { data, error: uploadError } = await supabase.functions.invoke('upload-passport-photo', {
+            body: formData,
+            headers: {
+              'Content-Type': 'multipart/form-data',
+            },
+          });
 
-        if (uploadError) {
-          console.error('Upload error:', uploadError);
-          throw new Error('Failed to upload passport photo');
-        }
+          if (uploadError) {
+            console.error('Upload error:', uploadError);
+            throw new Error('Failed to upload passport photo');
+          }
 
-        if (data?.filePath) {
-          photoPath = data.filePath;
+          if (data?.filePath) {
+            photoPaths.push(data.filePath);
+          }
         }
       }
 
-      // Send the email with all the data, including photo path if available
+      // Send the email with all the data
       const submissionData = {
         ...formData,
         visaType,
         travelDate: date?.toISOString(),
-        passportPhotoPath: photoPath, // Will be empty string if no file was uploaded
+        passportPhotoPaths: photoPaths,
         formType: 'Visa Application'
       };
 
@@ -156,17 +174,13 @@ const VisaApplication = () => {
       setFormData({
         firstName: "",
         lastName: "",
-        numberOfTravellers: "",
+        numberOfTravellers: "1",
         nationality: "",
         phone: "",
         email: "",
       });
       setDate(undefined);
-      setUploadedFile(null);
-      
-      // Reset file input
-      const fileInput = document.getElementById('passport-upload') as HTMLInputElement;
-      if (fileInput) fileInput.value = '';
+      setUploadedFiles([]);
 
     } catch (error) {
       console.error('Error submitting visa application:', error);
@@ -177,6 +191,54 @@ const VisaApplication = () => {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const renderUploadBoxes = () => {
+    const numberOfTravellers = parseInt(formData.numberOfTravellers) || 1;
+    const boxes = [];
+
+    for (let i = 0; i < numberOfTravellers; i++) {
+      const uploadedFile = uploadedFiles.find(f => f.travelerId === i);
+      
+      boxes.push(
+        <div key={i} className="space-y-2">
+          <Label htmlFor={`passport-upload-${i}`}>
+            {isEnglish ? 
+              `Passport Photo - Traveler ${i + 1}` : 
+              `صورة جواز السفر - المسافر ${i + 1}`}
+          </Label>
+          <div className="mt-2 flex justify-center rounded-lg border border-dashed border-gray-300 px-6 py-10">
+            <div className="text-center">
+              <Upload className="mx-auto h-12 w-12 text-gray-400" />
+              <div className="mt-4 flex text-sm leading-6 text-gray-600">
+                <label
+                  htmlFor={`passport-upload-${i}`}
+                  className="relative cursor-pointer rounded-md bg-white font-semibold text-primary focus-within:outline-none focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 hover:text-primary/80"
+                >
+                  <span>{text.uploadInstructions}</span>
+                  <Input
+                    id={`passport-upload-${i}`}
+                    name={`passport-upload-${i}`}
+                    type="file"
+                    className="sr-only"
+                    accept="image/*,.pdf"
+                    onChange={(e) => handleFileChange(e, i)}
+                  />
+                </label>
+              </div>
+              <p className="text-xs leading-5 text-gray-600">{text.uploadFormat}</p>
+              {uploadedFile && (
+                <p className="mt-2 text-sm text-gray-600">
+                  {uploadedFile.file.name}
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    return boxes;
   };
 
   return (
@@ -223,7 +285,8 @@ const VisaApplication = () => {
               <Input 
                 id="numberOfTravellers" 
                 type="number" 
-                min="1" 
+                min="1"
+                max="10"
                 className="font-tajawal" 
                 required 
                 value={formData.numberOfTravellers}
@@ -306,35 +369,9 @@ const VisaApplication = () => {
               />
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="passportPhoto">{text.passportPhoto}</Label>
-              <div className="mt-2 flex justify-center rounded-lg border border-dashed border-gray-300 px-6 py-10">
-                <div className="text-center">
-                  <Upload className="mx-auto h-12 w-12 text-gray-400" />
-                  <div className="mt-4 flex text-sm leading-6 text-gray-600">
-                    <label
-                      htmlFor="passport-upload"
-                      className="relative cursor-pointer rounded-md bg-white font-semibold text-primary focus-within:outline-none focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 hover:text-primary/80"
-                    >
-                      <span>{text.uploadInstructions}</span>
-                      <Input
-                        id="passport-upload"
-                        name="passport-upload"
-                        type="file"
-                        className="sr-only"
-                        accept="image/*,.pdf"
-                        onChange={handleFileChange}
-                      />
-                    </label>
-                  </div>
-                  <p className="text-xs leading-5 text-gray-600">{text.uploadFormat}</p>
-                  {uploadedFile && (
-                    <p className="mt-2 text-sm text-gray-600">
-                      {uploadedFile.name}
-                    </p>
-                  )}
-                </div>
-              </div>
+            {/* Dynamic upload boxes */}
+            <div className="space-y-6">
+              {renderUploadBoxes()}
             </div>
 
             <Button 
