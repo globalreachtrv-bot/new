@@ -39,7 +39,7 @@ const LondonTour = () => {
       description: isEnglish 
         ? "Timeless heritage meets contemporary elegance" 
         : "التراث الخالد يلتقي بالأناقة المعاصرة",
-      image: "/lovable-uploads/018001f7-d1f7-4ab7-847f-7ce37f3b5113.png"
+      image: "/lovable-uploads/51b661bb-6a4c-4191-904e-94b30ad44938.png"
     }
   ];
 
