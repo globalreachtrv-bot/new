@@ -207,31 +207,33 @@ const VisaApplication = () => {
               `Passport Photo - Traveler ${i + 1}` : 
               `صورة جواز السفر - المسافر ${i + 1}`}
           </Label>
-          <div className="mt-2 flex justify-center rounded-lg border border-dashed border-gray-300 px-4 py-4">
-            <div className="text-center">
-              <Upload className="mx-auto h-8 w-8 text-gray-400" />
-              <div className="mt-2 flex text-sm leading-6 text-gray-600">
-                <label
-                  htmlFor={`passport-upload-${i}`}
-                  className="relative cursor-pointer rounded-md bg-white font-semibold text-primary focus-within:outline-none focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 hover:text-primary/80"
-                >
-                  <span className="text-xs">{text.uploadInstructions}</span>
-                  <Input
-                    id={`passport-upload-${i}`}
-                    name={`passport-upload-${i}`}
-                    type="file"
-                    className="sr-only"
-                    accept="image/*,.pdf"
-                    onChange={(e) => handleFileChange(e, i)}
-                  />
-                </label>
+          <div className="flex justify-center">
+            <div className="mt-2 rounded-lg border border-dashed border-gray-300 px-2 py-4 w-64">
+              <div className="text-center">
+                <Upload className="mx-auto h-8 w-8 text-gray-400" />
+                <div className="mt-2 flex text-sm leading-6 text-gray-600">
+                  <label
+                    htmlFor={`passport-upload-${i}`}
+                    className="relative cursor-pointer rounded-md bg-white font-semibold text-primary focus-within:outline-none focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2 hover:text-primary/80"
+                  >
+                    <span className="text-xs">{text.uploadInstructions}</span>
+                    <Input
+                      id={`passport-upload-${i}`}
+                      name={`passport-upload-${i}`}
+                      type="file"
+                      className="sr-only"
+                      accept="image/*,.pdf"
+                      onChange={(e) => handleFileChange(e, i)}
+                    />
+                  </label>
+                </div>
+                <p className="text-xs leading-5 text-gray-600">{text.uploadFormat}</p>
+                {uploadedFile && (
+                  <p className="mt-1 text-xs text-gray-600">
+                    {uploadedFile.file.name}
+                  </p>
+                )}
               </div>
-              <p className="text-xs leading-5 text-gray-600">{text.uploadFormat}</p>
-              {uploadedFile && (
-                <p className="mt-1 text-xs text-gray-600">
-                  {uploadedFile.file.name}
-                </p>
-              )}
             </div>
           </div>
         </div>
