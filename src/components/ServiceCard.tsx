@@ -10,10 +10,8 @@ interface ServiceCardProps {
 }
 
 export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardProps) => {
-  const MotionDiv = motion.div;
-
   return (
-    <MotionDiv
+    <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       whileHover={{ scale: 1.05 }}
@@ -46,6 +44,6 @@ export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardPr
           )}
         </span>
       </div>
-    </MotionDiv>
+    </motion.div>
   );
 };
