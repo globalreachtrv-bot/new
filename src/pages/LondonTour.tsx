@@ -17,7 +17,7 @@ const LondonTour = () => {
         : "استمتع بالفخامة والأناقة في قلب لندن",
       image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
       price: "2,500",
-      rating: 5
+      stars: 5
     },
     {
       title: isEnglish ? "The Ritz London" : "ذا ريتز لندن",
@@ -26,7 +26,7 @@ const LondonTour = () => {
         : "فندق فاخر مميز مع خدمة لا مثيل لها",
       image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
       price: "3,000",
-      rating: 5
+      stars: 5
     },
     {
       title: isEnglish ? "Claridge's" : "كلاريدجز",
@@ -35,7 +35,7 @@ const LondonTour = () => {
         : "فخامة الآرت ديكو في مايفير",
       image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
       price: "2,800",
-      rating: 5
+      stars: 5
     }
   ];
 
