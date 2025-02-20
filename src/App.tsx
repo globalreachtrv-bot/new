@@ -28,6 +28,7 @@ import SingaporePackages from "./pages/SingaporePackages";
 import BarcelonaCruise from "./pages/BarcelonaCruise";
 import ItalyCruise from "./pages/ItalyCruise";
 import LondonTour from "./pages/LondonTour";
+import SpecialRequests from "./pages/SpecialRequests";
 
 const queryClient = new QueryClient();
 
@@ -69,6 +70,7 @@ const App = () => {
               <Route path="/singapore-packages" element={<SingaporePackages />} />
               <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
               <Route path="/italy-cruise" element={<ItalyCruise />} />
+              <Route path="/special-requests" element={<SpecialRequests />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </TooltipProvider>
