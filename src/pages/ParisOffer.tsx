@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { ParisHotelCard } from "@/components/hotels/ParisHotelCard";
-import { ParisHotelBookingForm } from "@/components/hotels/ParisHotelBookingForm";
+import { ParisHotelBookingForm } from "@/components/paris/ParisHotelBookingForm";
 
 const ParisOffer = () => {
   const { isEnglish } = useContext(LanguageContext);
