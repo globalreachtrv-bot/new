@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -14,9 +13,9 @@ const ParisOffer = () => {
       title: isEnglish ? "Warwick Paris Hotel" : "فندق وارويك باريس",
       stars: 5,
       description: isEnglish 
-        ? "Experience luxury and elegance in the heart of Paris" 
-        : "استمتع بالفخامة والأناقة في قلب باريس",
-      images: ["/lovable-uploads/e9a084bc-abe2-4049-ad62-a149fb1ca7b5.png"]
+        ? "Experience luxury and elegance in the heart of Paris - Champs-Elysées" 
+        : "استمتع بالفخامة والأناقة في قلب باريس - الشانزليزيه",
+      images: ["/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png"]
     },
     {
       title: isEnglish ? "Armoni Paris Hotel" : "فندق أرموني باريس",
