@@ -10,7 +10,7 @@ export const MoscowHeader = ({ title, description }: MoscowHeaderProps) => {
   return (
     <div className="w-full h-[300px] relative overflow-hidden">
       <img 
-        src="/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png"
+        src="/lovable-uploads/c1efa004-3157-499c-854d-faf5581dcb61.png"
         alt="Moscow Hotels Banner"
         className="w-full h-full object-cover"
       />
