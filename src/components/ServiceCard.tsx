@@ -9,9 +9,9 @@ interface ServiceCardProps {
   onClick?: () => void;
 }
 
-const MotionDiv = motion.div;
-
 export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardProps) => {
+  const MotionDiv = motion.div;
+
   return (
     <MotionDiv
       initial={{ opacity: 0, y: 20 }}
