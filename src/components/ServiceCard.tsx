@@ -28,8 +28,8 @@ export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardPr
         <span className="inline-block px-4 py-2 border-2 border-accent/20 rounded-lg text-accent font-tajawal text-sm hover:bg-accent/10 transition-colors">
           {title === "Car Rental" || title === "تأجير السيارات" 
             ? (title === "Car Rental" ? "Click here" : "اضغط هنا")
-            : title === "Hotel Booking" || title === "حجز الفنادق"
-            ? (title === "Hotel Booking" ? "Click here" : "اضغط هنا")
+            : title === "Special Requests" || title === "طلبات خاصة"
+            ? (title === "Special Requests" ? "Click here" : "اضغط هنا")
             : title === "Cruise Trips" || title === "رحلات كروز"
             ? (title === "Cruise Trips" ? "Click here" : "اضغط هنا")
             : title === "Visas" || title === "التأشيرات"

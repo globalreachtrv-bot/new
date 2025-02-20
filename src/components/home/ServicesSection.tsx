@@ -12,7 +12,7 @@ export const ServicesSection = ({ text }: { text: any }) => {
   const handleServiceClick = (service: string) => {
     switch (service) {
       case 'hotels':
-        navigate('/hotels');
+        navigate('/special-requests');
         break;
       case 'flights':
         navigate('/flights');
