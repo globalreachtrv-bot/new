@@ -1,6 +1,6 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
+import { Resend } from "npm:resend@2.0.0";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -17,76 +17,52 @@ serve(async (req) => {
     const { name, email, phone, message, formType } = await req.json();
     console.log("Received form submission:", { name, email, phone, formType });
 
-    const client = new SMTPClient({
-      connection: {
-        hostname: Deno.env.get("SMTP_HOSTNAME") || "",
-        port: Number(Deno.env.get("SMTP_PORT")) || 587,
-        tls: true,
-        auth: {
-          username: Deno.env.get("SMTP_USERNAME") || "",
-          password: Deno.env.get("SMTP_PASSWORD") || "",
-        },
-      },
-    });
-
-    console.log("SMTP Client configured with:", {
-      hostname: Deno.env.get("SMTP_HOSTNAME"),
-      port: Deno.env.get("SMTP_PORT"),
-      username: Deno.env.get("SMTP_USERNAME"),
-      // Not logging password for security
-    });
+    const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
     // Send notification email to admin
-    await client.send({
-      from: Deno.env.get("SMTP_USERNAME") || "",
-      to: Deno.env.get("SMTP_USERNAME") || "",
+    const adminEmail = await resend.emails.send({
+      from: "Fursan Travel <onboarding@resend.dev>",
+      to: Deno.env.get("ADMIN_EMAIL") || "your-admin-email@example.com",
       subject: `New ${formType} Submission`,
-      content: `
-        New form submission received:
-        
-        Form Type: ${formType}
-        Name: ${name}
-        Email: ${email}
-        Phone: ${phone || 'Not provided'}
-        Message: ${message}
-        
-        Time: ${new Date().toLocaleString()}
-      `,
+      html: `
+        <h2>New form submission received:</h2>
+        <p><strong>Form Type:</strong> ${formType}</p>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Phone:</strong> ${phone || 'Not provided'}</p>
+        <p><strong>Message:</strong> ${message}</p>
+        <p><strong>Time:</strong> ${new Date().toLocaleString()}</p>
+      `
     });
 
-    console.log("Admin notification email sent successfully");
+    console.log("Admin notification email sent:", adminEmail);
 
     // Send confirmation email to customer
-    await client.send({
-      from: Deno.env.get("SMTP_USERNAME") || "",
+    const customerEmail = await resend.emails.send({
+      from: "Fursan Travel <onboarding@resend.dev>",
       to: email,
-      subject: "Thank you for contacting Fursan Najd Travel & Tourism",
-      content: `
-        Dear ${name},
-
-        Thank you for reaching out to Fursan Najd Travel & Tourism. We have received your message and our team will get back to you shortly.
-
-        Here's a summary of your submission:
-        - Name: ${name}
-        - Email: ${email}
-        - Phone: ${phone || 'Not provided'}
-        - Message: ${message}
-
-        We typically respond within 24 hours during business days.
-
-        If you have any urgent inquiries, please don't hesitate to contact us:
-        - WhatsApp: +966535199242
-        - Email: ${Deno.env.get("SMTP_USERNAME")}
-
-        Best regards,
-        Fursan Najd Travel & Tourism Team
-      `,
+      subject: "Thank you for contacting Fursan Travel & Tourism",
+      html: `
+        <h2>Dear ${name},</h2>
+        <p>Thank you for reaching out to Fursan Travel & Tourism. We have received your message and our team will get back to you shortly.</p>
+        <h3>Your submission details:</h3>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Phone:</strong> ${phone || 'Not provided'}</p>
+        <p><strong>Message:</strong> ${message}</p>
+        <br/>
+        <p>We typically respond within 24 hours during business days.</p>
+        <p>If you have any urgent inquiries, please don't hesitate to contact us:</p>
+        <ul>
+          <li>WhatsApp: +966535199242</li>
+          <li>Email: ${Deno.env.get("ADMIN_EMAIL")}</li>
+        </ul>
+        <br/>
+        <p>Best regards,<br/>Fursan Travel & Tourism Team</p>
+      `
     });
 
-    console.log("Customer confirmation email sent successfully");
-
-    await client.close();
-    console.log("SMTP connection closed");
+    console.log("Customer confirmation email sent:", customerEmail);
 
     return new Response(
       JSON.stringify({ message: "Emails sent successfully" }),
@@ -101,15 +77,7 @@ serve(async (req) => {
   } catch (error) {
     console.error('Error in send-contact-email function:', error);
     return new Response(
-      JSON.stringify({ 
-        error: error.message,
-        details: {
-          hostname: Deno.env.get("SMTP_HOSTNAME"),
-          port: Deno.env.get("SMTP_PORT"),
-          username: Deno.env.get("SMTP_USERNAME"),
-          // Not including password for security
-        }
-      }),
+      JSON.stringify({ error: error.message }),
       { 
         headers: { 
           ...corsHeaders,
