@@ -1,6 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 
 interface NavigationMenuProps {
   menuItems: {
@@ -21,43 +22,82 @@ export const NavigationMenu = ({ menuItems, onItemClick }: NavigationMenuProps) 
     onItemClick?.();
   };
 
+  const menuItemVariants = {
+    hover: {
+      scale: 1.05,
+      transition: {
+        duration: 0.2,
+        ease: "easeInOut"
+      }
+    }
+  };
+
   return (
     <div className="flex flex-col md:flex-row md:items-center gap-4">
-      <Button
-        variant="ghost"
-        className="font-tajawal text-gray-700 hover:text-[#33C3F0]"
-        onClick={() => handleNavigation("/")}
+      <motion.div
+        variants={menuItemVariants}
+        whileHover="hover"
       >
-        {menuItems.home}
-      </Button>
-      <Button
-        variant="ghost"
-        className="font-tajawal text-gray-700 hover:text-[#33C3F0]"
-        onClick={() => handleNavigation("/hotels")}
+        <Button
+          variant="ghost"
+          className="font-tajawal text-gray-700 hover:text-[#33C3F0] hover:bg-[#33C3F0]/10 w-full md:w-auto justify-start md:justify-center"
+          onClick={() => handleNavigation("/")}
+        >
+          {menuItems.home}
+        </Button>
+      </motion.div>
+
+      <motion.div
+        variants={menuItemVariants}
+        whileHover="hover"
       >
-        {menuItems.hotels}
-      </Button>
-      <Button
-        variant="ghost"
-        className="font-tajawal text-gray-700 hover:text-[#33C3F0]"
-        onClick={() => handleNavigation("/flights")}
+        <Button
+          variant="ghost"
+          className="font-tajawal text-gray-700 hover:text-[#33C3F0] hover:bg-[#33C3F0]/10 w-full md:w-auto justify-start md:justify-center"
+          onClick={() => handleNavigation("/hotels")}
+        >
+          {menuItems.hotels}
+        </Button>
+      </motion.div>
+
+      <motion.div
+        variants={menuItemVariants}
+        whileHover="hover"
       >
-        {menuItems.flights}
-      </Button>
-      <Button
-        variant="ghost"
-        className="font-tajawal text-gray-700 hover:text-[#33C3F0]"
-        onClick={() => handleNavigation("/visas")}
+        <Button
+          variant="ghost"
+          className="font-tajawal text-gray-700 hover:text-[#33C3F0] hover:bg-[#33C3F0]/10 w-full md:w-auto justify-start md:justify-center"
+          onClick={() => handleNavigation("/flights")}
+        >
+          {menuItems.flights}
+        </Button>
+      </motion.div>
+
+      <motion.div
+        variants={menuItemVariants}
+        whileHover="hover"
       >
-        {menuItems.visas}
-      </Button>
-      <Button
-        variant="ghost"
-        className="font-tajawal text-gray-700 hover:text-[#33C3F0]"
-        onClick={() => handleNavigation("/cars")}
+        <Button
+          variant="ghost"
+          className="font-tajawal text-gray-700 hover:text-[#33C3F0] hover:bg-[#33C3F0]/10 w-full md:w-auto justify-start md:justify-center"
+          onClick={() => handleNavigation("/visas")}
+        >
+          {menuItems.visas}
+        </Button>
+      </motion.div>
+
+      <motion.div
+        variants={menuItemVariants}
+        whileHover="hover"
       >
-        {menuItems.cars}
-      </Button>
+        <Button
+          variant="ghost"
+          className="font-tajawal text-gray-700 hover:text-[#33C3F0] hover:bg-[#33C3F0]/10 w-full md:w-auto justify-start md:justify-center"
+          onClick={() => handleNavigation("/cars")}
+        >
+          {menuItems.cars}
+        </Button>
+      </motion.div>
     </div>
   );
 };
