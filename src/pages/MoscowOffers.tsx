@@ -44,7 +44,7 @@ const MoscowOffers = () => {
     },
     {
       title: isEnglish ? "National Hotel Moscow" : "فندق ناشيونال موسكو",
-      stars: 5,
+      stars: 4,
       description: isEnglish 
         ? "Historic luxury in central Moscow" 
         : "فخامة تاريخية في وسط موسكو",
@@ -87,7 +87,7 @@ const MoscowOffers = () => {
         <MoscowHotelsGrid hotels={hotels} />
         <div className="max-w-3xl mx-auto mt-16">
           <h2 className="text-3xl font-bold text-center mb-8 font-tajawal">
-            {isEnglish ? "Book Your 7 Nights Stay" : "احجز إقامتك ٧ ليالي"}
+            {isEnglish ? "Book Your Stay" : "احجز إقامتك"}
           </h2>
           <MoscowHotelBookingForm />
         </div>

@@ -26,31 +26,31 @@ export type FormValues = z.infer<typeof formSchema>;
 export const hotels = [
   {
     name: "Marriott Royal Aurora Moscow",
-    price: "4500"
+    price: "3200"
   },
   {
     name: "Ritz-Carlton Moscow",
-    price: "5200"
+    price: "10200"
   },
   {
     name: "Four Seasons Hotel Moscow",
-    price: "5000"
+    price: "12300"
   },
   {
     name: "Lotte Hotel Moscow",
-    price: "4800"
+    price: "8600"
   },
   {
     name: "National Hotel Moscow",
-    price: "4300"
+    price: "3600"
   },
   {
     name: "Crowne Plaza Moscow",
-    price: "3800"
+    price: "4562"
   },
   {
     name: "Novotel Moscow Centre",
-    price: "3500"
+    price: "2562"
   },
   {
     name: "Holiday Inn Moscow",
@@ -61,31 +61,31 @@ export const hotels = [
 export const hotelsAr = [
   {
     name: "فندق ماريوت رويال أورورا موسكو",
-    price: "4500"
+    price: "3200"
   },
   {
     name: "ريتز كارلتون موسكو",
-    price: "5200"
+    price: "10200"
   },
   {
     name: "فندق فور سيزونز موسكو",
-    price: "5000"
+    price: "12300"
   },
   {
     name: "فندق لوت موسكو",
-    price: "4800"
+    price: "8600"
   },
   {
     name: "فندق ناشيونال موسكو",
-    price: "4300"
+    price: "3600"
   },
   {
     name: "كراون بلازا موسكو",
-    price: "3800"
+    price: "4562"
   },
   {
     name: "نوفوتيل موسكو سنتر",
-    price: "3500"
+    price: "2562"
   },
   {
     name: "هوليداي إن موسكو",
