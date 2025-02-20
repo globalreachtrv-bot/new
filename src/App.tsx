@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -17,7 +16,6 @@ import PolandTour from "./pages/PolandTour";
 import CairoHotels from "./pages/CairoHotels";
 import ParisOffer from "./pages/ParisOffer";
 import MaldivesOffer from "./pages/MaldivesOffer";
-import LondonTour from "./pages/LondonTour";
 import MoscowOffers from "./pages/MoscowOffers";
 import BaliMagic from "./pages/BaliMagic";
 import MauritiusMagic from "./pages/MauritiusMagic";
@@ -28,6 +26,7 @@ import MalaysiaPackages from "./pages/MalaysiaPackages";
 import SingaporePackages from "./pages/SingaporePackages";
 import BarcelonaCruise from "./pages/BarcelonaCruise";
 import ItalyCruise from "./pages/ItalyCruise";
+import SpecialRequests from "./pages/SpecialRequests";
 
 const queryClient = new QueryClient();
 
@@ -69,6 +68,7 @@ const App = () => {
               <Route path="/singapore-packages" element={<SingaporePackages />} />
               <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
               <Route path="/italy-cruise" element={<ItalyCruise />} />
+              <Route path="/special-requests" element={<SpecialRequests />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </TooltipProvider>
