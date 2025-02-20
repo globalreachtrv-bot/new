@@ -42,7 +42,7 @@ export const CairoHotelCard = ({
           className="w-full h-full object-cover"
         />
       </div>
-      <div className="p-4 flex flex-col flex-grow"> 
+      <div className="p-4 flex flex-col h-[250px]"> 
         <div className="flex flex-wrap items-center gap-1 mb-2">
           <h2 className="text-base font-tajawal font-bold text-primary">
             {title}
@@ -85,8 +85,8 @@ export const CairoHotelCard = ({
           </div>
         </div>
 
-        <div className="mt-auto">
-          <p className="text-[#ea384c] font-bold font-tajawal text-lg text-center">
+        <div className="flex items-center justify-center h-[40px]">
+          <p className="text-[#ea384c] font-bold font-tajawal text-lg">
             {price} {isEnglish ? "SAR" : "ريال"}
           </p>
         </div>
