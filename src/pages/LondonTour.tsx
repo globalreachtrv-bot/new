@@ -1,78 +1,84 @@
 
 import { Navbar } from "@/components/Navbar";
 import { useContext } from "react";
+import { motion } from "framer-motion";
 import { LanguageContext } from "../App";
-import { LondonHotelCard } from "@/components/london/LondonHotelCard";
 import { LondonHotelBookingForm } from "@/components/london/LondonHotelBookingForm";
+import { LondonHotelCard } from "@/components/london/LondonHotelCard";
 
 const LondonTour = () => {
   const { isEnglish } = useContext(LanguageContext);
 
   const hotels = [
     {
-      title: isEnglish ? "The Royal Garden Hotel" : "فندق رويال جاردن",
-      stars: 5,
+      title: isEnglish ? "The Savoy" : "ذا سافوي",
       description: isEnglish 
-        ? "Experience luxury in the heart of London with panoramic city views" 
-        : "استمتع بالفخامة في قلب لندن مع إطلالات بانورامية على المدينة",
-      image: "/lovable-uploads/0f3b5823-b516-4b60-a880-60aa2fe2a124.png"
+        ? "Experience luxury and elegance in the heart of London"
+        : "استمتع بالفخامة والأناقة في قلب لندن",
+      image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
+      price: "2,500",
+      rating: 5
     },
     {
-      title: isEnglish ? "The Cumberland London" : "فندق كمبرلاند لندن",
-      stars: 5,
+      title: isEnglish ? "The Ritz London" : "ذا ريتز لندن",
       description: isEnglish 
-        ? "Iconic luxury hotel with stunning views and world-class service" 
-        : "فندق فاخر مميز مع إطلالات خلابة وخدمة عالمية المستوى",
-      image: "/lovable-uploads/7e4f0ca8-bf79-4873-8c70-f115ce5d435e.png"
+        ? "Iconic luxury hotel with unparalleled service"
+        : "فندق فاخر مميز مع خدمة لا مثيل لها",
+      image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
+      price: "3,000",
+      rating: 5
     },
     {
-      title: isEnglish ? "The Beau Tree Hotel" : "فندق ذا بو تري",
-      stars: 5,
+      title: isEnglish ? "Claridge's" : "كلاريدجز",
       description: isEnglish 
-        ? "Modern luxury in London's finest location with exceptional amenities" 
-        : "فخامة عصرية في أفضل موقع بلندن مع مرافق استثنائية",
-      image: "/lovable-uploads/f82e419c-6b38-4df0-b387-955a3dce147c.png"
-    },
-    {
-      title: isEnglish ? "Mandarin Oriental Hyde Park" : "ماندارين أورينتال هايد بارك",
-      stars: 5,
-      description: isEnglish 
-        ? "Timeless heritage meets contemporary elegance in the heart of Knightsbridge" 
-        : "التراث الخالد يلتقي بالأناقة المعاصرة في قلب نايتسبريدج",
-      image: "/lovable-uploads/51b661bb-6a4c-4191-904e-94b30ad44938.png"
+        ? "Art Deco glamour in Mayfair"
+        : "فخامة الآرت ديكو في مايفير",
+      image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
+      price: "2,800",
+      rating: 5
     }
   ];
 
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
-      <header className="bg-gradient-to-r from-purple-600 to-pink-600 text-white py-16 relative overflow-hidden">
-        <div className="absolute inset-0 bg-black/20"></div>
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 font-tajawal">
-            {isEnglish ? "Luxury Hotels in London" : "فنادق فاخرة في لندن"}
-          </h1>
-          <p className="text-xl md:text-2xl font-tajawal">
-            {isEnglish ? "Experience the magic of London" : "عش سحر لندن"}
-          </p>
+      
+      <div className="w-full h-[400px] relative overflow-hidden">
+        <img 
+          src="/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png"
+          alt="London Hotels Banner"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 flex items-center justify-center">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center"
+          >
+            <h1 className="text-4xl md:text-6xl font-bold text-white font-tajawal mb-4">
+              {isEnglish ? "Luxury Hotels in London" : "فنادق فاخرة في لندن"}
+            </h1>
+            <p className="text-xl md:text-2xl text-white/90 font-tajawal">
+              {isEnglish ? "Experience the magic of London" : "عش سحر لندن"}
+            </p>
+          </motion.div>
         </div>
-      </header>
+      </div>
+
       <main className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-7xl mx-auto mb-12">
           {hotels.map((hotel, index) => (
             <LondonHotelCard
               key={index}
-              title={hotel.title}
-              stars={hotel.stars}
-              description={hotel.description}
-              image={hotel.image}
+              {...hotel}
               index={index}
             />
           ))}
         </div>
-        <div className="max-w-3xl mx-auto mt-16">
+
+        <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold text-center mb-8 font-tajawal">
-            {isEnglish ? "Book Your 7 Days Stay" : "احجز إقامتك ٧ أيام"}
+            {isEnglish ? "Book Your Stay" : "احجز إقامتك"}
           </h2>
           <LondonHotelBookingForm />
         </div>
