@@ -18,7 +18,7 @@ const ItalyCruise = () => {
     <div 
       className="min-h-screen bg-[#1EAEDB] bg-opacity-90"
       style={{
-        backgroundImage: `url('/lovable-uploads/660aa85e-73a7-4ce1-85c9-b1e3ee8f142a.png')`,
+        backgroundImage: `url('/lovable-uploads/da0e22ff-2393-4b88-804f-30adb4ccc20a.png')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundBlendMode: 'overlay',
@@ -48,7 +48,7 @@ const ItalyCruise = () => {
               className="rounded-xl overflow-hidden mb-8 shadow-xl"
             >
               <img 
-                src="/lovable-uploads/660aa85e-73a7-4ce1-85c9-b1e3ee8f142a.png"
+                src="/lovable-uploads/da0e22ff-2393-4b88-804f-30adb4ccc20a.png"
                 alt="Italy Cruise"
                 className="w-full h-[400px] object-cover"
               />
