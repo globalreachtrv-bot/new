@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "../ui/button";
 import { LanguageContext } from "../../App";
 import { useContext } from "react";
+import { useNavigate } from "react-router-dom";
 
 interface Package {
   title: string;
@@ -20,10 +21,11 @@ interface PackageCardProps {
 
 export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
+  const navigate = useNavigate();
 
   const handleClick = () => {
     if (pkg.link) {
-      window.location.href = pkg.link;
+      navigate(pkg.link);
     } else if (onClick) {
       onClick();
     }
