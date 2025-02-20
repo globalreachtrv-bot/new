@@ -1,6 +1,7 @@
 
 import { motion } from "framer-motion";
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 interface ServiceCardProps {
   title: string;
@@ -10,13 +11,24 @@ interface ServiceCardProps {
 }
 
 export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardProps) => {
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    console.log('ServiceCard clicked:', title);
+    if (title === "Special Requests" || title === "طلبات خاصة") {
+      navigate('/special-requests');
+    } else {
+      onClick?.();
+    }
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       whileHover={{ scale: 1.05 }}
       transition={{ duration: 0.3 }}
-      onClick={onClick}
+      onClick={handleClick}
       className="bg-white/80 backdrop-blur-sm p-8 rounded-xl shadow-xl hover:shadow-2xl transition-all border border-white/20 cursor-pointer flex flex-col"
     >
       <div className="flex items-center justify-center w-16 h-16 bg-accent/10 rounded-full mb-6 mx-auto transform transition-transform hover:rotate-12">
