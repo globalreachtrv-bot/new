@@ -24,7 +24,11 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
   const navigate = useNavigate();
 
   const handleClick = () => {
+    console.log("Package clicked:", pkg.title);
+    console.log("Package link:", pkg.link);
+    
     if (pkg.link) {
+      console.log("Navigating to:", pkg.link);
       navigate(pkg.link);
     } else if (onClick) {
       onClick();
