@@ -9,6 +9,7 @@ import { FormValues, formSchema } from "./booking-form/types";
 import { ResortSelect } from "./booking-form/ResortSelect";
 import { DatePicker } from "../london/booking-form/DatePicker";
 import { PersonalInfoFields } from "../london/booking-form/PersonalInfoFields";
+import { supabase } from "@/integrations/supabase/client";
 
 export function BaliBookingForm() {
   const { isEnglish } = useContext(LanguageContext);
@@ -20,10 +21,22 @@ export function BaliBookingForm() {
     },
   });
 
-  function onSubmit(values: FormValues) {
-    console.log(values);
-    toast.success(isEnglish ? "Booking request sent successfully!" : "تم إرسال طلب الحجز بنجاح!");
-    form.reset();
+  async function onSubmit(values: FormValues) {
+    try {
+      console.log("Submitting booking:", values);
+      
+      const { error } = await supabase.functions.invoke('send-booking-email', {
+        body: { ...values, formType: 'Bali Resort Booking' }
+      });
+
+      if (error) throw error;
+
+      toast.success(isEnglish ? "Booking request sent successfully!" : "تم إرسال طلب الحجز بنجاح!");
+      form.reset();
+    } catch (error) {
+      console.error('Error submitting booking:', error);
+      toast.error(isEnglish ? "Error sending booking request. Please try again." : "خطأ في إرسال طلب الحجز. يرجى المحاولة مرة أخرى.");
+    }
   }
 
   return (

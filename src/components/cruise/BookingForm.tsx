@@ -11,6 +11,7 @@ import { PersonalInfoFields } from "./booking-form/PersonalInfoFields";
 import { TripDetailsFields } from "./booking-form/TripDetailsFields";
 import { formSchema, type FormValues } from "./booking-form/schema";
 import { bookingFormContent } from "./booking-form/translations";
+import { supabase } from "@/integrations/supabase/client";
 
 export const BookingForm = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -30,10 +31,18 @@ export const BookingForm = () => {
 
   async function onSubmit(values: FormValues) {
     try {
-      console.log(values);
+      console.log("Submitting booking:", values);
+      
+      const { error } = await supabase.functions.invoke('send-booking-email', {
+        body: { ...values, formType: 'Cruise Booking' }
+      });
+
+      if (error) throw error;
+
       toast.success(text.success);
       form.reset();
     } catch (error) {
+      console.error('Error submitting booking:', error);
       toast.error(text.error);
     }
   }

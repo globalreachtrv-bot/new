@@ -10,6 +10,7 @@ import { HotelSelect } from "./booking-form/HotelSelect";
 import { DatePicker } from "../../components/london/booking-form/DatePicker";
 import { PersonalInfoFields } from "../../components/london/booking-form/PersonalInfoFields";
 import { SubmitButton } from "../../components/london/booking-form/SubmitButton";
+import { supabase } from "@/integrations/supabase/client";
 
 export function MoscowHotelBookingForm() {
   const { isEnglish } = useContext(LanguageContext);
@@ -21,10 +22,22 @@ export function MoscowHotelBookingForm() {
     },
   });
 
-  function onSubmit(values: FormValues) {
-    console.log(values);
-    toast.success(isEnglish ? "Booking request sent successfully!" : "تم إرسال طلب الحجز بنجاح!");
-    form.reset();
+  async function onSubmit(values: FormValues) {
+    try {
+      console.log("Submitting booking:", values);
+      
+      const { error } = await supabase.functions.invoke('send-booking-email', {
+        body: { ...values, formType: 'Moscow Hotel Booking' }
+      });
+
+      if (error) throw error;
+
+      toast.success(isEnglish ? "Booking request sent successfully!" : "تم إرسال طلب الحجز بنجاح!");
+      form.reset();
+    } catch (error) {
+      console.error('Error submitting booking:', error);
+      toast.error(isEnglish ? "Error sending booking request. Please try again." : "خطأ في إرسال طلب الحجز. يرجى المحاولة مرة أخرى.");
+    }
   }
 
   return (
