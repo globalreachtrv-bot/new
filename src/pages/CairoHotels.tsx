@@ -6,7 +6,7 @@ import { LanguageContext } from "../App";
 import { CairoHotelCard } from "@/components/hotels/CairoHotelCard";
 import { useNavigate } from "react-router-dom";
 import { cairoHotelsContent } from "@/data/cairoHotelsContent";
-import { HotelBookingForm } from "@/components/hotels/HotelBookingForm";
+import { CairoHotelBookingForm } from "@/components/cairo/CairoHotelBookingForm";
 
 const CairoHotels = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -56,9 +56,9 @@ const CairoHotels = () => {
 
         <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold text-center mb-8 font-tajawal">
-            {isEnglish ? "Book Your 4 Nights Stay" : "احجز إقامتك 4 ليالي"}
+            {isEnglish ? "Book Your 5 Days Stay" : "احجز إقامتك ٥ أيام"}
           </h2>
-          <HotelBookingForm />
+          <CairoHotelBookingForm />
         </div>
       </main>
     </div>
