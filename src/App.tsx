@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -28,7 +27,6 @@ import SingaporePackages from "./pages/SingaporePackages";
 import BarcelonaCruise from "./pages/BarcelonaCruise";
 import ItalyCruise from "./pages/ItalyCruise";
 import SpecialRequests from "./pages/SpecialRequests";
-import LondonTour from "./pages/LondonTour";
 
 const queryClient = new QueryClient();
 
