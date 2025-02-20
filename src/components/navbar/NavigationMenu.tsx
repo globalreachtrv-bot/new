@@ -40,7 +40,7 @@ export const NavigationMenu = ({ menuItems, onItemClick }: NavigationMenuProps) 
       >
         <Button
           variant="ghost"
-          className="font-tajawal text-gray-700 hover:text-[#33C3F0] hover:bg-[#33C3F0]/10 w-full md:w-auto justify-start md:justify-center"
+          className="font-tajawal text-gray-700 hover:text-[#33C3F0] hover:bg-[#33C3F0]/10 w-full md:w-auto justify-start md:justify-center text-lg"
           onClick={() => handleNavigation("/")}
         >
           {menuItems.home}
@@ -53,7 +53,7 @@ export const NavigationMenu = ({ menuItems, onItemClick }: NavigationMenuProps) 
       >
         <Button
           variant="ghost"
-          className="font-tajawal text-gray-700 hover:text-[#33C3F0] hover:bg-[#33C3F0]/10 w-full md:w-auto justify-start md:justify-center"
+          className="font-tajawal text-gray-700 hover:text-[#33C3F0] hover:bg-[#33C3F0]/10 w-full md:w-auto justify-start md:justify-center text-lg"
           onClick={() => handleNavigation("/hotels")}
         >
           {menuItems.hotels}
@@ -66,7 +66,7 @@ export const NavigationMenu = ({ menuItems, onItemClick }: NavigationMenuProps) 
       >
         <Button
           variant="ghost"
-          className="font-tajawal text-gray-700 hover:text-[#33C3F0] hover:bg-[#33C3F0]/10 w-full md:w-auto justify-start md:justify-center"
+          className="font-tajawal text-gray-700 hover:text-[#33C3F0] hover:bg-[#33C3F0]/10 w-full md:w-auto justify-start md:justify-center text-lg"
           onClick={() => handleNavigation("/flights")}
         >
           {menuItems.flights}
@@ -79,7 +79,7 @@ export const NavigationMenu = ({ menuItems, onItemClick }: NavigationMenuProps) 
       >
         <Button
           variant="ghost"
-          className="font-tajawal text-gray-700 hover:text-[#33C3F0] hover:bg-[#33C3F0]/10 w-full md:w-auto justify-start md:justify-center"
+          className="font-tajawal text-gray-700 hover:text-[#33C3F0] hover:bg-[#33C3F0]/10 w-full md:w-auto justify-start md:justify-center text-lg"
           onClick={() => handleNavigation("/visas")}
         >
           {menuItems.visas}
@@ -92,7 +92,7 @@ export const NavigationMenu = ({ menuItems, onItemClick }: NavigationMenuProps) 
       >
         <Button
           variant="ghost"
-          className="font-tajawal text-gray-700 hover:text-[#33C3F0] hover:bg-[#33C3F0]/10 w-full md:w-auto justify-start md:justify-center"
+          className="font-tajawal text-gray-700 hover:text-[#33C3F0] hover:bg-[#33C3F0]/10 w-full md:w-auto justify-start md:justify-center text-lg"
           onClick={() => handleNavigation("/cars")}
         >
           {menuItems.cars}
