@@ -16,7 +16,7 @@ const MoscowOffers = () => {
       description: isEnglish 
         ? "Experience luxury in the heart of Moscow" 
         : "استمتع بالفخامة في قلب موسكو",
-      image: "/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png"
+      image: "/lovable-uploads/b2fc7451-0f46-4450-a39e-9043f7477bec.png"
     },
     {
       title: isEnglish ? "Hyatt Regency Moscow Petrovsky Park" : "حياة ريجنسي موسكو بتروفسكي بارك",
