@@ -1,5 +1,8 @@
 
-import { motion } from "framer-motion";
+"use client";
+
+import { motion as m } from "framer-motion";
+import React from "react";
 
 interface ServiceCardProps {
   title: string;
@@ -10,7 +13,7 @@ interface ServiceCardProps {
 
 export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardProps) => {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       whileHover={{ scale: 1.05 }}
@@ -43,6 +46,6 @@ export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardPr
           )}
         </span>
       </div>
-    </motion.div>
+    </m.div>
   );
 };
