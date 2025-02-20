@@ -48,9 +48,9 @@ const ParisOffer = () => {
     <div className="min-h-screen bg-gray-50">
       <Navbar />
       
-      <div className="w-full h-[300px] relative overflow-hidden">
+      <div className="w-full h-[400px] relative overflow-hidden">
         <img 
-          src="/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png"
+          src="/lovable-uploads/c357a4aa-a8bf-4f89-8acd-85fb50675b29.png"
           alt="Paris Hotels Banner"
           className="w-full h-full object-cover"
         />
@@ -60,10 +60,10 @@ const ParisOffer = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-center"
           >
-            <h1 className="text-4xl md:text-5xl font-bold text-white font-tajawal mb-4">
+            <h1 className="text-4xl md:text-6xl font-bold text-white font-tajawal mb-4">
               {isEnglish ? "Luxury Hotels in Paris" : "فنادق فاخرة في باريس"}
             </h1>
-            <p className="text-xl text-white/90 font-tajawal">
+            <p className="text-xl md:text-2xl text-white/90 font-tajawal">
               {isEnglish ? "Experience the magic of Paris" : "عش سحر باريس"}
             </p>
           </motion.div>
