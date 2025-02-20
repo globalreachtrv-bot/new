@@ -8,30 +8,39 @@ const corsHeaders = {
 };
 
 serve(async (req) => {
+  // Handle CORS preflight requests
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
+    console.log('Starting file upload process');
+    
     const formData = await req.formData();
     const file = formData.get('file');
 
     if (!file) {
+      console.log('No file found in request');
       return new Response(
         JSON.stringify({ error: 'No file uploaded' }),
         { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400 }
       );
     }
 
+    console.log('File received:', file.name, 'Type:', file.type);
+
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
     );
 
-    // Sanitize filename to prevent issues with non-ASCII characters
+    // Generate a clean filename
+    const timestamp = new Date().getTime();
     const sanitizedFileName = (file as File).name.replace(/[^\x00-\x7F]/g, '');
     const fileExt = sanitizedFileName.split('.').pop();
-    const filePath = `${crypto.randomUUID()}.${fileExt}`;
+    const filePath = `${timestamp}_${crypto.randomUUID()}.${fileExt}`;
+
+    console.log('Uploading file to path:', filePath);
 
     const { data, error: uploadError } = await supabase.storage
       .from('passport-photos')

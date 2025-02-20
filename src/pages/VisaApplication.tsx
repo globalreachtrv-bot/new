@@ -107,30 +107,46 @@ const VisaApplication = () => {
       let photoPath = "";
 
       if (uploadedFile) {
+        // First, upload the photo
         const formData = new FormData();
         formData.append('file', uploadedFile);
 
-        const { data: uploadData, error: uploadError } = await supabase.functions.invoke('upload-passport-photo', {
+        const { data, error: uploadError } = await supabase.functions.invoke('upload-passport-photo', {
           body: formData,
+          headers: {
+            'Content-Type': 'multipart/form-data',
+          },
         });
 
-        if (uploadError) throw uploadError;
-        photoPath = uploadData.filePath;
+        if (uploadError) {
+          console.error('Upload error:', uploadError);
+          throw new Error('Failed to upload passport photo');
+        }
+
+        if (data?.filePath) {
+          photoPath = data.filePath;
+        }
       }
 
+      // Now send the email with all the data including the photo path
       const submissionData = {
         ...formData,
         visaType,
-        travelDate: date,
+        travelDate: date?.toISOString(),
         passportPhotoPath: photoPath,
         formType: 'Visa Application'
       };
+
+      console.log('Submitting data:', submissionData);
 
       const { error: emailError } = await supabase.functions.invoke('send-booking-email', {
         body: submissionData
       });
 
-      if (emailError) throw emailError;
+      if (emailError) {
+        console.error('Email error:', emailError);
+        throw emailError;
+      }
 
       toast.success(isEnglish ? 
         "Visa application submitted successfully!" : 
