@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -23,7 +24,7 @@ const ParisOffer = () => {
       description: isEnglish 
         ? "Modern comfort meets Parisian charm" 
         : "الراحة العصرية تلتقي مع سحر باريس",
-      images: ["/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"]
+      images: ["/lovable-uploads/0ca16a00-0a99-4a1a-985a-f31a26c8f207.png"]
     },
     {
       title: isEnglish ? "The Peninsula Paris" : "ذا بنينسولا باريس",
