@@ -18,12 +18,12 @@ const LondonTour = () => {
       image: "/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png"
     },
     {
-      title: isEnglish ? "The Ritz London" : "فندق ريتز لندن",
+      title: isEnglish ? "The Cumberland London" : "فندق كمبرلاند لندن",
       stars: 5,
       description: isEnglish 
         ? "Iconic luxury hotel with stunning views" 
         : "فندق فاخر مميز مع إطلالات خلابة",
-      image: "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png"
+      image: "/lovable-uploads/7e4f0ca8-bf79-4873-8c70-f115ce5d435e.png"
     },
     {
       title: isEnglish ? "Shangri-La The Shard" : "شانغريلا ذا شارد",

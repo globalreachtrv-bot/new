@@ -29,7 +29,7 @@ export const hotels = [
     price: "4500"
   },
   {
-    name: "The Ritz London",
+    name: "The Cumberland London",
     price: "3900"
   },
   {
@@ -48,7 +48,7 @@ export const hotelsAr = [
     price: "4500"
   },
   {
-    name: "فندق ريتز لندن",
+    name: "فندق كمبرلاند لندن",
     price: "3900"
   },
   {

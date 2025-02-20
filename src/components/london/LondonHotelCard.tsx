@@ -26,8 +26,8 @@ export const LondonHotelCard = ({
       case "The Savoy Hotel":
       case "فندق سافوي":
         return "4500";
-      case "The Ritz London":
-      case "فندق ريتز لندن":
+      case "The Cumberland London":
+      case "فندق كمبرلاند لندن":
         return "3900";
       case "Shangri-La The Shard":
       case "شانغريلا ذا شارد":
