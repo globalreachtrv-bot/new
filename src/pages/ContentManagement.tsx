@@ -1,3 +1,4 @@
+
 import { useContext, useState, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import {
@@ -9,15 +10,23 @@ import {
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { DirectionProvider } from "@radix-ui/react-direction";
+import { getHotDealsContent } from "@/data/content/dealsContent";
 
 interface NewsItem {
   id: string;
   textEn: string;
   textAr: string;
+}
+
+interface DealCard {
+  title: string;
+  price: string;
+  description: string;
+  image: string;
+  link: string;
 }
 
 const ContentManagement = () => {
@@ -50,6 +59,8 @@ const ContentManagement = () => {
       textAr: "التأشيرة الإلكترونية لتركيا متوفرة"
     }
   ]);
+
+  const [deals, setDeals] = useState<DealCard[]>(getHotDealsContent(isEnglish).packages);
 
   // قراءة الأخبار المخزنة عند تحميل الصفحة
   useEffect(() => {
@@ -85,7 +96,7 @@ const ContentManagement = () => {
     try {
       const newItem: NewsItem = {
         id: Date.now().toString(),
-        textEn: "", // سيتم إضافته لاحقاً من قبل المترجم
+        textEn: "",
         textAr: newsAr
       };
 
@@ -115,6 +126,12 @@ const ContentManagement = () => {
     );
   };
 
+  const handleUpdateDeal = (index: number, field: keyof DealCard, value: string) => {
+    const newDeals = [...deals];
+    newDeals[index] = { ...newDeals[index], [field]: value };
+    setDeals(newDeals);
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
@@ -136,7 +153,7 @@ const ContentManagement = () => {
                 {isEnglish ? "Home Page" : "الصفحة الرئيسية"}
               </TabsTrigger>
               <TabsTrigger value="offers" className="font-tajawal">
-                {isEnglish ? "Special Offers" : "العروض المميزة"}
+                {isEnglish ? "Deal Of Month" : "عرض الشهر"}
               </TabsTrigger>
               <TabsTrigger value="hotels" className="font-tajawal">
                 {isEnglish ? "Hotels" : "الفنادق"}
@@ -214,6 +231,80 @@ const ContentManagement = () => {
                     onClick={() => handleHeroUpdate({})}
                   >
                     {isEnglish ? "Update Home Page" : "تحديث الصفحة الرئيسية"}
+                  </Button>
+                </div>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="offers">
+              <Card className="p-6">
+                <h2 className="text-2xl font-bold mb-6 font-tajawal">
+                  {isEnglish ? "Deal Of Month" : "عرض الشهر"}
+                </h2>
+                <div className="space-y-8">
+                  {deals.map((deal, index) => (
+                    <Card key={index} className="p-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <img 
+                            src={deal.image} 
+                            alt={deal.title} 
+                            className="w-full h-48 object-cover rounded-lg"
+                          />
+                        </div>
+                        <div className="space-y-4">
+                          <div>
+                            <Label className="font-tajawal">
+                              {isEnglish ? "Title" : "العنوان"}
+                            </Label>
+                            <Input
+                              value={deal.title}
+                              onChange={(e) => handleUpdateDeal(index, 'title', e.target.value)}
+                              className="mt-1"
+                            />
+                          </div>
+                          <div>
+                            <Label className="font-tajawal">
+                              {isEnglish ? "Description" : "الوصف"}
+                            </Label>
+                            <Input
+                              value={deal.description}
+                              onChange={(e) => handleUpdateDeal(index, 'description', e.target.value)}
+                              className="mt-1"
+                            />
+                          </div>
+                          <div>
+                            <Label className="font-tajawal">
+                              {isEnglish ? "Price" : "السعر"}
+                            </Label>
+                            <Input
+                              value={deal.price}
+                              onChange={(e) => handleUpdateDeal(index, 'price', e.target.value)}
+                              className="mt-1"
+                            />
+                          </div>
+                          <div>
+                            <Label className="font-tajawal">
+                              {isEnglish ? "Link" : "الرابط"}
+                            </Label>
+                            <Input
+                              value={deal.link}
+                              onChange={(e) => handleUpdateDeal(index, 'link', e.target.value)}
+                              className="mt-1"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </Card>
+                  ))}
+                  
+                  <Button 
+                    className="w-full md:w-auto font-tajawal"
+                    onClick={() => {
+                      toast.success(isEnglish ? "Deals updated successfully" : "تم تحديث العروض بنجاح");
+                    }}
+                  >
+                    {isEnglish ? "Update Deals" : "تحديث العروض"}
                   </Button>
                 </div>
               </Card>
