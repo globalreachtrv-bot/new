@@ -3,14 +3,14 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
-import { Save, Plus } from "lucide-react";
-import { PagesSectionProps, PageData, SubPage } from "./types";
-import { SubPagesList } from "./pages/SubPagesList";
-import { SubPageForm } from "./pages/SubPageForm";
+import { Plus } from "lucide-react";
+import { PagesSectionProps, SubPage } from "./types";
+import { PageList } from "./pages/components/PageList";
+import { PageForm } from "./pages/components/PageForm";
 import { loadPagesFromDB, savePagesContent, uploadPageImage } from "./pages/pagesService";
 
 export const PagesSection = ({ isEnglish }: PagesSectionProps) => {
-  const [pagesContent, setPagesContent] = useState<PageData>({});
+  const [pagesContent, setPagesContent] = useState<Record<string, any>>({});
   const [subPages, setSubPages] = useState<SubPage[]>([]);
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -27,23 +27,6 @@ export const PagesSection = ({ isEnglish }: PagesSectionProps) => {
       if (data) {
         setPagesContent(data.pagesContent);
         setSubPages(data.subPages || []);
-      } else {
-        // Initialize with default structure
-        const defaultContent: PageData = {
-          'cairo-hotels': {
-            en: {
-              title: 'Cairo Hotels',
-              subtitle: 'Discover our best hotel deals in Cairo',
-              description: 'Experience luxury accommodations in the heart of Cairo.'
-            },
-            ar: {
-              title: 'فنادق القاهرة',
-              subtitle: 'اكتشف أفضل عروض الفنادق في القاهرة',
-              description: 'استمتع بإقامة فاخرة في قلب القاهرة'
-            }
-          }
-        };
-        setPagesContent(defaultContent);
       }
     } catch (error) {
       console.error('Error loading pages content:', error);
@@ -182,7 +165,6 @@ export const PagesSection = ({ isEnglish }: PagesSectionProps) => {
               disabled={isSaving}
               className="font-tajawal"
             >
-              <Save className="w-4 h-4 ml-2" />
               {isEnglish ? "Save All Changes" : "حفظ جميع التغييرات"}
             </Button>
           </div>
@@ -190,7 +172,7 @@ export const PagesSection = ({ isEnglish }: PagesSectionProps) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-1">
-            <SubPagesList
+            <PageList
               pages={subPages}
               isEnglish={isEnglish}
               onEdit={setSelectedPage}
@@ -200,7 +182,7 @@ export const PagesSection = ({ isEnglish }: PagesSectionProps) => {
 
           {selectedPage && (
             <div className="lg:col-span-2">
-              <SubPageForm
+              <PageForm
                 page={selectedPage}
                 isEnglish={isEnglish}
                 uploadingImage={uploadingImage}
