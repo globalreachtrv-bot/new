@@ -7,8 +7,10 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { Upload, Save } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { Json } from "@/integrations/supabase/types";
 
 interface CardData {
+  [key: string]: Json;
   id: string;
   title: string;
   description: string;
@@ -47,7 +49,10 @@ export const CardsSection = ({ isEnglish }: CardsSectionProps) => {
         .getPublicUrl(filePath);
 
       const updatedCards = [...cards];
-      updatedCards[index].image = publicUrl;
+      updatedCards[index] = {
+        ...updatedCards[index],
+        image: publicUrl
+      };
       setCards(updatedCards);
 
       toast.success(isEnglish ? "Image uploaded successfully" : "تم رفع الصورة بنجاح");
@@ -65,7 +70,7 @@ export const CardsSection = ({ isEnglish }: CardsSectionProps) => {
       const { error } = await supabase
         .from('website_content')
         .update({ 
-          content: cards,
+          content: cards as Json,
           last_updated: new Date().toISOString()
         })
         .eq('section', 'cards');
@@ -83,7 +88,10 @@ export const CardsSection = ({ isEnglish }: CardsSectionProps) => {
 
   const handleUpdateCard = (index: number, field: keyof CardData, value: string) => {
     const updatedCards = [...cards];
-    updatedCards[index] = { ...updatedCards[index], [field]: value };
+    updatedCards[index] = {
+      ...updatedCards[index],
+      [field]: value
+    };
     setCards(updatedCards);
   };
 
