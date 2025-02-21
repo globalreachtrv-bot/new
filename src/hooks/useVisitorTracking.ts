@@ -14,7 +14,8 @@ export const useVisitorTracking = () => {
           .insert([
             {
               user_agent: navigator.userAgent,
-              ip_address: 'anonymous' // For privacy reasons, we're not storing actual IP addresses
+              ip_address: 'anonymous',
+              visit_date: new Date().toISOString()
             }
           ]);
 
