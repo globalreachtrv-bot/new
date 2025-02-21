@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "@/App";
 import {
@@ -88,33 +89,103 @@ const ContentManagement = () => {
                 <h2 className="text-2xl font-bold mb-6 font-tajawal">
                   {isEnglish ? "Update Home Page" : "تحديث الصفحة الرئيسية"}
                 </h2>
-                <div className="space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <Label className="font-tajawal">
-                        {isEnglish ? "English Title" : "العنوان بالإنجليزية"}
-                      </Label>
-                      <Input className="mt-1" />
-                    </div>
-                    <div>
-                      <Label className="font-tajawal">
-                        {isEnglish ? "Arabic Title" : "العنوان بالعربية"}
-                      </Label>
-                      <Input className="mt-1" />
-                    </div>
-                    <div>
-                      <Label className="font-tajawal">
-                        {isEnglish ? "English Subtitle" : "العنوان الفرعي بالإنجليزية"}
-                      </Label>
-                      <Textarea className="mt-1" />
-                    </div>
-                    <div>
-                      <Label className="font-tajawal">
-                        {isEnglish ? "Arabic Subtitle" : "العنوان الفرعي بالعربية"}
-                      </Label>
-                      <Textarea className="mt-1" />
+                <div className="space-y-8">
+                  {/* Main Content */}
+                  <div className="space-y-4">
+                    <h3 className="text-xl font-semibold font-tajawal">
+                      {isEnglish ? "Main Content" : "المحتوى الرئيسي"}
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <Label className="font-tajawal">
+                          {isEnglish ? "English Title" : "العنوان بالإنجليزية"}
+                        </Label>
+                        <Input className="mt-1" />
+                      </div>
+                      <div>
+                        <Label className="font-tajawal">
+                          {isEnglish ? "Arabic Title" : "العنوان بالعربية"}
+                        </Label>
+                        <Input className="mt-1" />
+                      </div>
+                      <div>
+                        <Label className="font-tajawal">
+                          {isEnglish ? "English Subtitle" : "العنوان الفرعي بالإنجليزية"}
+                        </Label>
+                        <Textarea className="mt-1" />
+                      </div>
+                      <div>
+                        <Label className="font-tajawal">
+                          {isEnglish ? "Arabic Subtitle" : "العنوان الفرعي بالعربية"}
+                        </Label>
+                        <Textarea className="mt-1" />
+                      </div>
                     </div>
                   </div>
+
+                  {/* News Ticker Section */}
+                  <div className="space-y-4 border-t pt-8">
+                    <h3 className="text-xl font-semibold font-tajawal">
+                      {isEnglish ? "News Ticker" : "شريط الأخبار"}
+                    </h3>
+                    <div className="space-y-4">
+                      <div>
+                        <Label className="font-tajawal">
+                          {isEnglish ? "English News Item" : "الخبر بالإنجليزية"}
+                        </Label>
+                        <div className="flex gap-2">
+                          <Input className="mt-1" placeholder={isEnglish ? "Enter news item" : "أدخل الخبر"} />
+                          <Button variant="secondary" className="mt-1 font-tajawal">
+                            {isEnglish ? "Add" : "إضافة"}
+                          </Button>
+                        </div>
+                      </div>
+                      <div>
+                        <Label className="font-tajawal">
+                          {isEnglish ? "Arabic News Item" : "الخبر بالعربية"}
+                        </Label>
+                        <div className="flex gap-2">
+                          <Input className="mt-1" placeholder={isEnglish ? "Enter news item" : "أدخل الخبر"} />
+                          <Button variant="secondary" className="mt-1 font-tajawal">
+                            {isEnglish ? "Add" : "إضافة"}
+                          </Button>
+                        </div>
+                      </div>
+
+                      {/* Current News Items */}
+                      <div className="mt-4 space-y-2">
+                        <Label className="font-tajawal">
+                          {isEnglish ? "Current News Items" : "الأخبار الحالية"}
+                        </Label>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between p-3 bg-gray-50 rounded-md">
+                            <span className="font-tajawal">Spain VIP Appointments Available</span>
+                            <div className="flex gap-2">
+                              <Button variant="ghost" size="sm" className="font-tajawal">
+                                {isEnglish ? "Edit" : "تعديل"}
+                              </Button>
+                              <Button variant="destructive" size="sm" className="font-tajawal">
+                                {isEnglish ? "Delete" : "حذف"}
+                              </Button>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between p-3 bg-gray-50 rounded-md">
+                            <span className="font-tajawal">متوفر مواعيد VIP لتأشيرة إسبانيا</span>
+                            <div className="flex gap-2">
+                              <Button variant="ghost" size="sm" className="font-tajawal">
+                                {isEnglish ? "Edit" : "تعديل"}
+                              </Button>
+                              <Button variant="destructive" size="sm" className="font-tajawal">
+                                {isEnglish ? "Delete" : "حذف"}
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Update Button */}
                   <Button 
                     className="w-full md:w-auto font-tajawal"
                     onClick={() => handleHeroUpdate({})}
