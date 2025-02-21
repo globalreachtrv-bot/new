@@ -42,3 +42,33 @@ export interface EuropeCard {
   image: string;
   link: string;
 }
+
+// Common props interface
+interface CommonSectionProps {
+  isEnglish: boolean;
+}
+
+export interface NewsSectionProps extends CommonSectionProps {
+  newsItems: NewsItem[];
+  setNewsItems: (items: NewsItem[]) => void;
+}
+
+export interface DealsSectionProps extends CommonSectionProps {
+  deals: DealCard[];
+  onUpdateDeal: (index: number, field: keyof DealCard, value: string) => void;
+}
+
+export interface IslandsSectionProps extends CommonSectionProps {
+  islands: IslandCard[];
+  onUpdateIsland: (index: number, field: keyof IslandCard, value: string) => void;
+}
+
+export interface AsiaSectionProps extends CommonSectionProps {
+  packages: AsiaCard[];
+  onUpdatePackage: (index: number, field: keyof AsiaCard, value: string) => void;
+}
+
+export interface EuropeSectionProps extends CommonSectionProps {
+  packages: EuropeCard[];
+  onUpdatePackage: (index: number, field: keyof EuropeCard, value: string) => void;
+}

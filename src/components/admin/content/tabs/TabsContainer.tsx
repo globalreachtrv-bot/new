@@ -1,3 +1,4 @@
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HeadersSection } from "../HeadersSection";
 import { NewsSection } from "../NewsSection";
@@ -6,8 +7,8 @@ import { DealsSection } from "../DealsSection";
 import { IslandsSection } from "../IslandsSection";
 import { AsiaSection } from "../AsiaSection";
 import { EuropeSection } from "../EuropeSection";
-import { NewsItem, DealCard, IslandCard, AsiaCard, EuropeCard } from "../types";
 import { PagesSection } from "../PagesSection";
+import { NewsItem, DealCard, IslandCard, AsiaCard, EuropeCard } from "../types";
 
 interface TabsProps {
   isEnglish: boolean;
