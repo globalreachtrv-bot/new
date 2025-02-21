@@ -29,8 +29,6 @@ import BarcelonaCruise from "./pages/BarcelonaCruise";
 import ItalyCruise from "./pages/ItalyCruise";
 import LondonTour from "./pages/LondonTour";
 import SpecialRequests from "./pages/SpecialRequests";
-import Admin from "./pages/Admin";
-import { VisitorTracker } from "./components/VisitorTracker";
 
 const queryClient = new QueryClient();
 
@@ -49,7 +47,6 @@ const App = () => {
           <TooltipProvider>
             <Toaster />
             <Sonner />
-            <VisitorTracker />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/hotels" element={<Hotels />} />
@@ -74,7 +71,6 @@ const App = () => {
               <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
               <Route path="/italy-cruise" element={<ItalyCruise />} />
               <Route path="/special-requests" element={<SpecialRequests />} />
-              <Route path="/admin" element={<Admin />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </TooltipProvider>

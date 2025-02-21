@@ -9,27 +9,7 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      visitors: {
-        Row: {
-          id: number
-          ip_address: string | null
-          user_agent: string | null
-          visit_date: string | null
-        }
-        Insert: {
-          id?: number
-          ip_address?: string | null
-          user_agent?: string | null
-          visit_date?: string | null
-        }
-        Update: {
-          id?: number
-          ip_address?: string | null
-          user_agent?: string | null
-          visit_date?: string | null
-        }
-        Relationships: []
-      }
+      [_ in never]: never
     }
     Views: {
       [_ in never]: never
