@@ -1,3 +1,4 @@
+
 import { useState, useContext, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import { toast } from "sonner";
@@ -5,14 +6,9 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { NewsItem } from "./types";
+import { NewsItem, NewsTickerContent } from "./types";
 import { supabase } from "@/integrations/supabase/client";
 import { Eye, EyeOff } from "lucide-react";
-import { Json } from "@/integrations/supabase/types";
-
-interface NewsTickerVisibility {
-  isVisible: boolean;
-}
 
 interface NewsSectionProps {
   newsItems: NewsItem[];
@@ -39,7 +35,7 @@ export const NewsSection = ({ newsItems, setNewsItems }: NewsSectionProps) => {
       if (error) {
         if (error.code === 'PGRST116') {
           // Record doesn't exist, create it
-          const initialContent: Json = { isVisible: true };
+          const initialContent: NewsTickerContent = { isVisible: true };
           await supabase
             .from('website_content')
             .insert({
@@ -50,7 +46,7 @@ export const NewsSection = ({ newsItems, setNewsItems }: NewsSectionProps) => {
           throw error;
         }
       } else if (data) {
-        const content = data.content as { isVisible: boolean };
+        const content = data.content as NewsTickerContent;
         setIsVisible(content.isVisible);
       }
     } catch (error) {
@@ -61,7 +57,7 @@ export const NewsSection = ({ newsItems, setNewsItems }: NewsSectionProps) => {
   const toggleVisibility = async () => {
     try {
       const newVisibility = !isVisible;
-      const content: Json = { isVisible: newVisibility };
+      const content: NewsTickerContent = { isVisible: newVisibility };
       
       const { error } = await supabase
         .from('website_content')
@@ -106,8 +102,10 @@ export const NewsSection = ({ newsItems, setNewsItems }: NewsSectionProps) => {
         textAr: newsAr
       };
 
-      setNewsItems([...newsItems, newItem]);
+      const updatedItems = [...newsItems, newItem];
+      setNewsItems(updatedItems);
       setNewsAr("");
+      localStorage.setItem('newsItems', JSON.stringify(updatedItems));
 
       toast.success(
         isEnglish 
@@ -124,7 +122,9 @@ export const NewsSection = ({ newsItems, setNewsItems }: NewsSectionProps) => {
   };
 
   const handleDeleteNews = (id: string) => {
-    setNewsItems(newsItems.filter(item => item.id !== id));
+    const updatedItems = newsItems.filter(item => item.id !== id);
+    setNewsItems(updatedItems);
+    localStorage.setItem('newsItems', JSON.stringify(updatedItems));
     toast.success(
       isEnglish 
         ? "News item deleted successfully" 

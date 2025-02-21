@@ -3,12 +3,7 @@ import { useContext, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../../App";
 import { supabase } from "@/integrations/supabase/client";
-
-interface NewsItem {
-  id: string;
-  textEn: string;
-  textAr: string;
-}
+import { NewsItem, NewsTickerContent } from "../admin/content/types";
 
 export const NewsTicker = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -45,7 +40,7 @@ export const NewsTicker = () => {
         .single();
 
       if (data) {
-        const content = data.content as { isVisible: boolean };
+        const content = data.content as NewsTickerContent;
         setIsVisible(content.isVisible);
       }
     } catch (error) {
