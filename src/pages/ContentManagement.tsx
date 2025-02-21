@@ -34,7 +34,6 @@ interface NewsItem {
 
 const ContentManagement = () => {
   const { isEnglish } = useContext(LanguageContext);
-  const [newsEn, setNewsEn] = useState("");
   const [newsAr, setNewsAr] = useState("");
   const [newsItems, setNewsItems] = useState<NewsItem[]>([
     {
@@ -52,34 +51,24 @@ const ContentManagement = () => {
     );
   };
 
-  const handleOffersUpdate = async (data: any) => {
-    toast.success(
-      isEnglish 
-        ? "Offers updated successfully" 
-        : "تم تحديث العروض بنجاح"
-    );
-  };
-
   const handleAddNews = async () => {
-    if (!newsEn || !newsAr) {
+    if (!newsAr) {
       toast.error(
         isEnglish 
-          ? "Please enter both English and Arabic news text" 
-          : "الرجاء إدخال نص الخبر باللغتين العربية والإنجليزية"
+          ? "Please enter the news text" 
+          : "الرجاء إدخال نص الخبر"
       );
       return;
     }
 
     try {
-      // Add to database (you'll need to implement this)
       const newItem: NewsItem = {
         id: Date.now().toString(),
-        textEn: newsEn,
+        textEn: "", // سيتم إضافته لاحقاً من قبل المترجم
         textAr: newsAr
       };
 
       setNewsItems([...newsItems, newItem]);
-      setNewsEn("");
       setNewsAr("");
 
       toast.success(
@@ -189,20 +178,7 @@ const ContentManagement = () => {
                     <div className="space-y-4">
                       <div>
                         <Label className="font-tajawal">
-                          {isEnglish ? "English News Item" : "الخبر بالإنجليزية"}
-                        </Label>
-                        <div className="flex gap-2">
-                          <Input 
-                            className="mt-1" 
-                            placeholder={isEnglish ? "Enter news item" : "أدخل الخبر"}
-                            value={newsEn}
-                            onChange={(e) => setNewsEn(e.target.value)}
-                          />
-                        </div>
-                      </div>
-                      <div>
-                        <Label className="font-tajawal">
-                          {isEnglish ? "Arabic News Item" : "الخبر بالعربية"}
+                          {isEnglish ? "News Item" : "الخبر"}
                         </Label>
                         <div className="flex gap-2">
                           <Input 
@@ -230,15 +206,6 @@ const ContentManagement = () => {
                         <div className="space-y-2">
                           {newsItems.map((item) => (
                             <div key={item.id} className="space-y-2">
-                              <div className="flex items-center justify-between p-3 bg-gray-50 rounded-md">
-                                <span className="font-tajawal">{item.textEn}</span>
-                                <div className="flex gap-2">
-                                  <Button variant="destructive" size="sm" className="font-tajawal"
-                                    onClick={() => handleDeleteNews(item.id)}>
-                                    {isEnglish ? "Delete" : "حذف"}
-                                  </Button>
-                                </div>
-                              </div>
                               <div className="flex items-center justify-between p-3 bg-gray-50 rounded-md">
                                 <span className="font-tajawal">{item.textAr}</span>
                                 <div className="flex gap-2">
