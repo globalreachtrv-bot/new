@@ -8,6 +8,7 @@ import { AsiaSection } from "../AsiaSection";
 import { EuropeSection } from "../EuropeSection";
 import { HeadersSection } from "../HeadersSection";
 import { DealCard, IslandCard, AsiaCard, NewsItem, EuropeCard } from "../types";
+import { CardsSection } from "../CardsSection";
 
 interface TabsContainerProps {
   isEnglish: boolean;
@@ -48,7 +49,7 @@ export const TabsContainer = ({
         value={activeTab}
         onValueChange={onTabChange}
       >
-        <TabsList className="grid w-full grid-cols-1 md:grid-cols-4 lg:grid-cols-6 h-auto">
+        <TabsList className="grid w-full grid-cols-1 md:grid-cols-4 lg:grid-cols-7 h-auto">
           <TabsTrigger value="hero" className="font-tajawal">
             {isEnglish ? "Home Page" : "الصفحة الرئيسية"}
           </TabsTrigger>
@@ -63,6 +64,9 @@ export const TabsContainer = ({
           </TabsTrigger>
           <TabsTrigger value="europe" className="font-tajawal">
             {isEnglish ? "Europe Packages" : "باقات أوروبا"}
+          </TabsTrigger>
+          <TabsTrigger value="cards" className="font-tajawal">
+            {isEnglish ? "Cards Management" : "إدارة الكروت"}
           </TabsTrigger>
           <TabsTrigger value="contact" className="font-tajawal">
             {isEnglish ? "Contact Info" : "معلومات التواصل"}
@@ -90,6 +94,10 @@ export const TabsContainer = ({
 
         <TabsContent value="europe">
           <EuropeSection packages={europePackages} onUpdatePackage={onUpdateEuropePackage} />
+        </TabsContent>
+
+        <TabsContent value="cards">
+          <CardsSection isEnglish={isEnglish} />
         </TabsContent>
 
         <TabsContent value="contact">
