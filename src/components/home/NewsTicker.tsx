@@ -1,31 +1,37 @@
 
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../../App";
 
-const offers = [
-  "متوفر مواعيد VIP لتأشيرة إسبانيا",
-  "احصل على التأشيرة الإلكترونية الروسية خلال 4 أيام فقط",
-  "متوفر مواعيد تأشيرة الصين",
-  "التأشيرة الإلكترونية لمنغوليا متوفرة الآن",
-  "احصل على التأشيرة الإلكترونية للهند خلال 4 أيام",
-  "تأشيرة دبي الإلكترونية لمقيمي دول مجلس التعاون خلال 3 أيام",
-  "تأشيرة الجزائر خلال 3 أيام"
-];
-
-const offersEn = [
-  "Spain VIP Appointments Available",
-  "Get Russia E-Visa in 4 days only",
-  "China visa appointments available",
-  "Mongolia E-Visa Available Now",
-  "Get India E-Visa in 4 days",
-  "Dubai E-visa For GCC residents in 3 days",
-  "Algeria Visa in 3 days"
-];
+interface NewsItem {
+  id: string;
+  textEn: string;
+  textAr: string;
+}
 
 export const NewsTicker = () => {
   const { isEnglish } = useContext(LanguageContext);
-  const currentOffers = isEnglish ? offersEn : offers;
+  const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
+
+  useEffect(() => {
+    // قراءة الأخبار المخزنة في Local Storage
+    const storedNews = localStorage.getItem('newsItems');
+    if (storedNews) {
+      setNewsItems(JSON.parse(storedNews));
+    }
+
+    // إعداد مستمع للتغييرات في Local Storage
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === 'newsItems' && e.newValue) {
+        setNewsItems(JSON.parse(e.newValue));
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, []);
+
+  const currentOffers = newsItems.map(item => isEnglish ? item.textEn : item.textAr);
 
   return (
     <motion.div

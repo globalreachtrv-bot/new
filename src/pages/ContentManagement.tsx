@@ -1,4 +1,5 @@
-import { useContext, useState } from "react";
+
+import { useContext, useState, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import {
   Tabs,
@@ -11,19 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
 import { DirectionProvider } from "@radix-ui/react-direction";
 
 interface NewsItem {
@@ -35,13 +24,20 @@ interface NewsItem {
 const ContentManagement = () => {
   const { isEnglish } = useContext(LanguageContext);
   const [newsAr, setNewsAr] = useState("");
-  const [newsItems, setNewsItems] = useState<NewsItem[]>([
-    {
-      id: "1",
-      textEn: "Spain VIP Appointments Available",
-      textAr: "متوفر مواعيد VIP لتأشيرة إسبانيا"
+  const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
+
+  // قراءة الأخبار المخزنة عند تحميل الصفحة
+  useEffect(() => {
+    const storedNews = localStorage.getItem('newsItems');
+    if (storedNews) {
+      setNewsItems(JSON.parse(storedNews));
     }
-  ]);
+  }, []);
+
+  // تحديث Local Storage عند تغيير الأخبار
+  useEffect(() => {
+    localStorage.setItem('newsItems', JSON.stringify(newsItems));
+  }, [newsItems]);
 
   const handleHeroUpdate = async (data: any) => {
     toast.success(
@@ -137,39 +133,6 @@ const ContentManagement = () => {
                   {isEnglish ? "Update Home Page" : "تحديث الصفحة الرئيسية"}
                 </h2>
                 <div className="space-y-8">
-                  {/* Main Content */}
-                  <div className="space-y-4">
-                    <h3 className="text-xl font-semibold font-tajawal">
-                      {isEnglish ? "Main Content" : "المحتوى الرئيسي"}
-                    </h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                      <div>
-                        <Label className="font-tajawal">
-                          {isEnglish ? "English Title" : "العنوان بالإنجليزية"}
-                        </Label>
-                        <Input className="mt-1" />
-                      </div>
-                      <div>
-                        <Label className="font-tajawal">
-                          {isEnglish ? "Arabic Title" : "العنوان بالعربية"}
-                        </Label>
-                        <Input className="mt-1" />
-                      </div>
-                      <div>
-                        <Label className="font-tajawal">
-                          {isEnglish ? "English Subtitle" : "العنوان الفرعي بالإنجليزية"}
-                        </Label>
-                        <Textarea className="mt-1" />
-                      </div>
-                      <div>
-                        <Label className="font-tajawal">
-                          {isEnglish ? "Arabic Subtitle" : "العنوان الفرعي بالعربية"}
-                        </Label>
-                        <Textarea className="mt-1" />
-                      </div>
-                    </div>
-                  </div>
-
                   {/* News Ticker Section */}
                   <div className="space-y-4 border-t pt-8">
                     <h3 className="text-xl font-semibold font-tajawal">
@@ -205,15 +168,13 @@ const ContentManagement = () => {
                         </Label>
                         <div className="space-y-2">
                           {newsItems.map((item) => (
-                            <div key={item.id} className="space-y-2">
-                              <div className="flex items-center justify-between p-3 bg-gray-50 rounded-md">
-                                <span className="font-tajawal">{item.textAr}</span>
-                                <div className="flex gap-2">
-                                  <Button variant="destructive" size="sm" className="font-tajawal"
-                                    onClick={() => handleDeleteNews(item.id)}>
-                                    {isEnglish ? "Delete" : "حذف"}
-                                  </Button>
-                                </div>
+                            <div key={item.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-md">
+                              <span className="font-tajawal">{item.textAr}</span>
+                              <div className="flex gap-2">
+                                <Button variant="destructive" size="sm" className="font-tajawal"
+                                  onClick={() => handleDeleteNews(item.id)}>
+                                  {isEnglish ? "Delete" : "حذف"}
+                                </Button>
                               </div>
                             </div>
                           ))}
@@ -230,94 +191,6 @@ const ContentManagement = () => {
                     {isEnglish ? "Update Home Page" : "تحديث الصفحة الرئيسية"}
                   </Button>
                 </div>
-              </Card>
-            </TabsContent>
-
-            {/* Special Offers Content */}
-            <TabsContent value="offers">
-              <Card className="p-6">
-                <h2 className="text-2xl font-bold mb-6 font-tajawal">
-                  {isEnglish ? "Manage Special Offers" : "إدارة العروض المميزة"}
-                </h2>
-                <div className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <Label className="font-tajawal">
-                        {isEnglish ? "Offer Title" : "عنوان العرض"}
-                      </Label>
-                      <Input className="mt-1" />
-                    </div>
-                    <div>
-                      <Label className="font-tajawal">
-                        {isEnglish ? "Price" : "السعر"}
-                      </Label>
-                      <Input className="mt-1" type="number" />
-                    </div>
-                    <div>
-                      <Label className="font-tajawal">
-                        {isEnglish ? "Description" : "الوصف"}
-                      </Label>
-                      <Textarea className="mt-1" />
-                    </div>
-                    <div>
-                      <Label className="font-tajawal">
-                        {isEnglish ? "Image URL" : "رابط الصورة"}
-                      </Label>
-                      <Input className="mt-1" type="url" />
-                    </div>
-                  </div>
-                  <div className="flex gap-4">
-                    <Button 
-                      className="font-tajawal"
-                      onClick={() => handleOffersUpdate({})}
-                    >
-                      {isEnglish ? "Add New Offer" : "إضافة عرض جديد"}
-                    </Button>
-                    <Button 
-                      variant="outline"
-                      className="font-tajawal"
-                    >
-                      {isEnglish ? "Update Existing Offers" : "تحديث العروض الحالية"}
-                    </Button>
-                  </div>
-                </div>
-              </Card>
-            </TabsContent>
-
-            {/* Similar sections for Hotels, Packages, Visas, and Contact Info */}
-            <TabsContent value="hotels">
-              <Card className="p-6">
-                <h2 className="text-2xl font-bold mb-6 font-tajawal">
-                  {isEnglish ? "Manage Hotels" : "إدارة الفنادق"}
-                </h2>
-                {/* Add hotel management form here */}
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="packages">
-              <Card className="p-6">
-                <h2 className="text-2xl font-bold mb-6 font-tajawal">
-                  {isEnglish ? "Manage Travel Packages" : "إدارة الباقات السياحية"}
-                </h2>
-                {/* Add packages management form here */}
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="visas">
-              <Card className="p-6">
-                <h2 className="text-2xl font-bold mb-6 font-tajawal">
-                  {isEnglish ? "Manage Visa Services" : "إدارة خدمات التأشيرات"}
-                </h2>
-                {/* Add visa services management form here */}
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="contact">
-              <Card className="p-6">
-                <h2 className="text-2xl font-bold mb-6 font-tajawal">
-                  {isEnglish ? "Update Contact Information" : "تحديث معلومات التواصل"}
-                </h2>
-                {/* Add contact information management form here */}
               </Card>
             </TabsContent>
           </Tabs>
