@@ -46,7 +46,9 @@ export const DealImageUpload = ({
         .getPublicUrl(filePath);
 
       onImageUpdate(index, publicUrl);
-      toast.success(isEnglish ? "Image uploaded successfully" : "تم رفع الصورة بنجاح");
+      toast.success(isEnglish ? "Image uploaded and saved automatically" : "تم رفع وحفظ الصورة تلقائياً", {
+        duration: 2000,
+      });
     } catch (error) {
       console.error('Upload error:', error);
       toast.error(isEnglish ? "Failed to upload image" : "فشل في رفع الصورة");
