@@ -225,7 +225,7 @@ export const HeadersSection = () => {
           className="bg-primary hover:bg-primary/90"
         >
           <RotateCw className="w-4 h-4 ml-2" />
-          تحديث العناوين
+          Update
         </Button>
       </CardFooter>
     </Card>
