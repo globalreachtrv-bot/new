@@ -65,6 +65,27 @@ const ContentManagement = () => {
       price: isEnglish ? "Starting from 4,200 SAR" : "تبدأ من 4,200 ريال",
       image: "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png",
       link: "/london-tour"
+    },
+    {
+      title: isEnglish ? "Barcelona Experience" : "تجربة برشلونة",
+      description: isEnglish ? "6 days of Spanish culture" : "6 أيام من الثقافة الإسبانية",
+      price: isEnglish ? "Starting from 3,800 SAR" : "تبدأ من 3,800 ريال",
+      image: "/lovable-uploads/c357a4aa-a8bf-4f89-8acd-85fb50675b29.png",
+      link: "/barcelona-tour"
+    },
+    {
+      title: isEnglish ? "Rome & Venice" : "روما والبندقية",
+      description: isEnglish ? "8 days Italian adventure" : "8 أيام مغامرة إيطالية",
+      price: isEnglish ? "Starting from 4,500 SAR" : "تبدأ من 4,500 ريال",
+      image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png",
+      link: "/italy-tour"
+    },
+    {
+      title: isEnglish ? "Swiss Alps" : "جبال الألب السويسرية",
+      description: isEnglish ? "5 days mountain escape" : "5 أيام هروب إلى الجبال",
+      price: isEnglish ? "Starting from 5,200 SAR" : "تبدأ من 5,200 ريال",
+      image: "/lovable-uploads/e52fd395-0a47-46cb-bf81-9c2d1234512c.png",
+      link: "/swiss-tour"
     }
   ]);
 
