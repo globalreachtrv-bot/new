@@ -17,6 +17,8 @@ export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardPr
     console.log('ServiceCard clicked:', title);
     if (title === "Special Requests" || title === "طلبات خاصة") {
       navigate('/special-requests');
+    } else if (title === "Cruise Trips" || title === "رحلات كروز") {
+      navigate('/flights');
     } else {
       onClick?.();
     }
