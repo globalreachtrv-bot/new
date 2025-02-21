@@ -1,4 +1,3 @@
-
 import { useState, useContext, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import { toast } from "sonner";
@@ -9,6 +8,10 @@ import { Button } from "@/components/ui/button";
 import { NewsItem } from "./types";
 import { supabase } from "@/integrations/supabase/client";
 import { Eye, EyeOff } from "lucide-react";
+
+interface NewsTickerVisibility {
+  isVisible: boolean;
+}
 
 interface NewsSectionProps {
   newsItems: NewsItem[];
@@ -39,13 +42,14 @@ export const NewsSection = ({ newsItems, setNewsItems }: NewsSectionProps) => {
             .from('website_content')
             .insert({
               section: 'news_ticker_visibility',
-              content: { isVisible: true }
+              content: { isVisible: true } as NewsTickerVisibility
             });
         } else {
           throw error;
         }
       } else if (data) {
-        setIsVisible(data.content.isVisible);
+        const content = data.content as NewsTickerVisibility;
+        setIsVisible(content.isVisible);
       }
     } catch (error) {
       console.error('Error loading news ticker state:', error);
@@ -55,11 +59,12 @@ export const NewsSection = ({ newsItems, setNewsItems }: NewsSectionProps) => {
   const toggleVisibility = async () => {
     try {
       const newVisibility = !isVisible;
+      const content: NewsTickerVisibility = { isVisible: newVisibility };
       
       const { error } = await supabase
         .from('website_content')
         .update({ 
-          content: { isVisible: newVisibility },
+          content,
           last_updated: new Date().toISOString()
         })
         .eq('section', 'news_ticker_visibility');
