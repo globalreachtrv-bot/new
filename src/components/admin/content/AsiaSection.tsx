@@ -1,5 +1,5 @@
 
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { LanguageContext } from "@/App";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { AsiaCard } from "./types";
-import { Upload } from "lucide-react";
+import { Upload, Save } from "lucide-react";
 
 interface AsiaSectionProps {
   packages: AsiaCard[];
@@ -16,6 +16,7 @@ interface AsiaSectionProps {
 
 export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => {
   const { isEnglish } = useContext(LanguageContext);
+  const [localPackages, setLocalPackages] = useState<AsiaCard[]>(packages);
 
   const handleImageUpload = async (index: number, event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -33,7 +34,7 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
       if (!response.ok) throw new Error('Upload failed');
 
       const data = await response.json();
-      onUpdatePackage(index, 'image', data.url);
+      handleFieldUpdate(index, 'image', data.url);
       toast.success(isEnglish ? "Image uploaded successfully" : "تم رفع الصورة بنجاح");
     } catch (error) {
       toast.error(isEnglish ? "Failed to upload image" : "فشل في رفع الصورة");
@@ -41,14 +42,17 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
   };
 
   const handleFieldUpdate = (index: number, field: keyof AsiaCard, value: string) => {
-    onUpdatePackage(index, field, value);
-    const fieldMessages = {
-      title: isEnglish ? "Title updated successfully" : "تم تحديث العنوان بنجاح",
-      description: isEnglish ? "Description updated successfully" : "تم تحديث الوصف بنجاح",
-      price: isEnglish ? "Price updated successfully" : "تم تحديث السعر بنجاح",
-      link: isEnglish ? "Link updated successfully" : "تم تحديث الرابط بنجاح"
-    };
-    toast.success(fieldMessages[field]);
+    const updatedPackages = [...localPackages];
+    updatedPackages[index] = { ...updatedPackages[index], [field]: value };
+    setLocalPackages(updatedPackages);
+  };
+
+  const handleSaveChanges = (index: number) => {
+    const updatedPackage = localPackages[index];
+    Object.keys(updatedPackage).forEach((field) => {
+      onUpdatePackage(index, field as keyof AsiaCard, updatedPackage[field as keyof AsiaCard]);
+    });
+    toast.success(isEnglish ? "Changes saved successfully" : "تم حفظ التغييرات بنجاح");
   };
 
   return (
@@ -57,7 +61,7 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
         {isEnglish ? "Asia Packages" : "باقات آسيا"}
       </h2>
       <div className="space-y-8">
-        {packages.map((pkg, index) => (
+        {localPackages.map((pkg, index) => (
           <Card key={index} className="p-4">
             <div className="relative">
               <span className="absolute -top-3 -right-3 bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">
@@ -99,7 +103,7 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
                     <Input
                       value={pkg.title}
                       onChange={(e) => handleFieldUpdate(index, 'title', e.target.value)}
-                      className="mt-1"
+                      className="mt-1 mb-2"
                       placeholder={isEnglish ? "Enter title" : "أدخل العنوان"}
                     />
                   </div>
@@ -110,7 +114,7 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
                     <Input
                       value={pkg.description}
                       onChange={(e) => handleFieldUpdate(index, 'description', e.target.value)}
-                      className="mt-1"
+                      className="mt-1 mb-2"
                       placeholder={isEnglish ? "Enter description" : "أدخل الوصف"}
                     />
                   </div>
@@ -121,7 +125,7 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
                     <Input
                       value={pkg.price}
                       onChange={(e) => handleFieldUpdate(index, 'price', e.target.value)}
-                      className="mt-1"
+                      className="mt-1 mb-2"
                       placeholder={isEnglish ? "Enter price" : "أدخل السعر"}
                     />
                   </div>
@@ -132,10 +136,17 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
                     <Input
                       value={pkg.link}
                       onChange={(e) => handleFieldUpdate(index, 'link', e.target.value)}
-                      className="mt-1"
+                      className="mt-1 mb-2"
                       placeholder={isEnglish ? "Enter link" : "أدخل الرابط"}
                     />
                   </div>
+                  <Button 
+                    className="w-full font-tajawal flex items-center justify-center gap-2"
+                    onClick={() => handleSaveChanges(index)}
+                  >
+                    <Save className="w-4 h-4" />
+                    {isEnglish ? "Save Changes" : "حفظ التغييرات"}
+                  </Button>
                 </div>
               </div>
             </div>
