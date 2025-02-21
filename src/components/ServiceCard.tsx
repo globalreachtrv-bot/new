@@ -20,7 +20,7 @@ export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardPr
     } else if (title === "Cruise Trips" || title === "رحلات كروز") {
       navigate('/flights');
     } else if (title === "Travel Packages" || title === "الباقات السياحية") {
-      navigate('/hotels');
+      navigate('/indonesia-packages');
     } else {
       onClick?.();
     }
