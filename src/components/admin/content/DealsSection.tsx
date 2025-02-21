@@ -21,7 +21,6 @@ export const DealsSection = ({ deals, onUpdateDeal }: DealsSectionProps) => {
   const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
-  // Load deals from Supabase on component mount
   useEffect(() => {
     loadDeals();
   }, []);
@@ -37,8 +36,8 @@ export const DealsSection = ({ deals, onUpdateDeal }: DealsSectionProps) => {
       if (error) throw error;
 
       if (data?.content) {
-        // Update local state with deals from database
-        const dealsData = data.content as DealCard[];
+        // Safely cast the JSON data to DealCard[]
+        const dealsData = data.content as unknown as DealCard[];
         dealsData.forEach((deal, index) => {
           Object.keys(deal).forEach((key) => {
             onUpdateDeal(index, key as keyof DealCard, deal[key as keyof DealCard]);
@@ -92,23 +91,25 @@ export const DealsSection = ({ deals, onUpdateDeal }: DealsSectionProps) => {
   const handleSaveChanges = async () => {
     setIsSaving(true);
     try {
+      // Cast deals array to Json type for Supabase
+      const dealsJson = deals as unknown as Json;
+      
       const { error } = await supabase
         .from('website_content')
         .update({ 
-          content: deals,
+          content: dealsJson,
           last_updated: new Date().toISOString()
         })
         .eq('section', 'deals');
 
       if (error) throw error;
 
-      // Track the update in content_updates table
       await supabase
         .from('content_updates')
         .insert({
           section: 'deals',
-          changes: deals,
-          updated_by: 'admin' // You might want to make this dynamic based on the logged-in user
+          changes: dealsJson,
+          updated_by: 'admin'
         });
 
       toast.success(isEnglish ? "Deals updated successfully" : "تم تحديث العروض بنجاح");
