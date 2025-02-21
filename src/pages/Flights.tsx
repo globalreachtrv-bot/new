@@ -26,12 +26,6 @@ const Flights = () => {
           title: "Italian Cruise",
           description: "Royal Caribbean Cruise\n7 Nights Mediterranean Sea\nInside Cabin: Starting from SAR 10,095 for two\nOutside Cabin: Starting from SAR 10,500 for two\nBalcony Cabin: Starting from SAR 11,250 for two",
           departure: "Rome"
-        },
-        {
-          title: "Saudi Cruise",
-          description: "Experience the Red Sea's hidden gems",
-          price: "Starting from $599",
-          departure: "Jeddah"
         }
       ]
     },
@@ -48,11 +42,6 @@ const Flights = () => {
           title: "كروز من ايطاليا",
           description: "رويال كاريبيان كروز\n7 ليال البحر الأبيض المتوسط\nكابينة داخليه : ابتداء من 10,095 للشخصين SAR\nكابينة خارجية : ابتداء من 10,500 للشخصين SAR\nكابينة مع بلكونه : ابتداء من 11,250 للشخصين SAR",
           departure: "روما"
-        },
-        {
-          title: "كروز السعودية",
-          description: "استمتع بجواهر البحر الأحمر الخفية",
-          departure: "جدة"
         }
       ]
     }
