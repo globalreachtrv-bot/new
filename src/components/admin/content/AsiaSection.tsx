@@ -53,7 +53,7 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
                 <div className="relative h-48">
                   <img 
                     src={pkg.image} 
-                    alt={pkg.title} 
+                    alt={pkg.title}
                     className="w-full h-full object-cover rounded-lg"
                   />
                   <div className="absolute bottom-2 right-2">
@@ -121,19 +121,6 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
             </div>
           </Card>
         ))}
-        
-        <Button 
-          className="w-full md:w-auto font-tajawal"
-          onClick={() => {
-            toast.success(
-              isEnglish 
-                ? "Asia packages updated successfully" 
-                : "تم تحديث باقات آسيا بنجاح"
-            );
-          }}
-        >
-          {isEnglish ? "Update Asia Packages" : "تحديث باقات آسيا"}
-        </Button>
       </div>
     </Card>
   );
