@@ -14,7 +14,15 @@ import {
   IslandCard, 
   AsiaCard, 
   EuropeCard, 
-  CommonSectionProps
+  CommonSectionProps,
+  HeadersSectionProps,
+  CardsSectionProps,
+  PagesSectionProps,
+  NewsSectionProps,
+  DealsSectionProps,
+  IslandsSectionProps,
+  AsiaSectionProps,
+  EuropeSectionProps
 } from "../types";
 
 interface TabsProps extends CommonSectionProps {
@@ -51,6 +59,15 @@ export const TabsContainer = ({
     window.open('https://preview--fursan.lovable.app/hotels', '_blank');
   };
 
+  const headerProps: HeadersSectionProps = { isEnglish };
+  const cardProps: CardsSectionProps = { isEnglish };
+  const pagesProps: PagesSectionProps = { isEnglish };
+  const newsProps: NewsSectionProps = { isEnglish, newsItems, setNewsItems };
+  const dealsProps: DealsSectionProps = { isEnglish, deals, onUpdateDeal };
+  const islandsProps: IslandsSectionProps = { isEnglish, islands, onUpdateIsland };
+  const asiaProps: AsiaSectionProps = { isEnglish, packages: asiaPackages, onUpdatePackage: onUpdateAsiaPackage };
+  const europeProps: EuropeSectionProps = { isEnglish, packages: europePackages, onUpdatePackage: onUpdateEuropePackage };
+
   return (
     <Tabs defaultValue={activeTab} onValueChange={onTabChange}>
       <TabsList className="w-full justify-start overflow-x-auto">
@@ -84,23 +101,19 @@ export const TabsContainer = ({
       </TabsList>
       
       <TabsContent value="hero">
-        <HeadersSection isEnglish={isEnglish} />
+        <HeadersSection {...headerProps} />
       </TabsContent>
 
       <TabsContent value="news">
-        <NewsSection 
-          isEnglish={isEnglish}
-          newsItems={newsItems}
-          setNewsItems={setNewsItems}
-        />
+        <NewsSection {...newsProps} />
       </TabsContent>
 
       <TabsContent value="cards">
-        <CardsSection isEnglish={isEnglish} />
+        <CardsSection {...cardProps} />
       </TabsContent>
 
       <TabsContent value="pages">
-        <PagesSection isEnglish={isEnglish} />
+        <PagesSection {...pagesProps} />
       </TabsContent>
 
       <TabsContent value="hotels">
@@ -121,35 +134,19 @@ export const TabsContainer = ({
       </TabsContent>
 
       <TabsContent value="deals">
-        <DealsSection
-          isEnglish={isEnglish}
-          deals={deals}
-          onUpdateDeal={onUpdateDeal}
-        />
+        <DealsSection {...dealsProps} />
       </TabsContent>
 
       <TabsContent value="islands">
-        <IslandsSection
-          isEnglish={isEnglish}
-          islands={islands}
-          onUpdateIsland={onUpdateIsland}
-        />
+        <IslandsSection {...islandsProps} />
       </TabsContent>
 
       <TabsContent value="asia">
-        <AsiaSection
-          isEnglish={isEnglish}
-          packages={asiaPackages}
-          onUpdatePackage={onUpdateAsiaPackage}
-        />
+        <AsiaSection {...asiaProps} />
       </TabsContent>
 
       <TabsContent value="europe">
-        <EuropeSection
-          isEnglish={isEnglish}
-          packages={europePackages}
-          onUpdatePackage={onUpdateEuropePackage}
-        />
+        <EuropeSection {...europeProps} />
       </TabsContent>
     </Tabs>
   );
