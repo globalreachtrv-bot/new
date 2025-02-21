@@ -17,7 +17,7 @@ export const TimelineSection = () => {
       color: "from-blue-500/20 to-purple-500/20",
       description: isEnglish ? "Experience the rich history and culture" : "اكتشف التاريخ والثقافة الغنية",
       image: "/lovable-uploads/d28a8c3d-c037-41c3-b769-ea082e23a1b9.png",
-      price: "899€"
+      price: "7,900"
     },
     { 
       country: isEnglish ? "Austria" : "النمسا", 
@@ -25,7 +25,7 @@ export const TimelineSection = () => {
       color: "from-red-500/20 to-pink-500/20",
       description: isEnglish ? "Discover alpine beauty and classical music" : "اكتشف جمال جبال الألب والموسيقى الكلاسيكية",
       image: "/lovable-uploads/0e7cd1a8-a9e7-49f0-a748-55dcb53bcb16.png",
-      price: "1099€"
+      price: "14,500"
     },
     { 
       country: isEnglish ? "Italy" : "إيطاليا", 
@@ -33,7 +33,7 @@ export const TimelineSection = () => {
       color: "from-green-500/20 to-emerald-500/20",
       description: isEnglish ? "Savor authentic cuisine and art" : "استمتع بالمطبخ الأصيل والفن",
       image: "/lovable-uploads/a983bfde-fee8-417e-9133-e9397d7f2e1a.png",
-      price: "999€"
+      price: "12,400"
     },
     { 
       country: isEnglish ? "Russia" : "روسيا",
@@ -41,7 +41,7 @@ export const TimelineSection = () => {
       color: "from-red-500/20 to-orange-500/20",
       description: isEnglish ? "Discover the rich history and architecture" : "اكتشف التاريخ والعمارة الغنية",
       image: "/lovable-uploads/a987e292-c472-4109-a5ea-4817d46d2f28.png",
-      price: "1099€"
+      price: "6,300"
     },
     { 
       country: isEnglish ? "Spain" : "إسبانيا", 
@@ -49,7 +49,7 @@ export const TimelineSection = () => {
       color: "from-amber-500/20 to-yellow-500/20",
       description: isEnglish ? "Immerse in vibrant culture" : "انغمس في الثقافة النابضة بالحياة",
       image: "/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png",
-      price: "949€"
+      price: "9,200"
     },
     { 
       country: isEnglish ? "Switzerland" : "سويسرا", 
@@ -57,7 +57,7 @@ export const TimelineSection = () => {
       color: "from-indigo-500/20 to-sky-500/20",
       description: isEnglish ? "Adventure in the Swiss Alps" : "مغامرة في جبال الألب السويسرية",
       image: "/lovable-uploads/016c73b4-c99f-467e-95e7-effc8ba8e8fd.png",
-      price: "1299€"
+      price: "15,800"
     },
     { 
       country: isEnglish ? "Czech Republic" : "جمهورية التشيك",
@@ -65,7 +65,7 @@ export const TimelineSection = () => {
       color: "from-blue-500/20 to-indigo-500/20",
       description: isEnglish ? "Experience medieval charm and modern culture" : "استمتع بالسحر القروسطي والثقافة الحديثة",
       image: "/lovable-uploads/62f9c641-8d83-4e44-8f9f-03d25c8643bd.png",
-      price: "899€"
+      price: "6,741"
     },
     { 
       country: isEnglish ? "Netherlands" : "هولندا",
@@ -73,7 +73,7 @@ export const TimelineSection = () => {
       color: "from-orange-500/20 to-yellow-500/20",
       description: isEnglish ? "Explore canals, art, and tulip fields" : "اكتشف القنوات والفن وحقول التوليب",
       image: "/lovable-uploads/0f0ad459-42eb-456f-ac39-49ed4f9cfa5b.png",
-      price: "999€"
+      price: "8,523"
     }
   ];
 
@@ -124,7 +124,7 @@ export const TimelineSection = () => {
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/50" />
                     <div className="absolute top-4 right-4 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
                       <p className="text-white font-bold flex items-center gap-2">
-                        <Euro className="w-4 h-4" />
+                        <span>{isEnglish ? "SAR" : "ريال"}</span>
                         {item.price}
                       </p>
                     </div>
