@@ -1,4 +1,3 @@
-
 import { useContext, useState, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import {
@@ -16,7 +15,8 @@ import { NewsSection } from "@/components/admin/content/NewsSection";
 import { DealsSection } from "@/components/admin/content/DealsSection";
 import { IslandsSection } from "@/components/admin/content/IslandsSection";
 import { AsiaSection } from "@/components/admin/content/AsiaSection";
-import { DealCard, IslandCard, AsiaCard, NewsItem } from "@/components/admin/content/types";
+import { EuropeSection } from "@/components/admin/content/EuropeSection";
+import { DealCard, IslandCard, AsiaCard, NewsItem, EuropeCard } from "@/components/admin/content/types";
 
 const ContentManagement = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -51,6 +51,22 @@ const ContentManagement = () => {
   const [deals, setDeals] = useState<DealCard[]>(getHotDealsContent(isEnglish).packages);
   const [islands, setIslands] = useState<IslandCard[]>(getIslandPackagesContent(isEnglish).packages);
   const [asiaPackages, setAsiaPackages] = useState<AsiaCard[]>(getAsiaPackagesContent(isEnglish).packages);
+  const [europePackages, setEuropePackages] = useState<EuropeCard[]>([
+    {
+      title: isEnglish ? "Paris Magic" : "سحر باريس",
+      description: isEnglish ? "7 days in the city of lights" : "7 أيام في مدينة الأنوار",
+      price: isEnglish ? "Starting from 3,500 SAR" : "تبدأ من 3,500 ريال",
+      image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
+      link: "/paris-offer"
+    },
+    {
+      title: isEnglish ? "London Adventure" : "مغامرة لندن",
+      description: isEnglish ? "5 days in the heart of England" : "5 أيام في قلب إنجلترا",
+      price: isEnglish ? "Starting from 4,200 SAR" : "تبدأ من 4,200 ريال",
+      image: "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png",
+      link: "/london-tour"
+    }
+  ]);
 
   useEffect(() => {
     const storedNews = localStorage.getItem('newsItems');
@@ -79,6 +95,12 @@ const ContentManagement = () => {
     const newPackages = [...asiaPackages];
     newPackages[index] = { ...newPackages[index], [field]: value };
     setAsiaPackages(newPackages);
+  };
+
+  const handleUpdateEuropePackage = (index: number, field: keyof EuropeCard, value: string) => {
+    const newPackages = [...europePackages];
+    newPackages[index] = { ...newPackages[index], [field]: value };
+    setEuropePackages(newPackages);
   };
 
   return (
@@ -110,8 +132,8 @@ const ContentManagement = () => {
               <TabsTrigger value="asia" className="font-tajawal">
                 {isEnglish ? "Asia Packages" : "باقات آسيا"}
               </TabsTrigger>
-              <TabsTrigger value="visas" className="font-tajawal">
-                {isEnglish ? "Visa Services" : "خدمات التأشيرات"}
+              <TabsTrigger value="europe" className="font-tajawal">
+                {isEnglish ? "Europe Packages" : "باقات أوروبا"}
               </TabsTrigger>
               <TabsTrigger value="contact" className="font-tajawal">
                 {isEnglish ? "Contact Info" : "معلومات التواصل"}
@@ -132,6 +154,10 @@ const ContentManagement = () => {
 
             <TabsContent value="asia">
               <AsiaSection packages={asiaPackages} onUpdatePackage={handleUpdateAsiaPackage} />
+            </TabsContent>
+
+            <TabsContent value="europe">
+              <EuropeSection packages={europePackages} onUpdatePackage={handleUpdateEuropePackage} />
             </TabsContent>
           </Tabs>
         </DirectionProvider>
