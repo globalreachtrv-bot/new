@@ -14,18 +14,22 @@ interface HeadersData {
   packages: {
     titleEn: string;
     titleAr: string;
+    link: string;
   };
   cruise: {
     titleEn: string;
     titleAr: string;
+    link: string;
   };
   visas: {
     titleEn: string;
     titleAr: string;
+    link: string;
   };
   cars: {
     titleEn: string;
     titleAr: string;
+    link: string;
   };
 }
 
@@ -39,18 +43,22 @@ export const HeadersSection = () => {
       packages: {
         titleEn: "Our Packages",
         titleAr: "باقاتنا",
+        link: "/packages"
       },
       cruise: {
         titleEn: "Cruise Packages",
         titleAr: "باقات الرحلات البحرية",
+        link: "/cruise"
       },
       visas: {
         titleEn: "Visa Services",
         titleAr: "خدمات التأشيرات",
+        link: "/visas"
       },
       cars: {
         titleEn: "Car Rental",
         titleAr: "تأجير السيارات",
+        link: "/cars"
       },
     };
   });
@@ -61,14 +69,14 @@ export const HeadersSection = () => {
 
   const handleHeaderChange = (
     section: keyof HeadersData,
-    language: 'titleEn' | 'titleAr',
+    field: 'titleEn' | 'titleAr' | 'link',
     value: string
   ) => {
     setHeaders(prev => ({
       ...prev,
       [section]: {
         ...prev[section],
-        [language]: value,
+        [field]: value,
       },
     }));
   };
@@ -77,11 +85,11 @@ export const HeadersSection = () => {
     <Card>
       <CardHeader>
         <CardTitle className="text-2xl font-bold font-tajawal">Section Headers</CardTitle>
-        <CardDescription>Edit the headers for different sections of the website</CardDescription>
+        <CardDescription>Edit the headers and links for different sections of the website</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Packages Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="space-y-2">
             <Label htmlFor="packages-en">Packages Header (English)</Label>
             <Input
@@ -99,10 +107,19 @@ export const HeadersSection = () => {
               className="text-right"
             />
           </div>
+          <div className="space-y-2">
+            <Label htmlFor="packages-link">Packages Link</Label>
+            <Input
+              id="packages-link"
+              value={headers.packages.link}
+              onChange={(e) => handleHeaderChange('packages', 'link', e.target.value)}
+              placeholder="/packages"
+            />
+          </div>
         </div>
 
         {/* Cruise Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="space-y-2">
             <Label htmlFor="cruise-en">Cruise Header (English)</Label>
             <Input
@@ -120,10 +137,19 @@ export const HeadersSection = () => {
               className="text-right"
             />
           </div>
+          <div className="space-y-2">
+            <Label htmlFor="cruise-link">Cruise Link</Label>
+            <Input
+              id="cruise-link"
+              value={headers.cruise.link}
+              onChange={(e) => handleHeaderChange('cruise', 'link', e.target.value)}
+              placeholder="/cruise"
+            />
+          </div>
         </div>
 
         {/* Visas Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="space-y-2">
             <Label htmlFor="visas-en">Visas Header (English)</Label>
             <Input
@@ -141,10 +167,19 @@ export const HeadersSection = () => {
               className="text-right"
             />
           </div>
+          <div className="space-y-2">
+            <Label htmlFor="visas-link">Visas Link</Label>
+            <Input
+              id="visas-link"
+              value={headers.visas.link}
+              onChange={(e) => handleHeaderChange('visas', 'link', e.target.value)}
+              placeholder="/visas"
+            />
+          </div>
         </div>
 
         {/* Cars Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="space-y-2">
             <Label htmlFor="cars-en">Cars Header (English)</Label>
             <Input
@@ -160,6 +195,15 @@ export const HeadersSection = () => {
               value={headers.cars.titleAr}
               onChange={(e) => handleHeaderChange('cars', 'titleAr', e.target.value)}
               className="text-right"
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="cars-link">Cars Link</Label>
+            <Input
+              id="cars-link"
+              value={headers.cars.link}
+              onChange={(e) => handleHeaderChange('cars', 'link', e.target.value)}
+              placeholder="/cars"
             />
           </div>
         </div>
