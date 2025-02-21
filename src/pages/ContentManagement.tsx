@@ -1,4 +1,3 @@
-
 import { useContext, useState, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import {
@@ -24,7 +23,33 @@ interface NewsItem {
 const ContentManagement = () => {
   const { isEnglish } = useContext(LanguageContext);
   const [newsAr, setNewsAr] = useState("");
-  const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
+  const [newsItems, setNewsItems] = useState<NewsItem[]>([
+    {
+      id: "1",
+      textEn: "Spain VIP Appointments Available",
+      textAr: "متوفر مواعيد VIP لتأشيرة إسبانيا"
+    },
+    {
+      id: "2",
+      textEn: "Dubai Tourist Visa - 14 Days",
+      textAr: "تأشيرة سياحية لدبي - 14 يوم"
+    },
+    {
+      id: "3",
+      textEn: "UK Visa Services",
+      textAr: "خدمات تأشيرة المملكة المتحدة"
+    },
+    {
+      id: "4",
+      textEn: "Schengen Visa Processing",
+      textAr: "خدمات معالجة تأشيرة شنغن"
+    },
+    {
+      id: "5",
+      textEn: "Turkey eVisa Available",
+      textAr: "التأشيرة الإلكترونية لتركيا متوفرة"
+    }
+  ]);
 
   // قراءة الأخبار المخزنة عند تحميل الصفحة
   useEffect(() => {
