@@ -14,15 +14,7 @@ import {
   IslandCard, 
   AsiaCard, 
   EuropeCard, 
-  CommonSectionProps,
-  HeadersSectionProps,
-  CardsSectionProps,
-  PagesSectionProps,
-  NewsSectionProps,
-  DealsSectionProps,
-  IslandsSectionProps,
-  AsiaSectionProps,
-  EuropeSectionProps
+  CommonSectionProps
 } from "../types";
 
 interface TabsProps extends CommonSectionProps {
@@ -55,6 +47,10 @@ export const TabsContainer = ({
   europePackages,
   onUpdateEuropePackage,
 }: TabsProps) => {
+  const openHotelsPreview = () => {
+    window.open('https://preview--fursan.lovable.app/hotels', '_blank');
+  };
+
   return (
     <Tabs defaultValue={activeTab} onValueChange={onTabChange}>
       <TabsList className="w-full justify-start overflow-x-auto">
@@ -69,6 +65,9 @@ export const TabsContainer = ({
         </TabsTrigger>
         <TabsTrigger value="pages" className="font-tajawal">
           {isEnglish ? "Pages" : "الصفحات"}
+        </TabsTrigger>
+        <TabsTrigger value="hotels" className="font-tajawal">
+          {isEnglish ? "Hotels" : "الفنادق"}
         </TabsTrigger>
         <TabsTrigger value="deals" className="font-tajawal">
           {isEnglish ? "Hot Deals" : "العروض"}
@@ -85,44 +84,71 @@ export const TabsContainer = ({
       </TabsList>
       
       <TabsContent value="hero">
-        <HeadersSection {...{isEnglish} as HeadersSectionProps} />
+        <HeadersSection isEnglish={isEnglish} />
       </TabsContent>
 
       <TabsContent value="news">
         <NewsSection 
-          {...{isEnglish, newsItems, setNewsItems} as NewsSectionProps}
+          isEnglish={isEnglish}
+          newsItems={newsItems}
+          setNewsItems={setNewsItems}
         />
       </TabsContent>
 
       <TabsContent value="cards">
-        <CardsSection {...{isEnglish} as CardsSectionProps} />
+        <CardsSection isEnglish={isEnglish} />
       </TabsContent>
 
       <TabsContent value="pages">
-        <PagesSection {...{isEnglish} as PagesSectionProps} />
+        <PagesSection isEnglish={isEnglish} />
+      </TabsContent>
+
+      <TabsContent value="hotels">
+        <div className="space-y-4">
+          <div className="flex justify-between items-center">
+            <h2 className="text-2xl font-bold font-tajawal">
+              {isEnglish ? "Hotels Management" : "إدارة الفنادق"}
+            </h2>
+            <button
+              onClick={openHotelsPreview}
+              className="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90"
+            >
+              {isEnglish ? "Preview Hotels Page" : "معاينة صفحة الفنادق"}
+            </button>
+          </div>
+          {/* Hotels content will be added here */}
+        </div>
       </TabsContent>
 
       <TabsContent value="deals">
         <DealsSection
-          {...{isEnglish, deals, onUpdateDeal} as DealsSectionProps}
+          isEnglish={isEnglish}
+          deals={deals}
+          onUpdateDeal={onUpdateDeal}
         />
       </TabsContent>
 
       <TabsContent value="islands">
         <IslandsSection
-          {...{isEnglish, islands, onUpdateIsland} as IslandsSectionProps}
+          isEnglish={isEnglish}
+          islands={islands}
+          onUpdateIsland={onUpdateIsland}
         />
       </TabsContent>
 
       <TabsContent value="asia">
         <AsiaSection
-          {...{isEnglish, packages: asiaPackages, onUpdatePackage: onUpdateAsiaPackage} as AsiaSectionProps}
+          isEnglish={isEnglish}
+          packages={asiaPackages}
+          onUpdatePackage={onUpdateAsiaPackage}
         />
       </TabsContent>
 
       <TabsContent value="europe">
         <EuropeSection
-          {...{isEnglish, packages: europePackages, onUpdatePackage: onUpdateEuropePackage} as EuropeSectionProps}
+          isEnglish={isEnglish}
+          packages={europePackages}
+          onUpdatePackage={onUpdateEuropePackage}
         />
       </TabsContent>
     </Tabs>

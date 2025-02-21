@@ -86,31 +86,44 @@ export interface PageData {
   };
 }
 
-export interface HeadersSectionProps extends CommonSectionProps {}
-export interface CardsSectionProps extends CommonSectionProps {}
-export interface PagesSectionProps extends CommonSectionProps {}
+export interface HeadersSectionProps {
+  isEnglish: boolean;
+}
 
-export interface NewsSectionProps extends CommonSectionProps {
+export interface CardsSectionProps {
+  isEnglish: boolean;
+}
+
+export interface PagesSectionProps {
+  isEnglish: boolean;
+}
+
+export interface NewsSectionProps {
+  isEnglish: boolean;
   newsItems: NewsItem[];
   setNewsItems: (items: NewsItem[]) => void;
 }
 
-export interface DealsSectionProps extends CommonSectionProps {
+export interface DealsSectionProps {
+  isEnglish: boolean;
   deals: DealCard[];
   onUpdateDeal: (index: number, field: keyof DealCard, value: string) => void;
 }
 
-export interface IslandsSectionProps extends CommonSectionProps {
+export interface IslandsSectionProps {
+  isEnglish: boolean;
   islands: IslandCard[];
   onUpdateIsland: (index: number, field: keyof IslandCard, value: string) => void;
 }
 
-export interface AsiaSectionProps extends CommonSectionProps {
+export interface AsiaSectionProps {
+  isEnglish: boolean;
   packages: AsiaCard[];
   onUpdatePackage: (index: number, field: keyof AsiaCard, value: string) => void;
 }
 
-export interface EuropeSectionProps extends CommonSectionProps {
+export interface EuropeSectionProps {
+  isEnglish: boolean;
   packages: EuropeCard[];
   onUpdatePackage: (index: number, field: keyof EuropeCard, value: string) => void;
 }
