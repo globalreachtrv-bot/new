@@ -1,3 +1,4 @@
+
 import { useContext, useState, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import {
@@ -51,64 +52,70 @@ const ContentManagement = () => {
   const [deals, setDeals] = useState<DealCard[]>(getHotDealsContent(isEnglish).packages);
   const [islands, setIslands] = useState<IslandCard[]>(getIslandPackagesContent(isEnglish).packages);
   const [asiaPackages, setAsiaPackages] = useState<AsiaCard[]>(getAsiaPackagesContent(isEnglish).packages);
-  const [europePackages, setEuropePackages] = useState<EuropeCard[]>([
-    {
-      title: isEnglish ? "Poland Adventure" : "مغامرة بولندا",
-      description: isEnglish ? "10 days exploring Polish culture and history" : "10 أيام لاستكشاف الثقافة والتاريخ البولندي",
-      price: isEnglish ? "Starting from 4,500 SAR" : "تبدأ من 4,500 ريال",
-      image: "/lovable-uploads/d28a8c3d-c037-41c3-b769-ea082e23a1b9.png",
-      link: "/poland-tour"
-    },
-    {
-      title: isEnglish ? "Austrian Charm" : "سحر النمسا",
-      description: isEnglish ? "7 days of alpine beauty and music" : "7 أيام من جمال الألب والموسيقى",
-      price: isEnglish ? "Starting from 4,800 SAR" : "تبدأ من 4,800 ريال",
-      image: "/lovable-uploads/0e7cd1a8-a9e7-49f0-a748-55dcb53bcb16.png",
-      link: "/austria-tour"
-    },
-    {
-      title: isEnglish ? "Italian Dreams" : "أحلام إيطاليا",
-      description: isEnglish ? "9 days of art, culture and cuisine" : "9 أيام من الفن والثقافة والمطبخ الإيطالي",
-      price: isEnglish ? "Starting from 5,200 SAR" : "تبدأ من 5,200 ريال",
-      image: "/lovable-uploads/a983bfde-fee8-417e-9133-e9397d7f2e1a.png",
-      link: "/italy-tour"
-    },
-    {
-      title: isEnglish ? "Russian Discovery" : "اكتشاف روسيا",
-      description: isEnglish ? "8 days exploring Russian heritage" : "8 أيام لاكتشاف التراث الروسي",
-      price: isEnglish ? "Starting from 6,000 SAR" : "تبدأ من 6,000 ريال",
-      image: "/lovable-uploads/a987e292-c472-4109-a5ea-4817d46d2f28.png",
-      link: "/russia-tour"
-    },
-    {
-      title: isEnglish ? "Dutch Wonder" : "عجائب هولندا",
-      description: isEnglish ? "6 days of canals and culture" : "6 أيام من القنوات والثقافة",
-      price: isEnglish ? "Starting from 4,300 SAR" : "تبدأ من 4,300 ريال",
-      image: "/lovable-uploads/0f0ad459-42eb-456f-ac39-49ed4f9cfa5b.png",
-      link: "/netherlands-tour"
-    },
-    {
-      title: isEnglish ? "Czech Magic" : "سحر التشيك",
-      description: isEnglish ? "7 days in historic Prague and beyond" : "7 أيام في براغ التاريخية وما حولها",
-      price: isEnglish ? "Starting from 4,100 SAR" : "تبدأ من 4,100 ريال",
-      image: "/lovable-uploads/62f9c641-8d83-4e44-8f9f-03d25c8643bd.png",
-      link: "/czech-tour"
-    },
-    {
-      title: isEnglish ? "Swiss Perfection" : "الكمال السويسري",
-      description: isEnglish ? "8 days of alpine luxury" : "8 أيام من الفخامة في جبال الألب",
-      price: isEnglish ? "Starting from 6,500 SAR" : "تبدأ من 6,500 ريال",
-      image: "/lovable-uploads/016c73b4-c99f-467e-95e7-effc8ba8e8fd.png",
-      link: "/swiss-tour"
-    },
-    {
-      title: isEnglish ? "Spanish Passion" : "شغف إسبانيا",
-      description: isEnglish ? "10 days of culture and flavors" : "10 أيام من الثقافة والنكهات",
-      price: isEnglish ? "Starting from 4,900 SAR" : "تبدأ من 4,900 ريال",
-      image: "/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png",
-      link: "/spain-tour"
+  const [europePackages, setEuropePackages] = useState<EuropeCard[]>(() => {
+    const savedPackages = localStorage.getItem('europePackages');
+    if (savedPackages) {
+      return JSON.parse(savedPackages);
     }
-  ]);
+    return [
+      {
+        title: isEnglish ? "Poland Adventure" : "مغامرة بولندا",
+        description: isEnglish ? "10 days exploring Polish culture and history" : "10 أيام لاستكشاف الثقافة والتاريخ البولندي",
+        price: isEnglish ? "Starting from 4,500 SAR" : "تبدأ من 4,500 ريال",
+        image: "/lovable-uploads/d28a8c3d-c037-41c3-b769-ea082e23a1b9.png",
+        link: "/poland-tour"
+      },
+      {
+        title: isEnglish ? "Austrian Charm" : "سحر النمسا",
+        description: isEnglish ? "7 days of alpine beauty and music" : "7 أيام من جمال الألب والموسيقى",
+        price: isEnglish ? "Starting from 4,800 SAR" : "تبدأ من 4,800 ريال",
+        image: "/lovable-uploads/0e7cd1a8-a9e7-49f0-a748-55dcb53bcb16.png",
+        link: "/austria-tour"
+      },
+      {
+        title: isEnglish ? "Italian Dreams" : "أحلام إيطاليا",
+        description: isEnglish ? "9 days of art, culture and cuisine" : "9 أيام من الفن والثقافة والمطبخ الإيطالي",
+        price: isEnglish ? "Starting from 5,200 SAR" : "تبدأ من 5,200 ريال",
+        image: "/lovable-uploads/a983bfde-fee8-417e-9133-e9397d7f2e1a.png",
+        link: "/italy-tour"
+      },
+      {
+        title: isEnglish ? "Russian Discovery" : "اكتشاف روسيا",
+        description: isEnglish ? "8 days exploring Russian heritage" : "8 أيام لاكتشاف التراث الروسي",
+        price: isEnglish ? "Starting from 6,000 SAR" : "تبدأ من 6,000 ريال",
+        image: "/lovable-uploads/a987e292-c472-4109-a5ea-4817d46d2f28.png",
+        link: "/russia-tour"
+      },
+      {
+        title: isEnglish ? "Dutch Wonder" : "عجائب هولندا",
+        description: isEnglish ? "6 days of canals and culture" : "6 أيام من القنوات والثقافة",
+        price: isEnglish ? "Starting from 4,300 SAR" : "تبدأ من 4,300 ريال",
+        image: "/lovable-uploads/0f0ad459-42eb-456f-ac39-49ed4f9cfa5b.png",
+        link: "/netherlands-tour"
+      },
+      {
+        title: isEnglish ? "Czech Magic" : "سحر التشيك",
+        description: isEnglish ? "7 days in historic Prague and beyond" : "7 أيام في براغ التاريخية وما حولها",
+        price: isEnglish ? "Starting from 4,100 SAR" : "تبدأ من 4,100 ريال",
+        image: "/lovable-uploads/62f9c641-8d83-4e44-8f9f-03d25c8643bd.png",
+        link: "/czech-tour"
+      },
+      {
+        title: isEnglish ? "Swiss Perfection" : "الكمال السويسري",
+        description: isEnglish ? "8 days of alpine luxury" : "8 أيام من الفخامة في جبال الألب",
+        price: isEnglish ? "Starting from 6,500 SAR" : "تبدأ من 6,500 ريال",
+        image: "/lovable-uploads/016c73b4-c99f-467e-95e7-effc8ba8e8fd.png",
+        link: "/swiss-tour"
+      },
+      {
+        title: isEnglish ? "Spanish Passion" : "شغف إسبانيا",
+        description: isEnglish ? "10 days of culture and flavors" : "10 أيام من الثقافة والنكهات",
+        price: isEnglish ? "Starting from 4,900 SAR" : "تبدأ من 4,900 ريال",
+        image: "/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png",
+        link: "/spain-tour"
+      }
+    ];
+  });
 
   useEffect(() => {
     const storedNews = localStorage.getItem('newsItems');
@@ -120,6 +127,10 @@ const ContentManagement = () => {
   useEffect(() => {
     localStorage.setItem('newsItems', JSON.stringify(newsItems));
   }, [newsItems]);
+
+  useEffect(() => {
+    localStorage.setItem('europePackages', JSON.stringify(europePackages));
+  }, [europePackages]);
 
   const handleUpdateDeal = (index: number, field: keyof DealCard, value: string) => {
     const newDeals = [...deals];
@@ -143,6 +154,7 @@ const ContentManagement = () => {
     const newPackages = [...europePackages];
     newPackages[index] = { ...newPackages[index], [field]: value };
     setEuropePackages(newPackages);
+    toast.success(isEnglish ? "Changes saved successfully" : "تم حفظ التغييرات بنجاح");
   };
 
   return (
@@ -176,9 +188,6 @@ const ContentManagement = () => {
               </TabsTrigger>
               <TabsTrigger value="europe" className="font-tajawal">
                 {isEnglish ? "Europe Packages" : "باقات أوروبا"}
-              </TabsTrigger>
-              <TabsTrigger value="visas" className="font-tajawal">
-                {isEnglish ? "Visa Services" : "خدمات التأشيرات"}
               </TabsTrigger>
               <TabsTrigger value="contact" className="font-tajawal">
                 {isEnglish ? "Contact Info" : "معلومات التواصل"}
