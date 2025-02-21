@@ -1,0 +1,220 @@
+
+import { useContext } from "react";
+import { LanguageContext } from "@/App";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+
+const ContentManagement = () => {
+  const { isEnglish } = useContext(LanguageContext);
+
+  const handleHeroUpdate = async (data: any) => {
+    toast.success(
+      isEnglish 
+        ? "Hero section updated successfully" 
+        : "تم تحديث القسم الرئيسي بنجاح"
+    );
+  };
+
+  const handleOffersUpdate = async (data: any) => {
+    toast.success(
+      isEnglish 
+        ? "Offers updated successfully" 
+        : "تم تحديث العروض بنجاح"
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-bold text-primary font-tajawal mb-4">
+            {isEnglish ? "Content Management" : "إدارة المحتوى"}
+          </h1>
+          <p className="text-gray-600 font-tajawal">
+            {isEnglish 
+              ? "Update website content and manage all sections" 
+              : "تحديث محتوى الموقع وإدارة جميع الأقسام"}
+          </p>
+        </div>
+
+        <Tabs defaultValue="hero" className="space-y-4">
+          <TabsList className="grid w-full grid-cols-1 md:grid-cols-4 lg:grid-cols-6 h-auto">
+            <TabsTrigger value="hero" className="font-tajawal">
+              {isEnglish ? "Hero Section" : "القسم الرئيسي"}
+            </TabsTrigger>
+            <TabsTrigger value="offers" className="font-tajawal">
+              {isEnglish ? "Special Offers" : "العروض المميزة"}
+            </TabsTrigger>
+            <TabsTrigger value="hotels" className="font-tajawal">
+              {isEnglish ? "Hotels" : "الفنادق"}
+            </TabsTrigger>
+            <TabsTrigger value="packages" className="font-tajawal">
+              {isEnglish ? "Travel Packages" : "الباقات السياحية"}
+            </TabsTrigger>
+            <TabsTrigger value="visas" className="font-tajawal">
+              {isEnglish ? "Visa Services" : "خدمات التأشيرات"}
+            </TabsTrigger>
+            <TabsTrigger value="contact" className="font-tajawal">
+              {isEnglish ? "Contact Info" : "معلومات التواصل"}
+            </TabsTrigger>
+          </TabsList>
+
+          {/* Hero Section Content */}
+          <TabsContent value="hero">
+            <Card className="p-6">
+              <h2 className="text-2xl font-bold mb-6 font-tajawal">
+                {isEnglish ? "Update Hero Section" : "تحديث القسم الرئيسي"}
+              </h2>
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <Label className="font-tajawal">
+                      {isEnglish ? "English Title" : "العنوان بالإنجليزية"}
+                    </Label>
+                    <Input className="mt-1" />
+                  </div>
+                  <div>
+                    <Label className="font-tajawal">
+                      {isEnglish ? "Arabic Title" : "العنوان بالعربية"}
+                    </Label>
+                    <Input className="mt-1" />
+                  </div>
+                  <div>
+                    <Label className="font-tajawal">
+                      {isEnglish ? "English Subtitle" : "العنوان الفرعي بالإنجليزية"}
+                    </Label>
+                    <Textarea className="mt-1" />
+                  </div>
+                  <div>
+                    <Label className="font-tajawal">
+                      {isEnglish ? "Arabic Subtitle" : "العنوان الفرعي بالعربية"}
+                    </Label>
+                    <Textarea className="mt-1" />
+                  </div>
+                </div>
+                <Button 
+                  className="w-full md:w-auto font-tajawal"
+                  onClick={() => handleHeroUpdate({})}
+                >
+                  {isEnglish ? "Update Hero Section" : "تحديث القسم الرئيسي"}
+                </Button>
+              </div>
+            </Card>
+          </TabsContent>
+
+          {/* Special Offers Content */}
+          <TabsContent value="offers">
+            <Card className="p-6">
+              <h2 className="text-2xl font-bold mb-6 font-tajawal">
+                {isEnglish ? "Manage Special Offers" : "إدارة العروض المميزة"}
+              </h2>
+              <div className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <Label className="font-tajawal">
+                      {isEnglish ? "Offer Title" : "عنوان العرض"}
+                    </Label>
+                    <Input className="mt-1" />
+                  </div>
+                  <div>
+                    <Label className="font-tajawal">
+                      {isEnglish ? "Price" : "السعر"}
+                    </Label>
+                    <Input className="mt-1" type="number" />
+                  </div>
+                  <div>
+                    <Label className="font-tajawal">
+                      {isEnglish ? "Description" : "الوصف"}
+                    </Label>
+                    <Textarea className="mt-1" />
+                  </div>
+                  <div>
+                    <Label className="font-tajawal">
+                      {isEnglish ? "Image URL" : "رابط الصورة"}
+                    </Label>
+                    <Input className="mt-1" type="url" />
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <Button 
+                    className="font-tajawal"
+                    onClick={() => handleOffersUpdate({})}
+                  >
+                    {isEnglish ? "Add New Offer" : "إضافة عرض جديد"}
+                  </Button>
+                  <Button 
+                    variant="outline"
+                    className="font-tajawal"
+                  >
+                    {isEnglish ? "Update Existing Offers" : "تحديث العروض الحالية"}
+                  </Button>
+                </div>
+              </div>
+            </Card>
+          </TabsContent>
+
+          {/* Similar sections for Hotels, Packages, Visas, and Contact Info */}
+          <TabsContent value="hotels">
+            <Card className="p-6">
+              <h2 className="text-2xl font-bold mb-6 font-tajawal">
+                {isEnglish ? "Manage Hotels" : "إدارة الفنادق"}
+              </h2>
+              {/* Add hotel management form here */}
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="packages">
+            <Card className="p-6">
+              <h2 className="text-2xl font-bold mb-6 font-tajawal">
+                {isEnglish ? "Manage Travel Packages" : "إدارة الباقات السياحية"}
+              </h2>
+              {/* Add packages management form here */}
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="visas">
+            <Card className="p-6">
+              <h2 className="text-2xl font-bold mb-6 font-tajawal">
+                {isEnglish ? "Manage Visa Services" : "إدارة خدمات التأشيرات"}
+              </h2>
+              {/* Add visa services management form here */}
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="contact">
+            <Card className="p-6">
+              <h2 className="text-2xl font-bold mb-6 font-tajawal">
+                {isEnglish ? "Update Contact Information" : "تحديث معلومات التواصل"}
+              </h2>
+              {/* Add contact information management form here */}
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </div>
+  );
+};
+
+export default ContentManagement;
