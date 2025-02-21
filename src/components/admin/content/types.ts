@@ -28,11 +28,3 @@ export interface AsiaCard {
   image: string;
   link: string;
 }
-
-export interface EuropeCard {
-  title: string;
-  description: string;
-  price: string;
-  image: string;
-  link: string;
-}
