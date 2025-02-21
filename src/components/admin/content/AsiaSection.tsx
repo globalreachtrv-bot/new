@@ -40,6 +40,17 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
     }
   };
 
+  const handleFieldUpdate = (index: number, field: keyof AsiaCard, value: string) => {
+    onUpdatePackage(index, field, value);
+    const fieldMessages = {
+      title: isEnglish ? "Title updated successfully" : "تم تحديث العنوان بنجاح",
+      description: isEnglish ? "Description updated successfully" : "تم تحديث الوصف بنجاح",
+      price: isEnglish ? "Price updated successfully" : "تم تحديث السعر بنجاح",
+      link: isEnglish ? "Link updated successfully" : "تم تحديث الرابط بنجاح"
+    };
+    toast.success(fieldMessages[field]);
+  };
+
   return (
     <Card className="p-6">
       <h2 className="text-2xl font-bold mb-6 font-tajawal">
@@ -87,17 +98,10 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
                     </Label>
                     <Input
                       value={pkg.title}
-                      onChange={(e) => onUpdatePackage(index, 'title', e.target.value)}
+                      onChange={(e) => handleFieldUpdate(index, 'title', e.target.value)}
                       className="mt-1"
+                      placeholder={isEnglish ? "Enter title" : "أدخل العنوان"}
                     />
-                    <Button 
-                      className="w-full mt-2 font-tajawal"
-                      onClick={() => {
-                        toast.success(isEnglish ? "Title updated successfully" : "تم تحديث العنوان بنجاح");
-                      }}
-                    >
-                      {isEnglish ? "Update Title" : "تحديث العنوان"}
-                    </Button>
                   </div>
                   <div>
                     <Label className="font-tajawal">
@@ -105,17 +109,10 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
                     </Label>
                     <Input
                       value={pkg.description}
-                      onChange={(e) => onUpdatePackage(index, 'description', e.target.value)}
+                      onChange={(e) => handleFieldUpdate(index, 'description', e.target.value)}
                       className="mt-1"
+                      placeholder={isEnglish ? "Enter description" : "أدخل الوصف"}
                     />
-                    <Button 
-                      className="w-full mt-2 font-tajawal"
-                      onClick={() => {
-                        toast.success(isEnglish ? "Description updated successfully" : "تم تحديث الوصف بنجاح");
-                      }}
-                    >
-                      {isEnglish ? "Update Description" : "تحديث الوصف"}
-                    </Button>
                   </div>
                   <div>
                     <Label className="font-tajawal">
@@ -123,17 +120,10 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
                     </Label>
                     <Input
                       value={pkg.price}
-                      onChange={(e) => onUpdatePackage(index, 'price', e.target.value)}
+                      onChange={(e) => handleFieldUpdate(index, 'price', e.target.value)}
                       className="mt-1"
+                      placeholder={isEnglish ? "Enter price" : "أدخل السعر"}
                     />
-                    <Button 
-                      className="w-full mt-2 font-tajawal"
-                      onClick={() => {
-                        toast.success(isEnglish ? "Price updated successfully" : "تم تحديث السعر بنجاح");
-                      }}
-                    >
-                      {isEnglish ? "Update Price" : "تحديث السعر"}
-                    </Button>
                   </div>
                   <div>
                     <Label className="font-tajawal">
@@ -141,17 +131,10 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
                     </Label>
                     <Input
                       value={pkg.link}
-                      onChange={(e) => onUpdatePackage(index, 'link', e.target.value)}
+                      onChange={(e) => handleFieldUpdate(index, 'link', e.target.value)}
                       className="mt-1"
+                      placeholder={isEnglish ? "Enter link" : "أدخل الرابط"}
                     />
-                    <Button 
-                      className="w-full mt-2 font-tajawal"
-                      onClick={() => {
-                        toast.success(isEnglish ? "Link updated successfully" : "تم تحديث الرابط بنجاح");
-                      }}
-                    >
-                      {isEnglish ? "Update Link" : "تحديث الرابط"}
-                    </Button>
                   </div>
                 </div>
               </div>
