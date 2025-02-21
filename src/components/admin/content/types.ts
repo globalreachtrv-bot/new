@@ -86,6 +86,8 @@ export interface PageData {
   };
 }
 
+export interface HeadersSectionProps extends CommonSectionProps {}
+export interface CardsSectionProps extends CommonSectionProps {}
 export interface PagesSectionProps extends CommonSectionProps {}
 
 export interface NewsSectionProps extends CommonSectionProps {

@@ -8,7 +8,22 @@ import { IslandsSection } from "../IslandsSection";
 import { AsiaSection } from "../AsiaSection";
 import { EuropeSection } from "../EuropeSection";
 import { PagesSection } from "../PagesSection";
-import { NewsItem, DealCard, IslandCard, AsiaCard, EuropeCard, CommonSectionProps } from "../types";
+import { 
+  NewsItem, 
+  DealCard, 
+  IslandCard, 
+  AsiaCard, 
+  EuropeCard, 
+  CommonSectionProps,
+  HeadersSectionProps,
+  CardsSectionProps,
+  PagesSectionProps,
+  NewsSectionProps,
+  DealsSectionProps,
+  IslandsSectionProps,
+  AsiaSectionProps,
+  EuropeSectionProps
+} from "../types";
 
 interface TabsProps extends CommonSectionProps {
   activeTab: string;
@@ -70,54 +85,44 @@ export const TabsContainer = ({
       </TabsList>
       
       <TabsContent value="hero">
-        <HeadersSection isEnglish={isEnglish} />
+        <HeadersSection {...{isEnglish} as HeadersSectionProps} />
       </TabsContent>
 
       <TabsContent value="news">
         <NewsSection 
-          isEnglish={isEnglish}
-          newsItems={newsItems}
-          setNewsItems={setNewsItems}
+          {...{isEnglish, newsItems, setNewsItems} as NewsSectionProps}
         />
       </TabsContent>
 
       <TabsContent value="cards">
-        <CardsSection isEnglish={isEnglish} />
+        <CardsSection {...{isEnglish} as CardsSectionProps} />
       </TabsContent>
 
       <TabsContent value="pages">
-        <PagesSection isEnglish={isEnglish} />
+        <PagesSection {...{isEnglish} as PagesSectionProps} />
       </TabsContent>
 
       <TabsContent value="deals">
         <DealsSection
-          isEnglish={isEnglish}
-          deals={deals}
-          onUpdateDeal={onUpdateDeal}
+          {...{isEnglish, deals, onUpdateDeal} as DealsSectionProps}
         />
       </TabsContent>
 
       <TabsContent value="islands">
         <IslandsSection
-          isEnglish={isEnglish}
-          islands={islands}
-          onUpdateIsland={onUpdateIsland}
+          {...{isEnglish, islands, onUpdateIsland} as IslandsSectionProps}
         />
       </TabsContent>
 
       <TabsContent value="asia">
         <AsiaSection
-          isEnglish={isEnglish}
-          packages={asiaPackages}
-          onUpdatePackage={onUpdateAsiaPackage}
+          {...{isEnglish, packages: asiaPackages, onUpdatePackage: onUpdateAsiaPackage} as AsiaSectionProps}
         />
       </TabsContent>
 
       <TabsContent value="europe">
         <EuropeSection
-          isEnglish={isEnglish}
-          packages={europePackages}
-          onUpdatePackage={onUpdateEuropePackage}
+          {...{isEnglish, packages: europePackages, onUpdatePackage: onUpdateEuropePackage} as EuropeSectionProps}
         />
       </TabsContent>
     </Tabs>
