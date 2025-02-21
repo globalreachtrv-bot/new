@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { DirectionProvider } from "@radix-ui/react-direction";
 import { getHotDealsContent } from "@/data/content/dealsContent";
 import { getIslandPackagesContent } from "@/data/content/islandContent";
+import { getAsiaPackagesContent } from "@/data/content/asiaContent";
 
 interface NewsItem {
   id: string;
@@ -30,6 +31,14 @@ interface DealCard {
 }
 
 interface IslandCard {
+  title: string;
+  description: string;
+  price: string;
+  image: string;
+  link: string;
+}
+
+interface AsiaCard {
   title: string;
   description: string;
   price: string;
@@ -70,6 +79,7 @@ const ContentManagement = () => {
 
   const [deals, setDeals] = useState<DealCard[]>(getHotDealsContent(isEnglish).packages);
   const [islands, setIslands] = useState<IslandCard[]>(getIslandPackagesContent(isEnglish).packages);
+  const [asiaPackages, setAsiaPackages] = useState<AsiaCard[]>(getAsiaPackagesContent(isEnglish).packages);
 
   // قراءة الأخبار المخزنة عند تحميل الصفحة
   useEffect(() => {
@@ -147,6 +157,12 @@ const ContentManagement = () => {
     setIslands(newIslands);
   };
 
+  const handleUpdateAsiaPackage = (index: number, field: keyof AsiaCard, value: string) => {
+    const newPackages = [...asiaPackages];
+    newPackages[index] = { ...newPackages[index], [field]: value };
+    setAsiaPackages(newPackages);
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
@@ -161,6 +177,7 @@ const ContentManagement = () => {
           </p>
         </div>
 
+        
         <DirectionProvider dir={isEnglish ? "ltr" : "rtl"}>
           <Tabs defaultValue="hero" className="space-y-4">
             <TabsList className="grid w-full grid-cols-1 md:grid-cols-4 lg:grid-cols-6 h-auto">
@@ -173,8 +190,8 @@ const ContentManagement = () => {
               <TabsTrigger value="islands" className="font-tajawal">
                 {isEnglish ? "Island Paradise" : "جنة الجزر"}
               </TabsTrigger>
-              <TabsTrigger value="packages" className="font-tajawal">
-                {isEnglish ? "Travel Packages" : "الباقات السياحية"}
+              <TabsTrigger value="asia" className="font-tajawal">
+                {isEnglish ? "Asia Packages" : "باقات آسيا"}
               </TabsTrigger>
               <TabsTrigger value="visas" className="font-tajawal">
                 {isEnglish ? "Visa Services" : "خدمات التأشيرات"}
@@ -183,6 +200,8 @@ const ContentManagement = () => {
                 {isEnglish ? "Contact Info" : "معلومات التواصل"}
               </TabsTrigger>
             </TabsList>
+
+            
 
             <TabsContent value="hero">
               <Card className="p-6">
@@ -398,6 +417,83 @@ const ContentManagement = () => {
                     }}
                   >
                     {isEnglish ? "Update Island Packages" : "تحديث باقات جنة الجزر"}
+                  </Button>
+                </div>
+              </Card>
+            </TabsContent>
+            <TabsContent value="asia">
+              <Card className="p-6">
+                <h2 className="text-2xl font-bold mb-6 font-tajawal">
+                  {isEnglish ? "Asia Packages" : "باقات آسيا"}
+                </h2>
+                <div className="space-y-8">
+                  {asiaPackages.map((pkg, index) => (
+                    <Card key={index} className="p-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <img 
+                            src={pkg.image} 
+                            alt={pkg.title} 
+                            className="w-full h-48 object-cover rounded-lg"
+                          />
+                        </div>
+                        <div className="space-y-4">
+                          <div>
+                            <Label className="font-tajawal">
+                              {isEnglish ? "Title" : "العنوان"}
+                            </Label>
+                            <Input
+                              value={pkg.title}
+                              onChange={(e) => handleUpdateAsiaPackage(index, 'title', e.target.value)}
+                              className="mt-1"
+                            />
+                          </div>
+                          <div>
+                            <Label className="font-tajawal">
+                              {isEnglish ? "Description" : "الوصف"}
+                            </Label>
+                            <Input
+                              value={pkg.description}
+                              onChange={(e) => handleUpdateAsiaPackage(index, 'description', e.target.value)}
+                              className="mt-1"
+                            />
+                          </div>
+                          <div>
+                            <Label className="font-tajawal">
+                              {isEnglish ? "Price" : "السعر"}
+                            </Label>
+                            <Input
+                              value={pkg.price}
+                              onChange={(e) => handleUpdateAsiaPackage(index, 'price', e.target.value)}
+                              className="mt-1"
+                            />
+                          </div>
+                          <div>
+                            <Label className="font-tajawal">
+                              {isEnglish ? "Link" : "الرابط"}
+                            </Label>
+                            <Input
+                              value={pkg.link}
+                              onChange={(e) => handleUpdateAsiaPackage(index, 'link', e.target.value)}
+                              className="mt-1"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </Card>
+                  ))}
+                  
+                  <Button 
+                    className="w-full md:w-auto font-tajawal"
+                    onClick={() => {
+                      toast.success(
+                        isEnglish 
+                          ? "Asia packages updated successfully" 
+                          : "تم تحديث باقات آسيا بنجاح"
+                      );
+                    }}
+                  >
+                    {isEnglish ? "Update Asia Packages" : "تحديث باقات آسيا"}
                   </Button>
                 </div>
               </Card>
