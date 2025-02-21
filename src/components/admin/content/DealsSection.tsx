@@ -2,12 +2,14 @@
 import { useContext, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { DealCard } from "./types";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Json } from "@/integrations/supabase/types";
 import { DealCardComponent } from "./deals/DealCard";
+import { Loader2, Save } from "lucide-react";
 
 interface DealsSectionProps {
   deals: DealCard[];
@@ -17,6 +19,7 @@ interface DealsSectionProps {
 export const DealsSection = ({ deals, onUpdateDeal }: DealsSectionProps) => {
   const { isEnglish } = useContext(LanguageContext);
   const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
     loadDeals();
@@ -47,11 +50,13 @@ export const DealsSection = ({ deals, onUpdateDeal }: DealsSectionProps) => {
   };
 
   const handleUpdateDeal = async (index: number, field: keyof DealCard, value: string) => {
-    try {
-      // First update the local state
-      onUpdateDeal(index, field, value);
+    // Only update local state, don't save to database yet
+    onUpdateDeal(index, field, value);
+  };
 
-      // Then update the database
+  const handleSaveChanges = async () => {
+    setIsSaving(true);
+    try {
       const dealsJson = deals as unknown as Json;
       
       const { error } = await supabase
@@ -72,12 +77,12 @@ export const DealsSection = ({ deals, onUpdateDeal }: DealsSectionProps) => {
           updated_by: 'admin'
         });
 
-      toast.success(isEnglish ? "Changes saved automatically" : "تم حفظ التغييرات تلقائياً", {
-        duration: 2000,
-      });
+      toast.success(isEnglish ? "Changes saved successfully" : "تم حفظ التغييرات بنجاح");
     } catch (error) {
       console.error('Error saving deals:', error);
       toast.error(isEnglish ? "Failed to save changes" : "فشل في حفظ التغييرات");
+    } finally {
+      setIsSaving(false);
     }
   };
 
@@ -87,6 +92,19 @@ export const DealsSection = ({ deals, onUpdateDeal }: DealsSectionProps) => {
         <h2 className="text-2xl font-bold font-tajawal">
           {isEnglish ? "Deal Of Month" : "عرض الشهر"}
         </h2>
+        <Button 
+          onClick={handleSaveChanges}
+          disabled={isSaving}
+          size="lg"
+          className="font-tajawal"
+        >
+          {isSaving ? (
+            <Loader2 className="w-4 h-4 animate-spin ml-2" />
+          ) : (
+            <Save className="w-4 h-4 ml-2" />
+          )}
+          {isEnglish ? "Update Changes" : "تحديث التغييرات"}
+        </Button>
       </div>
       <div className="space-y-8">
         {deals.map((deal, index) => (
