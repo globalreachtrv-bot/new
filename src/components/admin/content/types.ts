@@ -1,4 +1,3 @@
-
 import { Json } from "@/integrations/supabase/types";
 
 export interface NewsItem {
@@ -45,6 +44,48 @@ export interface EuropeCard {
 
 // Common props interface
 interface CommonSectionProps {
+  isEnglish: boolean;
+}
+
+export interface SubPage {
+  id: string;
+  slug: string;
+  content: {
+    en: {
+      title: string;
+      subtitle?: string;
+      description: string;
+      images?: string[];
+      metaTitle?: string;
+      metaDescription?: string;
+    };
+    ar: {
+      title: string;
+      subtitle?: string;
+      description: string;
+      images?: string[];
+      metaTitle?: string;
+      metaDescription?: string;
+    };
+  };
+}
+
+export interface PageData {
+  [key: string]: {
+    en: {
+      title: string;
+      subtitle?: string;
+      description: string;
+    };
+    ar: {
+      title: string;
+      subtitle?: string;
+      description: string;
+    };
+  };
+}
+
+export interface PagesSectionProps {
   isEnglish: boolean;
 }
 
