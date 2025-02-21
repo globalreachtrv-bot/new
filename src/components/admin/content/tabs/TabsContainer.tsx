@@ -1,16 +1,15 @@
-
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { DirectionProvider } from "@radix-ui/react-direction";
+import { HeadersSection } from "../HeadersSection";
 import { NewsSection } from "../NewsSection";
+import { CardsSection } from "../CardsSection";
 import { DealsSection } from "../DealsSection";
 import { IslandsSection } from "../IslandsSection";
 import { AsiaSection } from "../AsiaSection";
 import { EuropeSection } from "../EuropeSection";
-import { HeadersSection } from "../HeadersSection";
-import { DealCard, IslandCard, AsiaCard, NewsItem, EuropeCard } from "../types";
-import { CardsSection } from "../CardsSection";
+import { NewsItem, DealCard, IslandCard, AsiaCard, EuropeCard } from "../types";
+import { PagesSection } from "../PagesSection";
 
-interface TabsContainerProps {
+interface TabsProps {
   isEnglish: boolean;
   activeTab: string;
   onTabChange: (value: string) => void;
@@ -26,9 +25,9 @@ interface TabsContainerProps {
   onUpdateEuropePackage: (index: number, field: keyof EuropeCard, value: string) => void;
 }
 
-export const TabsContainer = ({
-  isEnglish,
-  activeTab,
+export const TabsContainer = ({ 
+  isEnglish, 
+  activeTab, 
   onTabChange,
   newsItems,
   setNewsItems,
@@ -40,74 +39,87 @@ export const TabsContainer = ({
   onUpdateAsiaPackage,
   europePackages,
   onUpdateEuropePackage,
-}: TabsContainerProps) => {
+}: TabsProps) => {
   return (
-    <DirectionProvider dir={isEnglish ? "ltr" : "rtl"}>
-      <Tabs 
-        defaultValue="hero" 
-        className="space-y-4"
-        value={activeTab}
-        onValueChange={onTabChange}
-      >
-        <TabsList className="grid w-full grid-cols-1 md:grid-cols-4 lg:grid-cols-7 h-auto">
-          <TabsTrigger value="hero" className="font-tajawal">
-            {isEnglish ? "Home Page" : "الصفحة الرئيسية"}
-          </TabsTrigger>
-          <TabsTrigger value="offers" className="font-tajawal">
-            {isEnglish ? "Deal Of Month" : "عرض الشهر"}
-          </TabsTrigger>
-          <TabsTrigger value="islands" className="font-tajawal">
-            {isEnglish ? "Island Paradise" : "جنة الجزر"}
-          </TabsTrigger>
-          <TabsTrigger value="asia" className="font-tajawal">
-            {isEnglish ? "Asia Packages" : "باقات آسيا"}
-          </TabsTrigger>
-          <TabsTrigger value="europe" className="font-tajawal">
-            {isEnglish ? "Europe Packages" : "باقات أوروبا"}
-          </TabsTrigger>
-          <TabsTrigger value="cards" className="font-tajawal">
-            {isEnglish ? "Cards Management" : "إدارة الكروت"}
-          </TabsTrigger>
-          <TabsTrigger value="contact" className="font-tajawal">
-            {isEnglish ? "Contact Info" : "معلومات التواصل"}
-          </TabsTrigger>
-        </TabsList>
+    <Tabs defaultValue={activeTab} onValueChange={onTabChange}>
+      <TabsList className="w-full justify-start overflow-x-auto">
+        <TabsTrigger value="hero" className="font-tajawal">
+          {isEnglish ? "Hero Section" : "القسم الرئيسي"}
+        </TabsTrigger>
+        <TabsTrigger value="news" className="font-tajawal">
+          {isEnglish ? "News" : "الأخبار"}
+        </TabsTrigger>
+        <TabsTrigger value="cards" className="font-tajawal">
+          {isEnglish ? "Cards" : "الكروت"}
+        </TabsTrigger>
+        <TabsTrigger value="pages" className="font-tajawal">
+          {isEnglish ? "Pages" : "الصفحات"}
+        </TabsTrigger>
+        <TabsTrigger value="deals" className="font-tajawal">
+          {isEnglish ? "Hot Deals" : "العروض"}
+        </TabsTrigger>
+        <TabsTrigger value="islands" className="font-tajawal">
+          {isEnglish ? "Island Packages" : "باقات الجزر"}
+        </TabsTrigger>
+        <TabsTrigger value="asia" className="font-tajawal">
+          {isEnglish ? "Asia Packages" : "باقات آسيا"}
+        </TabsTrigger>
+        <TabsTrigger value="europe" className="font-tajawal">
+          {isEnglish ? "Europe Packages" : "باقات أوروبا"}
+        </TabsTrigger>
+      </TabsList>
+      
+      <TabsContent value="hero">
+        <HeadersSection isEnglish={isEnglish} />
+      </TabsContent>
 
-        <TabsContent value="hero">
-          <div className="space-y-8">
-            <HeadersSection />
-            <NewsSection newsItems={newsItems} setNewsItems={setNewsItems} />
-          </div>
-        </TabsContent>
+      <TabsContent value="news">
+        <NewsSection 
+          isEnglish={isEnglish}
+          newsItems={newsItems}
+          setNewsItems={setNewsItems}
+        />
+      </TabsContent>
 
-        <TabsContent value="offers">
-          <DealsSection deals={deals} onUpdateDeal={onUpdateDeal} />
-        </TabsContent>
+      <TabsContent value="cards">
+        <CardsSection isEnglish={isEnglish} />
+      </TabsContent>
 
-        <TabsContent value="islands">
-          <IslandsSection islands={islands} onUpdateIsland={onUpdateIsland} />
-        </TabsContent>
+      <TabsContent value="pages">
+        <PagesSection isEnglish={isEnglish} />
+      </TabsContent>
 
-        <TabsContent value="asia">
-          <AsiaSection packages={asiaPackages} onUpdatePackage={onUpdateAsiaPackage} />
-        </TabsContent>
+      <TabsContent value="deals">
+        <DealsSection
+          isEnglish={isEnglish}
+          deals={deals}
+          onUpdateDeal={onUpdateDeal}
+        />
+      </TabsContent>
 
-        <TabsContent value="europe">
-          <EuropeSection packages={europePackages} onUpdatePackage={onUpdateEuropePackage} />
-        </TabsContent>
+      <TabsContent value="islands">
+        <IslandsSection
+          isEnglish={isEnglish}
+          islands={islands}
+          onUpdateIsland={onUpdateIsland}
+        />
+      </TabsContent>
 
-        <TabsContent value="cards">
-          <CardsSection isEnglish={isEnglish} />
-        </TabsContent>
+      <TabsContent value="asia">
+        <AsiaSection
+          isEnglish={isEnglish}
+          packages={asiaPackages}
+          onUpdatePackage={onUpdateAsiaPackage}
+        />
+      </TabsContent>
 
-        <TabsContent value="contact">
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-2xl font-bold mb-4 font-tajawal">
-              {isEnglish ? "Contact Information" : "معلومات التواصل"}
-            </h2>
-          </div>
-        </TabsContent>
-      </Tabs>
-    </DirectionProvider>
+      <TabsContent value="europe">
+        <EuropeSection
+          isEnglish={isEnglish}
+          packages={europePackages}
+          onUpdatePackage={onUpdateEuropePackage}
+        />
+      </TabsContent>
+    </Tabs>
   );
 };
