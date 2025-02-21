@@ -43,12 +43,17 @@ export const FooterSection = () => {
           </p>
 
           {/* Terms and Conditions */}
-          <a 
-            href="#" 
-            className="text-white/80 hover:text-white font-tajawal text-sm transition-colors order-1 md:order-3"
-          >
-            الشروط والأحكام
-          </a>
+          <div className="flex items-center gap-2 order-1 md:order-3">
+            <a 
+              href="#" 
+              className="text-white/80 hover:text-white font-tajawal text-sm transition-colors"
+            >
+              الشروط والأحكام
+            </a>
+            <span className="text-white/80 font-tajawal text-sm">
+              مقياس
+            </span>
+          </div>
         </div>
       </div>
     </footer>
