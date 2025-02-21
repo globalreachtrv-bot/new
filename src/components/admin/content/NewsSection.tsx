@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { NewsItem } from "./types";
 import { supabase } from "@/integrations/supabase/client";
 import { Eye, EyeOff } from "lucide-react";
+import { Json } from "@/integrations/supabase/types";
 
 interface NewsTickerVisibility {
   isVisible: boolean;
@@ -38,17 +39,18 @@ export const NewsSection = ({ newsItems, setNewsItems }: NewsSectionProps) => {
       if (error) {
         if (error.code === 'PGRST116') {
           // Record doesn't exist, create it
+          const initialContent: Json = { isVisible: true };
           await supabase
             .from('website_content')
             .insert({
               section: 'news_ticker_visibility',
-              content: { isVisible: true } as NewsTickerVisibility
+              content: initialContent
             });
         } else {
           throw error;
         }
       } else if (data) {
-        const content = data.content as NewsTickerVisibility;
+        const content = data.content as { isVisible: boolean };
         setIsVisible(content.isVisible);
       }
     } catch (error) {
@@ -59,7 +61,7 @@ export const NewsSection = ({ newsItems, setNewsItems }: NewsSectionProps) => {
   const toggleVisibility = async () => {
     try {
       const newVisibility = !isVisible;
-      const content: NewsTickerVisibility = { isVisible: newVisibility };
+      const content: Json = { isVisible: newVisibility };
       
       const { error } = await supabase
         .from('website_content')

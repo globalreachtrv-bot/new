@@ -10,10 +10,6 @@ interface NewsItem {
   textAr: string;
 }
 
-interface NewsTickerVisibility {
-  isVisible: boolean;
-}
-
 export const NewsTicker = () => {
   const { isEnglish } = useContext(LanguageContext);
   const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
@@ -49,7 +45,7 @@ export const NewsTicker = () => {
         .single();
 
       if (data) {
-        const content = data.content as NewsTickerVisibility;
+        const content = data.content as { isVisible: boolean };
         setIsVisible(content.isVisible);
       }
     } catch (error) {
