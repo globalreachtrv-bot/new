@@ -30,6 +30,7 @@ import ItalyCruise from "./pages/ItalyCruise";
 import LondonTour from "./pages/LondonTour";
 import SpecialRequests from "./pages/SpecialRequests";
 import Admin from "./pages/Admin";
+import { VisitorTracker } from "./components/VisitorTracker";
 
 const queryClient = new QueryClient();
 
@@ -48,6 +49,7 @@ const App = () => {
           <TooltipProvider>
             <Toaster />
             <Sonner />
+            <VisitorTracker />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/hotels" element={<Hotels />} />
