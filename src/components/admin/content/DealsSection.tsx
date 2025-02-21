@@ -10,6 +10,7 @@ import { DealCard } from "./types";
 import { Upload, Loader2, Save } from "lucide-react";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { Json } from "@/integrations/supabase/types";
 
 interface DealsSectionProps {
   deals: DealCard[];
