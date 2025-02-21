@@ -3,9 +3,9 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { toast } from "sonner";
-import { Upload, Save } from "lucide-react";
+import { Upload, Save, PlusCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Json } from "@/integrations/supabase/types";
 
@@ -26,6 +26,43 @@ export const CardsSection = ({ isEnglish }: CardsSectionProps) => {
   const [cards, setCards] = useState<CardData[]>([]);
   const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Load cards data from Supabase
+  useEffect(() => {
+    const loadCards = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('website_content')
+          .select('content')
+          .eq('section', 'cards')
+          .single();
+
+        if (error) throw error;
+
+        if (data?.content) {
+          setCards(data.content as CardData[]);
+        } else {
+          // Initialize with default special requests card if no cards exist
+          const defaultCard: CardData = {
+            id: crypto.randomUUID(),
+            title: isEnglish ? "Special Requests" : "طلبات خاصة",
+            description: "فلل ماربيا - منتجعات - بيوت ريفيه - كوخ",
+            image: "",
+            link: "/special-requests"
+          };
+          setCards([defaultCard]);
+        }
+      } catch (error) {
+        console.error('Error loading cards:', error);
+        toast.error(isEnglish ? "Failed to load cards" : "فشل في تحميل الكروت");
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadCards();
+  }, [isEnglish]);
 
   const handleImageUpload = async (index: number, event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -95,20 +132,51 @@ export const CardsSection = ({ isEnglish }: CardsSectionProps) => {
     setCards(updatedCards);
   };
 
+  const addNewCard = () => {
+    const newCard: CardData = {
+      id: crypto.randomUUID(),
+      title: isEnglish ? "New Card" : "كرت جديد",
+      description: "",
+      image: "",
+      link: ""
+    };
+    setCards([...cards, newCard]);
+  };
+
+  if (isLoading) {
+    return (
+      <Card className="p-6">
+        <div className="text-center">
+          {isEnglish ? "Loading..." : "جاري التحميل..."}
+        </div>
+      </Card>
+    );
+  }
+
   return (
     <Card className="p-6">
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-2xl font-bold font-tajawal">
           {isEnglish ? "Cards Management" : "إدارة الكروت"}
         </h2>
-        <Button 
-          onClick={handleSaveChanges}
-          disabled={isSaving}
-          className="font-tajawal"
-        >
-          <Save className="w-4 h-4 ml-2" />
-          {isEnglish ? "Save Changes" : "حفظ التغييرات"}
-        </Button>
+        <div className="flex gap-2">
+          <Button 
+            onClick={addNewCard}
+            variant="outline"
+            className="font-tajawal"
+          >
+            <PlusCircle className="w-4 h-4 ml-2" />
+            {isEnglish ? "Add Card" : "إضافة كرت"}
+          </Button>
+          <Button 
+            onClick={handleSaveChanges}
+            disabled={isSaving}
+            className="font-tajawal"
+          >
+            <Save className="w-4 h-4 ml-2" />
+            {isEnglish ? "Save Changes" : "حفظ التغييرات"}
+          </Button>
+        </div>
       </div>
 
       <div className="space-y-8">
@@ -118,7 +186,7 @@ export const CardsSection = ({ isEnglish }: CardsSectionProps) => {
               <div className="space-y-4">
                 <div className="relative h-48">
                   <img 
-                    src={card.image} 
+                    src={card.image || '/placeholder.svg'} 
                     alt={card.title}
                     className="w-full h-full object-cover rounded-lg"
                   />
