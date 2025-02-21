@@ -11,12 +11,15 @@ export const loadPagesFromDB = async () => {
     .single();
 
   if (error) throw error;
-  return data?.content as { pagesContent: PageData; subPages: SubPage[] } | null;
+  
+  // First cast to unknown, then to the expected type
+  const content = data?.content as unknown as { pagesContent: PageData; subPages: SubPage[] };
+  return content;
 };
 
 export const savePagesContent = async (pagesContent: PageData, subPages: SubPage[]) => {
   const contentToSave = {
-    ...pagesContent,
+    pagesContent,
     subPages
   };
 
@@ -24,7 +27,7 @@ export const savePagesContent = async (pagesContent: PageData, subPages: SubPage
     .from('website_content')
     .upsert({
       section: 'pages',
-      content: contentToSave as Json,
+      content: contentToSave as unknown as Json,
       last_updated: new Date().toISOString()
     });
 

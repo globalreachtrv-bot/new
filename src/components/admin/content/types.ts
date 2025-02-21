@@ -1,3 +1,4 @@
+
 import { Json } from "@/integrations/supabase/types";
 
 export interface NewsItem {
@@ -42,8 +43,8 @@ export interface EuropeCard {
   link: string;
 }
 
-// Common props interface
-interface CommonSectionProps {
+// Common props interface for components that need isEnglish
+export interface CommonSectionProps {
   isEnglish: boolean;
 }
 
@@ -85,9 +86,7 @@ export interface PageData {
   };
 }
 
-export interface PagesSectionProps {
-  isEnglish: boolean;
-}
+export interface PagesSectionProps extends CommonSectionProps {}
 
 export interface NewsSectionProps extends CommonSectionProps {
   newsItems: NewsItem[];

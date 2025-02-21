@@ -8,10 +8,9 @@ import { IslandsSection } from "../IslandsSection";
 import { AsiaSection } from "../AsiaSection";
 import { EuropeSection } from "../EuropeSection";
 import { PagesSection } from "../PagesSection";
-import { NewsItem, DealCard, IslandCard, AsiaCard, EuropeCard } from "../types";
+import { NewsItem, DealCard, IslandCard, AsiaCard, EuropeCard, CommonSectionProps } from "../types";
 
-interface TabsProps {
-  isEnglish: boolean;
+interface TabsProps extends CommonSectionProps {
   activeTab: string;
   onTabChange: (value: string) => void;
   newsItems: NewsItem[];
