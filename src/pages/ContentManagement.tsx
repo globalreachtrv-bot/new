@@ -18,6 +18,7 @@ import { DealsSection } from "@/components/admin/content/DealsSection";
 import { IslandsSection } from "@/components/admin/content/IslandsSection";
 import { AsiaSection } from "@/components/admin/content/AsiaSection";
 import { EuropeSection } from "@/components/admin/content/EuropeSection";
+import { HeadersSection } from "@/components/admin/content/HeadersSection";
 import { DealCard, IslandCard, AsiaCard, NewsItem, EuropeCard } from "@/components/admin/content/types";
 
 const ContentManagement = () => {
@@ -237,7 +238,10 @@ const ContentManagement = () => {
               </TabsList>
 
               <TabsContent value="hero">
-                <NewsSection newsItems={newsItems} setNewsItems={setNewsItems} />
+                <div className="space-y-8">
+                  <HeadersSection />
+                  <NewsSection newsItems={newsItems} setNewsItems={setNewsItems} />
+                </div>
               </TabsContent>
 
               <TabsContent value="offers">
