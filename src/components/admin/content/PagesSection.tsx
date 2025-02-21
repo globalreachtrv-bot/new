@@ -1,15 +1,13 @@
 
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
-import { Save, Plus, Pencil, Trash2, Upload } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
-import { Textarea } from "@/components/ui/textarea";
+import { Save, Plus } from "lucide-react";
 import { PagesSectionProps, PageData, SubPage } from "./types";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { SubPagesList } from "./pages/SubPagesList";
+import { SubPageForm } from "./pages/SubPageForm";
+import { loadPagesFromDB, savePagesContent, uploadPageImage } from "./pages/pagesService";
 
 export const PagesSection = ({ isEnglish }: PagesSectionProps) => {
   const [pagesContent, setPagesContent] = useState<PageData>({});
@@ -20,26 +18,15 @@ export const PagesSection = ({ isEnglish }: PagesSectionProps) => {
   const [uploadingImage, setUploadingImage] = useState(false);
 
   useEffect(() => {
-    loadPagesContent();
+    loadContent();
   }, []);
 
-  const loadPagesContent = async () => {
+  const loadContent = async () => {
     try {
-      const { data, error } = await supabase
-        .from('website_content')
-        .select('content')
-        .eq('section', 'pages')
-        .single();
-
-      if (error) throw error;
-
-      if (data?.content) {
-        const content = data.content as unknown as PageData;
-        const pages = data.content as unknown as { subPages?: SubPage[] };
-        setPagesContent(content);
-        if (pages.subPages) {
-          setSubPages(pages.subPages);
-        }
+      const data = await loadPagesFromDB();
+      if (data) {
+        setPagesContent(data.pagesContent);
+        setSubPages(data.subPages || []);
       } else {
         // Initialize with default structure
         const defaultContent: PageData = {
@@ -69,21 +56,7 @@ export const PagesSection = ({ isEnglish }: PagesSectionProps) => {
   const handleSaveChanges = async () => {
     setIsSaving(true);
     try {
-      const contentToSave = {
-        ...pagesContent,
-        subPages
-      };
-
-      const { error } = await supabase
-        .from('website_content')
-        .upsert({
-          section: 'pages',
-          content: contentToSave as unknown as Json,
-          last_updated: new Date().toISOString()
-        });
-
-      if (error) throw error;
-
+      await savePagesContent(pagesContent, subPages);
       toast.success(isEnglish ? "Changes saved successfully" : "تم حفظ التغييرات بنجاح");
     } catch (error) {
       console.error('Error saving pages content:', error);
@@ -99,21 +72,8 @@ export const PagesSection = ({ isEnglish }: PagesSectionProps) => {
 
     try {
       setUploadingImage(true);
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${crypto.randomUUID()}.${fileExt}`;
-      const filePath = `pages/${fileName}`;
+      const publicUrl = await uploadPageImage(file);
 
-      const { error: uploadError } = await supabase.storage
-        .from('images')
-        .upload(filePath, file);
-
-      if (uploadError) throw uploadError;
-
-      const { data: { publicUrl } } = supabase.storage
-        .from('images')
-        .getPublicUrl(filePath);
-
-      // Update the selected page's images
       const updatedPages = subPages.map(page => {
         if (page.id === selectedPage.id) {
           return {
@@ -229,148 +189,24 @@ export const PagesSection = ({ isEnglish }: PagesSectionProps) => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Subpages List */}
           <div className="lg:col-span-1">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{isEnglish ? "Page Title" : "عنوان الصفحة"}</TableHead>
-                  <TableHead className="w-[100px]">{isEnglish ? "Actions" : "إجراءات"}</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {subPages.map((page) => (
-                  <TableRow key={page.id}>
-                    <TableCell>{page.content[isEnglish ? 'en' : 'ar'].title}</TableCell>
-                    <TableCell>
-                      <div className="flex gap-2">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => setSelectedPage(page)}
-                        >
-                          <Pencil className="w-4 h-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => deleteSubPage(page.id)}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+            <SubPagesList
+              pages={subPages}
+              isEnglish={isEnglish}
+              onEdit={setSelectedPage}
+              onDelete={deleteSubPage}
+            />
           </div>
 
-          {/* Edit Form */}
           {selectedPage && (
             <div className="lg:col-span-2">
-              <Card className="p-4">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  {/* English Content */}
-                  <div className="space-y-4">
-                    <h4 className="font-bold text-gray-700">English Content</h4>
-                    <div>
-                      <Label>Title</Label>
-                      <Input
-                        value={selectedPage.content.en.title}
-                        onChange={(e) => updateSubPage(selectedPage.id, 'en', 'title', e.target.value)}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <Label>Subtitle</Label>
-                      <Input
-                        value={selectedPage.content.en.subtitle || ''}
-                        onChange={(e) => updateSubPage(selectedPage.id, 'en', 'subtitle', e.target.value)}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <Label>Description</Label>
-                      <Textarea
-                        value={selectedPage.content.en.description}
-                        onChange={(e) => updateSubPage(selectedPage.id, 'en', 'description', e.target.value)}
-                        className="mt-1"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Arabic Content */}
-                  <div className="space-y-4">
-                    <h4 className="font-bold text-gray-700">المحتوى العربي</h4>
-                    <div>
-                      <Label>العنوان</Label>
-                      <Input
-                        value={selectedPage.content.ar.title}
-                        onChange={(e) => updateSubPage(selectedPage.id, 'ar', 'title', e.target.value)}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <Label>العنوان الفرعي</Label>
-                      <Input
-                        value={selectedPage.content.ar.subtitle || ''}
-                        onChange={(e) => updateSubPage(selectedPage.id, 'ar', 'subtitle', e.target.value)}
-                        className="mt-1"
-                      />
-                    </div>
-                    <div>
-                      <Label>الوصف</Label>
-                      <Textarea
-                        value={selectedPage.content.ar.description}
-                        onChange={(e) => updateSubPage(selectedPage.id, 'ar', 'description', e.target.value)}
-                        className="mt-1"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Image Upload Section */}
-                <div className="mt-6">
-                  <div className="flex justify-between items-center mb-4">
-                    <Label>{isEnglish ? "Images" : "الصور"}</Label>
-                    <div>
-                      <input
-                        type="file"
-                        id="page-image"
-                        className="hidden"
-                        accept="image/*"
-                        onChange={handleImageUpload}
-                        disabled={uploadingImage}
-                      />
-                      <label
-                        htmlFor="page-image"
-                        className="cursor-pointer"
-                      >
-                        <Button
-                          type="button"
-                          variant="outline"
-                          disabled={uploadingImage}
-                        >
-                          <Upload className="w-4 h-4 ml-2" />
-                          {isEnglish ? "Upload Image" : "رفع صورة"}
-                        </Button>
-                      </label>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                    {selectedPage.content.en.images?.map((image, index) => (
-                      <div key={index} className="relative aspect-video">
-                        <img
-                          src={image}
-                          alt={`Page image ${index + 1}`}
-                          className="w-full h-full object-cover rounded-lg"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </Card>
+              <SubPageForm
+                page={selectedPage}
+                isEnglish={isEnglish}
+                uploadingImage={uploadingImage}
+                onUpdatePage={updateSubPage}
+                onImageUpload={handleImageUpload}
+              />
             </div>
           )}
         </div>
