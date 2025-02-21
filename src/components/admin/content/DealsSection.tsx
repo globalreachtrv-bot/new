@@ -46,8 +46,12 @@ export const DealsSection = ({ deals, onUpdateDeal }: DealsSectionProps) => {
     }
   };
 
-  const handleAutoSave = async () => {
+  const handleUpdateDeal = async (index: number, field: keyof DealCard, value: string) => {
     try {
+      // First update the local state
+      onUpdateDeal(index, field, value);
+
+      // Then update the database
       const dealsJson = deals as unknown as Json;
       
       const { error } = await supabase
@@ -77,15 +81,6 @@ export const DealsSection = ({ deals, onUpdateDeal }: DealsSectionProps) => {
     }
   };
 
-  // Add debounced auto-save effect
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      handleAutoSave();
-    }, 1000); // Wait 1 second after the last change before saving
-
-    return () => clearTimeout(timeoutId);
-  }, [deals]);
-
   return (
     <Card className="p-6">
       <div className="flex justify-between items-center mb-6">
@@ -100,7 +95,7 @@ export const DealsSection = ({ deals, onUpdateDeal }: DealsSectionProps) => {
             deal={deal}
             index={index}
             uploadingIndex={uploadingIndex}
-            onUpdateDeal={onUpdateDeal}
+            onUpdateDeal={handleUpdateDeal}
             setUploadingIndex={setUploadingIndex}
           />
         ))}
