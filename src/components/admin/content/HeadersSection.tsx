@@ -2,12 +2,16 @@
 import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+import { RotateCw } from "lucide-react";
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter,
 } from "@/components/ui/card";
 
 interface HeadersData {
@@ -79,6 +83,13 @@ export const HeadersSection = () => {
         [field]: value,
       },
     }));
+  };
+
+  const handleUpdate = () => {
+    localStorage.setItem('sectionHeaders', JSON.stringify(headers));
+    toast.success("تم تحديث العناوين بنجاح", {
+      description: "تم حفظ جميع التغييرات",
+    });
   };
 
   return (
@@ -208,6 +219,15 @@ export const HeadersSection = () => {
           </div>
         </div>
       </CardContent>
+      <CardFooter className="flex justify-end">
+        <Button 
+          onClick={handleUpdate}
+          className="bg-primary hover:bg-primary/90"
+        >
+          <RotateCw className="w-4 h-4 ml-2" />
+          تحديث العناوين
+        </Button>
+      </CardFooter>
     </Card>
   );
 };
