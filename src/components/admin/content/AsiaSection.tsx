@@ -86,6 +86,14 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
                     onChange={(e) => onUpdatePackage(index, 'title', e.target.value)}
                     className="mt-1"
                   />
+                  <Button 
+                    className="w-full mt-2 font-tajawal"
+                    onClick={() => {
+                      toast.success(isEnglish ? "Title updated successfully" : "تم تحديث العنوان بنجاح");
+                    }}
+                  >
+                    {isEnglish ? "Update Title" : "تحديث العنوان"}
+                  </Button>
                 </div>
                 <div>
                   <Label className="font-tajawal">
@@ -96,6 +104,14 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
                     onChange={(e) => onUpdatePackage(index, 'description', e.target.value)}
                     className="mt-1"
                   />
+                  <Button 
+                    className="w-full mt-2 font-tajawal"
+                    onClick={() => {
+                      toast.success(isEnglish ? "Description updated successfully" : "تم تحديث الوصف بنجاح");
+                    }}
+                  >
+                    {isEnglish ? "Update Description" : "تحديث الوصف"}
+                  </Button>
                 </div>
                 <div>
                   <Label className="font-tajawal">
@@ -106,6 +122,14 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
                     onChange={(e) => onUpdatePackage(index, 'price', e.target.value)}
                     className="mt-1"
                   />
+                  <Button 
+                    className="w-full mt-2 font-tajawal"
+                    onClick={() => {
+                      toast.success(isEnglish ? "Price updated successfully" : "تم تحديث السعر بنجاح");
+                    }}
+                  >
+                    {isEnglish ? "Update Price" : "تحديث السعر"}
+                  </Button>
                 </div>
                 <div>
                   <Label className="font-tajawal">
@@ -116,6 +140,14 @@ export const AsiaSection = ({ packages, onUpdatePackage }: AsiaSectionProps) => 
                     onChange={(e) => onUpdatePackage(index, 'link', e.target.value)}
                     className="mt-1"
                   />
+                  <Button 
+                    className="w-full mt-2 font-tajawal"
+                    onClick={() => {
+                      toast.success(isEnglish ? "Link updated successfully" : "تم تحديث الرابط بنجاح");
+                    }}
+                  >
+                    {isEnglish ? "Update Link" : "تحديث الرابط"}
+                  </Button>
                 </div>
               </div>
             </div>
