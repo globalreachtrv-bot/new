@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useContext } from "react";
 import { LanguageContext } from "@/App";
-import { VisitorAnalytics } from "@/components/admin/VisitorAnalytics";
 
 const Admin = () => {
   const navigate = useNavigate();
@@ -20,10 +19,6 @@ const Admin = () => {
           <p className="text-gray-600 font-tajawal">
             {isEnglish ? "Manage your website content and settings" : "إدارة محتوى وإعدادات موقعك"}
           </p>
-        </div>
-
-        <div className="mb-12">
-          <VisitorAnalytics />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
