@@ -1,4 +1,3 @@
-
 import { useContext, useState, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import {
@@ -7,6 +6,8 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
+import { Save, RotateCcw, Settings } from "lucide-react";
 import { toast } from "sonner";
 import { DirectionProvider } from "@radix-ui/react-direction";
 import { getHotDealsContent } from "@/data/content/dealsContent";
@@ -21,6 +22,7 @@ import { DealCard, IslandCard, AsiaCard, NewsItem, EuropeCard } from "@/componen
 
 const ContentManagement = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const [activeTab, setActiveTab] = useState("hero");
   const [newsItems, setNewsItems] = useState<NewsItem[]>([
     {
       id: "1",
@@ -157,64 +159,114 @@ const ContentManagement = () => {
     toast.success(isEnglish ? "Changes saved successfully" : "تم حفظ التغييرات بنجاح");
   };
 
+  const handleSave = () => {
+    localStorage.setItem('newsItems', JSON.stringify(newsItems));
+    localStorage.setItem('europePackages', JSON.stringify(europePackages));
+    toast.success(isEnglish ? "Changes saved successfully" : "تم حفظ التغييرات بنجاح");
+  };
+
+  const handleReset = () => {
+    const savedPackages = localStorage.getItem('europePackages');
+    if (savedPackages) {
+      setEuropePackages(JSON.parse(savedPackages));
+    }
+    toast.info(isEnglish ? "Changes reset" : "تم إعادة تعيين التغييرات");
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-primary font-tajawal mb-4">
-            {isEnglish ? "Content Management" : "إدارة المحتوى"}
-          </h1>
-          <p className="text-gray-600 font-tajawal">
-            {isEnglish 
-              ? "Update website content and manage all sections" 
-              : "تحديث محتوى الموقع وإدارة جميع الأقسام"}
-          </p>
+        <div className="bg-white rounded-lg shadow-sm p-6 mb-8">
+          <div className="flex items-center justify-between mb-6">
+            <h1 className="text-4xl font-bold text-primary font-tajawal">
+              {isEnglish ? "Content Management" : "إدارة المحتوى"}
+            </h1>
+            <div className="flex items-center gap-4">
+              <Button
+                onClick={handleReset}
+                variant="outline"
+                className="font-tajawal"
+              >
+                <RotateCcw className="w-4 h-4 ml-2" />
+                {isEnglish ? "Reset Changes" : "إعادة التعيين"}
+              </Button>
+              <Button
+                onClick={handleSave}
+                className="font-tajawal bg-primary"
+              >
+                <Save className="w-4 h-4 ml-2" />
+                {isEnglish ? "Save Changes" : "حفظ التغييرات"}
+              </Button>
+              <Button
+                variant="outline"
+                className="font-tajawal"
+                onClick={() => toast.info(isEnglish ? "Settings coming soon" : "الإعدادات قريباً")}
+              >
+                <Settings className="w-4 h-4 ml-2" />
+                {isEnglish ? "Settings" : "الإعدادات"}
+              </Button>
+            </div>
+          </div>
+
+          <DirectionProvider dir={isEnglish ? "ltr" : "rtl"}>
+            <Tabs 
+              defaultValue="hero" 
+              className="space-y-4"
+              value={activeTab}
+              onValueChange={setActiveTab}
+            >
+              <TabsList className="grid w-full grid-cols-1 md:grid-cols-4 lg:grid-cols-6 h-auto">
+                <TabsTrigger value="hero" className="font-tajawal">
+                  {isEnglish ? "Home Page" : "الصفحة الرئيسية"}
+                </TabsTrigger>
+                <TabsTrigger value="offers" className="font-tajawal">
+                  {isEnglish ? "Deal Of Month" : "عرض الشهر"}
+                </TabsTrigger>
+                <TabsTrigger value="islands" className="font-tajawal">
+                  {isEnglish ? "Island Paradise" : "جنة الجزر"}
+                </TabsTrigger>
+                <TabsTrigger value="asia" className="font-tajawal">
+                  {isEnglish ? "Asia Packages" : "باقات آسيا"}
+                </TabsTrigger>
+                <TabsTrigger value="europe" className="font-tajawal">
+                  {isEnglish ? "Europe Packages" : "باقات أوروبا"}
+                </TabsTrigger>
+                <TabsTrigger value="contact" className="font-tajawal">
+                  {isEnglish ? "Contact Info" : "معلومات التواصل"}
+                </TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="hero">
+                <NewsSection newsItems={newsItems} setNewsItems={setNewsItems} />
+              </TabsContent>
+
+              <TabsContent value="offers">
+                <DealsSection deals={deals} onUpdateDeal={handleUpdateDeal} />
+              </TabsContent>
+
+              <TabsContent value="islands">
+                <IslandsSection islands={islands} onUpdateIsland={handleUpdateIsland} />
+              </TabsContent>
+
+              <TabsContent value="asia">
+                <AsiaSection packages={asiaPackages} onUpdatePackage={handleUpdateAsiaPackage} />
+              </TabsContent>
+
+              <TabsContent value="europe">
+                <EuropeSection packages={europePackages} onUpdatePackage={handleUpdateEuropePackage} />
+              </TabsContent>
+
+              <TabsContent value="contact">
+                <div className="bg-white rounded-lg shadow p-6">
+                  <h2 className="text-2xl font-bold mb-4 font-tajawal">
+                    {isEnglish ? "Contact Information" : "معلومات التواصل"}
+                  </h2>
+                  {/* Contact info content will be added here */}
+                </div>
+              </TabsContent>
+            </Tabs>
+          </DirectionProvider>
         </div>
-
-        <DirectionProvider dir={isEnglish ? "ltr" : "rtl"}>
-          <Tabs defaultValue="hero" className="space-y-4">
-            <TabsList className="grid w-full grid-cols-1 md:grid-cols-4 lg:grid-cols-6 h-auto">
-              <TabsTrigger value="hero" className="font-tajawal">
-                {isEnglish ? "Home Page" : "الصفحة الرئيسية"}
-              </TabsTrigger>
-              <TabsTrigger value="offers" className="font-tajawal">
-                {isEnglish ? "Deal Of Month" : "عرض الشهر"}
-              </TabsTrigger>
-              <TabsTrigger value="islands" className="font-tajawal">
-                {isEnglish ? "Island Paradise" : "جنة الجزر"}
-              </TabsTrigger>
-              <TabsTrigger value="asia" className="font-tajawal">
-                {isEnglish ? "Asia Packages" : "باقات آسيا"}
-              </TabsTrigger>
-              <TabsTrigger value="europe" className="font-tajawal">
-                {isEnglish ? "Europe Packages" : "باقات أوروبا"}
-              </TabsTrigger>
-              <TabsTrigger value="contact" className="font-tajawal">
-                {isEnglish ? "Contact Info" : "معلومات التواصل"}
-              </TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="hero">
-              <NewsSection newsItems={newsItems} setNewsItems={setNewsItems} />
-            </TabsContent>
-
-            <TabsContent value="offers">
-              <DealsSection deals={deals} onUpdateDeal={handleUpdateDeal} />
-            </TabsContent>
-
-            <TabsContent value="islands">
-              <IslandsSection islands={islands} onUpdateIsland={handleUpdateIsland} />
-            </TabsContent>
-
-            <TabsContent value="asia">
-              <AsiaSection packages={asiaPackages} onUpdatePackage={handleUpdateAsiaPackage} />
-            </TabsContent>
-
-            <TabsContent value="europe">
-              <EuropeSection packages={europePackages} onUpdatePackage={handleUpdateEuropePackage} />
-            </TabsContent>
-          </Tabs>
-        </DirectionProvider>
       </div>
     </div>
   );
