@@ -1,11 +1,10 @@
-
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
-import { Upload, Save, PlusCircle } from "lucide-react";
+import { Upload, Save, PlusCircle, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Json } from "@/integrations/supabase/types";
 
@@ -63,6 +62,12 @@ export const CardsSection = ({ isEnglish }: CardsSectionProps) => {
 
     loadCards();
   }, [isEnglish]);
+
+  const handleRemoveCard = (index: number) => {
+    const updatedCards = cards.filter((_, i) => i !== index);
+    setCards(updatedCards);
+    toast.success(isEnglish ? "Card removed" : "تم إزالة الكرت");
+  };
 
   const handleImageUpload = async (index: number, event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -182,6 +187,20 @@ export const CardsSection = ({ isEnglish }: CardsSectionProps) => {
       <div className="space-y-8">
         {cards.map((card, index) => (
           <Card key={card.id} className="p-4">
+            <div className="flex justify-between mb-4">
+              <div className="text-sm text-gray-500">
+                {isEnglish ? "Card" : "كرت"} {index + 1}
+              </div>
+              <Button
+                variant="destructive"
+                size="sm"
+                onClick={() => handleRemoveCard(index)}
+                className="font-tajawal"
+              >
+                <Trash2 className="w-4 h-4 ml-2" />
+                {isEnglish ? "Remove" : "إزالة"}
+              </Button>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-4">
                 <div className="relative h-48">
