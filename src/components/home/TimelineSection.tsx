@@ -1,3 +1,4 @@
+
 import { useContext, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../../App";
@@ -22,7 +23,6 @@ export const TimelineSection = () => {
 
   const timelineItems = packages.length > 0 ? packages.map(pkg => ({
     country: isEnglish ? pkg.title.split(" ")[0] : pkg.title,
-    date: "May-June 2024",
     color: "from-blue-500/20 to-purple-500/20",
     description: pkg.description,
     image: pkg.image,
@@ -31,7 +31,6 @@ export const TimelineSection = () => {
   })) : [
     { 
       country: isEnglish ? "Poland" : "بولندا", 
-      date: "10 May",
       color: "from-blue-500/20 to-purple-500/20",
       description: isEnglish ? "Experience the rich history and culture" : "اكتشف التاريخ والثقافة الغنية",
       image: "/lovable-uploads/d28a8c3d-c037-41c3-b769-ea082e23a1b9.png",
@@ -40,7 +39,6 @@ export const TimelineSection = () => {
     },
     { 
       country: isEnglish ? "Austria" : "النمسا", 
-      date: "15 May",
       color: "from-red-500/20 to-pink-500/20",
       description: isEnglish ? "Discover alpine beauty and classical music" : "اكتشف جمال جبال الألب والموسيقى الكلاسيكية",
       image: "/lovable-uploads/0e7cd1a8-a9e7-49f0-a748-55dcb53bcb16.png",
@@ -49,7 +47,6 @@ export const TimelineSection = () => {
     },
     { 
       country: isEnglish ? "Italy" : "إيطاليا", 
-      date: "20 May",
       color: "from-green-500/20 to-emerald-500/20",
       description: isEnglish ? "Savor authentic cuisine and art" : "استمتع بالمطبخ الأصيل والفن",
       image: "/lovable-uploads/a983bfde-fee8-417e-9133-e9397d7f2e1a.png",
@@ -58,7 +55,6 @@ export const TimelineSection = () => {
     },
     { 
       country: isEnglish ? "Russia" : "روسيا",
-      date: "10 June",
       color: "from-red-500/20 to-orange-500/20",
       description: isEnglish ? "Discover the rich history and architecture" : "اكتشف التاريخ والعمارة الغنية",
       image: "/lovable-uploads/a987e292-c472-4109-a5ea-4817d46d2f28.png",
@@ -67,7 +63,6 @@ export const TimelineSection = () => {
     },
     { 
       country: isEnglish ? "Spain" : "إسبانيا", 
-      date: "30 May",
       color: "from-amber-500/20 to-yellow-500/20",
       description: isEnglish ? "Immerse in vibrant culture" : "انغمس في الثقافة النابضة بالحياة",
       image: "/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png",
@@ -76,7 +71,6 @@ export const TimelineSection = () => {
     },
     { 
       country: isEnglish ? "Switzerland" : "سويسرا", 
-      date: "25 May",
       color: "from-indigo-500/20 to-sky-500/20",
       description: isEnglish ? "Adventure in the Swiss Alps" : "مغامرة في جبال الألب السويسرية",
       image: "/lovable-uploads/016c73b4-c99f-467e-95e7-effc8ba8e8fd.png",
@@ -85,7 +79,6 @@ export const TimelineSection = () => {
     },
     { 
       country: isEnglish ? "Czech Republic" : "جمهورية التشيك",
-      date: "15 June",
       color: "from-blue-500/20 to-indigo-500/20",
       description: isEnglish ? "Experience medieval charm and modern culture" : "استمتع بالسحر القروسطي والثقافة الحديثة",
       image: "/lovable-uploads/62f9c641-8d83-4e44-8f9f-03d25c8643bd.png",
@@ -94,7 +87,6 @@ export const TimelineSection = () => {
     },
     { 
       country: isEnglish ? "Netherlands" : "هولندا",
-      date: "20 June",
       color: "from-orange-500/20 to-yellow-500/20",
       description: isEnglish ? "Explore canals, art, and tulip fields" : "اكتشف القنوات والفن وحقول التوليب",
       image: "/lovable-uploads/0f0ad459-42eb-456f-ac39-49ed4f9cfa5b.png",
@@ -158,17 +150,18 @@ export const TimelineSection = () => {
                         {item.country}
                       </h3>
                     </div>
-                    <p className="text-xl text-white/90 font-tajawal mb-4">{item.date}</p>
                     <p className="text-lg text-white/80 font-tajawal mb-6">{item.description}</p>
-                    <Button 
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        navigate('/contact');
-                      }}
-                      className="w-full bg-white/10 hover:bg-white/20 text-white font-tajawal"
-                    >
-                      {isEnglish ? "Book Now" : "احجز الآن"}
-                    </Button>
+                    <div className="mt-auto">
+                      <Button 
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigate('/contact');
+                        }}
+                        className="w-full bg-white/10 hover:bg-white/20 text-white font-tajawal"
+                      >
+                        {isEnglish ? "Discover Package" : "اكتشف البكج"}
+                      </Button>
+                    </div>
                   </div>
                 </motion.div>
               ))}
