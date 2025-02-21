@@ -1,4 +1,3 @@
-
 import { useContext, useState, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import {
@@ -14,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { DirectionProvider } from "@radix-ui/react-direction";
 import { getHotDealsContent } from "@/data/content/dealsContent";
+import { getIslandPackagesContent } from "@/data/content/islandContent";
 
 interface NewsItem {
   id: string;
@@ -25,6 +25,14 @@ interface DealCard {
   title: string;
   price: string;
   description: string;
+  image: string;
+  link: string;
+}
+
+interface IslandCard {
+  title: string;
+  description: string;
+  price: string;
   image: string;
   link: string;
 }
@@ -61,6 +69,7 @@ const ContentManagement = () => {
   ]);
 
   const [deals, setDeals] = useState<DealCard[]>(getHotDealsContent(isEnglish).packages);
+  const [islands, setIslands] = useState<IslandCard[]>(getIslandPackagesContent(isEnglish).packages);
 
   // قراءة الأخبار المخزنة عند تحميل الصفحة
   useEffect(() => {
@@ -132,6 +141,12 @@ const ContentManagement = () => {
     setDeals(newDeals);
   };
 
+  const handleUpdateIsland = (index: number, field: keyof IslandCard, value: string) => {
+    const newIslands = [...islands];
+    newIslands[index] = { ...newIslands[index], [field]: value };
+    setIslands(newIslands);
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
@@ -155,8 +170,8 @@ const ContentManagement = () => {
               <TabsTrigger value="offers" className="font-tajawal">
                 {isEnglish ? "Deal Of Month" : "عرض الشهر"}
               </TabsTrigger>
-              <TabsTrigger value="hotels" className="font-tajawal">
-                {isEnglish ? "Hotels" : "الفنادق"}
+              <TabsTrigger value="islands" className="font-tajawal">
+                {isEnglish ? "Island Paradise" : "جنة الجزر"}
               </TabsTrigger>
               <TabsTrigger value="packages" className="font-tajawal">
                 {isEnglish ? "Travel Packages" : "الباقات السياحية"}
@@ -305,6 +320,84 @@ const ContentManagement = () => {
                     }}
                   >
                     {isEnglish ? "Update Deals" : "تحديث العروض"}
+                  </Button>
+                </div>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="islands">
+              <Card className="p-6">
+                <h2 className="text-2xl font-bold mb-6 font-tajawal">
+                  {isEnglish ? "Island Paradise Packages" : "باقات جنة الجزر"}
+                </h2>
+                <div className="space-y-8">
+                  {islands.map((island, index) => (
+                    <Card key={index} className="p-4">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <img 
+                            src={island.image} 
+                            alt={island.title} 
+                            className="w-full h-48 object-cover rounded-lg"
+                          />
+                        </div>
+                        <div className="space-y-4">
+                          <div>
+                            <Label className="font-tajawal">
+                              {isEnglish ? "Title" : "العنوان"}
+                            </Label>
+                            <Input
+                              value={island.title}
+                              onChange={(e) => handleUpdateIsland(index, 'title', e.target.value)}
+                              className="mt-1"
+                            />
+                          </div>
+                          <div>
+                            <Label className="font-tajawal">
+                              {isEnglish ? "Description" : "الوصف"}
+                            </Label>
+                            <Input
+                              value={island.description}
+                              onChange={(e) => handleUpdateIsland(index, 'description', e.target.value)}
+                              className="mt-1"
+                            />
+                          </div>
+                          <div>
+                            <Label className="font-tajawal">
+                              {isEnglish ? "Price" : "السعر"}
+                            </Label>
+                            <Input
+                              value={island.price}
+                              onChange={(e) => handleUpdateIsland(index, 'price', e.target.value)}
+                              className="mt-1"
+                            />
+                          </div>
+                          <div>
+                            <Label className="font-tajawal">
+                              {isEnglish ? "Link" : "الرابط"}
+                            </Label>
+                            <Input
+                              value={island.link}
+                              onChange={(e) => handleUpdateIsland(index, 'link', e.target.value)}
+                              className="mt-1"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </Card>
+                  ))}
+                  
+                  <Button 
+                    className="w-full md:w-auto font-tajawal"
+                    onClick={() => {
+                      toast.success(
+                        isEnglish 
+                          ? "Island packages updated successfully" 
+                          : "تم تحديث باقات جنة الجزر بنجاح"
+                      );
+                    }}
+                  >
+                    {isEnglish ? "Update Island Packages" : "تحديث باقات جنة الجزر"}
                   </Button>
                 </div>
               </Card>
