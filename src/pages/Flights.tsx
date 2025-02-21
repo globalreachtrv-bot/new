@@ -3,9 +3,10 @@ import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Plane } from "lucide-react";
+import { Plane, ChevronRight } from "lucide-react";
 import { LanguageContext } from "../App";
 import { useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 
 const Flights = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -15,6 +16,7 @@ const Flights = () => {
     en: {
       title: "Cruise Trips",
       subtitle: "Enjoy luxury sea voyages to the most beautiful destinations around the world",
+      button: "Discover More",
       deals: [
         {
           title: "Barcelona Cruise",
@@ -32,6 +34,7 @@ const Flights = () => {
     ar: {
       title: "رحلات كروز",
       subtitle: "استمتع برحلات بحرية فاخرة إلى أجمل الوجهات حول العالم",
+      button: "اكتشف المزيد",
       deals: [
         {
           title: "كروز من برشلونة",
@@ -70,55 +73,68 @@ const Flights = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
       <Navbar />
       
       <main className="container mx-auto px-4 pt-32 pb-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
+          className="text-center mb-16"
         >
-          <h1 className="text-4xl font-tajawal font-bold text-primary mb-4">
+          <h1 className="text-5xl font-tajawal font-bold text-primary mb-6 bg-gradient-to-r from-[#800020] to-[#B22222] bg-clip-text text-transparent">
             {text.title}
           </h1>
-          <p className="text-xl text-gray-600 font-tajawal">
+          <p className="text-xl text-gray-600 font-tajawal max-w-2xl mx-auto">
             {text.subtitle}
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {text.deals.map((deal, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              onClick={() => handleCardClick(deal.title)}
-              className="cursor-pointer"
+              transition={{ delay: index * 0.2 }}
+              className="cursor-pointer group"
             >
               <Card 
-                className="hover:shadow-lg transition-shadow bg-[#800020]/80 relative overflow-hidden"
+                className="hover:shadow-2xl transition-all duration-300 bg-[#800020]/80 relative overflow-hidden h-full transform hover:-translate-y-1"
                 style={{
                   backgroundImage: getBackgroundImage(deal.title),
                   backgroundSize: 'cover',
                   backgroundPosition: 'center'
                 }}
               >
-                <div className="absolute inset-0 bg-[#800020]/80"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-[#800020]/80 to-[#800020]/95 group-hover:from-[#800020]/70 group-hover:to-[#800020]/90 transition-all duration-300"></div>
                 <div className="relative z-10">
                   <CardHeader>
-                    <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-4">
-                      <Plane className="w-6 h-6 text-white" />
+                    <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                      <Plane className="w-8 h-8 text-white" />
                     </div>
-                    <CardTitle className="font-tajawal text-white">{deal.title}</CardTitle>
+                    <CardTitle className="font-tajawal text-2xl text-white mb-4">{deal.title}</CardTitle>
                   </CardHeader>
-                  <CardContent>
-                    <p className="text-white/90 font-tajawal mb-2 whitespace-pre-line">{deal.description}</p>
-                    <p className="text-white/90 font-tajawal mb-4">
-                      {isEnglish ? "From: " : "من: "}{deal.departure}
+                  <CardContent className="space-y-6">
+                    <p className="text-white/90 font-tajawal mb-2 whitespace-pre-line leading-relaxed">
+                      {deal.description}
                     </p>
-                    {deal.price && <p className="text-white font-tajawal font-bold">{deal.price}</p>}
+                    <p className="text-white/90 font-tajawal mb-4 flex items-center gap-2">
+                      <span>{isEnglish ? "From: " : "من: "}</span>
+                      <span className="font-semibold">{deal.departure}</span>
+                    </p>
+                    {deal.price && (
+                      <p className="text-white font-tajawal font-bold text-xl">
+                        {deal.price}
+                      </p>
+                    )}
+                    <Button
+                      onClick={() => handleCardClick(deal.title)}
+                      className="w-full bg-white/20 hover:bg-white/30 text-white border border-white/40 hover:border-white/60 transition-all duration-300 mt-4 group-hover:translate-y-0 transform hover:scale-105"
+                    >
+                      <span className="font-tajawal">{text.button}</span>
+                      <ChevronRight className="w-4 h-4 mr-2" />
+                    </Button>
                   </CardContent>
                 </div>
               </Card>
