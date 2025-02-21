@@ -53,39 +53,60 @@ const ContentManagement = () => {
   const [asiaPackages, setAsiaPackages] = useState<AsiaCard[]>(getAsiaPackagesContent(isEnglish).packages);
   const [europePackages, setEuropePackages] = useState<EuropeCard[]>([
     {
-      title: isEnglish ? "Paris Magic" : "سحر باريس",
-      description: isEnglish ? "7 days in the city of lights" : "7 أيام في مدينة الأنوار",
-      price: isEnglish ? "Starting from 3,500 SAR" : "تبدأ من 3,500 ريال",
-      image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
-      link: "/paris-offer"
-    },
-    {
-      title: isEnglish ? "London Adventure" : "مغامرة لندن",
-      description: isEnglish ? "5 days in the heart of England" : "5 أيام في قلب إنجلترا",
-      price: isEnglish ? "Starting from 4,200 SAR" : "تبدأ من 4,200 ريال",
-      image: "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png",
-      link: "/london-tour"
-    },
-    {
-      title: isEnglish ? "Barcelona Experience" : "تجربة برشلونة",
-      description: isEnglish ? "6 days of Spanish culture" : "6 أيام من الثقافة الإسبانية",
-      price: isEnglish ? "Starting from 3,800 SAR" : "تبدأ من 3,800 ريال",
-      image: "/lovable-uploads/c357a4aa-a8bf-4f89-8acd-85fb50675b29.png",
-      link: "/barcelona-tour"
-    },
-    {
-      title: isEnglish ? "Rome & Venice" : "روما والبندقية",
-      description: isEnglish ? "8 days Italian adventure" : "8 أيام مغامرة إيطالية",
+      title: isEnglish ? "Poland Adventure" : "مغامرة بولندا",
+      description: isEnglish ? "10 days exploring Polish culture and history" : "10 أيام لاستكشاف الثقافة والتاريخ البولندي",
       price: isEnglish ? "Starting from 4,500 SAR" : "تبدأ من 4,500 ريال",
-      image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png",
+      image: "/lovable-uploads/d28a8c3d-c037-41c3-b769-ea082e23a1b9.png",
+      link: "/poland-tour"
+    },
+    {
+      title: isEnglish ? "Austrian Charm" : "سحر النمسا",
+      description: isEnglish ? "7 days of alpine beauty and music" : "7 أيام من جمال الألب والموسيقى",
+      price: isEnglish ? "Starting from 4,800 SAR" : "تبدأ من 4,800 ريال",
+      image: "/lovable-uploads/0e7cd1a8-a9e7-49f0-a748-55dcb53bcb16.png",
+      link: "/austria-tour"
+    },
+    {
+      title: isEnglish ? "Italian Dreams" : "أحلام إيطاليا",
+      description: isEnglish ? "9 days of art, culture and cuisine" : "9 أيام من الفن والثقافة والمطبخ الإيطالي",
+      price: isEnglish ? "Starting from 5,200 SAR" : "تبدأ من 5,200 ريال",
+      image: "/lovable-uploads/a983bfde-fee8-417e-9133-e9397d7f2e1a.png",
       link: "/italy-tour"
     },
     {
-      title: isEnglish ? "Swiss Alps" : "جبال الألب السويسرية",
-      description: isEnglish ? "5 days mountain escape" : "5 أيام هروب إلى الجبال",
-      price: isEnglish ? "Starting from 5,200 SAR" : "تبدأ من 5,200 ريال",
-      image: "/lovable-uploads/e52fd395-0a47-46cb-bf81-9c2d1234512c.png",
+      title: isEnglish ? "Russian Discovery" : "اكتشاف روسيا",
+      description: isEnglish ? "8 days exploring Russian heritage" : "8 أيام لاكتشاف التراث الروسي",
+      price: isEnglish ? "Starting from 6,000 SAR" : "تبدأ من 6,000 ريال",
+      image: "/lovable-uploads/a987e292-c472-4109-a5ea-4817d46d2f28.png",
+      link: "/russia-tour"
+    },
+    {
+      title: isEnglish ? "Dutch Wonder" : "عجائب هولندا",
+      description: isEnglish ? "6 days of canals and culture" : "6 أيام من القنوات والثقافة",
+      price: isEnglish ? "Starting from 4,300 SAR" : "تبدأ من 4,300 ريال",
+      image: "/lovable-uploads/0f0ad459-42eb-456f-ac39-49ed4f9cfa5b.png",
+      link: "/netherlands-tour"
+    },
+    {
+      title: isEnglish ? "Czech Magic" : "سحر التشيك",
+      description: isEnglish ? "7 days in historic Prague and beyond" : "7 أيام في براغ التاريخية وما حولها",
+      price: isEnglish ? "Starting from 4,100 SAR" : "تبدأ من 4,100 ريال",
+      image: "/lovable-uploads/62f9c641-8d83-4e44-8f9f-03d25c8643bd.png",
+      link: "/czech-tour"
+    },
+    {
+      title: isEnglish ? "Swiss Perfection" : "الكمال السويسري",
+      description: isEnglish ? "8 days of alpine luxury" : "8 أيام من الفخامة في جبال الألب",
+      price: isEnglish ? "Starting from 6,500 SAR" : "تبدأ من 6,500 ريال",
+      image: "/lovable-uploads/016c73b4-c99f-467e-95e7-effc8ba8e8fd.png",
       link: "/swiss-tour"
+    },
+    {
+      title: isEnglish ? "Spanish Passion" : "شغف إسبانيا",
+      description: isEnglish ? "10 days of culture and flavors" : "10 أيام من الثقافة والنكهات",
+      price: isEnglish ? "Starting from 4,900 SAR" : "تبدأ من 4,900 ريال",
+      image: "/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png",
+      link: "/spain-tour"
     }
   ]);
 
