@@ -7,7 +7,7 @@ import {
   TabsTrigger,
 } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
-import { Save, RotateCcw, Settings } from "lucide-react";
+import { Save, RotateCcw, Settings, Globe } from "lucide-react";
 import { toast } from "sonner";
 import { DirectionProvider } from "@radix-ui/react-direction";
 import { getHotDealsContent } from "@/data/content/dealsContent";
@@ -22,7 +22,7 @@ import { HeadersSection } from "@/components/admin/content/HeadersSection";
 import { DealCard, IslandCard, AsiaCard, NewsItem, EuropeCard } from "@/components/admin/content/types";
 
 const ContentManagement = () => {
-  const { isEnglish } = useContext(LanguageContext);
+  const { isEnglish, setIsEnglish } = useContext(LanguageContext);
   const [activeTab, setActiveTab] = useState("hero");
   const [newsItems, setNewsItems] = useState<NewsItem[]>([
     {
@@ -174,6 +174,12 @@ const ContentManagement = () => {
     toast.info(isEnglish ? "Changes reset" : "تم إعادة تعيين التغييرات");
   };
 
+  const toggleLanguage = () => {
+    setIsEnglish(!isEnglish);
+    document.documentElement.dir = isEnglish ? 'rtl' : 'ltr';
+    document.documentElement.lang = isEnglish ? 'ar' : 'en';
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
@@ -183,6 +189,15 @@ const ContentManagement = () => {
               {isEnglish ? "Content Management" : "إدارة المحتوى"}
             </h1>
             <div className="flex items-center gap-4">
+              <Button
+                onClick={toggleLanguage}
+                variant="outline"
+                className="font-tajawal"
+                title={isEnglish ? "التبديل للغة العربية" : "Switch to English"}
+              >
+                <Globe className="w-4 h-4 ml-2" />
+                {isEnglish ? "العربية" : "English"}
+              </Button>
               <Button
                 onClick={handleReset}
                 variant="outline"
