@@ -2,6 +2,7 @@
 import { useContext, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../../App";
+import { supabase } from "@/integrations/supabase/client";
 
 interface NewsItem {
   id: string;
@@ -12,15 +13,19 @@ interface NewsItem {
 export const NewsTicker = () => {
   const { isEnglish } = useContext(LanguageContext);
   const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
+  const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
-    // قراءة الأخبار المخزنة في Local Storage
+    // Load news items from localStorage
     const storedNews = localStorage.getItem('newsItems');
     if (storedNews) {
       setNewsItems(JSON.parse(storedNews));
     }
 
-    // إعداد مستمع للتغييرات في Local Storage
+    // Load visibility state from Supabase
+    loadVisibilityState();
+
+    // Set up localStorage listener
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === 'newsItems' && e.newValue) {
         setNewsItems(JSON.parse(e.newValue));
@@ -31,7 +36,27 @@ export const NewsTicker = () => {
     return () => window.removeEventListener('storage', handleStorageChange);
   }, []);
 
+  const loadVisibilityState = async () => {
+    try {
+      const { data } = await supabase
+        .from('website_content')
+        .select('content')
+        .eq('section', 'news_ticker_visibility')
+        .single();
+
+      if (data) {
+        setIsVisible(data.content.isVisible);
+      }
+    } catch (error) {
+      console.error('Error loading news ticker visibility:', error);
+    }
+  };
+
   const currentOffers = newsItems.map(item => isEnglish ? item.textEn : item.textAr);
+
+  if (!isVisible) {
+    return null;
+  }
 
   return (
     <motion.div

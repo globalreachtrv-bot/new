@@ -1,5 +1,5 @@
 
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import { toast } from "sonner";
 import { Card } from "@/components/ui/card";
@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { NewsItem } from "./types";
+import { supabase } from "@/integrations/supabase/client";
+import { Eye, EyeOff } from "lucide-react";
 
 interface NewsSectionProps {
   newsItems: NewsItem[];
@@ -16,6 +18,69 @@ interface NewsSectionProps {
 export const NewsSection = ({ newsItems, setNewsItems }: NewsSectionProps) => {
   const { isEnglish } = useContext(LanguageContext);
   const [newsAr, setNewsAr] = useState("");
+  const [isVisible, setIsVisible] = useState(true);
+  
+  useEffect(() => {
+    loadNewsTickerState();
+  }, []);
+
+  const loadNewsTickerState = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('website_content')
+        .select('content')
+        .eq('section', 'news_ticker_visibility')
+        .single();
+
+      if (error) {
+        if (error.code === 'PGRST116') {
+          // Record doesn't exist, create it
+          await supabase
+            .from('website_content')
+            .insert({
+              section: 'news_ticker_visibility',
+              content: { isVisible: true }
+            });
+        } else {
+          throw error;
+        }
+      } else if (data) {
+        setIsVisible(data.content.isVisible);
+      }
+    } catch (error) {
+      console.error('Error loading news ticker state:', error);
+    }
+  };
+
+  const toggleVisibility = async () => {
+    try {
+      const newVisibility = !isVisible;
+      
+      const { error } = await supabase
+        .from('website_content')
+        .update({ 
+          content: { isVisible: newVisibility },
+          last_updated: new Date().toISOString()
+        })
+        .eq('section', 'news_ticker_visibility');
+
+      if (error) throw error;
+
+      setIsVisible(newVisibility);
+      toast.success(
+        isEnglish 
+          ? `News ticker ${newVisibility ? 'shown' : 'hidden'} successfully`
+          : `تم ${newVisibility ? 'إظهار' : 'إخفاء'} شريط الأخبار بنجاح`
+      );
+    } catch (error) {
+      console.error('Error updating visibility:', error);
+      toast.error(
+        isEnglish 
+          ? "Failed to update news ticker visibility"
+          : "فشل في تحديث حالة شريط الأخبار"
+      );
+    }
+  };
 
   const handleAddNews = async () => {
     if (!newsAr) {
@@ -63,9 +128,29 @@ export const NewsSection = ({ newsItems, setNewsItems }: NewsSectionProps) => {
   return (
     <Card className="p-6">
       <div className="space-y-4 border-t pt-8">
-        <h3 className="text-xl font-semibold font-tajawal">
-          {isEnglish ? "News Ticker" : "شريط الأخبار"}
-        </h3>
+        <div className="flex items-center justify-between">
+          <h3 className="text-xl font-semibold font-tajawal">
+            {isEnglish ? "News Ticker" : "شريط الأخبار"}
+          </h3>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={toggleVisibility}
+            className="font-tajawal"
+          >
+            {isVisible ? (
+              <>
+                <EyeOff className="w-4 h-4 ml-2" />
+                {isEnglish ? "Hide Ticker" : "إخفاء الشريط"}
+              </>
+            ) : (
+              <>
+                <Eye className="w-4 h-4 ml-2" />
+                {isEnglish ? "Show Ticker" : "إظهار الشريط"}
+              </>
+            )}
+          </Button>
+        </div>
         <div className="space-y-4">
           <div>
             <Label className="font-tajawal">
