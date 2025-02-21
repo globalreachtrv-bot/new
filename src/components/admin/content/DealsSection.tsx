@@ -7,7 +7,9 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { DealCard } from "./types";
-import { Upload } from "lucide-react";
+import { Upload, Loader2 } from "lucide-react";
+import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 interface DealsSectionProps {
   deals: DealCard[];
@@ -16,27 +18,43 @@ interface DealsSectionProps {
 
 export const DealsSection = ({ deals, onUpdateDeal }: DealsSectionProps) => {
   const { isEnglish } = useContext(LanguageContext);
+  const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
 
   const handleImageUpload = async (index: number, event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
 
     try {
-      const formData = new FormData();
-      formData.append('file', file);
+      setUploadingIndex(index);
 
-      const response = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData
-      });
+      // Create unique file name
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${crypto.randomUUID()}.${fileExt}`;
+      const filePath = `deals/${fileName}`;
 
-      if (!response.ok) throw new Error('Upload failed');
+      // Upload the file to Supabase storage
+      const { data: uploadData, error: uploadError } = await supabase.storage
+        .from('images')
+        .upload(filePath, file);
 
-      const data = await response.json();
-      onUpdateDeal(index, 'image', data.url);
+      if (uploadError) {
+        throw uploadError;
+      }
+
+      // Get the public URL
+      const { data: { publicUrl } } = supabase.storage
+        .from('images')
+        .getPublicUrl(filePath);
+
+      // Update the deal with the new image URL
+      onUpdateDeal(index, 'image', publicUrl);
+      
       toast.success(isEnglish ? "Image uploaded successfully" : "تم رفع الصورة بنجاح");
     } catch (error) {
+      console.error('Upload error:', error);
       toast.error(isEnglish ? "Failed to upload image" : "فشل في رفع الصورة");
+    } finally {
+      setUploadingIndex(null);
     }
   };
 
@@ -63,14 +81,22 @@ export const DealsSection = ({ deals, onUpdateDeal }: DealsSectionProps) => {
                       className="hidden"
                       accept="image/*"
                       onChange={(e) => handleImageUpload(index, e)}
+                      disabled={uploadingIndex !== null}
                     />
                     <label
                       htmlFor={`image-upload-${index}`}
-                      className="bg-white/90 hover:bg-white transition-colors duration-200 text-primary p-2 rounded-lg cursor-pointer flex items-center gap-2 shadow-lg"
+                      className={`bg-white/90 hover:bg-white transition-colors duration-200 text-primary p-2 rounded-lg cursor-pointer flex items-center gap-2 shadow-lg ${uploadingIndex === index ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >
-                      <Upload className="w-4 h-4" />
+                      {uploadingIndex === index ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Upload className="w-4 h-4" />
+                      )}
                       <span className="text-sm font-tajawal">
-                        {isEnglish ? "Upload Image" : "رفع صورة"}
+                        {uploadingIndex === index 
+                          ? (isEnglish ? "Uploading..." : "جاري الرفع...")
+                          : (isEnglish ? "Upload Image" : "رفع صورة")
+                        }
                       </span>
                     </label>
                   </div>
