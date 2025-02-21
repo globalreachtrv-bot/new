@@ -1,5 +1,4 @@
-
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { LanguageContext } from "@/App";
 import {
   Tabs,
@@ -27,8 +26,23 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { DirectionProvider } from "@radix-ui/react-direction";
 
+interface NewsItem {
+  id: string;
+  textEn: string;
+  textAr: string;
+}
+
 const ContentManagement = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const [newsEn, setNewsEn] = useState("");
+  const [newsAr, setNewsAr] = useState("");
+  const [newsItems, setNewsItems] = useState<NewsItem[]>([
+    {
+      id: "1",
+      textEn: "Spain VIP Appointments Available",
+      textAr: "متوفر مواعيد VIP لتأشيرة إسبانيا"
+    }
+  ]);
 
   const handleHeroUpdate = async (data: any) => {
     toast.success(
@@ -43,6 +57,51 @@ const ContentManagement = () => {
       isEnglish 
         ? "Offers updated successfully" 
         : "تم تحديث العروض بنجاح"
+    );
+  };
+
+  const handleAddNews = async () => {
+    if (!newsEn || !newsAr) {
+      toast.error(
+        isEnglish 
+          ? "Please enter both English and Arabic news text" 
+          : "الرجاء إدخال نص الخبر باللغتين العربية والإنجليزية"
+      );
+      return;
+    }
+
+    try {
+      // Add to database (you'll need to implement this)
+      const newItem: NewsItem = {
+        id: Date.now().toString(),
+        textEn: newsEn,
+        textAr: newsAr
+      };
+
+      setNewsItems([...newsItems, newItem]);
+      setNewsEn("");
+      setNewsAr("");
+
+      toast.success(
+        isEnglish 
+          ? "News item added successfully" 
+          : "تم إضافة الخبر بنجاح"
+      );
+    } catch (error) {
+      toast.error(
+        isEnglish 
+          ? "Error adding news item" 
+          : "حدث خطأ أثناء إضافة الخبر"
+      );
+    }
+  };
+
+  const handleDeleteNews = (id: string) => {
+    setNewsItems(newsItems.filter(item => item.id !== id));
+    toast.success(
+      isEnglish 
+        ? "News item deleted successfully" 
+        : "تم حذف الخبر بنجاح"
     );
   };
 
@@ -83,7 +142,6 @@ const ContentManagement = () => {
               </TabsTrigger>
             </TabsList>
 
-            {/* Hero Section Content */}
             <TabsContent value="hero">
               <Card className="p-6">
                 <h2 className="text-2xl font-bold mb-6 font-tajawal">
@@ -134,10 +192,12 @@ const ContentManagement = () => {
                           {isEnglish ? "English News Item" : "الخبر بالإنجليزية"}
                         </Label>
                         <div className="flex gap-2">
-                          <Input className="mt-1" placeholder={isEnglish ? "Enter news item" : "أدخل الخبر"} />
-                          <Button variant="secondary" className="mt-1 font-tajawal">
-                            {isEnglish ? "Add" : "إضافة"}
-                          </Button>
+                          <Input 
+                            className="mt-1" 
+                            placeholder={isEnglish ? "Enter news item" : "أدخل الخبر"}
+                            value={newsEn}
+                            onChange={(e) => setNewsEn(e.target.value)}
+                          />
                         </div>
                       </div>
                       <div>
@@ -145,12 +205,22 @@ const ContentManagement = () => {
                           {isEnglish ? "Arabic News Item" : "الخبر بالعربية"}
                         </Label>
                         <div className="flex gap-2">
-                          <Input className="mt-1" placeholder={isEnglish ? "Enter news item" : "أدخل الخبر"} />
-                          <Button variant="secondary" className="mt-1 font-tajawal">
-                            {isEnglish ? "Add" : "إضافة"}
-                          </Button>
+                          <Input 
+                            className="mt-1" 
+                            placeholder={isEnglish ? "Enter news item" : "أدخل الخبر"}
+                            value={newsAr}
+                            onChange={(e) => setNewsAr(e.target.value)}
+                          />
                         </div>
                       </div>
+                      
+                      <Button 
+                        variant="secondary" 
+                        className="w-full font-tajawal"
+                        onClick={handleAddNews}
+                      >
+                        {isEnglish ? "Add News Item" : "إضافة الخبر"}
+                      </Button>
 
                       {/* Current News Items */}
                       <div className="mt-4 space-y-2">
@@ -158,28 +228,28 @@ const ContentManagement = () => {
                           {isEnglish ? "Current News Items" : "الأخبار الحالية"}
                         </Label>
                         <div className="space-y-2">
-                          <div className="flex items-center justify-between p-3 bg-gray-50 rounded-md">
-                            <span className="font-tajawal">Spain VIP Appointments Available</span>
-                            <div className="flex gap-2">
-                              <Button variant="ghost" size="sm" className="font-tajawal">
-                                {isEnglish ? "Edit" : "تعديل"}
-                              </Button>
-                              <Button variant="destructive" size="sm" className="font-tajawal">
-                                {isEnglish ? "Delete" : "حذف"}
-                              </Button>
+                          {newsItems.map((item) => (
+                            <div key={item.id} className="space-y-2">
+                              <div className="flex items-center justify-between p-3 bg-gray-50 rounded-md">
+                                <span className="font-tajawal">{item.textEn}</span>
+                                <div className="flex gap-2">
+                                  <Button variant="destructive" size="sm" className="font-tajawal"
+                                    onClick={() => handleDeleteNews(item.id)}>
+                                    {isEnglish ? "Delete" : "حذف"}
+                                  </Button>
+                                </div>
+                              </div>
+                              <div className="flex items-center justify-between p-3 bg-gray-50 rounded-md">
+                                <span className="font-tajawal">{item.textAr}</span>
+                                <div className="flex gap-2">
+                                  <Button variant="destructive" size="sm" className="font-tajawal"
+                                    onClick={() => handleDeleteNews(item.id)}>
+                                    {isEnglish ? "Delete" : "حذف"}
+                                  </Button>
+                                </div>
+                              </div>
                             </div>
-                          </div>
-                          <div className="flex items-center justify-between p-3 bg-gray-50 rounded-md">
-                            <span className="font-tajawal">متوفر مواعيد VIP لتأشيرة إسبانيا</span>
-                            <div className="flex gap-2">
-                              <Button variant="ghost" size="sm" className="font-tajawal">
-                                {isEnglish ? "Edit" : "تعديل"}
-                              </Button>
-                              <Button variant="destructive" size="sm" className="font-tajawal">
-                                {isEnglish ? "Delete" : "حذف"}
-                              </Button>
-                            </div>
-                          </div>
+                          ))}
                         </div>
                       </div>
                     </div>
