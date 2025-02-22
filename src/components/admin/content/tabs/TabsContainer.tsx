@@ -14,7 +14,15 @@ import {
   DealCard, 
   IslandCard, 
   AsiaCard, 
-  EuropeCard
+  EuropeCard,
+  HeadersSectionComponent,
+  NewsSectionComponent,
+  CardsSectionComponent,
+  PagesSectionComponent,
+  DealsSectionComponent,
+  IslandsSectionComponent,
+  AsiaSectionComponent,
+  EuropeSectionComponent
 } from "../types";
 
 interface TabsContainerProps {

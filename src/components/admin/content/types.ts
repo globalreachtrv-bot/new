@@ -45,12 +45,7 @@ export interface EuropeCard {
   link: string;
 }
 
-// Common interface for isEnglish prop
-export interface CommonProps {
-  isEnglish: boolean;
-}
-
-// Section prop interfaces
+// Props interfaces
 export interface HeadersSectionProps {
   isEnglish: boolean;
 }
@@ -130,3 +125,13 @@ export interface PageData {
     };
   };
 }
+
+// Component type definitions
+export type HeadersSectionComponent = React.FC<HeadersSectionProps>;
+export type NewsSectionComponent = React.FC<NewsSectionProps>;
+export type CardsSectionComponent = React.FC<CardsSectionProps>;
+export type PagesSectionComponent = React.FC<PagesSectionProps>;
+export type DealsSectionComponent = React.FC<DealsSectionProps>;
+export type IslandsSectionComponent = React.FC<IslandsSectionProps>;
+export type AsiaSectionComponent = React.FC<AsiaSectionProps>;
+export type EuropeSectionComponent = React.FC<EuropeSectionProps>;
