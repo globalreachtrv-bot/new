@@ -3,21 +3,21 @@ import { supabase } from "@/integrations/supabase/client";
 import { DealCard } from "@/components/admin/content/types";
 import { Json } from "@/integrations/supabase/types";
 
-const isDealCard = (json: Json): json is DealCard => {
-  if (typeof json !== 'object' || json === null) return false;
+const validateDealCard = (data: unknown): data is DealCard => {
+  if (typeof data !== 'object' || data === null) return false;
+  const deal = data as Record<string, unknown>;
   
   return (
-    typeof (json as DealCard).title === 'string' &&
-    typeof (json as DealCard).price === 'string' &&
-    typeof (json as DealCard).description === 'string' &&
-    typeof (json as DealCard).image === 'string' &&
-    typeof (json as DealCard).link === 'string'
+    typeof deal.title === 'string' &&
+    typeof deal.price === 'string' &&
+    typeof deal.description === 'string' &&
+    typeof deal.image === 'string' &&
+    typeof deal.link === 'string'
   );
 };
 
-const isDealsArray = (json: Json): json is DealCard[] => {
-  if (!Array.isArray(json)) return false;
-  return json.every(item => isDealCard(item));
+const validateDealsArray = (data: unknown): data is DealCard[] => {
+  return Array.isArray(data) && data.every(validateDealCard);
 };
 
 export const getHotDealsContent = (isEnglish: boolean) => {
@@ -52,6 +52,6 @@ export const getHotDealsContent = (isEnglish: boolean) => {
         image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
         link: "/london-tour"
       }
-    ]
+    ] as DealCard[]
   };
 };

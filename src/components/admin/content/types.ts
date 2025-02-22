@@ -1,4 +1,3 @@
-
 import { Json } from "@/integrations/supabase/types";
 import React from 'react';
 
@@ -46,44 +45,37 @@ export interface EuropeCard {
 }
 
 // Props interfaces
-export interface HeadersSectionProps {
+export interface BaseProps {
   isEnglish: boolean;
 }
 
-export interface NewsSectionProps {
-  isEnglish: boolean;
+export interface HeadersSectionProps extends BaseProps {}
+
+export interface NewsSectionProps extends BaseProps {
   newsItems: NewsItem[];
   setNewsItems: (items: NewsItem[]) => void;
 }
 
-export interface CardsSectionProps {
-  isEnglish: boolean;
-}
+export interface CardsSectionProps extends BaseProps {}
 
-export interface PagesSectionProps {
-  isEnglish: boolean;
-}
+export interface PagesSectionProps extends BaseProps {}
 
-export interface DealsSectionProps {
-  isEnglish: boolean;
+export interface DealsSectionProps extends BaseProps {
   deals: DealCard[];
   onUpdateDeal: (index: number, field: keyof DealCard, value: string) => void;
 }
 
-export interface IslandsSectionProps {
-  isEnglish: boolean;
+export interface IslandsSectionProps extends BaseProps {
   islands: IslandCard[];
   onUpdateIsland: (index: number, field: keyof IslandCard, value: string) => void;
 }
 
-export interface AsiaSectionProps {
-  isEnglish: boolean;
+export interface AsiaSectionProps extends BaseProps {
   packages: AsiaCard[];
   onUpdatePackage: (index: number, field: keyof AsiaCard, value: string) => void;
 }
 
-export interface EuropeSectionProps {
-  isEnglish: boolean;
+export interface EuropeSectionProps extends BaseProps {
   packages: EuropeCard[];
   onUpdatePackage: (index: number, field: keyof EuropeCard, value: string) => void;
 }
