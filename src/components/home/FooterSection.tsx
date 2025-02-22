@@ -55,7 +55,7 @@ export const FooterSection = () => {
             <img
               src="/lovable-uploads/6f36f050-2dbc-4852-bbcb-49880bd8556e.png"
               alt="وزارة السياحة"
-              className="h-8 w-auto"
+              className="h-14 w-auto" // تم تغيير الارتفاع من h-8 إلى h-14 (زيادة 3 درجات)
             />
           </div>
         </div>
