@@ -33,6 +33,63 @@ export type Database = {
         }
         Relationships: []
       }
+      header_settings: {
+        Row: {
+          company_name_ar: string
+          company_name_en: string
+          created_at: string | null
+          id: string
+          logo_url: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          company_name_ar: string
+          company_name_en: string
+          created_at?: string | null
+          id?: string
+          logo_url?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          company_name_ar?: string
+          company_name_en?: string
+          created_at?: string | null
+          id?: string
+          logo_url?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      menu_items: {
+        Row: {
+          created_at: string | null
+          id: string
+          link: string
+          name_ar: string
+          name_en: string
+          order_index: number
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          link: string
+          name_ar: string
+          name_en: string
+          order_index: number
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          link?: string
+          name_ar?: string
+          name_en?: string
+          order_index?: number
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       news_items: {
         Row: {
           content: string
