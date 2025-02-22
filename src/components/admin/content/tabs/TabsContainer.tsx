@@ -3,7 +3,8 @@ import React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HeadersSection } from "../HeadersSection";
 import { NewsSection } from "../NewsSection";
-import { NewsItem, DealCard, IslandCard, AsiaCard, EuropeCard, HeadersSectionProps, NewsSectionProps } from "../types";
+import { DealsSection } from "../DealsSection";
+import { NewsItem, DealCard, IslandCard, AsiaCard, EuropeCard, HeadersSectionProps, NewsSectionProps, DealsSectionProps } from "../types";
 
 interface TabsContainerProps {
   isEnglish: boolean;
@@ -11,8 +12,8 @@ interface TabsContainerProps {
   onTabChange: (value: string) => void;
   newsItems: NewsItem[];
   setNewsItems: (items: NewsItem[]) => void;
-  deals?: DealCard[];
-  onUpdateDeal?: (index: number, field: keyof DealCard, value: string) => void;
+  deals: DealCard[];
+  onUpdateDeal: (index: number, field: keyof DealCard, value: string) => void;
   islands?: IslandCard[];
   onUpdateIsland?: (index: number, field: keyof IslandCard, value: string) => void;
   asiaPackages?: AsiaCard[];
@@ -70,11 +71,11 @@ export const TabsContainer: React.FC<TabsContainerProps> = ({
       </TabsContent>
 
       <TabsContent value="deals">
-        <div className="p-4">
-          <h2 className="text-2xl font-bold font-tajawal mb-4">
-            {isEnglish ? "Deal Of Month Settings" : "إعدادات عرض الشهر"}
-          </h2>
-        </div>
+        <DealsSection
+          isEnglish={isEnglish}
+          deals={deals}
+          onUpdateDeal={onUpdateDeal}
+        />
       </TabsContent>
 
       <TabsContent value="islands">
@@ -127,3 +128,4 @@ export const TabsContainer: React.FC<TabsContainerProps> = ({
     </Tabs>
   );
 };
+

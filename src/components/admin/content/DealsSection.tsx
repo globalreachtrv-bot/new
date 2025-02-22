@@ -12,12 +12,12 @@ import { DealCardComponent } from "./deals/DealCard";
 import { Loader2, Save } from "lucide-react";
 
 interface DealsSectionProps {
+  isEnglish: boolean;
   deals: DealCard[];
   onUpdateDeal: (index: number, field: keyof DealCard, value: string) => void;
 }
 
-export const DealsSection = ({ deals, onUpdateDeal }: DealsSectionProps) => {
-  const { isEnglish } = useContext(LanguageContext);
+export const DealsSection = ({ deals, onUpdateDeal, isEnglish }: DealsSectionProps) => {
   const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -47,11 +47,6 @@ export const DealsSection = ({ deals, onUpdateDeal }: DealsSectionProps) => {
       console.error('Error loading deals:', error);
       toast.error(isEnglish ? "Failed to load deals" : "فشل في تحميل العروض");
     }
-  };
-
-  const handleUpdateDeal = async (index: number, field: keyof DealCard, value: string) => {
-    // Only update local state, don't save to database yet
-    onUpdateDeal(index, field, value);
   };
 
   const handleSaveChanges = async () => {
@@ -113,7 +108,7 @@ export const DealsSection = ({ deals, onUpdateDeal }: DealsSectionProps) => {
             deal={deal}
             index={index}
             uploadingIndex={uploadingIndex}
-            onUpdateDeal={handleUpdateDeal}
+            onUpdateDeal={onUpdateDeal}
             setUploadingIndex={setUploadingIndex}
           />
         ))}
