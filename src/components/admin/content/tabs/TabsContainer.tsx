@@ -15,14 +15,6 @@ import {
   IslandCard, 
   AsiaCard, 
   EuropeCard,
-  HeadersSectionComponent,
-  NewsSectionComponent,
-  CardsSectionComponent,
-  PagesSectionComponent,
-  DealsSectionComponent,
-  IslandsSectionComponent,
-  AsiaSectionComponent,
-  EuropeSectionComponent
 } from "../types";
 
 interface TabsContainerProps {
@@ -120,7 +112,7 @@ export const TabsContainer: React.FC<TabsContainerProps> = ({
             </h2>
             <button
               onClick={openHotelsPreview}
-              className="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90"
+              className="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90 font-tajawal"
             >
               {isEnglish ? "Preview Hotels Page" : "معاينة صفحة الفنادق"}
             </button>
