@@ -10,7 +10,7 @@ const SpecialRequests = () => {
   const properties = [
     {
       title: isEnglish ? "Marbella Villas" : "فلل ماربيا",
-      image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png",
+      image: "/lovable-uploads/4f7512ab-42c9-45d0-8046-1fe5d738df07.png",
       description: isEnglish 
         ? "Luxury villas with private pools and stunning views"
         : "فلل فاخرة مع مسابح خاصة وإطلالات خلابة"
@@ -44,7 +44,7 @@ const SpecialRequests = () => {
       
       <div className="w-full h-[400px] relative overflow-hidden">
         <img 
-          src="/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
+          src="/lovable-uploads/4f7512ab-42c9-45d0-8046-1fe5d738df07.png"
           alt="Special Requests Banner"
           className="w-full h-full object-cover"
         />
