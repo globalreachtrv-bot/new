@@ -1,3 +1,4 @@
+
 import { useContext, useEffect, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -16,12 +17,17 @@ const Index = () => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
   const { content, islandPackages } = useHomeContent();
-  const [hotDeals, setHotDeals] = useState<{ title: string, packages: DealCard[] }>();
+  const [hotDeals, setHotDeals] = useState<{ title: string, packages: DealCard[] } | null>(null);
 
   useEffect(() => {
     const loadHotDeals = async () => {
-      const deals = await getHotDealsContent(isEnglish);
-      setHotDeals(deals);
+      try {
+        const deals = await getHotDealsContent(isEnglish);
+        setHotDeals(deals);
+      } catch (error) {
+        console.error('Error loading hot deals:', error);
+        setHotDeals({ title: '', packages: [] });
+      }
     };
     loadHotDeals();
   }, [isEnglish]);
@@ -31,8 +37,6 @@ const Index = () => {
       navigate(packageData.link);
     }
   };
-
-  if (!hotDeals) return null;
 
   return (
     <div 
@@ -51,13 +55,15 @@ const Index = () => {
         <HeroSection text={content} />
         <ServicesSection text={content} />
         
-        <PackageGrid
-          title={hotDeals.title}
-          packages={hotDeals.packages}
-          buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
-          className="bg-white/10"
-          onPackageClick={handlePackageClick}
-        />
+        {hotDeals && (
+          <PackageGrid
+            title={hotDeals.title}
+            packages={hotDeals.packages}
+            buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
+            className="bg-white/10"
+            onPackageClick={handlePackageClick}
+          />
+        )}
 
         <PackageGrid
           title={islandPackages.title}

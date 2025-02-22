@@ -1,6 +1,7 @@
 
 import { PackageCard } from "./PackageCard";
 import { motion } from "framer-motion";
+import { Loader2 } from "lucide-react";
 
 interface Package {
   title: string;
@@ -12,13 +13,27 @@ interface Package {
 
 interface PackageGridProps {
   title: string;
-  packages: Package[];
+  packages?: Package[];
   buttonText: string;
   className?: string;
   onPackageClick?: (packageTitle: string) => void;
 }
 
 export const PackageGrid = ({ title, packages, buttonText, className, onPackageClick }: PackageGridProps) => {
+  if (!packages) {
+    return (
+      <section className="py-16 px-4">
+        <div className="container mx-auto text-center">
+          <Loader2 className="w-8 h-8 animate-spin mx-auto text-white" />
+        </div>
+      </section>
+    );
+  }
+
+  if (packages.length === 0) {
+    return null;
+  }
+
   return (
     <section className="py-16 px-4">
       <div className="container mx-auto">
