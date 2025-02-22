@@ -44,18 +44,26 @@ export const FooterSection = () => {
 
           {/* Terms and Logos Container */}
           <div className="flex items-center gap-4 order-1 md:order-3">
-            <a 
-              href="#" 
-              className="text-white/80 hover:text-white font-tajawal text-sm transition-colors"
-            >
-              الشروط والأحكام
-            </a>
+            <div className="flex items-center gap-4">
+              <a 
+                href="#" 
+                className="text-white/80 hover:text-white font-tajawal text-sm transition-colors"
+              >
+                الشروط والأحكام
+              </a>
+              <a 
+                href="#" 
+                className="text-white/80 hover:text-white font-tajawal text-sm transition-colors"
+              >
+                من نحن
+              </a>
+            </div>
             
             {/* Ministry of Tourism Logo */}
             <img
               src="/lovable-uploads/6f36f050-2dbc-4852-bbcb-49880bd8556e.png"
               alt="وزارة السياحة"
-              className="h-14 w-auto" // تم تغيير الارتفاع من h-8 إلى h-14 (زيادة 3 درجات)
+              className="h-14 w-auto"
             />
           </div>
         </div>
