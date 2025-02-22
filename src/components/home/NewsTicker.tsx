@@ -21,13 +21,20 @@ export const NewsTicker = () => {
     
     if (error) {
       console.error('Error fetching news:', error);
+      const defaultNews = isEnglish 
+        ? ["Special Schengen visa offers", "Dubai honeymoon packages", "Maldives luxury resorts", "Book your summer vacation now"]
+        : ["عروض خاصة لتأشيرات الشنغن", "باقات شهر العسل في دبي", "منتجعات المالديف الفاخرة", "احجز عطلتك الصيفية الآن"];
+      setNewsItems(defaultNews);
       return;
     }
 
     if (data && data.length > 0) {
       setNewsItems(data.map(item => item.content));
     } else {
-      setNewsItems(isEnglish ? ["No news available"] : ["لا توجد أخبار"]);
+      const defaultNews = isEnglish 
+        ? ["Special Schengen visa offers", "Dubai honeymoon packages", "Maldives luxury resorts", "Book your summer vacation now"]
+        : ["عروض خاصة لتأشيرات الشنغن", "باقات شهر العسل في دبي", "منتجعات المالديف الفاخرة", "احجز عطلتك الصيفية الآن"];
+      setNewsItems(defaultNews);
     }
   };
 
