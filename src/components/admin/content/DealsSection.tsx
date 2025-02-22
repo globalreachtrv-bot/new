@@ -1,6 +1,5 @@
 
-import { useContext, useEffect } from "react";
-import { LanguageContext } from "@/App";
+import { useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -31,15 +30,17 @@ export const DealsSection = ({ deals, onUpdateDeal, isEnglish }: DealsSectionPro
         .from('website_content')
         .select('content')
         .eq('section', 'deals')
-        .single();
+        .maybeSingle();
 
       if (error) throw error;
 
       if (data?.content) {
-        const dealsData = data.content as unknown as DealCard[];
+        const dealsData = data.content as DealCard[];
         dealsData.forEach((deal, index) => {
-          Object.keys(deal).forEach((key) => {
-            onUpdateDeal(index, key as keyof DealCard, deal[key as keyof DealCard]);
+          Object.entries(deal).forEach(([key, value]) => {
+            if (typeof value === 'string') {
+              onUpdateDeal(index, key as keyof DealCard, value);
+            }
           });
         });
       }
@@ -52,25 +53,33 @@ export const DealsSection = ({ deals, onUpdateDeal, isEnglish }: DealsSectionPro
   const handleSaveChanges = async () => {
     setIsSaving(true);
     try {
-      const dealsJson = deals as unknown as Json;
-      
-      const { error } = await supabase
+      const dealsData: DealCard[] = deals.map(deal => ({
+        title: deal.title,
+        price: deal.price,
+        description: deal.description,
+        image: deal.image,
+        link: deal.link
+      }));
+
+      const { error: updateError } = await supabase
         .from('website_content')
-        .update({ 
-          content: dealsJson,
+        .upsert({ 
+          section: 'deals',
+          content: dealsData as Json,
           last_updated: new Date().toISOString()
-        })
-        .eq('section', 'deals');
+        });
 
-      if (error) throw error;
+      if (updateError) throw updateError;
 
-      await supabase
+      const { error: logError } = await supabase
         .from('content_updates')
         .insert({
           section: 'deals',
-          changes: dealsJson,
+          changes: dealsData as Json,
           updated_by: 'admin'
         });
+
+      if (logError) throw logError;
 
       toast.success(isEnglish ? "Changes saved successfully" : "تم حفظ التغييرات بنجاح");
     } catch (error) {

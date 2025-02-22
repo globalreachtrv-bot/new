@@ -1,5 +1,35 @@
 
-export const getHotDealsContent = (isEnglish: boolean) => ({
+import { supabase } from "@/integrations/supabase/client";
+import { DealCard } from "@/components/admin/content/types";
+
+export const getHotDealsContent = async (isEnglish: boolean) => {
+  try {
+    const { data, error } = await supabase
+      .from('website_content')
+      .select('content')
+      .eq('section', 'deals')
+      .maybeSingle();
+
+    if (error) {
+      console.error('Error fetching deals:', error);
+      return getFallbackDealsContent(isEnglish);
+    }
+
+    if (data?.content) {
+      return {
+        title: isEnglish ? "Deal Of Month" : "عرض الشهر",
+        packages: data.content as DealCard[]
+      };
+    }
+
+    return getFallbackDealsContent(isEnglish);
+  } catch (error) {
+    console.error('Error fetching deals:', error);
+    return getFallbackDealsContent(isEnglish);
+  }
+};
+
+const getFallbackDealsContent = (isEnglish: boolean) => ({
   title: isEnglish ? "Deal Of Month" : "عرض الشهر",
   packages: [
     {
