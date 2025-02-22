@@ -1,4 +1,3 @@
-
 import { useContext, useState, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import { Card } from "@/components/ui/card";
@@ -7,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Plus, Save, Trash2, ArrowUp, ArrowDown } from "lucide-react";
+import { ArrowLeft, Plus, Save, Trash2, ArrowUp, ArrowDown, ImagePlus } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -27,6 +26,44 @@ interface HeaderSettings {
   logo_url: string;
 }
 
+interface ContentSection {
+  title: {
+    en: string;
+    ar: string;
+  };
+  packages?: Array<{
+    title: {
+      en: string;
+      ar: string;
+    };
+    description: {
+      en: string;
+      ar: string;
+    };
+    price?: {
+      en: string;
+      ar: string;
+    };
+    image: string;
+    link: string;
+  }>;
+  items?: Array<{
+    title: {
+      en: string;
+      ar: string;
+    };
+    description: {
+      en: string;
+      ar: string;
+    };
+    link: string;
+  }>;
+}
+
+interface WebsiteContent {
+  [key: string]: ContentSection;
+}
+
 const AdminHome = () => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
@@ -42,10 +79,14 @@ const AdminHome = () => {
   // حالة News
   const [newsItems, setNewsItems] = useState<string[]>([""]);
 
+  // إضافة حالة جديدة لمحتوى الموقع
+  const [websiteContent, setWebsiteContent] = useState<WebsiteContent>({});
+
   useEffect(() => {
     fetchCurrentNews();
     fetchMenuItems();
     fetchHeaderSettings();
+    fetchWebsiteContent();
   }, [isEnglish]);
 
   const fetchMenuItems = async () => {
@@ -94,6 +135,25 @@ const AdminHome = () => {
 
     if (data && data.length > 0) {
       setNewsItems(data.map(item => item.content));
+    }
+  };
+
+  const fetchWebsiteContent = async () => {
+    const { data, error } = await supabase
+      .from('website_content')
+      .select('*');
+
+    if (error) {
+      console.error('Error fetching website content:', error);
+      return;
+    }
+
+    if (data) {
+      const contentMap: WebsiteContent = {};
+      data.forEach(item => {
+        contentMap[item.section] = item.content;
+      });
+      setWebsiteContent(contentMap);
     }
   };
 
@@ -192,6 +252,39 @@ const AdminHome = () => {
     }
   };
 
+  const handleSaveContent = async (section: string) => {
+    const { error } = await supabase
+      .from('website_content')
+      .update({ content: websiteContent[section] })
+      .eq('section', section);
+
+    if (error) {
+      toast({
+        title: isEnglish ? "Error" : "خطأ",
+        description: isEnglish 
+          ? `Failed to update ${section} content`
+          : `فشل تحديث محتوى ${section}`,
+        variant: "destructive"
+      });
+      return;
+    }
+
+    // Log the update
+    await supabase
+      .from('content_updates')
+      .insert({
+        section,
+        changes: websiteContent[section]
+      });
+
+    toast({
+      title: isEnglish ? "Success" : "تم بنجاح",
+      description: isEnglish 
+        ? `${section} content updated successfully`
+        : `تم تحديث محتوى ${section} بنجاح`
+    });
+  };
+
   const addMenuItem = () => {
     const newIndex = menuItems.length > 0 
       ? Math.max(...menuItems.map(item => item.order_index)) + 1 
@@ -252,6 +345,43 @@ const AdminHome = () => {
     setNewsItems(newItems);
   };
 
+  const updateSectionContent = (
+    section: string,
+    field: string,
+    value: any,
+    index?: number,
+    subfield?: string
+  ) => {
+    setWebsiteContent(prev => {
+      const updated = { ...prev };
+      if (index !== undefined && subfield) {
+        if (updated[section].packages) {
+          updated[section].packages![index] = {
+            ...updated[section].packages![index],
+            [field]: {
+              ...updated[section].packages![index][field],
+              [subfield]: value
+            }
+          };
+        } else if (updated[section].items) {
+          updated[section].items![index] = {
+            ...updated[section].items![index],
+            [field]: {
+              ...updated[section].items![index][field],
+              [subfield]: value
+            }
+          };
+        }
+      } else {
+        updated[section] = {
+          ...updated[section],
+          [field]: value
+        };
+      }
+      return updated;
+    });
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
@@ -279,6 +409,9 @@ const AdminHome = () => {
             </TabsTrigger>
             <TabsTrigger value="news">
               {isEnglish ? "News Ticker" : "شريط الأخبار"}
+            </TabsTrigger>
+            <TabsTrigger value="content">
+              {isEnglish ? "Homepage Content" : "محتوى الصفحة الرئيسية"}
             </TabsTrigger>
           </TabsList>
 
@@ -482,6 +615,239 @@ const AdminHome = () => {
                 </div>
               </div>
             </Card>
+          </TabsContent>
+
+          <TabsContent value="content">
+            <div className="space-y-6">
+              {Object.entries(websiteContent).map(([section, content]) => (
+                <Card key={section} className="p-6">
+                  <div className="space-y-4">
+                    <h3 className="text-xl font-bold font-tajawal mb-4">
+                      {isEnglish ? section.replace('_', ' ').toUpperCase() : section.replace('_', ' ').toUpperCase()}
+                    </h3>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="font-tajawal">
+                          {isEnglish ? "Title (English)" : "العنوان (بالإنجليزية)"}
+                        </Label>
+                        <Input
+                          value={content.title.en}
+                          onChange={(e) => updateSectionContent(section, 'title', { ...content.title, en: e.target.value })}
+                          className="font-tajawal mt-2"
+                        />
+                      </div>
+                      <div>
+                        <Label className="font-tajawal">
+                          {isEnglish ? "Title (Arabic)" : "العنوان (بالعربية)"}
+                        </Label>
+                        <Input
+                          value={content.title.ar}
+                          onChange={(e) => updateSectionContent(section, 'title', { ...content.title, ar: e.target.value })}
+                          className="font-tajawal mt-2"
+                        />
+                      </div>
+                    </div>
+
+                    {content.packages && (
+                      <div className="space-y-4">
+                        <h4 className="text-lg font-bold font-tajawal">
+                          {isEnglish ? "Packages" : "الباقات"}
+                        </h4>
+                        {content.packages.map((pkg, index) => (
+                          <Card key={index} className="p-4">
+                            <div className="space-y-4">
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                  <Label className="font-tajawal">
+                                    {isEnglish ? "Package Title (English)" : "عنوان الباقة (بالإنجليزية)"}
+                                  </Label>
+                                  <Input
+                                    value={pkg.title.en}
+                                    onChange={(e) => updateSectionContent(section, 'title', e.target.value, index, 'en')}
+                                    className="font-tajawal mt-2"
+                                  />
+                                </div>
+                                <div>
+                                  <Label className="font-tajawal">
+                                    {isEnglish ? "Package Title (Arabic)" : "عنوان الباقة (بالعربية)"}
+                                  </Label>
+                                  <Input
+                                    value={pkg.title.ar}
+                                    onChange={(e) => updateSectionContent(section, 'title', e.target.value, index, 'ar')}
+                                    className="font-tajawal mt-2"
+                                  />
+                                </div>
+                              </div>
+
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                  <Label className="font-tajawal">
+                                    {isEnglish ? "Description (English)" : "الوصف (بالإنجليزية)"}
+                                  </Label>
+                                  <Textarea
+                                    value={pkg.description.en}
+                                    onChange={(e) => updateSectionContent(section, 'description', e.target.value, index, 'en')}
+                                    className="font-tajawal mt-2"
+                                  />
+                                </div>
+                                <div>
+                                  <Label className="font-tajawal">
+                                    {isEnglish ? "Description (Arabic)" : "الوصف (بالعربية)"}
+                                  </Label>
+                                  <Textarea
+                                    value={pkg.description.ar}
+                                    onChange={(e) => updateSectionContent(section, 'description', e.target.value, index, 'ar')}
+                                    className="font-tajawal mt-2"
+                                  />
+                                </div>
+                              </div>
+
+                              {pkg.price && (
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                  <div>
+                                    <Label className="font-tajawal">
+                                      {isEnglish ? "Price (English)" : "السعر (بالإنجليزية)"}
+                                    </Label>
+                                    <Input
+                                      value={pkg.price.en}
+                                      onChange={(e) => updateSectionContent(section, 'price', e.target.value, index, 'en')}
+                                      className="font-tajawal mt-2"
+                                    />
+                                  </div>
+                                  <div>
+                                    <Label className="font-tajawal">
+                                      {isEnglish ? "Price (Arabic)" : "السعر (بالعربية)"}
+                                    </Label>
+                                    <Input
+                                      value={pkg.price.ar}
+                                      onChange={(e) => updateSectionContent(section, 'price', e.target.value, index, 'ar')}
+                                      className="font-tajawal mt-2"
+                                    />
+                                  </div>
+                                </div>
+                              )}
+
+                              <div>
+                                <Label className="font-tajawal">
+                                  {isEnglish ? "Image URL" : "رابط الصورة"}
+                                </Label>
+                                <div className="flex gap-2 items-center">
+                                  <Input
+                                    value={pkg.image}
+                                    onChange={(e) => updateSectionContent(section, 'image', e.target.value, index)}
+                                    className="font-tajawal mt-2"
+                                  />
+                                  <Button
+                                    variant="outline"
+                                    size="icon"
+                                    className="mt-2"
+                                    onClick={() => {/* TODO: Implement image upload */}}
+                                  >
+                                    <ImagePlus className="h-4 w-4" />
+                                  </Button>
+                                </div>
+                              </div>
+
+                              <div>
+                                <Label className="font-tajawal">
+                                  {isEnglish ? "Link" : "الرابط"}
+                                </Label>
+                                <Input
+                                  value={pkg.link}
+                                  onChange={(e) => updateSectionContent(section, 'link', e.target.value, index)}
+                                  className="font-tajawal mt-2"
+                                  placeholder="/example"
+                                />
+                              </div>
+                            </div>
+                          </Card>
+                        ))}
+                      </div>
+                    )}
+
+                    {content.items && (
+                      <div className="space-y-4">
+                        <h4 className="text-lg font-bold font-tajawal">
+                          {isEnglish ? "Services" : "الخدمات"}
+                        </h4>
+                        {content.items.map((item, index) => (
+                          <Card key={index} className="p-4">
+                            <div className="space-y-4">
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                  <Label className="font-tajawal">
+                                    {isEnglish ? "Service Title (English)" : "عنوان الخدمة (بالإنجليزية)"}
+                                  </Label>
+                                  <Input
+                                    value={item.title.en}
+                                    onChange={(e) => updateSectionContent(section, 'title', e.target.value, index, 'en')}
+                                    className="font-tajawal mt-2"
+                                  />
+                                </div>
+                                <div>
+                                  <Label className="font-tajawal">
+                                    {isEnglish ? "Service Title (Arabic)" : "عنوان الخدمة (بالعربية)"}
+                                  </Label>
+                                  <Input
+                                    value={item.title.ar}
+                                    onChange={(e) => updateSectionContent(section, 'title', e.target.value, index, 'ar')}
+                                    className="font-tajawal mt-2"
+                                  />
+                                </div>
+                              </div>
+
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                  <Label className="font-tajawal">
+                                    {isEnglish ? "Description (English)" : "الوصف (بالإنجليزية)"}
+                                  </Label>
+                                  <Textarea
+                                    value={item.description.en}
+                                    onChange={(e) => updateSectionContent(section, 'description', e.target.value, index, 'en')}
+                                    className="font-tajawal mt-2"
+                                  />
+                                </div>
+                                <div>
+                                  <Label className="font-tajawal">
+                                    {isEnglish ? "Description (Arabic)" : "الوصف (بالعربية)"}
+                                  </Label>
+                                  <Textarea
+                                    value={item.description.ar}
+                                    onChange={(e) => updateSectionContent(section, 'description', e.target.value, index, 'ar')}
+                                    className="font-tajawal mt-2"
+                                  />
+                                </div>
+                              </div>
+
+                              <div>
+                                <Label className="font-tajawal">
+                                  {isEnglish ? "Link" : "الرابط"}
+                                </Label>
+                                <Input
+                                  value={item.link}
+                                  onChange={(e) => updateSectionContent(section, 'link', e.target.value, index)}
+                                  className="font-tajawal mt-2"
+                                  placeholder="/example"
+                                />
+                              </div>
+                            </div>
+                          </Card>
+                        ))}
+                      </div>
+                    )}
+
+                    <Button 
+                      onClick={() => handleSaveContent(section)}
+                      className="font-tajawal"
+                    >
+                      <Save className="w-4 h-4 ml-2" />
+                      {isEnglish ? `Save ${section.replace('_', ' ')}` : `حفظ ${section.replace('_', ' ')}`}
+                    </Button>
+                  </div>
+                </Card>
+              ))}
+            </div>
           </TabsContent>
         </Tabs>
       </div>
