@@ -173,15 +173,17 @@ const Hotels = () => {
           </h2>
           <div className="h-[300px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={destinationsData} margin={{ top: 5, right: 20, bottom: 40, left: 20 }}>
+              <BarChart data={destinationsData} margin={{ top: 5, right: 20, bottom: 60, left: 20 }}>
                 <XAxis 
                   dataKey="name" 
                   angle={-45}
                   textAnchor="end"
-                  height={60}
+                  height={80}
                   interval={0}
                   stroke="#666"
-                  fontSize={12}
+                  fontSize={14}
+                  tickMargin={25}
+                  fontFamily="Tajawal"
                 />
                 <YAxis
                   tickFormatter={(value) => `${value}%`}
