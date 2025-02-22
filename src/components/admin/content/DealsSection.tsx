@@ -1,5 +1,6 @@
 
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
+import { LanguageContext } from "@/App";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -11,12 +12,12 @@ import { DealCardComponent } from "./deals/DealCard";
 import { Loader2, Save } from "lucide-react";
 
 interface DealsSectionProps {
-  isEnglish: boolean;
   deals: DealCard[];
   onUpdateDeal: (index: number, field: keyof DealCard, value: string) => void;
 }
 
-export const DealsSection = ({ deals, onUpdateDeal, isEnglish }: DealsSectionProps) => {
+export const DealsSection = ({ deals, onUpdateDeal }: DealsSectionProps) => {
+  const { isEnglish } = useContext(LanguageContext);
   const [uploadingIndex, setUploadingIndex] = useState<number | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -30,17 +31,15 @@ export const DealsSection = ({ deals, onUpdateDeal, isEnglish }: DealsSectionPro
         .from('website_content')
         .select('content')
         .eq('section', 'deals')
-        .maybeSingle();
+        .single();
 
       if (error) throw error;
 
       if (data?.content) {
-        const dealsData = (data.content as unknown) as DealCard[];
+        const dealsData = data.content as unknown as DealCard[];
         dealsData.forEach((deal, index) => {
-          Object.entries(deal).forEach(([key, value]) => {
-            if (typeof value === 'string') {
-              onUpdateDeal(index, key as keyof DealCard, value);
-            }
+          Object.keys(deal).forEach((key) => {
+            onUpdateDeal(index, key as keyof DealCard, deal[key as keyof DealCard]);
           });
         });
       }
@@ -50,36 +49,33 @@ export const DealsSection = ({ deals, onUpdateDeal, isEnglish }: DealsSectionPro
     }
   };
 
+  const handleUpdateDeal = async (index: number, field: keyof DealCard, value: string) => {
+    // Only update local state, don't save to database yet
+    onUpdateDeal(index, field, value);
+  };
+
   const handleSaveChanges = async () => {
     setIsSaving(true);
     try {
-      const dealsData = deals.map(deal => ({
-        title: deal.title,
-        price: deal.price,
-        description: deal.description,
-        image: deal.image,
-        link: deal.link
-      }));
-
-      const { error: updateError } = await supabase
+      const dealsJson = deals as unknown as Json;
+      
+      const { error } = await supabase
         .from('website_content')
-        .upsert({ 
-          section: 'deals',
-          content: dealsData as unknown as Json,
+        .update({ 
+          content: dealsJson,
           last_updated: new Date().toISOString()
-        });
+        })
+        .eq('section', 'deals');
 
-      if (updateError) throw updateError;
+      if (error) throw error;
 
-      const { error: logError } = await supabase
+      await supabase
         .from('content_updates')
         .insert({
           section: 'deals',
-          changes: dealsData as unknown as Json,
+          changes: dealsJson,
           updated_by: 'admin'
         });
-
-      if (logError) throw logError;
 
       toast.success(isEnglish ? "Changes saved successfully" : "تم حفظ التغييرات بنجاح");
     } catch (error) {
@@ -117,7 +113,7 @@ export const DealsSection = ({ deals, onUpdateDeal, isEnglish }: DealsSectionPro
             deal={deal}
             index={index}
             uploadingIndex={uploadingIndex}
-            onUpdateDeal={onUpdateDeal}
+            onUpdateDeal={handleUpdateDeal}
             setUploadingIndex={setUploadingIndex}
           />
         ))}

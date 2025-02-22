@@ -11,7 +11,6 @@ import { PageHeader } from "@/components/admin/content/header/PageHeader";
 const ContentManagement = () => {
   const { isEnglish, setIsEnglish } = useContext(LanguageContext);
   const [activeTab, setActiveTab] = useState("hero");
-  const [deals, setDeals] = useState<DealCard[]>([]);
   const [newsItems, setNewsItems] = useState<NewsItem[]>(() => {
     const savedNews = localStorage.getItem('newsItems');
     return savedNews ? JSON.parse(savedNews) : [
@@ -43,6 +42,7 @@ const ContentManagement = () => {
     ];
   });
 
+  const [deals, setDeals] = useState<DealCard[]>(getHotDealsContent(isEnglish).packages);
   const [islands, setIslands] = useState<IslandCard[]>(getIslandPackagesContent(isEnglish).packages);
   const [asiaPackages, setAsiaPackages] = useState<AsiaCard[]>(getAsiaPackagesContent(isEnglish).packages);
   const [europePackages, setEuropePackages] = useState<EuropeCard[]>(() => {
@@ -106,14 +106,6 @@ const ContentManagement = () => {
       }
     ];
   });
-
-  useEffect(() => {
-    const loadInitialData = async () => {
-      const hotDealsContent = await getHotDealsContent(isEnglish);
-      setDeals(hotDealsContent.packages);
-    };
-    loadInitialData();
-  }, [isEnglish]);
 
   useEffect(() => {
     localStorage.setItem('newsItems', JSON.stringify(newsItems));

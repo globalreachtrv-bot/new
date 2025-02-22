@@ -1,9 +1,6 @@
+
 import { Json } from "@/integrations/supabase/types";
 import React from 'react';
-
-export interface NewsTickerContent {
-  isVisible: boolean;
-}
 
 // Basic type definitions
 export interface NewsItem {
@@ -48,39 +45,45 @@ export interface EuropeCard {
   link: string;
 }
 
-// Base interface for common props
-export interface BaseProps {
+// Props interfaces
+export interface HeadersSectionProps {
   isEnglish: boolean;
 }
 
-// Props interfaces
-export interface HeadersSectionProps extends BaseProps {}
-
-export interface NewsSectionProps extends BaseProps {
+export interface NewsSectionProps {
+  isEnglish: boolean;
   newsItems: NewsItem[];
   setNewsItems: (items: NewsItem[]) => void;
 }
 
-export interface CardsSectionProps extends BaseProps {}
+export interface CardsSectionProps {
+  isEnglish: boolean;
+}
 
-export interface PagesSectionProps extends BaseProps {}
+export interface PagesSectionProps {
+  isEnglish: boolean;
+}
 
-export interface DealsSectionProps extends BaseProps {
+export interface DealsSectionProps {
+  isEnglish: boolean;
   deals: DealCard[];
   onUpdateDeal: (index: number, field: keyof DealCard, value: string) => void;
 }
 
-export interface IslandsSectionProps extends BaseProps {
+export interface IslandsSectionProps {
+  isEnglish: boolean;
   islands: IslandCard[];
   onUpdateIsland: (index: number, field: keyof IslandCard, value: string) => void;
 }
 
-export interface AsiaSectionProps extends BaseProps {
+export interface AsiaSectionProps {
+  isEnglish: boolean;
   packages: AsiaCard[];
   onUpdatePackage: (index: number, field: keyof AsiaCard, value: string) => void;
 }
 
-export interface EuropeSectionProps extends BaseProps {
+export interface EuropeSectionProps {
+  isEnglish: boolean;
   packages: EuropeCard[];
   onUpdatePackage: (index: number, field: keyof EuropeCard, value: string) => void;
 }
@@ -132,24 +135,3 @@ export type DealsSectionComponent = React.FC<DealsSectionProps>;
 export type IslandsSectionComponent = React.FC<IslandsSectionProps>;
 export type AsiaSectionComponent = React.FC<AsiaSectionProps>;
 export type EuropeSectionComponent = React.FC<EuropeSectionProps>;
-
-export interface ContactContent extends Record<string, Json> {
-  en: {
-    title: string;
-    subtitle: string;
-    whatsapp: string;
-    email: string;
-    phone: string;
-    address: string;
-  };
-  ar: {
-    title: string;
-    subtitle: string;
-    whatsapp: string;
-    email: string;
-    phone: string;
-    address: string;
-  };
-}
-
-export interface ContactSectionProps extends BaseProps {}
