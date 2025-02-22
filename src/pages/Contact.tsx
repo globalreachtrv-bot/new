@@ -1,9 +1,9 @@
+
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import ContactForm from "@/components/forms/ContactForm";
-import { HotelGrid } from "@/components/hotels/HotelGrid";
 import { PromotionalBanner } from "@/components/announcements/PromotionalBanner";
 
 const Contact = () => {
@@ -11,62 +11,16 @@ const Contact = () => {
 
   const content = {
     en: {
-      title: "London Joy",
-      subtitle: "7 Days in the City of Fog",
+      title: "Contact Us",
+      subtitle: "Get in touch with our team",
       formTitle: "Send us a message",
-      bookNow: "Book Now",
-      promotionalText: "Special Honeymoon Offers | Luxury Suites with Private Pools | Romantic Sunset Views | All-Inclusive Packages | Save up to 25% on Early Bookings",
-      hotels: [
-        {
-          title: "The Cumberland Hotel London",
-          stars: 5,
-          description: "7 Days - 6 Nights\nArrival and departure included\nDouble Room for Two\nBreakfast included\nTax included\nPrice: ",
-          price: "7,000 SAR",
-          images: [
-            "/lovable-uploads/990eb21b-9a7d-4024-9bf9-2cd329f4c6dd.png",
-            "/lovable-uploads/e5b85a13-4aef-4f86-aa3a-bd5605bd7076.png"
-          ]
-        },
-        {
-          title: "Royal Garden Hotel",
-          stars: 5,
-          description: "7 Days - 6 Nights\nArrival and departure included\nDouble Room for Two\nBreakfast included\nTax included\nPrice: ",
-          price: "7,000 SAR",
-          images: [
-            "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png",
-            "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png"
-          ]
-        }
-      ]
+      promotionalText: "Special Honeymoon Offers | Luxury Suites with Private Pools | Romantic Sunset Views | All-Inclusive Packages | Save up to 25% on Early Bookings"
     },
     ar: {
-      title: "متعة لندن",
-      subtitle: "7 أيام في مدينة الضباب",
+      title: "اتصل بنا",
+      subtitle: "تواصل مع فريقنا",
       formTitle: "أرسل لنا رسالة",
-      bookNow: "احجز الآن",
-      promotionalText: "عروض شهر عسل خاصة | أجنحة فاخرة مع مسابح خاصة | إطلالات غروب رومانسية | باقات شاملة | وفر حتى 25% على الحجوزات المبكرة",
-      hotels: [
-        {
-          title: "فندق كمبرلاند لندن",
-          stars: 5,
-          description: "7 أيام - 6 ليالي\nشامل الاستقبال والتوديع\nغرفة دبل لشخصين\nشامل الإفطار\nشامل الضريبة\nالسعر: ",
-          price: "7,000 ريال",
-          images: [
-            "/lovable-uploads/990eb21b-9a7d-4024-9bf9-2cd329f4c6dd.png",
-            "/lovable-uploads/e5b85a13-4aef-4f86-aa3a-bd5605bd7076.png"
-          ]
-        },
-        {
-          title: "فندق رويال جاردن",
-          stars: 5,
-          description: "7 أيام - 6 ليالي\nشامل الاستقبال والتوديع\nغرفة دبل لشخصين\nشامل الإفطار\nشامل الضريبة\nالسعر: ",
-          price: "7,000 ريال",
-          images: [
-            "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png",
-            "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png"
-          ]
-        }
-      ]
+      promotionalText: "عروض شهر عسل خاصة | أجنحة فاخرة مع مسابح خاصة | إطلالات غروب رومانسية | باقات شاملة | وفر حتى 25% على الحجوزات المبكرة"
     }
   };
 
@@ -98,10 +52,6 @@ const Contact = () => {
             {text.subtitle}
           </p>
         </motion.div>
-
-        <div className="max-w-4xl mx-auto">
-          <HotelGrid hotels={text.hotels} />
-        </div>
 
         <div id="contact-form" className="max-w-2xl mx-auto bg-white/95 p-6 rounded-lg shadow-lg">
           <h2 className="text-2xl font-bold font-tajawal text-center mb-6">{text.formTitle}</h2>
