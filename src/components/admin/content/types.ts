@@ -43,7 +43,6 @@ export interface EuropeCard {
   link: string;
 }
 
-// Common props interface for components that need isEnglish
 export interface CommonSectionProps {
   isEnglish: boolean;
 }
@@ -86,44 +85,33 @@ export interface PageData {
   };
 }
 
-export interface HeadersSectionProps {
-  isEnglish: boolean;
-}
+export interface HeadersSectionProps extends CommonSectionProps {}
 
-export interface CardsSectionProps {
-  isEnglish: boolean;
-}
+export interface CardsSectionProps extends CommonSectionProps {}
 
-export interface PagesSectionProps {
-  isEnglish: boolean;
-}
+export interface PagesSectionProps extends CommonSectionProps {}
 
-export interface NewsSectionProps {
-  isEnglish: boolean;
+export interface NewsSectionProps extends CommonSectionProps {
   newsItems: NewsItem[];
   setNewsItems: (items: NewsItem[]) => void;
 }
 
-export interface DealsSectionProps {
-  isEnglish: boolean;
+export interface DealsSectionProps extends CommonSectionProps {
   deals: DealCard[];
   onUpdateDeal: (index: number, field: keyof DealCard, value: string) => void;
 }
 
-export interface IslandsSectionProps {
-  isEnglish: boolean;
+export interface IslandsSectionProps extends CommonSectionProps {
   islands: IslandCard[];
   onUpdateIsland: (index: number, field: keyof IslandCard, value: string) => void;
 }
 
-export interface AsiaSectionProps {
-  isEnglish: boolean;
+export interface AsiaSectionProps extends CommonSectionProps {
   packages: AsiaCard[];
   onUpdatePackage: (index: number, field: keyof AsiaCard, value: string) => void;
 }
 
-export interface EuropeSectionProps {
-  isEnglish: boolean;
+export interface EuropeSectionProps extends CommonSectionProps {
   packages: EuropeCard[];
   onUpdatePackage: (index: number, field: keyof EuropeCard, value: string) => void;
 }

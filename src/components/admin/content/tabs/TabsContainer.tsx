@@ -59,15 +59,6 @@ export const TabsContainer = ({
     window.open('https://preview--fursan.lovable.app/hotels', '_blank');
   };
 
-  const headerProps: HeadersSectionProps = { isEnglish };
-  const cardProps: CardsSectionProps = { isEnglish };
-  const pagesProps: PagesSectionProps = { isEnglish };
-  const newsProps: NewsSectionProps = { isEnglish, newsItems, setNewsItems };
-  const dealsProps: DealsSectionProps = { isEnglish, deals, onUpdateDeal };
-  const islandsProps: IslandsSectionProps = { isEnglish, islands, onUpdateIsland };
-  const asiaProps: AsiaSectionProps = { isEnglish, packages: asiaPackages, onUpdatePackage: onUpdateAsiaPackage };
-  const europeProps: EuropeSectionProps = { isEnglish, packages: europePackages, onUpdatePackage: onUpdateEuropePackage };
-
   return (
     <Tabs defaultValue={activeTab} onValueChange={onTabChange}>
       <TabsList className="w-full justify-start overflow-x-auto">
@@ -101,19 +92,23 @@ export const TabsContainer = ({
       </TabsList>
       
       <TabsContent value="hero">
-        <HeadersSection {...headerProps} />
+        <HeadersSection isEnglish={isEnglish} />
       </TabsContent>
 
       <TabsContent value="news">
-        <NewsSection {...newsProps} />
+        <NewsSection 
+          isEnglish={isEnglish}
+          newsItems={newsItems}
+          setNewsItems={setNewsItems}
+        />
       </TabsContent>
 
       <TabsContent value="cards">
-        <CardsSection {...cardProps} />
+        <CardsSection isEnglish={isEnglish} />
       </TabsContent>
 
       <TabsContent value="pages">
-        <PagesSection {...pagesProps} />
+        <PagesSection isEnglish={isEnglish} />
       </TabsContent>
 
       <TabsContent value="hotels">
@@ -134,19 +129,35 @@ export const TabsContainer = ({
       </TabsContent>
 
       <TabsContent value="deals">
-        <DealsSection {...dealsProps} />
+        <DealsSection 
+          isEnglish={isEnglish}
+          deals={deals}
+          onUpdateDeal={onUpdateDeal}
+        />
       </TabsContent>
 
       <TabsContent value="islands">
-        <IslandsSection {...islandsProps} />
+        <IslandsSection
+          isEnglish={isEnglish}
+          islands={islands}
+          onUpdateIsland={onUpdateIsland}
+        />
       </TabsContent>
 
       <TabsContent value="asia">
-        <AsiaSection {...asiaProps} />
+        <AsiaSection
+          isEnglish={isEnglish} 
+          packages={asiaPackages}
+          onUpdatePackage={onUpdateAsiaPackage}
+        />
       </TabsContent>
 
       <TabsContent value="europe">
-        <EuropeSection {...europeProps} />
+        <EuropeSection
+          isEnglish={isEnglish}
+          packages={europePackages}
+          onUpdatePackage={onUpdateEuropePackage}
+        />
       </TabsContent>
     </Tabs>
   );

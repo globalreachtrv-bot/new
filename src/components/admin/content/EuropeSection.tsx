@@ -10,13 +10,12 @@ import { EuropeCard } from "./types";
 import { Upload } from "lucide-react";
 
 interface EuropeSectionProps {
+  isEnglish: boolean;
   packages: EuropeCard[];
   onUpdatePackage: (index: number, field: keyof EuropeCard, value: string) => void;
 }
 
-export const EuropeSection = ({ packages, onUpdatePackage }: EuropeSectionProps) => {
-  const { isEnglish } = useContext(LanguageContext);
-
+export const EuropeSection = ({ packages, onUpdatePackage, isEnglish }: EuropeSectionProps) => {
   const handleImageUpload = async (index: number, event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
