@@ -1,22 +1,19 @@
 
-import { useContext } from "react";
-import { LanguageContext } from "@/App";
+import React from 'react';
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
-import { IslandCard } from "./types";
 import { Upload } from "lucide-react";
+import { toast } from "sonner";
+import { IslandCard, IslandsSectionProps } from "./types";
+import { supabase } from "@/integrations/supabase/client";
 
-interface IslandsSectionProps {
-  islands: IslandCard[];
-  onUpdateIsland: (index: number, field: keyof IslandCard, value: string) => void;
-}
-
-export const IslandsSection = ({ islands, onUpdateIsland }: IslandsSectionProps) => {
-  const { isEnglish } = useContext(LanguageContext);
-
+export const IslandsSection: React.FC<IslandsSectionProps> = ({ 
+  isEnglish, 
+  islands, 
+  onUpdateIsland 
+}) => {
   const handleImageUpload = async (index: number, event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -34,9 +31,42 @@ export const IslandsSection = ({ islands, onUpdateIsland }: IslandsSectionProps)
 
       const data = await response.json();
       onUpdateIsland(index, 'image', data.url);
-      toast.success(isEnglish ? "Image uploaded successfully" : "تم رفع الصورة بنجاح");
+
+      // Save to Supabase
+      const { error } = await supabase
+        .from('website_content')
+        .upsert({
+          section: 'islands',
+          content: { islands }
+        });
+
+      if (error) throw error;
+
+      toast.success(isEnglish ? "Image uploaded and content updated" : "تم رفع الصورة وتحديث المحتوى");
     } catch (error) {
       toast.error(isEnglish ? "Failed to upload image" : "فشل في رفع الصورة");
+      console.error('Upload error:', error);
+    }
+  };
+
+  const handleContentUpdate = async (index: number, field: keyof IslandCard, value: string) => {
+    onUpdateIsland(index, field, value);
+
+    try {
+      // Save to Supabase
+      const { error } = await supabase
+        .from('website_content')
+        .upsert({
+          section: 'islands',
+          content: { islands }
+        });
+
+      if (error) throw error;
+
+      toast.success(isEnglish ? "Content updated successfully" : "تم تحديث المحتوى بنجاح");
+    } catch (error) {
+      toast.error(isEnglish ? "Failed to update content" : "فشل في تحديث المحتوى");
+      console.error('Update error:', error);
     }
   };
 
@@ -83,7 +113,7 @@ export const IslandsSection = ({ islands, onUpdateIsland }: IslandsSectionProps)
                   </Label>
                   <Input
                     value={island.title}
-                    onChange={(e) => onUpdateIsland(index, 'title', e.target.value)}
+                    onChange={(e) => handleContentUpdate(index, 'title', e.target.value)}
                     className="mt-1"
                   />
                 </div>
@@ -93,7 +123,7 @@ export const IslandsSection = ({ islands, onUpdateIsland }: IslandsSectionProps)
                   </Label>
                   <Input
                     value={island.description}
-                    onChange={(e) => onUpdateIsland(index, 'description', e.target.value)}
+                    onChange={(e) => handleContentUpdate(index, 'description', e.target.value)}
                     className="mt-1"
                   />
                 </div>
@@ -103,17 +133,17 @@ export const IslandsSection = ({ islands, onUpdateIsland }: IslandsSectionProps)
                   </Label>
                   <Input
                     value={island.price}
-                    onChange={(e) => onUpdateIsland(index, 'price', e.target.value)}
+                    onChange={(e) => handleContentUpdate(index, 'price', e.target.value)}
                     className="mt-1"
                   />
                 </div>
                 <div>
                   <Label className="font-tajawal">
-                    {isEnglish ? "Link" : "الرابط"}
+                    {isEnglish ? "Link" : "الربط"}
                   </Label>
                   <Input
                     value={island.link}
-                    onChange={(e) => onUpdateIsland(index, 'link', e.target.value)}
+                    onChange={(e) => handleContentUpdate(index, 'link', e.target.value)}
                     className="mt-1"
                   />
                 </div>
@@ -121,19 +151,6 @@ export const IslandsSection = ({ islands, onUpdateIsland }: IslandsSectionProps)
             </div>
           </Card>
         ))}
-        
-        <Button 
-          className="w-full md:w-auto font-tajawal"
-          onClick={() => {
-            toast.success(
-              isEnglish 
-                ? "Island packages updated successfully" 
-                : "تم تحديث باقات جنة الجزر بنجاح"
-            );
-          }}
-        >
-          {isEnglish ? "Update Island Packages" : "تحديث باقات جنة الجزر"}
-        </Button>
       </div>
     </Card>
   );

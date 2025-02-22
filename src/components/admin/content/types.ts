@@ -87,34 +87,34 @@ export interface PageData {
   };
 }
 
-// Section prop interfaces
-export type HeadersSectionProps = CommonSectionProps;
+// Section prop interfaces with proper React component typing
+export interface HeadersSectionProps extends React.PropsWithChildren<CommonSectionProps> {}
 
-export type CardsSectionProps = CommonSectionProps;
+export interface CardsSectionProps extends React.PropsWithChildren<CommonSectionProps> {}
 
-export type PagesSectionProps = CommonSectionProps;
+export interface PagesSectionProps extends React.PropsWithChildren<CommonSectionProps> {}
 
-export interface NewsSectionProps extends CommonSectionProps {
+export interface NewsSectionProps extends React.PropsWithChildren<CommonSectionProps> {
   newsItems: NewsItem[];
   setNewsItems: (items: NewsItem[]) => void;
 }
 
-export interface DealsSectionProps extends CommonSectionProps {
+export interface DealsSectionProps extends React.PropsWithChildren<CommonSectionProps> {
   deals: DealCard[];
   onUpdateDeal: (index: number, field: keyof DealCard, value: string) => void;
 }
 
-export interface IslandsSectionProps extends CommonSectionProps {
+export interface IslandsSectionProps extends React.PropsWithChildren<CommonSectionProps> {
   islands: IslandCard[];
   onUpdateIsland: (index: number, field: keyof IslandCard, value: string) => void;
 }
 
-export interface AsiaSectionProps extends CommonSectionProps {
+export interface AsiaSectionProps extends React.PropsWithChildren<CommonSectionProps> {
   packages: AsiaCard[];
   onUpdatePackage: (index: number, field: keyof AsiaCard, value: string) => void;
 }
 
-export interface EuropeSectionProps extends CommonSectionProps {
+export interface EuropeSectionProps extends React.PropsWithChildren<CommonSectionProps> {
   packages: EuropeCard[];
   onUpdatePackage: (index: number, field: keyof EuropeCard, value: string) => void;
 }
