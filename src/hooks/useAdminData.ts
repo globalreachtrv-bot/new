@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { MenuItem, HeaderSettings, WebsiteContent } from "@/types/admin";
+import { MenuItem, HeaderSettings, WebsiteContent, ContentSection } from "@/types/admin";
 
 export const useAdminData = (isEnglish: boolean) => {
   const [loading, setLoading] = useState(true);
