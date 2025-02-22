@@ -47,6 +47,10 @@ const App = () => {
       <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
         <BrowserRouter>
           <TooltipProvider>
+            {/* Maintenance Banner */}
+            <div className="bg-[#ea384c] text-white py-2 text-center font-tajawal">
+              الموقع تحت التحديث والتجربه
+            </div>
             <Toaster />
             <Sonner />
             <Routes>
