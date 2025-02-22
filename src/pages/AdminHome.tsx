@@ -146,7 +146,22 @@ const AdminHome = () => {
     if (data) {
       const contentMap: WebsiteContent = {};
       data.forEach(item => {
-        contentMap[item.section] = item.content as unknown as ContentSection;
+        // Initialize empty sections with default structure
+        if (!item.content || Object.keys(item.content).length === 0) {
+          if (item.section === 'deals') {
+            contentMap[item.section] = {
+              title: { en: "", ar: "" },
+              packages: []
+            };
+          } else {
+            contentMap[item.section] = {
+              title: { en: "", ar: "" },
+              items: []
+            };
+          }
+        } else {
+          contentMap[item.section] = item.content as ContentSection;
+        }
       });
       setWebsiteContent(contentMap);
     }
