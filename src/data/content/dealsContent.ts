@@ -18,7 +18,7 @@ export const getHotDealsContent = async (isEnglish: boolean) => {
     if (data?.content) {
       return {
         title: isEnglish ? "Deal Of Month" : "عرض الشهر",
-        packages: data.content as DealCard[]
+        packages: (data.content as unknown) as DealCard[]
       };
     }
 

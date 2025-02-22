@@ -1,5 +1,4 @@
-
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/home/HeroSection";
@@ -10,17 +9,30 @@ import { FooterSection } from "@/components/home/FooterSection";
 import { useNavigate } from "react-router-dom";
 import { PackageGrid } from "@/components/home/PackageGrid";
 import { useHomeContent } from "@/data/homeContent";
+import { DealCard } from "@/components/admin/content/types";
+import { getHotDealsContent } from "@/data/content/dealsContent";
 
 const Index = () => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
   const { content, islandPackages } = useHomeContent();
+  const [hotDeals, setHotDeals] = useState<{ title: string, packages: DealCard[] }>();
+
+  useEffect(() => {
+    const loadHotDeals = async () => {
+      const deals = await getHotDealsContent(isEnglish);
+      setHotDeals(deals);
+    };
+    loadHotDeals();
+  }, [isEnglish]);
 
   const handlePackageClick = (packageData: any) => {
     if (packageData.link) {
       navigate(packageData.link);
     }
   };
+
+  if (!hotDeals) return null;
 
   return (
     <div 
@@ -40,8 +52,8 @@ const Index = () => {
         <ServicesSection text={content} />
         
         <PackageGrid
-          title={content.hotDeals.title}
-          packages={content.hotDeals.packages}
+          title={hotDeals.title}
+          packages={hotDeals.packages}
           buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
           className="bg-white/10"
           onPackageClick={handlePackageClick}

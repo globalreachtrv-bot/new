@@ -35,7 +35,7 @@ export const DealsSection = ({ deals, onUpdateDeal, isEnglish }: DealsSectionPro
       if (error) throw error;
 
       if (data?.content) {
-        const dealsData = data.content as DealCard[];
+        const dealsData = (data.content as unknown) as DealCard[];
         dealsData.forEach((deal, index) => {
           Object.entries(deal).forEach(([key, value]) => {
             if (typeof value === 'string') {
@@ -53,7 +53,7 @@ export const DealsSection = ({ deals, onUpdateDeal, isEnglish }: DealsSectionPro
   const handleSaveChanges = async () => {
     setIsSaving(true);
     try {
-      const dealsData: DealCard[] = deals.map(deal => ({
+      const dealsData = deals.map(deal => ({
         title: deal.title,
         price: deal.price,
         description: deal.description,
@@ -65,7 +65,7 @@ export const DealsSection = ({ deals, onUpdateDeal, isEnglish }: DealsSectionPro
         .from('website_content')
         .upsert({ 
           section: 'deals',
-          content: dealsData as Json,
+          content: dealsData as unknown as Json,
           last_updated: new Date().toISOString()
         });
 
@@ -75,7 +75,7 @@ export const DealsSection = ({ deals, onUpdateDeal, isEnglish }: DealsSectionPro
         .from('content_updates')
         .insert({
           section: 'deals',
-          changes: dealsData as Json,
+          changes: dealsData as unknown as Json,
           updated_by: 'admin'
         });
 
