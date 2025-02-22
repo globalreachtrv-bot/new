@@ -1,58 +1,31 @@
 
-import { useContext, useEffect, useState } from "react";
+import { useContext } from "react";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../../App";
-import { supabase } from "@/integrations/supabase/client";
-import { NewsItem, NewsTickerContent } from "../admin/content/types";
+
+const offers = [
+  "متوفر مواعيد VIP لتأشيرة إسبانيا",
+  "احصل على التأشيرة الإلكترونية الروسية خلال 4 أيام فقط",
+  "متوفر مواعيد تأشيرة الصين",
+  "التأشيرة الإلكترونية لمنغوليا متوفرة الآن",
+  "احصل على التأشيرة الإلكترونية للهند خلال 4 أيام",
+  "تأشيرة دبي الإلكترونية لمقيمي دول مجلس التعاون خلال 3 أيام",
+  "تأشيرة الجزائر خلال 3 أيام"
+];
+
+const offersEn = [
+  "Spain VIP Appointments Available",
+  "Get Russia E-Visa in 4 days only",
+  "China visa appointments available",
+  "Mongolia E-Visa Available Now",
+  "Get India E-Visa in 4 days",
+  "Dubai E-visa For GCC residents in 3 days",
+  "Algeria Visa in 3 days"
+];
 
 export const NewsTicker = () => {
   const { isEnglish } = useContext(LanguageContext);
-  const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
-  const [isVisible, setIsVisible] = useState(true);
-
-  useEffect(() => {
-    // Load news items from localStorage
-    const storedNews = localStorage.getItem('newsItems');
-    if (storedNews) {
-      setNewsItems(JSON.parse(storedNews));
-    }
-
-    // Load visibility state from Supabase
-    loadVisibilityState();
-
-    // Set up localStorage listener
-    const handleStorageChange = (e: StorageEvent) => {
-      if (e.key === 'newsItems' && e.newValue) {
-        setNewsItems(JSON.parse(e.newValue));
-      }
-    };
-
-    window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
-  }, []);
-
-  const loadVisibilityState = async () => {
-    try {
-      const { data } = await supabase
-        .from('website_content')
-        .select('content')
-        .eq('section', 'news_ticker_visibility')
-        .single();
-
-      if (data) {
-        const content = data.content as NewsTickerContent;
-        setIsVisible(content.isVisible);
-      }
-    } catch (error) {
-      console.error('Error loading news ticker visibility:', error);
-    }
-  };
-
-  const currentOffers = newsItems.map(item => isEnglish ? item.textEn : item.textAr);
-
-  if (!isVisible) {
-    return null;
-  }
+  const currentOffers = isEnglish ? offersEn : offers;
 
   return (
     <motion.div

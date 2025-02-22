@@ -9,30 +9,6 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      content_updates: {
-        Row: {
-          changes: Json
-          id: string
-          section: string
-          updated_at: string | null
-          updated_by: string | null
-        }
-        Insert: {
-          changes: Json
-          id?: string
-          section: string
-          updated_at?: string | null
-          updated_by?: string | null
-        }
-        Update: {
-          changes?: Json
-          id?: string
-          section?: string
-          updated_at?: string | null
-          updated_by?: string | null
-        }
-        Relationships: []
-      }
       visitors: {
         Row: {
           id: number
@@ -51,30 +27,6 @@ export type Database = {
           ip_address?: string | null
           user_agent?: string | null
           visit_date?: string | null
-        }
-        Relationships: []
-      }
-      website_content: {
-        Row: {
-          content: Json
-          created_at: string | null
-          id: string
-          last_updated: string | null
-          section: string
-        }
-        Insert: {
-          content: Json
-          created_at?: string | null
-          id?: string
-          last_updated?: string | null
-          section: string
-        }
-        Update: {
-          content?: Json
-          created_at?: string | null
-          id?: string
-          last_updated?: string | null
-          section?: string
         }
         Relationships: []
       }
