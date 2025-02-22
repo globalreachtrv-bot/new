@@ -52,7 +52,7 @@ export const FooterSection = () => {
                 الشروط والأحكام
               </a>
               <a 
-                href="#" 
+                href="/about" 
                 className="text-white/80 hover:text-white font-tajawal text-sm transition-colors"
               >
                 من نحن

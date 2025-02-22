@@ -31,6 +31,7 @@ import LondonTour from "./pages/LondonTour";
 import SpecialRequests from "./pages/SpecialRequests";
 import Admin from "./pages/Admin";
 import AdminHome from "./pages/AdminHome";
+import AboutUs from "./pages/AboutUs";
 
 const queryClient = new QueryClient();
 
@@ -57,6 +58,7 @@ const App = () => {
               <Route path="/visas" element={<Visas />} />
               <Route path="/cars" element={<Cars />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/about" element={<AboutUs />} />
 
               {/* Tour Routes */}
               <Route path="/poland-tour" element={<PolandTour />} />
