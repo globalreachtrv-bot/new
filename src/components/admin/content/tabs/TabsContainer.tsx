@@ -3,7 +3,7 @@ import React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HeadersSection } from "../HeadersSection";
 import { NewsSection } from "../NewsSection";
-import { NewsItem } from "../types";
+import { NewsItem, DealCard, IslandCard, AsiaCard, EuropeCard } from "../types";
 
 interface TabsContainerProps {
   isEnglish: boolean;
@@ -11,6 +11,14 @@ interface TabsContainerProps {
   onTabChange: (value: string) => void;
   newsItems: NewsItem[];
   setNewsItems: (items: NewsItem[]) => void;
+  deals?: DealCard[];
+  onUpdateDeal?: (index: number, field: keyof DealCard, value: string) => void;
+  islands?: IslandCard[];
+  onUpdateIsland?: (index: number, field: keyof IslandCard, value: string) => void;
+  asiaPackages?: AsiaCard[];
+  onUpdateAsiaPackage?: (index: number, field: keyof AsiaCard, value: string) => void;
+  europePackages?: EuropeCard[];
+  onUpdateEuropePackage?: (index: number, field: keyof EuropeCard, value: string) => void;
 }
 
 export const TabsContainer: React.FC<TabsContainerProps> = ({ 
@@ -19,6 +27,14 @@ export const TabsContainer: React.FC<TabsContainerProps> = ({
   onTabChange,
   newsItems,
   setNewsItems,
+  deals,
+  onUpdateDeal,
+  islands,
+  onUpdateIsland,
+  asiaPackages,
+  onUpdateAsiaPackage,
+  europePackages,
+  onUpdateEuropePackage,
 }) => {
   return (
     <Tabs defaultValue={activeTab} onValueChange={onTabChange}>
