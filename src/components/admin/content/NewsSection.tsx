@@ -1,3 +1,4 @@
+
 import { useState, useContext, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import { toast } from "sonner";
@@ -5,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { NewsItem, NewsSectionProps } from "./types";
+import { NewsItem, NewsSectionProps, NewsTickerContent } from "./types";
 import { supabase } from "@/integrations/supabase/client";
 import { Eye, EyeOff } from "lucide-react";
 
@@ -27,11 +28,11 @@ export const NewsSection: React.FC<NewsSectionProps> = ({
         .from('website_content')
         .select('content')
         .eq('section', 'news_ticker_visibility')
-        .single();
+        .maybeSingle();
 
       if (error) {
         if (error.code === 'PGRST116') {
-          const initialContent = { isVisible: true };
+          const initialContent: NewsTickerContent = { isVisible: true };
           await supabase
             .from('website_content')
             .insert({
@@ -42,7 +43,7 @@ export const NewsSection: React.FC<NewsSectionProps> = ({
           throw error;
         }
       } else if (data) {
-        const content = data.content;
+        const content = (data.content as unknown) as NewsTickerContent;
         setIsVisible(content.isVisible);
       }
     } catch (error) {
@@ -53,12 +54,12 @@ export const NewsSection: React.FC<NewsSectionProps> = ({
   const toggleVisibility = async () => {
     try {
       const newVisibility = !isVisible;
-      const content = { isVisible: newVisibility };
+      const content: NewsTickerContent = { isVisible: newVisibility };
       
       const { error } = await supabase
         .from('website_content')
         .update({ 
-          content,
+          content: content as unknown as Json,
           last_updated: new Date().toISOString()
         })
         .eq('section', 'news_ticker_visibility');

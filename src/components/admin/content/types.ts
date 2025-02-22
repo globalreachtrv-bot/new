@@ -1,6 +1,9 @@
-
 import { Json } from "@/integrations/supabase/types";
 import React from 'react';
+
+export interface NewsTickerContent {
+  isVisible: boolean;
+}
 
 // Basic type definitions
 export interface NewsItem {
