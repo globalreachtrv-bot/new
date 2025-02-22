@@ -19,7 +19,8 @@ const Hotels = () => {
     { name: isEnglish ? 'Bosnia' : 'البوسنة', percentage: 10 },
     { name: isEnglish ? 'Indonesia' : 'اندونيسيا', percentage: 20 },
     { name: isEnglish ? 'Egypt' : 'مصر', percentage: 60 },
-    { name: isEnglish ? 'Dubai' : 'دبي', percentage: 20 }
+    { name: isEnglish ? 'Dubai' : 'دبي', percentage: 20 },
+    { name: isEnglish ? 'Morocco' : 'المغرب', percentage: 36 }
   ];
 
   const content = {
