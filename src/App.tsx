@@ -30,6 +30,7 @@ import ItalyCruise from "./pages/ItalyCruise";
 import LondonTour from "./pages/LondonTour";
 import SpecialRequests from "./pages/SpecialRequests";
 import Admin from "./pages/Admin";
+import AdminHome from "./pages/AdminHome";
 
 const queryClient = new QueryClient();
 
@@ -73,6 +74,7 @@ const App = () => {
               <Route path="/italy-cruise" element={<ItalyCruise />} />
               <Route path="/special-requests" element={<SpecialRequests />} />
               <Route path="/admin" element={<Admin />} />
+              <Route path="/admin/home" element={<AdminHome />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </TooltipProvider>
