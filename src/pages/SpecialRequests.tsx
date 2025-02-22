@@ -31,7 +31,7 @@ const SpecialRequests = () => {
     },
     {
       title: isEnglish ? "Cozy Cottages" : "أكواخ دافئة",
-      image: "/lovable-uploads/e52fd395-0a47-46cb-bf81-9c2d1234512c.png",
+      image: "/lovable-uploads/a3e45b11-b443-4a4c-a19b-a9d2dfe5448b.png",
       description: isEnglish 
         ? "Charming cottages for a unique experience"
         : "أكواخ ساحرة لتجربة فريدة"
