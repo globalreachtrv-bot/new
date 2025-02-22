@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
@@ -146,96 +145,108 @@ const Hotels = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Navbar />
+    <div 
+      className="min-h-screen relative"
+      style={{
+        backgroundImage: "url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05')",
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundAttachment: 'fixed'
+      }}
+    >
+      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70" />
       
-      <main className="container mx-auto px-4 pt-24 pb-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-8"
-        >
-          <h1 className="text-4xl font-tajawal font-bold text-primary mb-4">
-            {text.title}
-          </h1>
-          <p className="text-xl text-gray-600 font-tajawal">
-            {text.subtitle}
-          </p>
-        </motion.div>
+      <div className="relative">
+        <Navbar />
+        
+        <main className="container mx-auto px-4 pt-24 pb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center mb-8"
+          >
+            <h1 className="text-4xl font-tajawal font-bold text-white mb-4">
+              {text.title}
+            </h1>
+            <p className="text-xl text-gray-200 font-tajawal">
+              {text.subtitle}
+            </p>
+          </motion.div>
 
-        {/* Chart Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-12 bg-white p-4 rounded-lg shadow-lg max-w-3xl mx-auto"
-        >
-          <h2 className="text-xl font-tajawal font-bold text-primary mb-4 text-center">
-            {text.chartTitle}
-          </h2>
-          <div className="h-[300px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={destinationsData} margin={{ top: 5, right: 20, bottom: 60, left: 20 }}>
-                <XAxis 
-                  dataKey="name" 
-                  angle={-45}
-                  textAnchor="end"
-                  height={80}
-                  interval={0}
-                  stroke="#666"
-                  fontSize={14}
-                  tickMargin={25}
-                  fontFamily="Tajawal"
-                />
-                <YAxis
-                  tickFormatter={(value) => `${value}%`}
-                  stroke="#666"
-                  fontSize={12}
-                />
-                <Tooltip formatter={(value) => `${value}%`} />
-                <Bar 
-                  dataKey="percentage" 
-                  fill="#F97316"
-                  radius={[4, 4, 0, 0]}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-[1400px] mx-auto">
-          {text.deals.map((deal, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              onClick={() => handleCardClick(deal.title)}
-              className="cursor-pointer"
-            >
-              <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300 h-full">
-                <div className="h-48 overflow-hidden">
-                  <img 
-                    src={deal.image} 
-                    alt={deal.title}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+          {/* Chart Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-12 bg-white/90 backdrop-blur-sm p-4 rounded-lg shadow-lg max-w-3xl mx-auto"
+          >
+            <h2 className="text-xl font-tajawal font-bold text-primary mb-4 text-center">
+              {text.chartTitle}
+            </h2>
+            <div className="h-[300px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={destinationsData} margin={{ top: 5, right: 20, bottom: 60, left: 20 }}>
+                  <XAxis 
+                    dataKey="name" 
+                    angle={-45}
+                    textAnchor="end"
+                    height={80}
+                    interval={0}
+                    stroke="#666"
+                    fontSize={14}
+                    tickMargin={25}
+                    fontFamily="Tajawal"
                   />
-                </div>
-                <CardHeader className="p-4">
-                  <CardTitle className="font-tajawal text-xl font-bold text-primary">{deal.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="p-4 pt-0">
-                  <p className="text-gray-600 font-tajawal mb-4 whitespace-pre-line text-base leading-relaxed">
-                    {deal.description}
-                  </p>
-                  <p className="text-accent font-tajawal font-bold text-lg bg-accent/5 p-2 rounded-lg inline-block">
-                    {deal.price}
-                  </p>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
-      </main>
+                  <YAxis
+                    tickFormatter={(value) => `${value}%`}
+                    stroke="#666"
+                    fontSize={12}
+                  />
+                  <Tooltip formatter={(value) => `${value}%`} />
+                  <Bar 
+                    dataKey="percentage" 
+                    fill="#F97316"
+                    radius={[4, 4, 0, 0]}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-[1400px] mx-auto">
+            {text.deals.map((deal, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                onClick={() => handleCardClick(deal.title)}
+                className="cursor-pointer"
+              >
+                <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300 h-full">
+                  <div className="h-48 overflow-hidden">
+                    <img 
+                      src={deal.image} 
+                      alt={deal.title}
+                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <CardHeader className="p-4">
+                    <CardTitle className="font-tajawal text-xl font-bold text-primary">{deal.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="p-4 pt-0">
+                    <p className="text-gray-600 font-tajawal mb-4 whitespace-pre-line text-base leading-relaxed">
+                      {deal.description}
+                    </p>
+                    <p className="text-accent font-tajawal font-bold text-lg bg-accent/5 p-2 rounded-lg inline-block">
+                      {deal.price}
+                    </p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </main>
+      </div>
     </div>
   );
 };
