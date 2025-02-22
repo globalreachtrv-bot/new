@@ -178,7 +178,7 @@ const Hotels = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-12 bg-white/90 backdrop-blur-sm p-4 rounded-lg shadow-lg max-w-3xl mx-auto"
+            className="mb-12 bg-white/50 backdrop-blur-sm p-4 rounded-lg shadow-lg max-w-3xl mx-auto"
           >
             <h2 className="text-xl font-tajawal font-bold text-primary mb-4 text-center">
               {text.chartTitle}
@@ -223,7 +223,7 @@ const Hotels = () => {
                 onClick={() => handleCardClick(deal.title)}
                 className="cursor-pointer"
               >
-                <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300 h-full">
+                <Card className="bg-white/50 backdrop-blur-sm overflow-hidden hover:shadow-lg transition-shadow duration-300 h-full">
                   <div className="h-48 overflow-hidden">
                     <img 
                       src={deal.image} 
