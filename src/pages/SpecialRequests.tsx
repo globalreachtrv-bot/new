@@ -17,7 +17,7 @@ const SpecialRequests = () => {
     },
     {
       title: isEnglish ? "Premium Resorts" : "منتجعات فاخرة",
-      image: "/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png",
+      image: "/lovable-uploads/311b0a2f-dbc3-46ef-a489-e6ccd17d6f28.png",
       description: isEnglish 
         ? "World-class resorts with exceptional services"
         : "منتجعات عالمية مع خدمات استثنائية"
