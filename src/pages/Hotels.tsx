@@ -4,15 +4,28 @@ import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LanguageContext } from "../App";
 import { useNavigate } from "react-router-dom";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 
 const Hotels = () => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
 
+  const destinationsData = [
+    { name: isEnglish ? 'Russia' : 'روسيا', percentage: 50 },
+    { name: isEnglish ? 'Turkey' : 'تركيا', percentage: 30 },
+    { name: isEnglish ? 'Thailand' : 'تايلند', percentage: 38 },
+    { name: isEnglish ? 'Poland' : 'بولندا', percentage: 40 },
+    { name: isEnglish ? 'Bosnia' : 'البوسنة', percentage: 10 },
+    { name: isEnglish ? 'Indonesia' : 'اندونيسيا', percentage: 20 },
+    { name: isEnglish ? 'Egypt' : 'مصر', percentage: 60 },
+    { name: isEnglish ? 'Dubai' : 'دبي', percentage: 20 }
+  ];
+
   const content = {
     en: {
       title: "Packages Around the World",
       subtitle: "Discover our best hotel deals",
+      chartTitle: "Most Popular Destinations from Saudi Arabia",
       deals: [
         {
           title: "Bosnia and Herzegovina Package",
@@ -67,6 +80,7 @@ const Hotels = () => {
     ar: {
       title: "باقات حول العالم",
       subtitle: "اكتشف أفضل عروض الفنادق لدينا",
+      chartTitle: "الوجهات الأكثر طلباً من السعودية",
       deals: [
         {
           title: "باكج البوسنة والهرسك",
@@ -145,6 +159,41 @@ const Hotels = () => {
           <p className="text-xl text-gray-600 font-tajawal">
             {text.subtitle}
           </p>
+        </motion.div>
+
+        {/* Chart Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-12 bg-white p-6 rounded-lg shadow-lg"
+        >
+          <h2 className="text-2xl font-tajawal font-bold text-primary mb-6 text-center">
+            {text.chartTitle}
+          </h2>
+          <div className="h-[400px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={destinationsData}>
+                <XAxis 
+                  dataKey="name" 
+                  angle={-45}
+                  textAnchor="end"
+                  height={60}
+                  interval={0}
+                  stroke="#666"
+                />
+                <YAxis
+                  tickFormatter={(value) => `${value}%`}
+                  stroke="#666"
+                />
+                <Tooltip formatter={(value) => `${value}%`} />
+                <Bar 
+                  dataKey="percentage" 
+                  fill="#F97316"
+                  radius={[4, 4, 0, 0]}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-[1400px] mx-auto">
