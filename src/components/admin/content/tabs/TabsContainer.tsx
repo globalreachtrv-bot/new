@@ -1,4 +1,3 @@
-
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HeadersSection } from "../HeadersSection";
 import { NewsSection } from "../NewsSection";
@@ -13,8 +12,7 @@ import {
   DealCard, 
   IslandCard, 
   AsiaCard, 
-  EuropeCard, 
-  CommonSectionProps,
+  EuropeCard,
   HeadersSectionProps,
   CardsSectionProps,
   PagesSectionProps,
@@ -25,7 +23,8 @@ import {
   EuropeSectionProps
 } from "../types";
 
-interface TabsProps extends CommonSectionProps {
+interface TabsProps {
+  isEnglish: boolean;
   activeTab: string;
   onTabChange: (value: string) => void;
   newsItems: NewsItem[];
@@ -124,7 +123,6 @@ export const TabsContainer = ({
               {isEnglish ? "Preview Hotels Page" : "معاينة صفحة الفنادق"}
             </button>
           </div>
-          {/* Hotels content will be added here */}
         </div>
       </TabsContent>
 

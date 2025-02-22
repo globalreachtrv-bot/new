@@ -85,6 +85,7 @@ export interface PageData {
   };
 }
 
+// Extend CommonSectionProps for each section
 export interface HeadersSectionProps extends CommonSectionProps {}
 
 export interface CardsSectionProps extends CommonSectionProps {}
