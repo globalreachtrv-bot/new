@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
@@ -151,7 +152,7 @@ const Hotels = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
+          className="text-center mb-8"
         >
           <h1 className="text-4xl font-tajawal font-bold text-primary mb-4">
             {text.title}
@@ -161,18 +162,18 @@ const Hotels = () => {
           </p>
         </motion.div>
 
-        {/* Chart Section */}
+        {/* Chart Section - Now Smaller */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-12 bg-white p-6 rounded-lg shadow-lg"
+          className="mb-12 bg-white p-4 rounded-lg shadow-lg max-w-3xl mx-auto"
         >
-          <h2 className="text-2xl font-tajawal font-bold text-primary mb-6 text-center">
+          <h2 className="text-xl font-tajawal font-bold text-primary mb-4 text-center">
             {text.chartTitle}
           </h2>
-          <div className="h-[400px] w-full">
+          <div className="h-[300px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={destinationsData}>
+              <BarChart data={destinationsData} margin={{ top: 5, right: 20, bottom: 40, left: 20 }}>
                 <XAxis 
                   dataKey="name" 
                   angle={-45}
@@ -180,10 +181,12 @@ const Hotels = () => {
                   height={60}
                   interval={0}
                   stroke="#666"
+                  fontSize={12}
                 />
                 <YAxis
                   tickFormatter={(value) => `${value}%`}
                   stroke="#666"
+                  fontSize={12}
                 />
                 <Tooltip formatter={(value) => `${value}%`} />
                 <Bar 
