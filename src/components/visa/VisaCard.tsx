@@ -28,7 +28,7 @@ export const VisaCard = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1 }}
       onClick={onClick}
-      className="cursor-pointer transform transition-transform hover:scale-102"
+      className="cursor-pointer transform transition-transform hover:scale-105"
     >
       <Card className="hover:shadow-lg transition-shadow aspect-[4/5] max-w-[300px] mx-auto flex flex-col">
         <div className="h-[40%] overflow-hidden">
