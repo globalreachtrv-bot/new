@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "@/App";
 import { Card } from "@/components/ui/card";
@@ -9,41 +8,31 @@ import { Textarea } from "@/components/ui/textarea";
 import { Save, ImagePlus, Plus, Trash2 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { Json } from "@/integrations/supabase/types";
+
+interface BilingualText {
+  en: string;
+  ar: string;
+}
 
 interface DealPackage {
-  title: {
-    en: string;
-    ar: string;
-  };
-  description: {
-    en: string;
-    ar: string;
-  };
-  price: {
-    en: string;
-    ar: string;
-  };
+  title: BilingualText;
+  description: BilingualText;
+  price: BilingualText;
   image: string;
   link: string;
 }
 
+interface ContentItem {
+  title: BilingualText;
+  description: BilingualText;
+  link: string;
+}
+
 interface ContentSection {
-  title: {
-    en: string;
-    ar: string;
-  };
+  title: BilingualText;
   packages?: DealPackage[];
-  items?: Array<{
-    title: {
-      en: string;
-      ar: string;
-    };
-    description: {
-      en: string;
-      ar: string;
-    };
-    link: string;
-  }>;
+  items?: ContentItem[];
 }
 
 interface WebsiteContent {
@@ -61,10 +50,12 @@ export function ContentSettings({
   const { toast } = useToast();
 
   const handleSaveContent = async (section: string) => {
+    const contentToSave = websiteContent[section];
+    
     const { error } = await supabase
       .from('website_content')
       .update({ 
-        content: websiteContent[section],
+        content: contentToSave as unknown as Json,
         last_updated: new Date().toISOString()
       })
       .eq('section', section);
@@ -83,8 +74,8 @@ export function ContentSettings({
     await supabase
       .from('content_updates')
       .insert({
-        section,
-        changes: websiteContent[section],
+        section: section,
+        changes: contentToSave as unknown as Json,
         updated_at: new Date().toISOString()
       });
 
@@ -103,59 +94,58 @@ export function ContentSettings({
     index?: number,
     subfield?: string
   ) => {
-    setWebsiteContent((prev: WebsiteContent) => {
-      const updated = { ...prev };
-      if (index !== undefined && subfield) {
-        if (updated[section].packages) {
-          updated[section].packages![index] = {
-            ...updated[section].packages![index],
-            [field]: {
-              ...updated[section].packages![index][field],
-              [subfield]: value
-            }
-          };
-        } else if (updated[section].items) {
-          updated[section].items![index] = {
-            ...updated[section].items![index],
-            [field]: {
-              ...updated[section].items![index][field],
-              [subfield]: value
-            }
-          };
-        }
-      } else {
-        updated[section] = {
-          ...updated[section],
-          [field]: value
+    const newContent: WebsiteContent = { ...websiteContent };
+    
+    if (index !== undefined && subfield) {
+      if (newContent[section].packages) {
+        newContent[section].packages![index] = {
+          ...newContent[section].packages![index],
+          [field]: {
+            ...newContent[section].packages![index][field as keyof DealPackage],
+            [subfield]: value
+          }
+        };
+      } else if (newContent[section].items) {
+        newContent[section].items![index] = {
+          ...newContent[section].items![index],
+          [field]: {
+            ...newContent[section].items![index][field as keyof ContentItem],
+            [subfield]: value
+          }
         };
       }
-      return updated;
-    });
+    } else {
+      newContent[section] = {
+        ...newContent[section],
+        [field]: value
+      };
+    }
+
+    setWebsiteContent(newContent);
   };
 
   const addPackage = (section: string) => {
-    setWebsiteContent((prev: WebsiteContent) => {
-      const updated = { ...prev };
-      if (!updated[section].packages) {
-        updated[section].packages = [];
-      }
-      updated[section].packages!.push({
-        title: { en: "", ar: "" },
-        description: { en: "", ar: "" },
-        price: { en: "", ar: "" },
-        image: "",
-        link: ""
-      });
-      return updated;
+    const newContent: WebsiteContent = { ...websiteContent };
+    
+    if (!newContent[section].packages) {
+      newContent[section].packages = [];
+    }
+
+    newContent[section].packages!.push({
+      title: { en: "", ar: "" },
+      description: { en: "", ar: "" },
+      price: { en: "", ar: "" },
+      image: "",
+      link: ""
     });
+
+    setWebsiteContent(newContent);
   };
 
   const removePackage = (section: string, index: number) => {
-    setWebsiteContent((prev: WebsiteContent) => {
-      const updated = { ...prev };
-      updated[section].packages = updated[section].packages!.filter((_, i) => i !== index);
-      return updated;
-    });
+    const newContent: WebsiteContent = { ...websiteContent };
+    newContent[section].packages = newContent[section].packages!.filter((_, i) => i !== index);
+    setWebsiteContent(newContent);
   };
 
   return (
