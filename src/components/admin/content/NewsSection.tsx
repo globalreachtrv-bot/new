@@ -1,4 +1,3 @@
-
 import { useState, useContext, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import { toast } from "sonner";
@@ -9,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { NewsItem, NewsSectionProps, NewsTickerContent } from "./types";
 import { supabase } from "@/integrations/supabase/client";
 import { Eye, EyeOff } from "lucide-react";
+import { Json } from "@/integrations/supabase/types";
 
 export const NewsSection: React.FC<NewsSectionProps> = ({ 
   isEnglish, 

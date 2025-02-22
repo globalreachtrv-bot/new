@@ -9,6 +9,7 @@ import { ContactContent, ContactSectionProps } from "./types";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Loader2, Save } from "lucide-react";
+import { Json } from "@/integrations/supabase/types";
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ isEnglish }) => {
   const [isSaving, setIsSaving] = useState(false);
@@ -46,7 +47,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ isEnglish }) => 
       if (error) throw error;
 
       if (data?.content) {
-        setContent(data.content as ContactContent);
+        setContent((data.content as unknown) as ContactContent);
       }
     } catch (error) {
       console.error('Error loading contact content:', error);
@@ -61,7 +62,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ isEnglish }) => 
         .from('website_content')
         .upsert({ 
           section: 'contact',
-          content,
+          content: content as unknown as Json,
           last_updated: new Date().toISOString()
         });
 

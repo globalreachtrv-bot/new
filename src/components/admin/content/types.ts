@@ -43,6 +43,7 @@ export interface AsiaCard {
 export interface EuropeCard {
   title: string;
   description: string;
+  price: string;
   image: string;
   link: string;
 }
@@ -132,7 +133,7 @@ export type IslandsSectionComponent = React.FC<IslandsSectionProps>;
 export type AsiaSectionComponent = React.FC<AsiaSectionProps>;
 export type EuropeSectionComponent = React.FC<EuropeSectionProps>;
 
-export interface ContactContent {
+export interface ContactContent extends Record<string, Json> {
   en: {
     title: string;
     subtitle: string;
