@@ -94,27 +94,33 @@ export function ContentSettings({
     index?: number,
     subfield?: string
   ) => {
-    const newContent: WebsiteContent = { ...websiteContent };
+    const newContent = { ...websiteContent } as WebsiteContent;
     
-    if (index !== undefined && subfield) {
-      if (newContent[section].packages) {
-        newContent[section].packages![index] = {
-          ...newContent[section].packages![index],
-          [field]: {
-            ...newContent[section].packages![index][field as keyof DealPackage],
-            [subfield]: value
-          }
+    if (index !== undefined && subfield && newContent[section]) {
+      if (field in (newContent[section].packages?.[index] ?? {})) {
+        const packages = [...(newContent[section].packages || [])];
+        const updatedPackage = { ...packages[index] };
+        if (typeof updatedPackage[field as keyof DealPackage] === 'object') {
+          (updatedPackage[field as keyof DealPackage] as BilingualText)[subfield as keyof BilingualText] = value;
+        }
+        packages[index] = updatedPackage;
+        newContent[section] = {
+          ...newContent[section],
+          packages
         };
-      } else if (newContent[section].items) {
-        newContent[section].items![index] = {
-          ...newContent[section].items![index],
-          [field]: {
-            ...newContent[section].items![index][field as keyof ContentItem],
-            [subfield]: value
-          }
+      } else if (field in (newContent[section].items?.[index] ?? {})) {
+        const items = [...(newContent[section].items || [])];
+        const updatedItem = { ...items[index] };
+        if (typeof updatedItem[field as keyof ContentItem] === 'object') {
+          (updatedItem[field as keyof ContentItem] as BilingualText)[subfield as keyof BilingualText] = value;
+        }
+        items[index] = updatedItem;
+        newContent[section] = {
+          ...newContent[section],
+          items
         };
       }
-    } else {
+    } else if (newContent[section]) {
       newContent[section] = {
         ...newContent[section],
         [field]: value
@@ -125,7 +131,7 @@ export function ContentSettings({
   };
 
   const addPackage = (section: string) => {
-    const newContent: WebsiteContent = { ...websiteContent };
+    const newContent = { ...websiteContent } as WebsiteContent;
     
     if (!newContent[section].packages) {
       newContent[section].packages = [];
@@ -143,8 +149,10 @@ export function ContentSettings({
   };
 
   const removePackage = (section: string, index: number) => {
-    const newContent: WebsiteContent = { ...websiteContent };
-    newContent[section].packages = newContent[section].packages!.filter((_, i) => i !== index);
+    const newContent = { ...websiteContent } as WebsiteContent;
+    if (newContent[section].packages) {
+      newContent[section].packages = newContent[section].packages.filter((_, i) => i !== index);
+    }
     setWebsiteContent(newContent);
   };
 
