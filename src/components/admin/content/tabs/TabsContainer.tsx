@@ -3,7 +3,7 @@ import React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HeadersSection } from "../HeadersSection";
 import { NewsSection } from "../NewsSection";
-import { NewsItem, DealCard, IslandCard, AsiaCard, EuropeCard } from "../types";
+import { NewsItem, DealCard, IslandCard, AsiaCard, EuropeCard, HeadersSectionProps, NewsSectionProps } from "../types";
 
 interface TabsContainerProps {
   isEnglish: boolean;

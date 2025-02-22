@@ -46,7 +46,7 @@ export interface EuropeCard {
 }
 
 // Base interface for common props
-interface BaseProps {
+export interface BaseProps {
   isEnglish: boolean;
 }
 
