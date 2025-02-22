@@ -1,3 +1,4 @@
+
 import { useContext, useState, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,7 @@ import { MenuSettings } from "@/components/admin/MenuSettings";
 import { CompanySettings } from "@/components/admin/CompanySettings";
 import { NewsSettings } from "@/components/admin/NewsSettings";
 import { ContentSettings } from "@/components/admin/ContentSettings";
+import { Json } from "@/integrations/supabase/types";
 
 interface MenuItem {
   id: string;
@@ -160,7 +162,33 @@ const AdminHome = () => {
             };
           }
         } else {
-          contentMap[item.section] = item.content as ContentSection;
+          // Safely cast the content with type checking
+          const content = item.content as { [key: string]: unknown };
+          if (typeof content === 'object' && content !== null) {
+            const safeContent: ContentSection = {
+              title: {
+                en: typeof content.title === 'object' && content.title !== null 
+                  ? String((content.title as any).en || "") 
+                  : "",
+                ar: typeof content.title === 'object' && content.title !== null 
+                  ? String((content.title as any).ar || "") 
+                  : ""
+              },
+              packages: Array.isArray((content as any).packages) 
+                ? (content as any).packages 
+                : undefined,
+              items: Array.isArray((content as any).items) 
+                ? (content as any).items 
+                : undefined
+            };
+            contentMap[item.section] = safeContent;
+          } else {
+            // Fallback to empty structure if content is invalid
+            contentMap[item.section] = {
+              title: { en: "", ar: "" },
+              items: []
+            };
+          }
         }
       });
       setWebsiteContent(contentMap);
