@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
@@ -12,11 +13,11 @@ const Hotels = () => {
 
   const destinationsData = [
     { name: isEnglish ? 'Russia' : 'روسيا', percentage: 15 },
-    { name: isEnglish ? 'Turkey' : 'تركيا', percentage: 20 },
+    { name: isEnglish ? 'Turkey' : 'تركيا', percentage: 10 },
     { name: isEnglish ? 'Thailand' : 'تايلند', percentage: 12 },
     { name: isEnglish ? 'Poland' : 'بولندا', percentage: 8 },
-    { name: isEnglish ? 'Bosnia' : 'البوسنة', percentage: 5 },
-    { name: isEnglish ? 'Indonesia' : 'اندونيسيا', percentage: 10 },
+    { name: isEnglish ? 'London' : 'لندن', percentage: 20 },
+    { name: isEnglish ? 'Indonesia' : 'اندونيسيا', percentage: 5 },
     { name: isEnglish ? 'Egypt' : 'مصر', percentage: 18 },
     { name: isEnglish ? 'Dubai' : 'دبي', percentage: 7 },
     { name: isEnglish ? 'Morocco' : 'المغرب', percentage: 5 }
