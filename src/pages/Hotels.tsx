@@ -12,15 +12,15 @@ const Hotels = () => {
   const navigate = useNavigate();
 
   const destinationsData = [
-    { name: isEnglish ? 'Russia' : 'روسيا', percentage: 50 },
-    { name: isEnglish ? 'Turkey' : 'تركيا', percentage: 30 },
-    { name: isEnglish ? 'Thailand' : 'تايلند', percentage: 38 },
-    { name: isEnglish ? 'Poland' : 'بولندا', percentage: 40 },
-    { name: isEnglish ? 'Bosnia' : 'البوسنة', percentage: 10 },
-    { name: isEnglish ? 'Indonesia' : 'اندونيسيا', percentage: 20 },
-    { name: isEnglish ? 'Egypt' : 'مصر', percentage: 60 },
-    { name: isEnglish ? 'Dubai' : 'دبي', percentage: 20 },
-    { name: isEnglish ? 'Morocco' : 'المغرب', percentage: 36 }
+    { name: isEnglish ? 'Russia' : 'روسيا', percentage: 15 },
+    { name: isEnglish ? 'Turkey' : 'تركيا', percentage: 20 },
+    { name: isEnglish ? 'Thailand' : 'تايلند', percentage: 12 },
+    { name: isEnglish ? 'Poland' : 'بولندا', percentage: 8 },
+    { name: isEnglish ? 'Bosnia' : 'البوسنة', percentage: 5 },
+    { name: isEnglish ? 'Indonesia' : 'اندونيسيا', percentage: 10 },
+    { name: isEnglish ? 'Egypt' : 'مصر', percentage: 18 },
+    { name: isEnglish ? 'Dubai' : 'دبي', percentage: 7 },
+    { name: isEnglish ? 'Morocco' : 'المغرب', percentage: 5 }
   ];
 
   const content = {
@@ -163,7 +163,7 @@ const Hotels = () => {
           </p>
         </motion.div>
 
-        {/* Chart Section - Now Smaller */}
+        {/* Chart Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
