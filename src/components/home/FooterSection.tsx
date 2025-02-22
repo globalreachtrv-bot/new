@@ -42,13 +42,22 @@ export const FooterSection = () => {
             © جميع الحقوق محفوظة لوكالة فرسان نجد للسفر والسياحة 2025
           </p>
 
-          {/* Terms and Conditions */}
-          <a 
-            href="#" 
-            className="text-white/80 hover:text-white font-tajawal text-sm transition-colors order-1 md:order-3"
-          >
-            الشروط والأحكام
-          </a>
+          {/* Terms and Logos Container */}
+          <div className="flex items-center gap-4 order-1 md:order-3">
+            <a 
+              href="#" 
+              className="text-white/80 hover:text-white font-tajawal text-sm transition-colors"
+            >
+              الشروط والأحكام
+            </a>
+            
+            {/* Ministry of Tourism Logo */}
+            <img
+              src="/lovable-uploads/6f36f050-2dbc-4852-bbcb-49880bd8556e.png"
+              alt="وزارة السياحة"
+              className="h-8 w-auto"
+            />
+          </div>
         </div>
       </div>
     </footer>
