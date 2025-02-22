@@ -24,7 +24,7 @@ const SpecialRequests = () => {
     },
     {
       title: isEnglish ? "Country Houses" : "بيوت ريفية",
-      image: "/lovable-uploads/2ae14975-bdfd-4df9-9eba-38d92ecb15b1.png",
+      image: "/lovable-uploads/a3b649fa-f61c-4c36-ad79-9fb367f1a3ab.png",
       description: isEnglish 
         ? "Authentic country houses surrounded by nature"
         : "بيوت ريفية أصيلة محاطة بالطبيعة"
