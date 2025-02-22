@@ -1,4 +1,3 @@
-
 import { Json } from "@/integrations/supabase/types";
 import React from 'react';
 
@@ -87,34 +86,45 @@ export interface PageData {
   };
 }
 
-// Section prop interfaces with proper React component typing
-export interface HeadersSectionProps extends React.PropsWithChildren<CommonSectionProps> {}
+// Section prop interfaces
+export interface HeadersSectionProps {
+  isEnglish: boolean;
+}
 
-export interface CardsSectionProps extends React.PropsWithChildren<CommonSectionProps> {}
+export interface CardsSectionProps {
+  isEnglish: boolean;
+}
 
-export interface PagesSectionProps extends React.PropsWithChildren<CommonSectionProps> {}
+export interface PagesSectionProps {
+  isEnglish: boolean;
+}
 
-export interface NewsSectionProps extends React.PropsWithChildren<CommonSectionProps> {
+export interface NewsSectionProps {
+  isEnglish: boolean;
   newsItems: NewsItem[];
   setNewsItems: (items: NewsItem[]) => void;
 }
 
-export interface DealsSectionProps extends React.PropsWithChildren<CommonSectionProps> {
+export interface DealsSectionProps {
+  isEnglish: boolean;
   deals: DealCard[];
   onUpdateDeal: (index: number, field: keyof DealCard, value: string) => void;
 }
 
-export interface IslandsSectionProps extends React.PropsWithChildren<CommonSectionProps> {
+export interface IslandsSectionProps {
+  isEnglish: boolean;
   islands: IslandCard[];
   onUpdateIsland: (index: number, field: keyof IslandCard, value: string) => void;
 }
 
-export interface AsiaSectionProps extends React.PropsWithChildren<CommonSectionProps> {
+export interface AsiaSectionProps {
+  isEnglish: boolean;
   packages: AsiaCard[];
   onUpdatePackage: (index: number, field: keyof AsiaCard, value: string) => void;
 }
 
-export interface EuropeSectionProps extends React.PropsWithChildren<CommonSectionProps> {
+export interface EuropeSectionProps {
+  isEnglish: boolean;
   packages: EuropeCard[];
   onUpdatePackage: (index: number, field: keyof EuropeCard, value: string) => void;
 }

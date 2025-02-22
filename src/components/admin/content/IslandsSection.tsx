@@ -8,6 +8,7 @@ import { Upload } from "lucide-react";
 import { toast } from "sonner";
 import { IslandCard, IslandsSectionProps } from "./types";
 import { supabase } from "@/integrations/supabase/client";
+import { Json } from "@/integrations/supabase/types";
 
 export const IslandsSection: React.FC<IslandsSectionProps> = ({ 
   isEnglish, 
@@ -32,12 +33,18 @@ export const IslandsSection: React.FC<IslandsSectionProps> = ({
       const data = await response.json();
       onUpdateIsland(index, 'image', data.url);
 
-      // Save to Supabase
+      // Save to Supabase with correct typing
       const { error } = await supabase
         .from('website_content')
         .upsert({
           section: 'islands',
-          content: { islands }
+          content: islands.map(island => ({
+            title: island.title,
+            description: island.description,
+            price: island.price,
+            image: island.image,
+            link: island.link
+          })) as Json
         });
 
       if (error) throw error;
@@ -53,12 +60,18 @@ export const IslandsSection: React.FC<IslandsSectionProps> = ({
     onUpdateIsland(index, field, value);
 
     try {
-      // Save to Supabase
+      // Save to Supabase with correct typing
       const { error } = await supabase
         .from('website_content')
         .upsert({
           section: 'islands',
-          content: { islands }
+          content: islands.map(island => ({
+            title: island.title,
+            description: island.description,
+            price: island.price,
+            image: island.image,
+            link: island.link
+          })) as Json
         });
 
       if (error) throw error;
