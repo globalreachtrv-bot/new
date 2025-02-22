@@ -1,5 +1,5 @@
 
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ArrowLeft, Plus, Save, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/components/ui/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
 const AdminHome = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -22,6 +23,28 @@ const AdminHome = () => {
   
   // حالة شريط الأخبار
   const [newsItems, setNewsItems] = useState<string[]>([""]);
+
+  // جلب الأخبار الحالية عند تحميل الصفحة
+  useEffect(() => {
+    fetchCurrentNews();
+  }, [isEnglish]);
+
+  const fetchCurrentNews = async () => {
+    const { data, error } = await supabase
+      .from('news_items')
+      .select('content')
+      .eq('is_english', isEnglish)
+      .order('created_at', { ascending: true });
+
+    if (error) {
+      console.error('Error fetching news:', error);
+      return;
+    }
+
+    if (data && data.length > 0) {
+      setNewsItems(data.map(item => item.content));
+    }
+  };
   
   const handleSaveHeader = () => {
     // هنا سيتم إضافة منطق حفظ التغييرات في Header
@@ -33,14 +56,46 @@ const AdminHome = () => {
     });
   };
 
-  const handleSaveNews = () => {
-    // هنا سيتم إضافة منطق حفظ الأخبار
-    toast({
-      title: isEnglish ? "News Updated" : "تم تحديث الأخبار",
-      description: isEnglish 
-        ? "News ticker content has been updated successfully"
-        : "تم تحديث محتوى شريط الأخبار بنجاح",
-    });
+  const handleSaveNews = async () => {
+    try {
+      // حذف جميع الأخبار القديمة باللغة الحالية
+      await supabase
+        .from('news_items')
+        .delete()
+        .eq('is_english', isEnglish);
+
+      // إضافة الأخبار الجديدة
+      const newsToInsert = newsItems
+        .filter(item => item.trim() !== '')
+        .map(content => ({
+          content,
+          is_english: isEnglish
+        }));
+
+      if (newsToInsert.length > 0) {
+        const { error } = await supabase
+          .from('news_items')
+          .insert(newsToInsert);
+
+        if (error) throw error;
+      }
+
+      toast({
+        title: isEnglish ? "News Updated" : "تم تحديث الأخبار",
+        description: isEnglish 
+          ? "News ticker content has been updated successfully"
+          : "تم تحديث محتوى شريط الأخبار بنجاح",
+      });
+    } catch (error) {
+      console.error('Error saving news:', error);
+      toast({
+        title: isEnglish ? "Error" : "خطأ",
+        description: isEnglish 
+          ? "Failed to update news ticker content"
+          : "فشل تحديث محتوى شريط الأخبار",
+        variant: "destructive"
+      });
+    }
   };
 
   const addNewsItem = () => {
