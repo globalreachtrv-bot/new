@@ -1,4 +1,3 @@
-
 import { useState, useContext, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import { toast } from "sonner";
@@ -6,17 +5,15 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { NewsItem, NewsTickerContent } from "./types";
+import { NewsItem, NewsSectionProps } from "./types";
 import { supabase } from "@/integrations/supabase/client";
 import { Eye, EyeOff } from "lucide-react";
 
-interface NewsSectionProps {
-  newsItems: NewsItem[];
-  setNewsItems: (items: NewsItem[]) => void;
-}
-
-export const NewsSection = ({ newsItems, setNewsItems }: NewsSectionProps) => {
-  const { isEnglish } = useContext(LanguageContext);
+export const NewsSection: React.FC<NewsSectionProps> = ({ 
+  isEnglish, 
+  newsItems, 
+  setNewsItems 
+}) => {
   const [newsAr, setNewsAr] = useState("");
   const [isVisible, setIsVisible] = useState(true);
   
@@ -34,8 +31,7 @@ export const NewsSection = ({ newsItems, setNewsItems }: NewsSectionProps) => {
 
       if (error) {
         if (error.code === 'PGRST116') {
-          // Record doesn't exist, create it
-          const initialContent: NewsTickerContent = { isVisible: true };
+          const initialContent = { isVisible: true };
           await supabase
             .from('website_content')
             .insert({
@@ -46,7 +42,7 @@ export const NewsSection = ({ newsItems, setNewsItems }: NewsSectionProps) => {
           throw error;
         }
       } else if (data) {
-        const content = data.content as NewsTickerContent;
+        const content = data.content;
         setIsVisible(content.isVisible);
       }
     } catch (error) {
@@ -57,7 +53,7 @@ export const NewsSection = ({ newsItems, setNewsItems }: NewsSectionProps) => {
   const toggleVisibility = async () => {
     try {
       const newVisibility = !isVisible;
-      const content: NewsTickerContent = { isVisible: newVisibility };
+      const content = { isVisible: newVisibility };
       
       const { error } = await supabase
         .from('website_content')

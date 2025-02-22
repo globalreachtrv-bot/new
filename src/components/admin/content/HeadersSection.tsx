@@ -1,11 +1,11 @@
-
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { WebsiteHeaders } from "./components/WebsiteHeaders";
 import { ServicesContent } from "./components/ServicesContent";
 import { HeadersData, ServicesData, ServiceData } from "./types/headers";
+import { HeadersSectionProps } from "./types";
 
-export const HeadersSection = () => {
+export const HeadersSection: React.FC<HeadersSectionProps> = ({ isEnglish }) => {
   const [headers, setHeaders] = useState<HeadersData>(() => {
     const savedHeaders = localStorage.getItem('sectionHeaders');
     if (savedHeaders) {

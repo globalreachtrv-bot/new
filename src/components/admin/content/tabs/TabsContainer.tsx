@@ -4,7 +4,16 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HeadersSection } from "../HeadersSection";
 import { NewsSection } from "../NewsSection";
 import { DealsSection } from "../DealsSection";
-import { NewsItem, DealCard, IslandCard, AsiaCard, EuropeCard, HeadersSectionProps, NewsSectionProps, DealsSectionProps } from "../types";
+import { 
+  NewsItem, 
+  DealCard, 
+  IslandCard, 
+  AsiaCard, 
+  EuropeCard,
+  HeadersSectionProps, 
+  NewsSectionProps,
+  DealsSectionProps 
+} from "../types";
 
 interface TabsContainerProps {
   isEnglish: boolean;
@@ -128,4 +137,3 @@ export const TabsContainer: React.FC<TabsContainerProps> = ({
     </Tabs>
   );
 };
-
