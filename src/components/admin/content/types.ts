@@ -44,7 +44,6 @@ export interface EuropeCard {
   link: string;
 }
 
-// Base props interface that all sections will extend
 export interface CommonSectionProps {
   isEnglish: boolean;
 }
@@ -88,43 +87,43 @@ export interface PageData {
 }
 
 // Section prop interfaces
-export interface HeadersSectionProps {
+export interface HeadersSectionProps extends React.ComponentProps<'div'> {
   isEnglish: boolean;
 }
 
-export interface CardsSectionProps {
+export interface CardsSectionProps extends React.ComponentProps<'div'> {
   isEnglish: boolean;
 }
 
-export interface PagesSectionProps {
+export interface PagesSectionProps extends React.ComponentProps<'div'> {
   isEnglish: boolean;
 }
 
-export interface NewsSectionProps {
+export interface NewsSectionProps extends React.ComponentProps<'div'> {
   isEnglish: boolean;
   newsItems: NewsItem[];
   setNewsItems: (items: NewsItem[]) => void;
 }
 
-export interface DealsSectionProps {
+export interface DealsSectionProps extends React.ComponentProps<'div'> {
   isEnglish: boolean;
   deals: DealCard[];
   onUpdateDeal: (index: number, field: keyof DealCard, value: string) => void;
 }
 
-export interface IslandsSectionProps {
+export interface IslandsSectionProps extends React.ComponentProps<'div'> {
   isEnglish: boolean;
   islands: IslandCard[];
   onUpdateIsland: (index: number, field: keyof IslandCard, value: string) => void;
 }
 
-export interface AsiaSectionProps {
+export interface AsiaSectionProps extends React.ComponentProps<'div'> {
   isEnglish: boolean;
   packages: AsiaCard[];
   onUpdatePackage: (index: number, field: keyof AsiaCard, value: string) => void;
 }
 
-export interface EuropeSectionProps {
+export interface EuropeSectionProps extends React.ComponentProps<'div'> {
   isEnglish: boolean;
   packages: EuropeCard[];
   onUpdatePackage: (index: number, field: keyof EuropeCard, value: string) => void;
