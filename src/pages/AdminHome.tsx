@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { ArrowLeft, Plus, Save, Trash2, ArrowUp, ArrowDown, ImagePlus } from "lucide-react";
+import { ArrowLeft, Plus, Save, Trash2, ArrowUp, ArrowDown, ImagePlus, Loader2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -79,14 +79,22 @@ const AdminHome = () => {
   // حالة News
   const [newsItems, setNewsItems] = useState<string[]>([""]);
 
-  // إضافة حالة جديدة لمحتوى الموقع
+  const [loading, setLoading] = useState(true);
   const [websiteContent, setWebsiteContent] = useState<WebsiteContent>({});
 
   useEffect(() => {
-    fetchCurrentNews();
-    fetchMenuItems();
-    fetchHeaderSettings();
-    fetchWebsiteContent();
+    const fetchAllData = async () => {
+      setLoading(true);
+      await Promise.all([
+        fetchCurrentNews(),
+        fetchMenuItems(),
+        fetchHeaderSettings(),
+        fetchWebsiteContent()
+      ]);
+      setLoading(false);
+    };
+
+    fetchAllData();
   }, [isEnglish]);
 
   const fetchMenuItems = async () => {
@@ -151,7 +159,7 @@ const AdminHome = () => {
     if (data) {
       const contentMap: WebsiteContent = {};
       data.forEach(item => {
-        contentMap[item.section] = item.content;
+        contentMap[item.section] = item.content as ContentSection;
       });
       setWebsiteContent(contentMap);
     }
@@ -255,7 +263,10 @@ const AdminHome = () => {
   const handleSaveContent = async (section: string) => {
     const { error } = await supabase
       .from('website_content')
-      .update({ content: websiteContent[section] })
+      .update({ 
+        content: websiteContent[section],
+        last_updated: new Date().toISOString()
+      })
       .eq('section', section);
 
     if (error) {
@@ -274,7 +285,8 @@ const AdminHome = () => {
       .from('content_updates')
       .insert({
         section,
-        changes: websiteContent[section]
+        changes: websiteContent[section] as any,
+        updated_at: new Date().toISOString()
       });
 
     toast({
@@ -381,6 +393,19 @@ const AdminHome = () => {
       return updated;
     });
   };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <Loader2 className="h-8 w-8 animate-spin" />
+          <p className="text-lg font-tajawal">
+            {isEnglish ? "Loading..." : "جاري التحميل..."}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
@@ -626,30 +651,32 @@ const AdminHome = () => {
                       {isEnglish ? section.replace('_', ' ').toUpperCase() : section.replace('_', ' ').toUpperCase()}
                     </h3>
                     
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div>
-                        <Label className="font-tajawal">
-                          {isEnglish ? "Title (English)" : "العنوان (بالإنجليزية)"}
-                        </Label>
-                        <Input
-                          value={content.title.en}
-                          onChange={(e) => updateSectionContent(section, 'title', { ...content.title, en: e.target.value })}
-                          className="font-tajawal mt-2"
-                        />
+                    {content && content.title && (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <Label className="font-tajawal">
+                            {isEnglish ? "Title (English)" : "العنوان (بالإنجليزية)"}
+                          </Label>
+                          <Input
+                            value={content.title.en}
+                            onChange={(e) => updateSectionContent(section, 'title', { ...content.title, en: e.target.value })}
+                            className="font-tajawal mt-2"
+                          />
+                        </div>
+                        <div>
+                          <Label className="font-tajawal">
+                            {isEnglish ? "Title (Arabic)" : "العنوان (بالعربية)"}
+                          </Label>
+                          <Input
+                            value={content.title.ar}
+                            onChange={(e) => updateSectionContent(section, 'title', { ...content.title, ar: e.target.value })}
+                            className="font-tajawal mt-2"
+                          />
+                        </div>
                       </div>
-                      <div>
-                        <Label className="font-tajawal">
-                          {isEnglish ? "Title (Arabic)" : "العنوان (بالعربية)"}
-                        </Label>
-                        <Input
-                          value={content.title.ar}
-                          onChange={(e) => updateSectionContent(section, 'title', { ...content.title, ar: e.target.value })}
-                          className="font-tajawal mt-2"
-                        />
-                      </div>
-                    </div>
+                    )}
 
-                    {content.packages && (
+                    {content && content.packages && (
                       <div className="space-y-4">
                         <h4 className="text-lg font-bold font-tajawal">
                           {isEnglish ? "Packages" : "الباقات"}
@@ -766,7 +793,7 @@ const AdminHome = () => {
                       </div>
                     )}
 
-                    {content.items && (
+                    {content && content.items && (
                       <div className="space-y-4">
                         <h4 className="text-lg font-bold font-tajawal">
                           {isEnglish ? "Services" : "الخدمات"}
