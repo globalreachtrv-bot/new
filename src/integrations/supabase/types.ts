@@ -33,6 +33,30 @@ export type Database = {
         }
         Relationships: []
       }
+      news_items: {
+        Row: {
+          content: string
+          created_at: string | null
+          id: string
+          is_english: boolean | null
+          updated_at: string | null
+        }
+        Insert: {
+          content: string
+          created_at?: string | null
+          id?: string
+          is_english?: boolean | null
+          updated_at?: string | null
+        }
+        Update: {
+          content?: string
+          created_at?: string | null
+          id?: string
+          is_english?: boolean | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       visitors: {
         Row: {
           id: number
