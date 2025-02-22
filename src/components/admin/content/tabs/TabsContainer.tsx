@@ -1,3 +1,4 @@
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HeadersSection } from "../HeadersSection";
 import { NewsSection } from "../NewsSection";
@@ -12,15 +13,7 @@ import {
   DealCard, 
   IslandCard, 
   AsiaCard, 
-  EuropeCard,
-  HeadersSectionProps,
-  CardsSectionProps,
-  PagesSectionProps,
-  NewsSectionProps,
-  DealsSectionProps,
-  IslandsSectionProps,
-  AsiaSectionProps,
-  EuropeSectionProps
+  EuropeCard
 } from "../types";
 
 interface TabsProps {
@@ -39,7 +32,7 @@ interface TabsProps {
   onUpdateEuropePackage: (index: number, field: keyof EuropeCard, value: string) => void;
 }
 
-export const TabsContainer = ({ 
+export const TabsContainer: React.FC<TabsProps> = ({ 
   isEnglish, 
   activeTab, 
   onTabChange,
@@ -53,7 +46,7 @@ export const TabsContainer = ({
   onUpdateAsiaPackage,
   europePackages,
   onUpdateEuropePackage,
-}: TabsProps) => {
+}) => {
   const openHotelsPreview = () => {
     window.open('https://preview--fursan.lovable.app/hotels', '_blank');
   };

@@ -1,6 +1,7 @@
 
 import { Json } from "@/integrations/supabase/types";
 
+// Basic type definitions
 export interface NewsItem {
   id: string;
   textEn: string;
@@ -43,6 +44,7 @@ export interface EuropeCard {
   link: string;
 }
 
+// Base props interface that all sections will extend
 export interface CommonSectionProps {
   isEnglish: boolean;
 }
@@ -85,34 +87,45 @@ export interface PageData {
   };
 }
 
-// Extend CommonSectionProps for each section
-export interface HeadersSectionProps extends CommonSectionProps {}
+// Section prop interfaces
+export interface HeadersSectionProps {
+  isEnglish: boolean;
+}
 
-export interface CardsSectionProps extends CommonSectionProps {}
+export interface CardsSectionProps {
+  isEnglish: boolean;
+}
 
-export interface PagesSectionProps extends CommonSectionProps {}
+export interface PagesSectionProps {
+  isEnglish: boolean;
+}
 
-export interface NewsSectionProps extends CommonSectionProps {
+export interface NewsSectionProps {
+  isEnglish: boolean;
   newsItems: NewsItem[];
   setNewsItems: (items: NewsItem[]) => void;
 }
 
-export interface DealsSectionProps extends CommonSectionProps {
+export interface DealsSectionProps {
+  isEnglish: boolean;
   deals: DealCard[];
   onUpdateDeal: (index: number, field: keyof DealCard, value: string) => void;
 }
 
-export interface IslandsSectionProps extends CommonSectionProps {
+export interface IslandsSectionProps {
+  isEnglish: boolean;
   islands: IslandCard[];
   onUpdateIsland: (index: number, field: keyof IslandCard, value: string) => void;
 }
 
-export interface AsiaSectionProps extends CommonSectionProps {
+export interface AsiaSectionProps {
+  isEnglish: boolean;
   packages: AsiaCard[];
   onUpdatePackage: (index: number, field: keyof AsiaCard, value: string) => void;
 }
 
-export interface EuropeSectionProps extends CommonSectionProps {
+export interface EuropeSectionProps {
+  isEnglish: boolean;
   packages: EuropeCard[];
   onUpdatePackage: (index: number, field: keyof EuropeCard, value: string) => void;
 }
