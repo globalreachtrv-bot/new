@@ -10,27 +10,27 @@ const AboutUs = () => {
   const content = {
     en: {
       title: "Fursan Najd Travel & Tourism",
-      intro: "Fursan Najd Travel & Tourism is a Saudi official agency based in Riyadh, established in 2015",
-      vision: "The true meaning of leadership and creativity in travel and tourism. The quality of our programs is not our only advantage, as we excel in innovation, diversity, and comprehensiveness in the travel and tourism sector.",
-      services: "We have the best tools that help us provide the best services to our customers. We offer them a wide range of tourism program options to many distinctive destinations worldwide. We provide them with all integrated travel and tourism services, from airline tickets, organized tourist groups, hotels, educational tourism, medical tourism, cruises, domestic tourism, and visa issuance. Through our network of relationships and agents located around the world, your travel will be easier.",
-      featuresTitle: "What Sets Us Apart",
-      featuresSubtitle: "We strive to satisfy our customers and provide what makes them always distinguished",
+      intro: "Fursan Najd Travel & Tourism is an officially licensed Saudi agency headquartered in Riyadh, established in 2015.",
+      vision: "We embody the true essence of leadership and innovation in travel and tourism. Beyond the excellence of our programs, we distinguish ourselves through creativity, diversity, and comprehensive solutions in the travel and tourism industry.",
+      services: "We leverage the finest tools to deliver exceptional services to our clients. Our extensive portfolio includes diverse tourism packages to remarkable destinations worldwide. We provide comprehensive travel and tourism services encompassing airline tickets, organized tour groups, hotel accommodations, educational tourism, medical tourism, cruise experiences, domestic tourism, and visa facilitation. Through our extensive network of global partners and agents, we make your travel experience seamless and effortless.",
+      featuresTitle: "Why Choose Us",
+      featuresSubtitle: "We are dedicated to exceeding our customers' expectations and ensuring their distinctive travel experiences",
       features: [
         {
-          title: "24/7 Continuous Support",
-          description: "Attention and follow-up to help you in all circumstances, with the ability to modify your reservations and provide constant support and advice, making your journey with us enjoyable and comfortable"
+          title: "24/7 Dedicated Support",
+          description: "We offer comprehensive care and follow-up assistance in all circumstances, including flexible reservation modifications and continuous support and guidance, ensuring your journey with us is both enjoyable and comfortable."
         },
         {
-          title: "Speed and Ease",
-          description: "Speed and ease in issuing and delivering electronic tickets through the latest technical methods"
+          title: "Efficiency & Convenience",
+          description: "We ensure swift and seamless issuance and delivery of electronic tickets using cutting-edge technological solutions."
         },
         {
-          title: "Competitive Prices",
-          description: "Along with the quality of our tourism programs and diverse services, we also offer distinctive packages of prices suitable for all categories of our customers' budgets"
+          title: "Competitive Pricing",
+          description: "Alongside our premium tourism programs and diverse services, we offer attractively priced packages that accommodate all budget categories of our valued customers."
         },
         {
-          title: "Distinguished Services",
-          description: "We provide you with distinguished services whatever your destination with competitive prices and advantages"
+          title: "Premium Services",
+          description: "We deliver outstanding services for any destination of your choice, combining competitive pricing with exceptional benefits."
         }
       ]
     },
