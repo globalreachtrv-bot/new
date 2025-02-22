@@ -4,15 +4,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HeadersSection } from "../HeadersSection";
 import { NewsSection } from "../NewsSection";
 import { DealsSection } from "../DealsSection";
+import { ContactSection } from "../ContactSection";
 import { 
   NewsItem, 
   DealCard, 
   IslandCard, 
   AsiaCard, 
-  EuropeCard,
-  HeadersSectionProps, 
-  NewsSectionProps,
-  DealsSectionProps 
+  EuropeCard
 } from "../types";
 
 interface TabsContainerProps {
@@ -65,7 +63,7 @@ export const TabsContainer: React.FC<TabsContainerProps> = ({
           {isEnglish ? "Europe Packages" : "باقات أوروبا"}
         </TabsTrigger>
         <TabsTrigger value="contact" className="font-tajawal">
-          {isEnglish ? "Contact Us" : "اتصل بنا"}
+          {isEnglish ? "Contact Settings" : "إعدادات الاتصال"}
         </TabsTrigger>
         <TabsTrigger value="terms" className="font-tajawal">
           {isEnglish ? "Terms & Conditions" : "الشروط والأحكام"}
@@ -112,11 +110,7 @@ export const TabsContainer: React.FC<TabsContainerProps> = ({
       </TabsContent>
 
       <TabsContent value="contact">
-        <div className="p-4">
-          <h2 className="text-2xl font-bold font-tajawal mb-4">
-            {isEnglish ? "Contact Settings" : "إعدادات الاتصال"}
-          </h2>
-        </div>
+        <ContactSection isEnglish={isEnglish} />
       </TabsContent>
 
       <TabsContent value="terms">

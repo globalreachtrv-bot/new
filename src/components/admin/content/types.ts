@@ -43,7 +43,6 @@ export interface AsiaCard {
 export interface EuropeCard {
   title: string;
   description: string;
-  price: string;
   image: string;
   link: string;
 }
@@ -132,3 +131,24 @@ export type DealsSectionComponent = React.FC<DealsSectionProps>;
 export type IslandsSectionComponent = React.FC<IslandsSectionProps>;
 export type AsiaSectionComponent = React.FC<AsiaSectionProps>;
 export type EuropeSectionComponent = React.FC<EuropeSectionProps>;
+
+export interface ContactContent {
+  en: {
+    title: string;
+    subtitle: string;
+    whatsapp: string;
+    email: string;
+    phone: string;
+    address: string;
+  };
+  ar: {
+    title: string;
+    subtitle: string;
+    whatsapp: string;
+    email: string;
+    phone: string;
+    address: string;
+  };
+}
+
+export interface ContactSectionProps extends BaseProps {}
