@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useContext } from "react";
 import { LanguageContext } from "@/App";
+import { HomeIcon } from "lucide-react";
 
 const Admin = () => {
   const navigate = useNavigate();
@@ -22,6 +23,25 @@ const Admin = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* مربع إدارة الصفحة الرئيسية */}
+          <Card className="p-6">
+            <h2 className="text-xl font-bold text-primary font-tajawal mb-4">
+              {isEnglish ? "Homepage Management" : "إدارة الصفحة الرئيسية"}
+            </h2>
+            <p className="text-gray-600 mb-4 font-tajawal">
+              {isEnglish 
+                ? "Manage content and sections of the homepage" 
+                : "إدارة محتوى وأقسام الصفحة الرئيسية"}
+            </p>
+            <Button 
+              className="w-full font-tajawal flex items-center gap-2"
+              onClick={() => navigate("/admin/home")}
+            >
+              <HomeIcon className="w-5 h-5" />
+              {isEnglish ? "Manage Homepage" : "إدارة الصفحة الرئيسية"}
+            </Button>
+          </Card>
+
           <Card className="p-6">
             <h2 className="text-xl font-bold text-primary font-tajawal mb-4">
               {isEnglish ? "Bookings Management" : "إدارة الحجوزات"}
