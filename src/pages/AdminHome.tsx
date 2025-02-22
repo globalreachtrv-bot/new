@@ -31,4 +31,205 @@ interface ContentSection {
     en: string;
     ar: string;
   };
-  packages?: Array
+  packages?: Array<{
+    title: {
+      en: string;
+      ar: string;
+    };
+    description: {
+      en: string;
+      ar: string;
+    };
+    price?: {
+      en: string;
+      ar: string;
+    };
+    image: string;
+    link: string;
+  }>;
+  items?: Array<{
+    title: {
+      en: string;
+      ar: string;
+    };
+    description: {
+      en: string;
+      ar: string;
+    };
+    link: string;
+  }>;
+}
+
+interface WebsiteContent {
+  [key: string]: ContentSection;
+}
+
+const AdminHome = () => {
+  const { isEnglish } = useContext(LanguageContext);
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(true);
+  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
+  const [headerSettings, setHeaderSettings] = useState<HeaderSettings | null>(null);
+  const [newLogo, setNewLogo] = useState<File | null>(null);
+  const [newsItems, setNewsItems] = useState<string[]>([]);
+  const [websiteContent, setWebsiteContent] = useState<WebsiteContent>({});
+
+  useEffect(() => {
+    const fetchAllData = async () => {
+      setLoading(true);
+      await Promise.all([
+        fetchCurrentNews(),
+        fetchMenuItems(),
+        fetchHeaderSettings(),
+        fetchWebsiteContent()
+      ]);
+      setLoading(false);
+    };
+
+    fetchAllData();
+  }, [isEnglish]);
+
+  const fetchCurrentNews = async () => {
+    const { data, error } = await supabase
+      .from('news_items')
+      .select('content')
+      .eq('is_english', isEnglish)
+      .order('created_at', { ascending: true });
+
+    if (error) {
+      console.error('Error fetching news:', error);
+      return;
+    }
+
+    setNewsItems(data.map(item => item.content));
+  };
+
+  const fetchMenuItems = async () => {
+    const { data, error } = await supabase
+      .from('menu_items')
+      .select('*')
+      .order('order_index', { ascending: true });
+
+    if (error) {
+      console.error('Error fetching menu items:', error);
+      return;
+    }
+
+    setMenuItems(data);
+  };
+
+  const fetchHeaderSettings = async () => {
+    const { data, error } = await supabase
+      .from('header_settings')
+      .select('*')
+      .single();
+
+    if (error) {
+      console.error('Error fetching header settings:', error);
+      return;
+    }
+
+    setHeaderSettings(data);
+  };
+
+  const fetchWebsiteContent = async () => {
+    const { data, error } = await supabase
+      .from('website_content')
+      .select('*');
+
+    if (error) {
+      console.error('Error fetching website content:', error);
+      return;
+    }
+
+    if (data) {
+      const contentMap: WebsiteContent = {};
+      data.forEach(item => {
+        contentMap[item.section] = item.content as ContentSection;
+      });
+      setWebsiteContent(contentMap);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <Loader2 className="h-8 w-8 animate-spin" />
+          <p className="text-lg font-tajawal">
+            {isEnglish ? "Loading..." : "جاري التحميل..."}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex justify-between items-center mb-8">
+          <h1 className="text-3xl font-bold font-tajawal">
+            {isEnglish ? "Admin Dashboard" : "لوحة التحكم"}
+          </h1>
+          <Button 
+            variant="outline" 
+            onClick={() => navigate(-1)}
+            className="font-tajawal"
+          >
+            <ArrowLeft className="w-4 h-4 ml-2" />
+            {isEnglish ? "Back" : "رجوع"}
+          </Button>
+        </div>
+
+        <Tabs defaultValue="menu" className="space-y-4">
+          <TabsList className="font-tajawal">
+            <TabsTrigger value="menu">
+              {isEnglish ? "Menu Settings" : "إعدادات القائمة"}
+            </TabsTrigger>
+            <TabsTrigger value="header">
+              {isEnglish ? "Company Settings" : "إعدادات الشركة"}
+            </TabsTrigger>
+            <TabsTrigger value="news">
+              {isEnglish ? "News Ticker" : "شريط الأخبار"}
+            </TabsTrigger>
+            <TabsTrigger value="content">
+              {isEnglish ? "Homepage Content" : "محتوى الصفحة الرئيسية"}
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="menu">
+            <MenuSettings 
+              menuItems={menuItems} 
+              setMenuItems={setMenuItems} 
+            />
+          </TabsContent>
+
+          <TabsContent value="header">
+            <CompanySettings 
+              headerSettings={headerSettings}
+              setHeaderSettings={setHeaderSettings}
+              newLogo={newLogo}
+              setNewLogo={setNewLogo}
+            />
+          </TabsContent>
+
+          <TabsContent value="news">
+            <NewsSettings 
+              newsItems={newsItems}
+              setNewsItems={setNewsItems}
+            />
+          </TabsContent>
+
+          <TabsContent value="content">
+            <ContentSettings 
+              websiteContent={websiteContent}
+              setWebsiteContent={setWebsiteContent}
+            />
+          </TabsContent>
+        </Tabs>
+      </div>
+    </div>
+  );
+};
+
+export default AdminHome;
