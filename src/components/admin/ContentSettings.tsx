@@ -6,31 +6,33 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Save, ImagePlus } from "lucide-react";
+import { Save, ImagePlus, Plus, Trash2 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+
+interface DealPackage {
+  title: {
+    en: string;
+    ar: string;
+  };
+  description: {
+    en: string;
+    ar: string;
+  };
+  price: {
+    en: string;
+    ar: string;
+  };
+  image: string;
+  link: string;
+}
 
 interface ContentSection {
   title: {
     en: string;
     ar: string;
   };
-  packages?: Array<{
-    title: {
-      en: string;
-      ar: string;
-    };
-    description: {
-      en: string;
-      ar: string;
-    };
-    price?: {
-      en: string;
-      ar: string;
-    };
-    image: string;
-    link: string;
-  }>;
+  packages?: DealPackage[];
   items?: Array<{
     title: {
       en: string;
@@ -62,7 +64,7 @@ export function ContentSettings({
     const { error } = await supabase
       .from('website_content')
       .update({ 
-        content: websiteContent[section] as any,
+        content: websiteContent[section],
         last_updated: new Date().toISOString()
       })
       .eq('section', section);
@@ -82,7 +84,7 @@ export function ContentSettings({
       .from('content_updates')
       .insert({
         section,
-        changes: websiteContent[section] as any,
+        changes: websiteContent[section],
         updated_at: new Date().toISOString()
       });
 
@@ -101,7 +103,7 @@ export function ContentSettings({
     index?: number,
     subfield?: string
   ) => {
-    setWebsiteContent(prev => {
+    setWebsiteContent((prev: WebsiteContent) => {
       const updated = { ...prev };
       if (index !== undefined && subfield) {
         if (updated[section].packages) {
@@ -127,6 +129,31 @@ export function ContentSettings({
           [field]: value
         };
       }
+      return updated;
+    });
+  };
+
+  const addPackage = (section: string) => {
+    setWebsiteContent((prev: WebsiteContent) => {
+      const updated = { ...prev };
+      if (!updated[section].packages) {
+        updated[section].packages = [];
+      }
+      updated[section].packages!.push({
+        title: { en: "", ar: "" },
+        description: { en: "", ar: "" },
+        price: { en: "", ar: "" },
+        image: "",
+        link: ""
+      });
+      return updated;
+    });
+  };
+
+  const removePackage = (section: string, index: number) => {
+    setWebsiteContent((prev: WebsiteContent) => {
+      const updated = { ...prev };
+      updated[section].packages = updated[section].packages!.filter((_, i) => i !== index);
       return updated;
     });
   };
@@ -167,12 +194,35 @@ export function ContentSettings({
 
             {content && content.packages && (
               <div className="space-y-4">
-                <h4 className="text-lg font-bold font-tajawal">
-                  {isEnglish ? "Packages" : "الباقات"}
-                </h4>
+                <div className="flex justify-between items-center">
+                  <h4 className="text-lg font-bold font-tajawal">
+                    {isEnglish ? "Deals & Packages" : "العروض والباقات"}
+                  </h4>
+                  <Button
+                    variant="outline"
+                    onClick={() => addPackage(section)}
+                    className="font-tajawal"
+                  >
+                    <Plus className="w-4 h-4 ml-2" />
+                    {isEnglish ? "Add Package" : "إضافة باقة"}
+                  </Button>
+                </div>
                 {content.packages.map((pkg, index) => (
                   <Card key={index} className="p-4">
                     <div className="space-y-4">
+                      <div className="flex justify-between items-center">
+                        <h5 className="font-bold font-tajawal">
+                          {isEnglish ? `Package ${index + 1}` : `الباقة ${index + 1}`}
+                        </h5>
+                        <Button
+                          variant="destructive"
+                          size="icon"
+                          onClick={() => removePackage(section, index)}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </div>
+
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                           <Label className="font-tajawal">
@@ -219,30 +269,28 @@ export function ContentSettings({
                         </div>
                       </div>
 
-                      {pkg.price && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          <div>
-                            <Label className="font-tajawal">
-                              {isEnglish ? "Price (English)" : "السعر (بالإنجليزية)"}
-                            </Label>
-                            <Input
-                              value={pkg.price.en}
-                              onChange={(e) => updateSectionContent(section, 'price', e.target.value, index, 'en')}
-                              className="font-tajawal mt-2"
-                            />
-                          </div>
-                          <div>
-                            <Label className="font-tajawal">
-                              {isEnglish ? "Price (Arabic)" : "السعر (بالعربية)"}
-                            </Label>
-                            <Input
-                              value={pkg.price.ar}
-                              onChange={(e) => updateSectionContent(section, 'price', e.target.value, index, 'ar')}
-                              className="font-tajawal mt-2"
-                            />
-                          </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <Label className="font-tajawal">
+                            {isEnglish ? "Price (English)" : "السعر (بالإنجليزية)"}
+                          </Label>
+                          <Input
+                            value={pkg.price.en}
+                            onChange={(e) => updateSectionContent(section, 'price', e.target.value, index, 'en')}
+                            className="font-tajawal mt-2"
+                          />
                         </div>
-                      )}
+                        <div>
+                          <Label className="font-tajawal">
+                            {isEnglish ? "Price (Arabic)" : "السعر (بالعربية)"}
+                          </Label>
+                          <Input
+                            value={pkg.price.ar}
+                            onChange={(e) => updateSectionContent(section, 'price', e.target.value, index, 'ar')}
+                            className="font-tajawal mt-2"
+                          />
+                        </div>
+                      </div>
 
                       <div>
                         <Label className="font-tajawal">

@@ -1,4 +1,3 @@
-
 import { useContext, useState, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import { Button } from "@/components/ui/button";
@@ -26,27 +25,29 @@ interface HeaderSettings {
   logo_url: string;
 }
 
+interface DealPackage {
+  title: {
+    en: string;
+    ar: string;
+  };
+  description: {
+    en: string;
+    ar: string;
+  };
+  price: {
+    en: string;
+    ar: string;
+  };
+  image: string;
+  link: string;
+}
+
 interface ContentSection {
   title: {
     en: string;
     ar: string;
   };
-  packages?: Array<{
-    title: {
-      en: string;
-      ar: string;
-    };
-    description: {
-      en: string;
-      ar: string;
-    };
-    price?: {
-      en: string;
-      ar: string;
-    };
-    image: string;
-    link: string;
-  }>;
+  packages?: DealPackage[];
   items?: Array<{
     title: {
       en: string;
@@ -145,7 +146,7 @@ const AdminHome = () => {
     if (data) {
       const contentMap: WebsiteContent = {};
       data.forEach(item => {
-        contentMap[item.section] = item.content as ContentSection;
+        contentMap[item.section] = item.content as unknown as ContentSection;
       });
       setWebsiteContent(contentMap);
     }
