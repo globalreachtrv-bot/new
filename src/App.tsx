@@ -46,66 +46,70 @@ const App = () => {
     <QueryClientProvider client={queryClient}>
       <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
         <BrowserRouter>
-          <TooltipProvider>
+          <div className="relative">
             {/* Maintenance Banner */}
-            <div className="bg-[#ea384c] text-white py-3 text-center font-tajawal text-lg font-medium">
+            <div className="fixed top-0 left-0 right-0 z-50 bg-[#ea384c] text-white py-3 text-center font-tajawal text-lg font-bold">
               الموقع تحت التحديث والتجربه
             </div>
-            <Toaster />
-            <Sonner />
-            <Routes>
-              {/* Main Routes */}
-              <Route path="/" element={<Index />} />
-              <Route path="/hotels" element={<Hotels />} />
-              <Route path="/flights" element={<Flights />} />
-              <Route path="/visas" element={<Visas />} />
-              <Route path="/cars" element={<Cars />} />
-              <Route path="/contact" element={<Contact />} />
+            <div className="pt-14"> {/* Add padding to push content down */}
+              <TooltipProvider>
+                <Toaster />
+                <Sonner />
+                <Routes>
+                  {/* Main Routes */}
+                  <Route path="/" element={<Index />} />
+                  <Route path="/hotels" element={<Hotels />} />
+                  <Route path="/flights" element={<Flights />} />
+                  <Route path="/visas" element={<Visas />} />
+                  <Route path="/cars" element={<Cars />} />
+                  <Route path="/contact" element={<Contact />} />
 
-              {/* Tour Routes */}
-              <Route path="/poland-tour" element={<PolandTour />} />
-              <Route path="/london-tour" element={<LondonTour />} />
+                  {/* Tour Routes */}
+                  <Route path="/poland-tour" element={<PolandTour />} />
+                  <Route path="/london-tour" element={<LondonTour />} />
 
-              {/* Hotel Routes */}
-              <Route path="/cairo-hotels" element={<CairoHotels />} />
+                  {/* Hotel Routes */}
+                  <Route path="/cairo-hotels" element={<CairoHotels />} />
 
-              {/* Special Offers */}
-              <Route path="/paris-offer" element={<ParisOffer />} />
-              <Route path="/maldives-offer" element={<MaldivesOffer />} />
-              <Route path="/moscow-offers" element={<MoscowOffers />} />
+                  {/* Special Offers */}
+                  <Route path="/paris-offer" element={<ParisOffer />} />
+                  <Route path="/maldives-offer" element={<MaldivesOffer />} />
+                  <Route path="/moscow-offers" element={<MoscowOffers />} />
 
-              {/* Magical Destinations */}
-              <Route path="/bali-magic" element={<BaliMagic />} />
-              <Route path="/mauritius-magic" element={<MauritiusMagic />} />
-              <Route path="/seychelles-magic" element={<SeychellesMagic />} />
+                  {/* Magical Destinations */}
+                  <Route path="/bali-magic" element={<BaliMagic />} />
+                  <Route path="/mauritius-magic" element={<MauritiusMagic />} />
+                  <Route path="/seychelles-magic" element={<SeychellesMagic />} />
 
-              {/* Asian Packages */}
-              <Route path="/indonesia-packages" element={<IndonesiaPackages />} />
-              <Route path="/thailand-packages" element={<ThailandPackages />} />
-              <Route path="/malaysia-packages" element={<MalaysiaPackages />} />
-              <Route path="/singapore-packages" element={<SingaporePackages />} />
+                  {/* Asian Packages */}
+                  <Route path="/indonesia-packages" element={<IndonesiaPackages />} />
+                  <Route path="/thailand-packages" element={<ThailandPackages />} />
+                  <Route path="/malaysia-packages" element={<MalaysiaPackages />} />
+                  <Route path="/singapore-packages" element={<SingaporePackages />} />
 
-              {/* Cruise Routes */}
-              <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
-              <Route path="/italy-cruise" element={<ItalyCruise />} />
+                  {/* Cruise Routes */}
+                  <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
+                  <Route path="/italy-cruise" element={<ItalyCruise />} />
 
-              {/* Visa Applications */}
-              <Route path="/visas/:visaType" element={<VisaApplication />} />
+                  {/* Visa Applications */}
+                  <Route path="/visas/:visaType" element={<VisaApplication />} />
 
-              {/* Special Services */}
-              <Route path="/special-requests" element={<SpecialRequests />} />
+                  {/* Special Services */}
+                  <Route path="/special-requests" element={<SpecialRequests />} />
 
-              {/* Admin Routes */}
-              <Route path="/admin" element={<Admin />} />
-              <Route path="/admin/home" element={<AdminHome />} />
+                  {/* Admin Routes */}
+                  <Route path="/admin" element={<Admin />} />
+                  <Route path="/admin/home" element={<AdminHome />} />
 
-              {/* Redirect old /london route to /contact */}
-              <Route path="/london" element={<Navigate to="/contact" replace />} />
+                  {/* Redirect old /london route to /contact */}
+                  <Route path="/london" element={<Navigate to="/contact" replace />} />
 
-              {/* 404 Route */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </TooltipProvider>
+                  {/* 404 Route */}
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </TooltipProvider>
+            </div>
+          </div>
         </BrowserRouter>
       </LanguageContext.Provider>
     </QueryClientProvider>
