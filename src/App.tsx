@@ -48,7 +48,7 @@ const App = () => {
         <BrowserRouter>
           <TooltipProvider>
             {/* Maintenance Banner */}
-            <div className="bg-[#ea384c] text-white py-2 text-center font-tajawal">
+            <div className="bg-[#ea384c] text-white py-3 text-center font-tajawal text-lg font-medium">
               الموقع تحت التحديث والتجربه
             </div>
             <Toaster />
