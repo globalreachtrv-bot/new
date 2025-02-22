@@ -3,7 +3,6 @@ import React from 'react';
 
 export interface NewsTickerContent {
   isVisible: boolean;
-  fontFamily?: string;
 }
 
 // Basic type definitions
@@ -11,7 +10,6 @@ export interface NewsItem {
   id: string;
   textEn: string;
   textAr: string;
-  fontFamily?: string;
 }
 
 export interface NewsTickerContent extends Record<string, Json> {
