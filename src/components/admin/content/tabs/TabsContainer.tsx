@@ -1,19 +1,18 @@
 
-import React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { HeadersSection } from "../HeadersSection";
 import { NewsSection } from "../NewsSection";
 import { CardsSection } from "../CardsSection";
+import { PagesSection } from "../PagesSection";
 import { DealsSection } from "../DealsSection";
 import { IslandsSection } from "../IslandsSection";
 import { AsiaSection } from "../AsiaSection";
 import { EuropeSection } from "../EuropeSection";
-import { PagesSection } from "../PagesSection";
-import { 
-  NewsItem, 
-  DealCard, 
-  IslandCard, 
-  AsiaCard, 
+import {
+  NewsItem,
+  DealCard,
+  IslandCard,
+  AsiaCard,
   EuropeCard,
   HeadersSectionComponent,
   NewsSectionComponent,
@@ -41,9 +40,9 @@ interface TabsContainerProps {
   onUpdateEuropePackage: (index: number, field: keyof EuropeCard, value: string) => void;
 }
 
-export const TabsContainer: React.FC<TabsContainerProps> = ({ 
-  isEnglish, 
-  activeTab, 
+export const TabsContainer: React.FC<TabsContainerProps> = ({
+  isEnglish,
+  activeTab,
   onTabChange,
   newsItems,
   setNewsItems,
@@ -56,80 +55,66 @@ export const TabsContainer: React.FC<TabsContainerProps> = ({
   europePackages,
   onUpdateEuropePackage,
 }) => {
-  const openHotelsPreview = () => {
-    window.open('https://preview--fursan.lovable.app/hotels', '_blank');
-  };
+  const HeadersSectionWithProps: HeadersSectionComponent = HeadersSection;
+  const NewsSectionWithProps: NewsSectionComponent = NewsSection;
+  const CardsSectionWithProps: CardsSectionComponent = CardsSection;
+  const PagesSectionWithProps: PagesSectionComponent = PagesSection;
+  const DealsSectionWithProps: DealsSectionComponent = DealsSection;
+  const IslandsSectionWithProps: IslandsSectionComponent = IslandsSection;
+  const AsiaSectionWithProps: AsiaSectionComponent = AsiaSection;
+  const EuropeSectionWithProps: EuropeSectionComponent = EuropeSection;
 
   return (
-    <Tabs defaultValue={activeTab} onValueChange={onTabChange}>
-      <TabsList className="w-full justify-start overflow-x-auto">
+    <Tabs value={activeTab} onValueChange={onTabChange} className="w-full">
+      <TabsList className="grid grid-cols-4 lg:grid-cols-8 gap-4">
         <TabsTrigger value="hero" className="font-tajawal">
-          {isEnglish ? "Hero Section" : "القسم الرئيسي"}
+          {isEnglish ? "Headers" : "الترويسات"}
         </TabsTrigger>
         <TabsTrigger value="news" className="font-tajawal">
           {isEnglish ? "News" : "الأخبار"}
         </TabsTrigger>
-        <TabsTrigger value="cards" className="font-tajawal">
-          {isEnglish ? "Cards" : "الكروت"}
+        <TabsTrigger value="services" className="font-tajawal">
+          {isEnglish ? "Services" : "الخدمات"}
         </TabsTrigger>
         <TabsTrigger value="pages" className="font-tajawal">
           {isEnglish ? "Pages" : "الصفحات"}
         </TabsTrigger>
-        <TabsTrigger value="hotels" className="font-tajawal">
-          {isEnglish ? "Hotels" : "الفنادق"}
-        </TabsTrigger>
         <TabsTrigger value="deals" className="font-tajawal">
-          {isEnglish ? "Hot Deals" : "العروض"}
+          {isEnglish ? "Deals" : "العروض"}
         </TabsTrigger>
         <TabsTrigger value="islands" className="font-tajawal">
-          {isEnglish ? "Island Packages" : "باقات الجزر"}
+          {isEnglish ? "Islands" : "الجزر"}
         </TabsTrigger>
         <TabsTrigger value="asia" className="font-tajawal">
-          {isEnglish ? "Asia Packages" : "باقات آسيا"}
+          {isEnglish ? "Asia" : "آسيا"}
         </TabsTrigger>
         <TabsTrigger value="europe" className="font-tajawal">
-          {isEnglish ? "Europe Packages" : "باقات أوروبا"}
+          {isEnglish ? "Europe" : "أوروبا"}
         </TabsTrigger>
       </TabsList>
-      
+
       <TabsContent value="hero">
-        <HeadersSection isEnglish={isEnglish} />
+        <HeadersSectionWithProps isEnglish={isEnglish} />
       </TabsContent>
 
       <TabsContent value="news">
-        <NewsSection 
+        <NewsSectionWithProps
           isEnglish={isEnglish}
           newsItems={newsItems}
           setNewsItems={setNewsItems}
         />
       </TabsContent>
 
-      <TabsContent value="cards">
-        <CardsSection isEnglish={isEnglish} />
+      <TabsContent value="services">
+        <CardsSectionWithProps isEnglish={isEnglish} />
       </TabsContent>
 
       <TabsContent value="pages">
-        <PagesSection isEnglish={isEnglish} />
-      </TabsContent>
-
-      <TabsContent value="hotels">
-        <div className="space-y-4">
-          <div className="flex justify-between items-center">
-            <h2 className="text-2xl font-bold font-tajawal">
-              {isEnglish ? "Hotels Management" : "إدارة الفنادق"}
-            </h2>
-            <button
-              onClick={openHotelsPreview}
-              className="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90"
-            >
-              {isEnglish ? "Preview Hotels Page" : "معاينة صفحة الفنادق"}
-            </button>
-          </div>
-        </div>
+        <PagesSectionWithProps isEnglish={isEnglish} />
       </TabsContent>
 
       <TabsContent value="deals">
-        <DealsSection 
+        <DealsSectionWithProps
           isEnglish={isEnglish}
           deals={deals}
           onUpdateDeal={onUpdateDeal}
@@ -137,7 +122,7 @@ export const TabsContainer: React.FC<TabsContainerProps> = ({
       </TabsContent>
 
       <TabsContent value="islands">
-        <IslandsSection
+        <IslandsSectionWithProps
           isEnglish={isEnglish}
           islands={islands}
           onUpdateIsland={onUpdateIsland}
@@ -145,7 +130,7 @@ export const TabsContainer: React.FC<TabsContainerProps> = ({
       </TabsContent>
 
       <TabsContent value="asia">
-        <AsiaSection
+        <AsiaSectionWithProps
           isEnglish={isEnglish}
           packages={asiaPackages}
           onUpdatePackage={onUpdateAsiaPackage}
@@ -153,7 +138,7 @@ export const TabsContainer: React.FC<TabsContainerProps> = ({
       </TabsContent>
 
       <TabsContent value="europe">
-        <EuropeSection
+        <EuropeSectionWithProps
           isEnglish={isEnglish}
           packages={europePackages}
           onUpdatePackage={onUpdateEuropePackage}
