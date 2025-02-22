@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { createContext, useState } from "react";
 import Index from "./pages/Index";
 import Hotels from "./pages/Hotels";
@@ -50,31 +50,55 @@ const App = () => {
             <Toaster />
             <Sonner />
             <Routes>
+              {/* Main Routes */}
               <Route path="/" element={<Index />} />
               <Route path="/hotels" element={<Hotels />} />
               <Route path="/flights" element={<Flights />} />
               <Route path="/visas" element={<Visas />} />
-              <Route path="/visas/:visaType" element={<VisaApplication />} />
               <Route path="/cars" element={<Cars />} />
-              <Route path="/london" element={<Contact />} />
-              <Route path="/london-tour" element={<LondonTour />} />
+              <Route path="/contact" element={<Contact />} />
+
+              {/* Tour Routes */}
               <Route path="/poland-tour" element={<PolandTour />} />
+              <Route path="/london-tour" element={<LondonTour />} />
+
+              {/* Hotel Routes */}
               <Route path="/cairo-hotels" element={<CairoHotels />} />
+
+              {/* Special Offers */}
               <Route path="/paris-offer" element={<ParisOffer />} />
               <Route path="/maldives-offer" element={<MaldivesOffer />} />
               <Route path="/moscow-offers" element={<MoscowOffers />} />
+
+              {/* Magical Destinations */}
               <Route path="/bali-magic" element={<BaliMagic />} />
               <Route path="/mauritius-magic" element={<MauritiusMagic />} />
               <Route path="/seychelles-magic" element={<SeychellesMagic />} />
+
+              {/* Asian Packages */}
               <Route path="/indonesia-packages" element={<IndonesiaPackages />} />
               <Route path="/thailand-packages" element={<ThailandPackages />} />
               <Route path="/malaysia-packages" element={<MalaysiaPackages />} />
               <Route path="/singapore-packages" element={<SingaporePackages />} />
+
+              {/* Cruise Routes */}
               <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
               <Route path="/italy-cruise" element={<ItalyCruise />} />
+
+              {/* Visa Applications */}
+              <Route path="/visas/:visaType" element={<VisaApplication />} />
+
+              {/* Special Services */}
               <Route path="/special-requests" element={<SpecialRequests />} />
+
+              {/* Admin Routes */}
               <Route path="/admin" element={<Admin />} />
               <Route path="/admin/home" element={<AdminHome />} />
+
+              {/* Redirect old /london route to /contact */}
+              <Route path="/london" element={<Navigate to="/contact" replace />} />
+
+              {/* 404 Route */}
               <Route path="*" element={<NotFound />} />
             </Routes>
           </TooltipProvider>
