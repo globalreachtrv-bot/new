@@ -152,12 +152,14 @@ export const IslandsSection: React.FC<IslandsSectionProps> = ({
                 </div>
                 <div>
                   <Label className="font-tajawal">
-                    {isEnglish ? "Link" : "الربط"}
+                    {isEnglish ? "Link (Path)" : "المسار"}
                   </Label>
                   <Input
                     value={island.link}
                     onChange={(e) => handleContentUpdate(index, 'link', e.target.value)}
                     className="mt-1"
+                    dir="ltr"
+                    placeholder="/example-path"
                   />
                 </div>
               </div>
