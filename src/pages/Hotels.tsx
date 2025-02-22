@@ -223,7 +223,7 @@ const Hotels = () => {
                 onClick={() => handleCardClick(deal.title)}
                 className="cursor-pointer"
               >
-                <Card className="bg-white/50 backdrop-blur-sm overflow-hidden hover:shadow-lg transition-shadow duration-300 h-full">
+                <Card className="bg-white/80 backdrop-blur-sm overflow-hidden hover:shadow-lg transition-shadow duration-300 h-full">
                   <div className="h-48 overflow-hidden">
                     <img 
                       src={deal.image} 
