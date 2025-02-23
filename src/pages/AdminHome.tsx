@@ -9,6 +9,7 @@ import { MenuSettings } from "@/components/admin/MenuSettings";
 import { CompanySettings } from "@/components/admin/CompanySettings";
 import { NewsSettings } from "@/components/admin/NewsSettings";
 import { ContentSettings } from "@/components/admin/ContentSettings";
+import { ExternalLinksSettings } from "@/components/admin/ExternalLinksSettings";
 import { useAdminData } from "@/hooks/useAdminData";
 
 const AdminHome = () => {
@@ -26,7 +27,9 @@ const AdminHome = () => {
     newsItems,
     setNewsItems,
     websiteContent,
-    setWebsiteContent
+    setWebsiteContent,
+    externalLinks,
+    setExternalLinks
   } = useAdminData(isEnglish);
 
   if (loading) {
@@ -73,6 +76,9 @@ const AdminHome = () => {
             <TabsTrigger value="content">
               {isEnglish ? "Homepage Content" : "محتوى الصفحة الرئيسية"}
             </TabsTrigger>
+            <TabsTrigger value="links">
+              {isEnglish ? "External Links" : "الروابط الخارجية"}
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="menu">
@@ -102,6 +108,13 @@ const AdminHome = () => {
             <ContentSettings 
               websiteContent={websiteContent}
               setWebsiteContent={setWebsiteContent}
+            />
+          </TabsContent>
+
+          <TabsContent value="links">
+            <ExternalLinksSettings 
+              links={externalLinks}
+              setLinks={setExternalLinks}
             />
           </TabsContent>
         </Tabs>

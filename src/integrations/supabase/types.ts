@@ -33,6 +33,30 @@ export type Database = {
         }
         Relationships: []
       }
+      external_links: {
+        Row: {
+          created_at: string | null
+          id: string
+          key: string
+          updated_at: string | null
+          url: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          key: string
+          updated_at?: string | null
+          url: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          key?: string
+          updated_at?: string | null
+          url?: string
+        }
+        Relationships: []
+      }
       header_settings: {
         Row: {
           company_name_ar: string
@@ -139,6 +163,7 @@ export type Database = {
         Row: {
           content: Json
           created_at: string | null
+          external_link: string | null
           id: string
           last_updated: string | null
           section: string
@@ -146,6 +171,7 @@ export type Database = {
         Insert: {
           content: Json
           created_at?: string | null
+          external_link?: string | null
           id?: string
           last_updated?: string | null
           section: string
@@ -153,6 +179,7 @@ export type Database = {
         Update: {
           content?: Json
           created_at?: string | null
+          external_link?: string | null
           id?: string
           last_updated?: string | null
           section?: string

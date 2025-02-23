@@ -1,7 +1,6 @@
-
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { MenuItem, HeaderSettings, WebsiteContent, ContentSection } from "@/types/admin";
+import { MenuItem, HeaderSettings, WebsiteContent, ContentSection, ExternalLink } from "@/types/admin";
 
 export const useAdminData = (isEnglish: boolean) => {
   const [loading, setLoading] = useState(true);
@@ -10,6 +9,21 @@ export const useAdminData = (isEnglish: boolean) => {
   const [newLogo, setNewLogo] = useState<File | null>(null);
   const [newsItems, setNewsItems] = useState<string[]>([]);
   const [websiteContent, setWebsiteContent] = useState<WebsiteContent>({});
+  const [externalLinks, setExternalLinks] = useState<ExternalLink[]>([]);
+
+  const fetchExternalLinks = async () => {
+    const { data, error } = await supabase
+      .from('external_links')
+      .select('*')
+      .order('key', { ascending: true });
+
+    if (error) {
+      console.error('Error fetching external links:', error);
+      return;
+    }
+
+    setExternalLinks(data);
+  };
 
   const fetchCurrentNews = async () => {
     const { data, error } = await supabase
@@ -118,7 +132,8 @@ export const useAdminData = (isEnglish: boolean) => {
         fetchCurrentNews(),
         fetchMenuItems(),
         fetchHeaderSettings(),
-        fetchWebsiteContent()
+        fetchWebsiteContent(),
+        fetchExternalLinks()
       ]);
       setLoading(false);
     };
@@ -137,6 +152,8 @@ export const useAdminData = (isEnglish: boolean) => {
     newsItems,
     setNewsItems,
     websiteContent,
-    setWebsiteContent
+    setWebsiteContent,
+    externalLinks,
+    setExternalLinks
   };
 };

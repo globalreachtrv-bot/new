@@ -1,4 +1,3 @@
-
 export interface MenuItem {
   id: string;
   name_en: string;
@@ -52,4 +51,10 @@ export interface ContentSection {
 
 export interface WebsiteContent {
   [key: string]: ContentSection;
+}
+
+export interface ExternalLink {
+  id: string;
+  key: string;
+  url: string;
 }
