@@ -2,6 +2,7 @@
 import { Facebook, Instagram, Twitter } from "lucide-react";
 import { useContext } from "react";
 import { LanguageContext } from "../../App";
+import { Link } from "react-router-dom";
 
 export const FooterSection = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -69,12 +70,12 @@ export const FooterSection = () => {
               >
                 {text.terms}
               </a>
-              <a 
-                href="/about" 
+              <Link 
+                to="/about" 
                 className="text-white/80 hover:text-white font-tajawal text-sm transition-colors"
               >
                 {text.about}
-              </a>
+              </Link>
             </div>
             
             <img
