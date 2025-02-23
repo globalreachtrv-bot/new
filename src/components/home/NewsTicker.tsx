@@ -1,7 +1,7 @@
 
 import { useContext, useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { LanguageContext } from "../../App";
+import { LanguageContext } from "@/App";
 import { supabase } from "@/integrations/supabase/client";
 
 export const NewsTicker = () => {
@@ -9,34 +9,48 @@ export const NewsTicker = () => {
   const [newsItems, setNewsItems] = useState<string[]>([]);
 
   useEffect(() => {
+    const fetchNews = async () => {
+      const { data, error } = await supabase
+        .from('news_items')
+        .select('content')
+        .eq('is_english', isEnglish)
+        .order('created_at', { ascending: true });
+      
+      if (error) {
+        console.error('Error fetching news:', error);
+        return;
+      }
+
+      if (data && data.length > 0) {
+        setNewsItems(data.map(item => item.content));
+      }
+    };
+
+    // Set up real-time subscription
+    const channel = supabase
+      .channel('news-changes')
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'news_items',
+          filter: `is_english=eq.${isEnglish}`
+        },
+        () => {
+          fetchNews();
+        }
+      )
+      .subscribe();
+
+    // Initial fetch
     fetchNews();
+
+    // Cleanup subscription
+    return () => {
+      supabase.removeChannel(channel);
+    };
   }, [isEnglish]);
-
-  const fetchNews = async () => {
-    const { data, error } = await supabase
-      .from('news_items')
-      .select('content')
-      .eq('is_english', isEnglish)
-      .order('created_at', { ascending: true });
-    
-    if (error) {
-      console.error('Error fetching news:', error);
-      const defaultNews = isEnglish 
-        ? ["Special Schengen visa offers", "Dubai honeymoon packages", "Maldives luxury resorts", "Book your summer vacation now"]
-        : ["عروض خاصة لتأشيرات الشنغن", "باقات شهر العسل في دبي", "منتجعات المالديف الفاخرة", "احجز عطلتك الصيفية الآن"];
-      setNewsItems(defaultNews);
-      return;
-    }
-
-    if (data && data.length > 0) {
-      setNewsItems(data.map(item => item.content));
-    } else {
-      const defaultNews = isEnglish 
-        ? ["Special Schengen visa offers", "Dubai honeymoon packages", "Maldives luxury resorts", "Book your summer vacation now"]
-        : ["عروض خاصة لتأشيرات الشنغن", "باقات شهر العسل في دبي", "منتجعات المالديف الفاخرة", "احجز عطلتك الصيفية الآن"];
-      setNewsItems(defaultNews);
-    }
-  };
 
   if (newsItems.length === 0) {
     return null;
