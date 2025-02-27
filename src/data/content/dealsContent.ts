@@ -4,7 +4,7 @@ export const getHotDealsContent = (isEnglish: boolean) => ({
   packages: [
     {
       title: isEnglish ? "Egypt Nights" : "ليالي مصر",
-      price: isEnglish ? "Starting from 1,500 SAR" : "تبدأ من 1500 ريال",
+      price: isEnglish ? "Starting from 859 SAR" : "تبدأ من 859 ريال",
       description: isEnglish ? "5 days in Cairo & Sharm El Sheikh hotels" : "5 أيام في فنادق القاهرة - شرم الشيخ",
       image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
       link: "/cairo-hotels"
