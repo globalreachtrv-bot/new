@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Star, Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
 import { useContext } from "react";
 import { LanguageContext } from "../../App";
+import { Button } from "@/components/ui/button";
 
 interface CairoHotelCardProps extends Hotel {
   onBookNow: () => void;
@@ -16,7 +17,9 @@ export const CairoHotelCard = ({
   stars, 
   description, 
   images, 
-  index 
+  index,
+  bookNowText,
+  onBookNow
 }: CairoHotelCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
 

@@ -42,6 +42,42 @@ export const cairoHotelsContent: CairoHotelsData = {
           "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png",
           "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png"
         ]
+      },
+      {
+        title: "InterContinental Cairo Semiramis",
+        stars: 5,
+        description: "Iconic hotel with exceptional service and stunning views of the Nile.\n\nDeluxe room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 4,191 SAR",
+        images: [
+          "/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png",
+          "/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png"
+        ]
+      },
+      {
+        title: "Ramses Hilton",
+        stars: 5,
+        description: "Centrally located hotel with panoramic views of the Nile and the city.\n\nDeluxe room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 3,437 SAR",
+        images: [
+          "/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png",
+          "/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png"
+        ]
+      },
+      {
+        title: "Four Seasons Hotel Cairo at Nile Plaza",
+        stars: 5,
+        description: "Luxury five-star hotel offering world-class amenities and service excellence.\n\nDeluxe room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 7,368 SAR",
+        images: [
+          "/lovable-uploads/7e4f0ca8-bf79-4873-8c70-f115ce5d435e.png",
+          "/lovable-uploads/7e4f0ca8-bf79-4873-8c70-f115ce5d435e.png"
+        ]
+      },
+      {
+        title: "Sheraton Cairo Hotel",
+        stars: 5,
+        description: "Contemporary hotel with exceptional facilities in the heart of Cairo.\n\nDeluxe room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 4,655 SAR",
+        images: [
+          "/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png",
+          "/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png"
+        ]
       }
     ]
   },
@@ -104,6 +140,62 @@ export const cairoHotelsContent: CairoHotelsData = {
         images: [
           "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png",
           "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png"
+        ]
+      },
+      {
+        title: "فندق إنتركونتيننتال القاهرة سميراميس",
+        stars: 5,
+        description: "فندق أيقوني مع خدمة استثنائية وإطلالات خلابة على النيل\n\n"
+        + "غرفة ديلوكس لشخصين\n"
+        + "شامل الإفطار\n"
+        + "شامل الضريبة\n"
+        + "لمدة 5 أيام\n\n"
+        + "السعر: 4,191 ريال",
+        images: [
+          "/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png",
+          "/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png"
+        ]
+      },
+      {
+        title: "فندق رامسيس هيلتون",
+        stars: 5,
+        description: "فندق مركزي مع إطلالات بانورامية على النيل والمدينة\n\n"
+        + "غرفة ديلوكس لشخصين\n"
+        + "شامل الإفطار\n"
+        + "شامل الضريبة\n"
+        + "لمدة 5 أيام\n\n"
+        + "السعر: 3,437 ريال",
+        images: [
+          "/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png",
+          "/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png"
+        ]
+      },
+      {
+        title: "فندق فور سيزونس القاهرة في نايل بلازا",
+        stars: 5,
+        description: "فندق فاخر من فئة الخمس نجوم يوفر مرافق عالمية المستوى وخدمة متميزة\n\n"
+        + "غرفة ديلوكس لشخصين\n"
+        + "شامل الإفطار\n"
+        + "شامل الضريبة\n"
+        + "لمدة 5 أيام\n\n"
+        + "السعر: 7,368 ريال",
+        images: [
+          "/lovable-uploads/7e4f0ca8-bf79-4873-8c70-f115ce5d435e.png",
+          "/lovable-uploads/7e4f0ca8-bf79-4873-8c70-f115ce5d435e.png"
+        ]
+      },
+      {
+        title: "فندق شيراتون القاهرة",
+        stars: 5,
+        description: "فندق عصري مع مرافق استثنائية في قلب القاهرة\n\n"
+        + "غرفة ديلوكس لشخصين\n"
+        + "شامل الإفطار\n"
+        + "شامل الضريبة\n"
+        + "لمدة 5 أيام\n\n"
+        + "السعر: 4,655 ريال",
+        images: [
+          "/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png",
+          "/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png"
         ]
       }
     ]

@@ -4,13 +4,11 @@ import { motion } from "framer-motion";
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { CairoHotelCard } from "@/components/hotels/CairoHotelCard";
-import { useNavigate } from "react-router-dom";
 import { cairoHotelsContent } from "@/data/cairoHotelsContent";
 import { CairoHotelBookingForm } from "@/components/cairo/CairoHotelBookingForm";
 
 const CairoHotels = () => {
   const { isEnglish } = useContext(LanguageContext);
-  const navigate = useNavigate();
 
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = cairoHotelsContent[currentLang];
@@ -48,7 +46,7 @@ const CairoHotels = () => {
               key={index}
               {...hotel}
               onBookNow={() => {}}
-              bookNowText=""
+              bookNowText={text.bookNow}
               index={index}
             />
           ))}
