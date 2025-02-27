@@ -65,8 +65,8 @@ export const enCairoHotels: CairoHotelsContent = {
       stars: 5,
       description: "Luxury five-star hotel offering world-class amenities and service excellence.\n\nDeluxe room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 7,368 SAR",
       images: [
-        "/lovable-uploads/7e4f0ca8-bf79-4873-8c70-f115ce5d435e.png",
-        "/lovable-uploads/7e4f0ca8-bf79-4873-8c70-f115ce5d435e.png"
+        "/lovable-uploads/f285e6d3-449f-4d58-bd22-68d8b5b0fc8b.png",
+        "/lovable-uploads/f285e6d3-449f-4d58-bd22-68d8b5b0fc8b.png"
       ]
     },
     {
