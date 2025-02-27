@@ -20,7 +20,6 @@ export function LondonHotelBookingForm() {
     defaultValues: {
       email: "",
       price: "",
-      nights: "1",
     },
   });
 
