@@ -34,7 +34,7 @@ export const MoscowHotelCard = ({
         return "8600";
       case "National Hotel Moscow":
       case "فندق ناشيونال موسكو":
-        return "3600";
+        return "5685";
       case "Crowne Plaza Moscow":
       case "كراون بلازا موسكو":
         return "4562";

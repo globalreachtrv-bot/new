@@ -42,7 +42,7 @@ export const hotels = [
   },
   {
     name: "National Hotel Moscow",
-    price: "3600"
+    price: "5685"
   },
   {
     name: "Crowne Plaza Moscow",
@@ -77,7 +77,7 @@ export const hotelsAr = [
   },
   {
     name: "فندق ناشيونال موسكو",
-    price: "3600"
+    price: "5685"
   },
   {
     name: "كراون بلازا موسكو",
