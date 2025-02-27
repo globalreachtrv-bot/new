@@ -1,0 +1,127 @@
+
+interface Deal {
+  title: string;
+  description: string;
+  price: string;
+  image: string;
+}
+
+export interface HotelsContent {
+  title: string;
+  subtitle: string;
+  chartTitle: string;
+  deals: Deal[];
+}
+
+export const hotelsContent: Record<string, HotelsContent> = {
+  en: {
+    title: "Packages Around the World",
+    subtitle: "Discover our best hotel deals",
+    chartTitle: "Most Popular Destinations from Saudi Arabia",
+    deals: [
+      {
+        title: "Bosnia and Herzegovina Package",
+        description: "8 days in Sarajevo\nMelek Regency Hotel - 5 stars\nBreakfast included for 2 persons\nAirport pickup included",
+        price: "Starting from $1,733",
+        image: "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"
+      },
+      {
+        title: "Istanbul Package - 10 Days",
+        description: "Istanbul - Bursa - Sapanca\nIncludes airport transfers\n4-star hotels with breakfast\nTouristic tours included",
+        price: "Starting from $2,293",
+        image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4"
+      },
+      {
+        title: "Azerbaijan Package - 7 Days",
+        description: "Meet & Assist\n5-star hotels with breakfast\nDaily tours included",
+        price: "Starting from $1,413",
+        image: "https://images.unsplash.com/photo-1566073771259-6a8506099945"
+      },
+      {
+        title: "Northern Turkey",
+        description: "Trabzon - Uzungol\n11 days\nIncludes:\nAirport transfers\n5-star hotels with breakfast",
+        price: "Starting from $1,947",
+        image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
+      },
+      {
+        title: "Georgia Package",
+        description: "Tbilisi & Batumi\n8 days tour\n4-star hotels with breakfast\nAll transfers included",
+        price: "Starting from $1,500",
+        image: "https://images.unsplash.com/photo-1565109298090-5a4951624745"
+      },
+      {
+        title: "Armenia Package",
+        description: "Yerevan & Lake Sevan\n7 days tour\n4-star hotels with breakfast\nAll transfers included",
+        price: "Starting from $1,600",
+        image: "https://images.unsplash.com/photo-1589998059171-988d887df646"
+      },
+      {
+        title: "Albania Package",
+        description: "Tirana & Albanian Riviera\n9 days tour\n4-star hotels with breakfast\nAll transfers included",
+        price: "Starting from $1,400",
+        image: "https://images.unsplash.com/photo-1601232391536-69f73c0bb55e"
+      },
+      {
+        title: "Serbia Package",
+        description: "Belgrade & Novi Sad\n8 days tour\n4-star hotels with breakfast\nAll transfers included",
+        price: "Starting from $1,350",
+        image: "https://images.unsplash.com/photo-1608821664580-8886a929d6a8"
+      }
+    ]
+  },
+  ar: {
+    title: "باقات حول العالم",
+    subtitle: "اكتشف أفضل عروض الفنادق لدينا",
+    chartTitle: "الوجهات الأكثر طلباً من السعودية",
+    deals: [
+      {
+        title: "باكج البوسنة والهرسك",
+        description: "8 أيام بين سراييفو\nفندق ملك رجنسي  5 نجوم\nمع الافطار لشخصين\nسياره استلام من المطار",
+        price: "ابتداء من 6500 ريال",
+        image: "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"
+      },
+      {
+        title: "باكج اسطنبول 10 ايام",
+        description: "اسطنبول - بورصه - سبنجه\nشامل الاستقبال والتوصيل\nفنادق 4 نجوم مع الافطار\nجولات سياحيه",
+        price: "ابتداء من 8600 ريال",
+        image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4"
+      },
+      {
+        title: "باكج اذربيجان 7 ايام",
+        description: "استقبال وتوصيل\nفنادق 5 نجوم مع الافطار\nجولات سياحيه يوميه",
+        price: "ابتداء من 5300 ريال",
+        image: "https://images.unsplash.com/photo-1566073771259-6a8506099945"
+      },
+      {
+        title: "شمال تركيا",
+        description: "طربزون - ازنقول\n11 يوم\nيشمل على:\nسياره استلام وتسليم من المطار\nفنادق 5 نجوم مع الافطار",
+        price: "ابتداء من 7300 ريال",
+        image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
+      },
+      {
+        title: "باكج جورجيا",
+        description: "تبليسي وباتومي\n8 أيام\nفنادق 4 نجوم مع الافطار\nشامل جميع التنقلات",
+        price: "ابتداء من 5600 ريال",
+        image: "https://images.unsplash.com/photo-1565109298090-5a4951624745"
+      },
+      {
+        title: "باكج ارمينيا",
+        description: "يريفان وبحيرة سيفان\n7 أيام\nفنادق 4 نجوم مع الافطار\nشامل جميع التنقلات",
+        price: "ابتداء من 6000 ريال",
+        image: "https://images.unsplash.com/photo-1589998059171-988d887df646"
+      },
+      {
+        title: "باكج البانيا",
+        description: "تيرانا والريفيرا الألبانية\n9 أيام\nفنادق 4 نجوم مع الافطار\nشامل جميع التنقلات",
+        price: "ابتداء من 5250 ريال",
+        image: "https://images.unsplash.com/photo-1601232391536-69f73c0bb55e"
+      },
+      {
+        title: "باكج صربيا",
+        description: "بلغراد ونوفي ساد\n8 أيام\nفنادق 4 نجوم مع الافطار\nشامل جميع التنقلات",
+        price: "ابتداء من 5050 ريال",
+        image: "https://images.unsplash.com/photo-1608821664580-8886a929d6a8"
+      }
+    ]
+  }
+};
