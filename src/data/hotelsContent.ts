@@ -39,9 +39,9 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "Northern Turkey",
-        description: "Trabzon - Uzungol\n11 days\nIncludes:\nAirport transfers\n5-star hotels with breakfast",
+        description: "Trabzon - Uzungol\n10 days\n5-star hotels\nBreakfast included for 2 persons\nAirport pickup included",
         price: "Starting from $1,947",
-        image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
+        image: "public/lovable-uploads/8b78dcc6-91d5-4f3e-8059-487413c2c288.png"
       },
       {
         title: "Georgia Package",
@@ -94,9 +94,9 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "شمال تركيا",
-        description: "طربزون - ازنقول\n11 يوم\nيشمل على:\nسياره استلام وتسليم من المطار\nفنادق 5 نجوم مع الافطار",
+        description: "طربزون - ازنقول\n10 ايام\nفنادق 5 نجوم\nمع الافطار لشخصين\nسياره استلام من المطار",
         price: "ابتداء من 7300 ريال",
-        image: "https://images.unsplash.com/photo-1496307653780-42ee777d4833"
+        image: "public/lovable-uploads/8b78dcc6-91d5-4f3e-8059-487413c2c288.png"
       },
       {
         title: "باكج جورجيا",
