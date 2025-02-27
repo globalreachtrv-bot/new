@@ -1,6 +1,7 @@
 
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CalendarDays, Hotel, Users, Car } from "lucide-react";
 
 interface DealCardProps {
   title: string;
@@ -19,6 +20,12 @@ export const DealCard = ({
   index, 
   onClick 
 }: DealCardProps) => {
+  // تحويل الوصف إلى مصفوفة من الأسطر
+  const descriptionLines = description.split('\n');
+  
+  // التحقق مما إذا كانت هذه هي باقة البوسنة والهرسك
+  const isBosniaPackage = title.includes("Bosnia") || title.includes("البوسنة");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -39,9 +46,30 @@ export const DealCard = ({
           <CardTitle className="font-tajawal text-xl font-bold text-primary">{title}</CardTitle>
         </CardHeader>
         <CardContent className="p-4 pt-0">
-          <p className="text-gray-600 font-tajawal mb-4 whitespace-pre-line text-base leading-relaxed">
-            {description}
-          </p>
+          {isBosniaPackage ? (
+            <div className="text-gray-600 font-tajawal mb-4 text-base leading-relaxed space-y-2">
+              <div className="flex items-center gap-2">
+                <CalendarDays className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[0]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Hotel className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[1]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Users className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[2]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Car className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[3]}</span>
+              </div>
+            </div>
+          ) : (
+            <p className="text-gray-600 font-tajawal mb-4 whitespace-pre-line text-base leading-relaxed">
+              {description}
+            </p>
+          )}
           <p className="text-accent font-tajawal font-bold text-lg bg-accent/5 p-2 rounded-lg inline-block">
             {price}
           </p>
