@@ -76,7 +76,7 @@ export const hotelsContent: Record<string, HotelsContent> = {
     deals: [
       {
         title: "باكج البوسنة والهرسك",
-        description: "8 أيام بين سراييفو\nفندق ملك رجنسي  5 نجوم\nمع الافطار لشخصين\nسياره استلام من المطار",
+        description: "8 أيام بين سراييفو\nفندق ملك رجنسي ⭐⭐⭐⭐⭐\nمع الافطار لشخصين\nسياره استلام من المطار",
         price: "ابتداء من 6500 ريال",
         image: "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"
       },
