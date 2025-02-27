@@ -23,14 +23,14 @@ export const ParisHotelCard = ({
 
   // قائمة الأسعار للفنادق
   const hotelPrices: { [key: string]: number } = {
-    "Warwick Paris Hotel": 4562,
-    "فندق وارويك باريس": 4562,
-    "Armoni Paris Hotel": 4300,
-    "فندق أرموني باريس": 4300,
-    "The Peninsula Paris": 3905,
-    "ذا بنينسولا باريس": 3905,
-    "Shangri-La Paris": 5890,
-    "شانغريلا باريس": 5890
+    "Warwick Paris Hotel": 4953,
+    "فندق وارويك باريس": 4953,
+    "Armoni Paris Hotel": 4100,
+    "فندق أرموني باريس": 4100,
+    "The Peninsula Paris": 4800,
+    "ذا بنينسولا باريس": 4800,
+    "Shangri-La Paris": 4500,
+    "شانغريلا باريس": 4500
   };
 
   return (

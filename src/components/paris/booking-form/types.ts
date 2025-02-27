@@ -26,7 +26,7 @@ export type FormValues = z.infer<typeof formSchema>;
 export const hotels = [
   {
     name: "Warwick Paris Hotel",
-    price: "4200"
+    price: "4953"
   },
   {
     name: "Armoni Paris Hotel",
@@ -45,7 +45,7 @@ export const hotels = [
 export const hotelsAr = [
   {
     name: "فندق وارويك باريس",
-    price: "4200"
+    price: "4953"
   },
   {
     name: "فندق أرموني باريس",
