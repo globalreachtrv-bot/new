@@ -63,9 +63,9 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "Serbia Package",
-        description: "Belgrade & Novi Sad\n8 days tour\n4-star hotels with breakfast\nAll transfers included",
+        description: "Belgrade & Novi Sad\n8 days\n4-star hotels with breakfast\nAirport transfers\nGuided tours",
         price: "Starting from $1,350",
-        image: "https://images.unsplash.com/photo-1608821664580-8886a929d6a8"
+        image: "public/lovable-uploads/230d9da4-79a0-4e41-9ad8-874e87963c58.png"
       }
     ]
   },
@@ -118,9 +118,9 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "باكج صربيا",
-        description: "بلغراد ونوفي ساد\n8 أيام\nفنادق 4 نجوم مع الافطار\nشامل جميع التنقلات",
+        description: "بلغراد ونوفي ساد\n8 أيام\nفنادق 4 نجوم مع الافطار\nشامل الاستقبال والتوديع\nشامل جولات سياحية",
         price: "ابتداء من 5050 ريال",
-        image: "https://images.unsplash.com/photo-1608821664580-8886a929d6a8"
+        image: "public/lovable-uploads/230d9da4-79a0-4e41-9ad8-874e87963c58.png"
       }
     ]
   }
