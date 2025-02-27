@@ -19,12 +19,12 @@ const ParisOffer = () => {
       images: ["/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png"]
     },
     {
-      title: isEnglish ? "Armoni Paris Hotel" : "فندق أرموني باريس",
+      title: isEnglish ? "Grand Hotel Champs-Élysées Paris" : "جراند أوتيل شانز إليزيه باريس",
       stars: 5,
       description: isEnglish 
         ? "Modern comfort meets Parisian charm" 
         : "الراحة العصرية تلتقي مع سحر باريس",
-      images: ["/lovable-uploads/0ca16a00-0a99-4a1a-985a-f31a26c8f207.png"]
+      images: ["/lovable-uploads/2c8f36e4-336d-4fe1-9671-0a1a3a5e3649.png"]
     },
     {
       title: isEnglish ? "The Peninsula Paris" : "ذا بنينسولا باريس",

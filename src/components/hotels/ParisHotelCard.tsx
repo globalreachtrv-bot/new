@@ -25,8 +25,8 @@ export const ParisHotelCard = ({
   const hotelPrices: { [key: string]: number } = {
     "Warwick Paris Hotel": 4953,
     "فندق وارويك باريس": 4953,
-    "Armoni Paris Hotel": 4100,
-    "فندق أرموني باريس": 4100,
+    "Grand Hotel Champs-Élysées Paris": 4414,
+    "جراند أوتيل شانز إليزيه باريس": 4414,
     "The Peninsula Paris": 4800,
     "ذا بنينسولا باريس": 4800,
     "Shangri-La Paris": 4500,
