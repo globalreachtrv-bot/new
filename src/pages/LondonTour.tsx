@@ -64,7 +64,7 @@ const LondonTour = () => {
         {
           title: "Sanderson London",
           description: "Contemporary design hotel in trendy Fitzrovia",
-          image: "/lovable-uploads/32862693-2dfe-4a52-9d07-6dea6c30f24d.png",
+          image: "/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png",
           price: "8837",
           stars: 5
         }
@@ -122,7 +122,7 @@ const LondonTour = () => {
         {
           title: "فندق ساندرسون لندن",
           description: "فندق تصميم معاصر في منطقة فيتزروفيا العصرية",
-          image: "/lovable-uploads/32862693-2dfe-4a52-9d07-6dea6c30f24d.png",
+          image: "/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png",
           price: "8837",
           stars: 5
         }
