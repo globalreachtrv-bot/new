@@ -43,7 +43,7 @@ const LondonTour = () => {
         {
           title: "Radisson Blu Edwardian Bond Street, London",
           description: "Contemporary luxury in the heart of Mayfair",
-          image: "/lovable-uploads/aee5b3a3-0917-4cd7-a1fc-67c2e225c556.png",
+          image: "/lovable-uploads/97d8acbf-c1f5-4398-88d9-67ad54ea3dae.png",
           price: "6813",
           stars: 5
         },
@@ -101,7 +101,7 @@ const LondonTour = () => {
         {
           title: "فندق راديسون بلو إدوارديان بوند ستريت، لندن",
           description: "فخامة معاصرة في قلب مايفير",
-          image: "/lovable-uploads/aee5b3a3-0917-4cd7-a1fc-67c2e225c556.png",
+          image: "/lovable-uploads/97d8acbf-c1f5-4398-88d9-67ad54ea3dae.png",
           price: "6813",
           stars: 5
         },
