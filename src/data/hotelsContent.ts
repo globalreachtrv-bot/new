@@ -33,9 +33,9 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "Azerbaijan Package - 7 Days",
-        description: "Meet & Assist\n5-star hotels with breakfast\nDaily tours included",
+        description: "Baku - Gabala\n5-star hotels\nBreakfast included for 2 persons\nAirport transfers\nDaily touristic tours",
         price: "Starting from $1,413",
-        image: "https://images.unsplash.com/photo-1566073771259-6a8506099945"
+        image: "public/lovable-uploads/ff0db945-2e38-4100-b4df-6cd55d5683ed.png"
       },
       {
         title: "Northern Turkey",
@@ -88,9 +88,9 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "باكج اذربيجان 7 ايام",
-        description: "استقبال وتوصيل\nفنادق 5 نجوم مع الافطار\nجولات سياحيه يوميه",
+        description: "باكو - قبالا\nفنادق 5 نجوم\nمع الافطار لشخصين\nاستقبال وتوديع\nجولات سياحيه يومية",
         price: "ابتداء من 5300 ريال",
-        image: "https://images.unsplash.com/photo-1566073771259-6a8506099945"
+        image: "public/lovable-uploads/ff0db945-2e38-4100-b4df-6cd55d5683ed.png"
       },
       {
         title: "شمال تركيا",

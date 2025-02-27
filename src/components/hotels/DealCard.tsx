@@ -23,9 +23,10 @@ export const DealCard = ({
   // تحويل الوصف إلى مصفوفة من الأسطر
   const descriptionLines = description.split('\n');
   
-  // التحقق مما إذا كانت هذه هي باقة البوسنة والهرسك أو اسطنبول
+  // التحقق مما إذا كانت هذه هي باقة البوسنة والهرسك، اسطنبول، أو أذربيجان
   const isBosniaPackage = title.includes("Bosnia") || title.includes("البوسنة");
   const isIstanbulPackage = title.includes("Istanbul") || title.includes("اسطنبول");
+  const isAzerbaijanPackage = title.includes("Azerbaijan") || title.includes("اذربيجان");
 
   return (
     <motion.div
@@ -67,6 +68,29 @@ export const DealCard = ({
               </div>
             </div>
           ) : isIstanbulPackage ? (
+            <div className="text-gray-600 font-tajawal mb-4 text-base leading-relaxed space-y-2">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[0]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Hotel className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[1]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Users className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[2]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Car className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[3]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CalendarDays className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[4]}</span>
+              </div>
+            </div>
+          ) : isAzerbaijanPackage ? (
             <div className="text-gray-600 font-tajawal mb-4 text-base leading-relaxed space-y-2">
               <div className="flex items-center gap-2">
                 <MapPin className="h-5 w-5 text-primary" />
