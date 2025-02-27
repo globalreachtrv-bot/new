@@ -86,8 +86,8 @@ export const arCairoHotels: CairoHotelsContent = {
       + "لمدة 5 أيام\n\n"
       + "السعر: 3,437 ريال",
       images: [
-        "/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png",
-        "/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png"
+        "/lovable-uploads/925646a8-330a-4ac9-b60b-0fe7cf6f6b29.png",
+        "/lovable-uploads/925646a8-330a-4ac9-b60b-0fe7cf6f6b29.png"
       ]
     },
     {

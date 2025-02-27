@@ -56,8 +56,8 @@ export const enCairoHotels: CairoHotelsContent = {
       stars: 5,
       description: "Centrally located hotel with panoramic views of the Nile and the city.\n\nDeluxe room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 3,437 SAR",
       images: [
-        "/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png",
-        "/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png"
+        "/lovable-uploads/925646a8-330a-4ac9-b60b-0fe7cf6f6b29.png",
+        "/lovable-uploads/925646a8-330a-4ac9-b60b-0fe7cf6f6b29.png"
       ]
     },
     {
