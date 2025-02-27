@@ -15,8 +15,8 @@ const LondonTour = () => {
         {
           title: "The Royal Garden Hotel",
           description: "Experience luxury and elegance in the heart of London",
-          image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
-          price: "4500",
+          image: "/lovable-uploads/44acd96b-913a-4691-a346-47b6d1335c43.png",
+          price: "7963",
           stars: 5
         },
         {
@@ -45,8 +45,8 @@ const LondonTour = () => {
         {
           title: "فندق رويال جاردن",
           description: "استمتع بالفخامة والأناقة في قلب لندن",
-          image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
-          price: "4500",
+          image: "/lovable-uploads/44acd96b-913a-4691-a346-47b6d1335c43.png",
+          price: "7963",
           stars: 5
         },
         {
