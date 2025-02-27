@@ -1,3 +1,4 @@
+
 import { CairoHotelsData } from "@/types/hotel";
 
 export const cairoHotelsContent: CairoHotelsData = {
@@ -27,7 +28,7 @@ export const cairoHotelsContent: CairoHotelsData = {
       {
         title: "Cairo Marriott Hotel Omar Khayyam",
         stars: 5,
-        description: "Historic palace turned luxury hotel with beautiful gardens and Nile views.\n\nDouble room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 3,560 SAR",
+        description: "Historic palace turned luxury hotel with beautiful gardens and Nile views.\n\nDouble room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 3,935 SAR",
         images: [
           "/lovable-uploads/ee6c4306-aea2-4201-b176-0c797a1fc984.png",
           "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png"
@@ -36,7 +37,7 @@ export const cairoHotelsContent: CairoHotelsData = {
       {
         title: "Fairmont Nile City",
         stars: 5,
-        description: "Modern luxury hotel offering breathtaking views of the Nile river and premium amenities.\n\nDouble room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 4,800 SAR",
+        description: "Modern luxury hotel offering breathtaking views of the Nile river and premium amenities.\n\nDouble room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 4,543 SAR",
         images: [
           "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png",
           "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png"
@@ -85,7 +86,7 @@ export const cairoHotelsContent: CairoHotelsData = {
         + "شامل الإفطار\n"
         + "شامل الضريبة\n"
         + "لمدة 5 أيام\n\n"
-        + "السعر: 3560 ريال",
+        + "السعر: 3,935 ريال",
         images: [
           "/lovable-uploads/ee6c4306-aea2-4201-b176-0c797a1fc984.png",
           "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png"
@@ -99,7 +100,7 @@ export const cairoHotelsContent: CairoHotelsData = {
         + "شامل الإفطار\n"
         + "شامل الضريبة\n"
         + "لمدة 5 أيام\n\n"
-        + "السعر: 4800 ريال",
+        + "السعر: 4,543 ريال",
         images: [
           "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png",
           "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png"

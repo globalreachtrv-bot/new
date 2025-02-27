@@ -34,11 +34,11 @@ export const hotels = [
   },
   {
     name: "Cairo Marriott Hotel",
-    price: "3560"
+    price: "3935"
   },
   {
     name: "Fairmont Nile City",
-    price: "4800"
+    price: "4543"
   }
 ];
 
@@ -53,10 +53,10 @@ export const hotelsAr = [
   },
   {
     name: "فندق ماريوت القاهرة",
-    price: "3560"
+    price: "3935"
   },
   {
     name: "فيرمونت النيل",
-    price: "4800"
+    price: "4543"
   }
 ];
