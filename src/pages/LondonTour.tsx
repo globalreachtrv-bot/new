@@ -57,7 +57,7 @@ const LondonTour = () => {
         {
           title: "The Gore London - Starhotels Collezione",
           description: "Historic charm near Royal Albert Hall",
-          image: "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png",
+          image: "/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png",
           price: "6697",
           stars: 5
         },
@@ -115,7 +115,7 @@ const LondonTour = () => {
         {
           title: "فندق ذا غور لندن – ستارهوتيلز كوليزيوني",
           description: "سحر تاريخي بالقرب من قاعة ألبرت الملكية",
-          image: "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png",
+          image: "/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png",
           price: "6697",
           stars: 5
         },
