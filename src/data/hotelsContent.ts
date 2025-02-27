@@ -45,9 +45,9 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "Georgia Package",
-        description: "Tbilisi & Batumi\n8 days tour\n4-star hotels with breakfast\nAll transfers included",
+        description: "Tbilisi - Borjomi - Batumi\n10 days\n5-star hotels\nBreakfast included for 2 persons\nAirport transfers\nGuided tours",
         price: "Starting from $1,500",
-        image: "https://images.unsplash.com/photo-1565109298090-5a4951624745"
+        image: "public/lovable-uploads/38813c05-c2be-4bb8-94df-22b0722bec13.png"
       },
       {
         title: "Armenia Package",
@@ -100,9 +100,9 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "باكج جورجيا",
-        description: "تبليسي وباتومي\n8 أيام\nفنادق 4 نجوم مع الافطار\nشامل جميع التنقلات",
+        description: "تبليسي - برجومي - وباتومي\n10 ايام\nفنادق 5 نجوم\nمع الافطار لشخصين\nاستقبال وتوديع\nجولات سياحية مع مرشد",
         price: "ابتداء من 5600 ريال",
-        image: "https://images.unsplash.com/photo-1565109298090-5a4951624745"
+        image: "public/lovable-uploads/38813c05-c2be-4bb8-94df-22b0722bec13.png"
       },
       {
         title: "باكج ارمينيا",

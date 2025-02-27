@@ -1,7 +1,7 @@
 
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CalendarDays, Hotel, Users, Car, MapPin } from "lucide-react";
+import { CalendarDays, Hotel, Users, Car, MapPin, Map } from "lucide-react";
 
 interface DealCardProps {
   title: string;
@@ -23,11 +23,12 @@ export const DealCard = ({
   // تحويل الوصف إلى مصفوفة من الأسطر
   const descriptionLines = description.split('\n');
   
-  // التحقق مما إذا كانت هذه هي باقة البوسنة والهرسك، اسطنبول، أذربيجان أو شمال تركيا
+  // التحقق مما إذا كانت هذه هي باقة البوسنة والهرسك، اسطنبول، أذربيجان، شمال تركيا أو جورجيا
   const isBosniaPackage = title.includes("Bosnia") || title.includes("البوسنة");
   const isIstanbulPackage = title.includes("Istanbul") || title.includes("اسطنبول");
   const isAzerbaijanPackage = title.includes("Azerbaijan") || title.includes("اذربيجان");
   const isNorthernTurkeyPackage = title.includes("Northern Turkey") || title.includes("شمال تركيا");
+  const isGeorgiaPackage = title.includes("Georgia") || title.includes("جورجيا");
 
   return (
     <motion.div
@@ -135,6 +136,33 @@ export const DealCard = ({
               <div className="flex items-center gap-2">
                 <Car className="h-5 w-5 text-primary" />
                 <span>{descriptionLines[4]}</span>
+              </div>
+            </div>
+          ) : isGeorgiaPackage ? (
+            <div className="text-gray-600 font-tajawal mb-4 text-base leading-relaxed space-y-2">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[0]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CalendarDays className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[1]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Hotel className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[2]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Users className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[3]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Car className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[4]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Map className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[5]}</span>
               </div>
             </div>
           ) : (
