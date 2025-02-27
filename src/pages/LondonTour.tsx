@@ -50,7 +50,7 @@ const LondonTour = () => {
         {
           title: "The Franklin London - Starhotels Collezione",
           description: "Elegant boutique hotel in Knightsbridge",
-          image: "/lovable-uploads/95472127-29a4-4561-97bd-2b160d70a083.png",
+          image: "/lovable-uploads/63d333b4-1e12-4b19-b483-65c6e2af2441.png",
           price: "8612",
           stars: 5
         },
@@ -108,7 +108,7 @@ const LondonTour = () => {
         {
           title: "فندق فرانكلين لندن - ستارهوتيلز كوليزيوني",
           description: "فندق بوتيك أنيق في نايتسبريدج",
-          image: "/lovable-uploads/95472127-29a4-4561-97bd-2b160d70a083.png",
+          image: "/lovable-uploads/63d333b4-1e12-4b19-b483-65c6e2af2441.png",
           price: "8612",
           stars: 5
         },
