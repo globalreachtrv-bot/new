@@ -33,8 +33,8 @@ export const hotels = [
     price: "7963"
   },
   {
-    name: "The Beau Tree Hotel",
-    price: "5600"
+    name: "DoubleTree by Hilton London Marble Arch",
+    price: "6817"
   },
   {
     name: "The Mandeville Hotel",
@@ -52,8 +52,8 @@ export const hotelsAr = [
     price: "7963"
   },
   {
-    name: "فندق ذا بو تري",
-    price: "5600"
+    name: "دبلتري باي هيلتون لندن ماربل آرتش",
+    price: "6817"
   },
   {
     name: "فندق ذا ماندفيل أوتيل",

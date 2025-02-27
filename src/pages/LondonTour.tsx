@@ -27,10 +27,10 @@ const LondonTour = () => {
           stars: 5
         },
         {
-          title: "The Beau Tree Hotel",
+          title: "DoubleTree by Hilton London Marble Arch",
           description: "Art Deco glamour in Mayfair",
-          image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
-          price: "5600",
+          image: "/lovable-uploads/5541304b-644f-4803-9f63-05d3a01fc49a.png",
+          price: "6817",
           stars: 5
         },
         {
@@ -57,10 +57,10 @@ const LondonTour = () => {
           stars: 5
         },
         {
-          title: "فندق ذا بو تري",
+          title: "دبلتري باي هيلتون لندن ماربل آرتش",
           description: "فخامة الآرت ديكو في مايفير",
-          image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
-          price: "5600",
+          image: "/lovable-uploads/5541304b-644f-4803-9f63-05d3a01fc49a.png",
+          price: "6817",
           stars: 5
         },
         {
