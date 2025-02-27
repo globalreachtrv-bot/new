@@ -75,8 +75,8 @@ export const cairoHotelsContent: CairoHotelsData = {
         stars: 5,
         description: "Contemporary hotel with exceptional facilities in the heart of Cairo.\n\nDeluxe room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 4,655 SAR",
         images: [
-          "/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png",
-          "/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png"
+          "/lovable-uploads/80e362da-f46b-4e9a-8637-1597e208d9f8.png",
+          "/lovable-uploads/80e362da-f46b-4e9a-8637-1597e208d9f8.png"
         ]
       }
     ]
@@ -194,8 +194,8 @@ export const cairoHotelsContent: CairoHotelsData = {
         + "لمدة 5 أيام\n\n"
         + "السعر: 4,655 ريال",
         images: [
-          "/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png",
-          "/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png"
+          "/lovable-uploads/80e362da-f46b-4e9a-8637-1597e208d9f8.png",
+          "/lovable-uploads/80e362da-f46b-4e9a-8637-1597e208d9f8.png"
         ]
       }
     ]
