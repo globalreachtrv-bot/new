@@ -27,9 +27,9 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "Istanbul Package - 10 Days",
-        description: "Istanbul - Bursa - Sapanca\nIncludes airport transfers\n4-star hotels with breakfast\nTouristic tours included",
+        description: "Istanbul - Bursa\n4-star hotels\nBreakfast included for 2 persons\nAirport transfers\nDaily touristic tours",
         price: "Starting from $2,293",
-        image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4"
+        image: "public/lovable-uploads/e27ae549-46d6-47c5-b97a-0719236febed.png"
       },
       {
         title: "Azerbaijan Package - 7 Days",
@@ -82,9 +82,9 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "باكج اسطنبول 10 ايام",
-        description: "اسطنبول - بورصه - سبنجه\nشامل الاستقبال والتوصيل\nفنادق 4 نجوم مع الافطار\nجولات سياحيه",
+        description: "اسطنبول - بورصه\nفنادق 4 نجوم\nمع الافطار لشخصين\nاستقبال وتوديع\nجولات سياحيه يومية",
         price: "ابتداء من 8600 ريال",
-        image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4"
+        image: "public/lovable-uploads/e27ae549-46d6-47c5-b97a-0719236febed.png"
       },
       {
         title: "باكج اذربيجان 7 ايام",

@@ -1,7 +1,7 @@
 
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CalendarDays, Hotel, Users, Car } from "lucide-react";
+import { CalendarDays, Hotel, Users, Car, MapPin } from "lucide-react";
 
 interface DealCardProps {
   title: string;
@@ -23,8 +23,9 @@ export const DealCard = ({
   // تحويل الوصف إلى مصفوفة من الأسطر
   const descriptionLines = description.split('\n');
   
-  // التحقق مما إذا كانت هذه هي باقة البوسنة والهرسك
+  // التحقق مما إذا كانت هذه هي باقة البوسنة والهرسك أو اسطنبول
   const isBosniaPackage = title.includes("Bosnia") || title.includes("البوسنة");
+  const isIstanbulPackage = title.includes("Istanbul") || title.includes("اسطنبول");
 
   return (
     <motion.div
@@ -63,6 +64,29 @@ export const DealCard = ({
               <div className="flex items-center gap-2">
                 <Car className="h-5 w-5 text-primary" />
                 <span>{descriptionLines[3]}</span>
+              </div>
+            </div>
+          ) : isIstanbulPackage ? (
+            <div className="text-gray-600 font-tajawal mb-4 text-base leading-relaxed space-y-2">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[0]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Hotel className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[1]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Users className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[2]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Car className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[3]}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CalendarDays className="h-5 w-5 text-primary" />
+                <span>{descriptionLines[4]}</span>
               </div>
             </div>
           ) : (
