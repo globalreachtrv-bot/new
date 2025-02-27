@@ -57,9 +57,9 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "Albania Package",
-        description: "Tirana & Albanian Riviera\n9 days tour\n4-star hotels with breakfast\nAll transfers included",
+        description: "Tirana & Albanian Riviera\n10 days\n4-star hotels\nBreakfast included\nAirport transfers\nDaily touristic tours",
         price: "Starting from $1,400",
-        image: "https://images.unsplash.com/photo-1601232391536-69f73c0bb55e"
+        image: "public/lovable-uploads/51f88416-f330-4949-a2a3-3881ede39d60.png"
       },
       {
         title: "Serbia Package",
@@ -112,9 +112,9 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "باكج البانيا",
-        description: "تيرانا والريفيرا الألبانية\n9 أيام\nفنادق 4 نجوم مع الافطار\nشامل جميع التنقلات",
+        description: "تيرانا والريفيرا الألبانية\n10 أيام\nفنادق 4 نجوم\nالافطار\nشامل الاستقبال والتوديع\nشامل جولات سياحية",
         price: "ابتداء من 5250 ريال",
-        image: "https://images.unsplash.com/photo-1601232391536-69f73c0bb55e"
+        image: "public/lovable-uploads/51f88416-f330-4949-a2a3-3881ede39d60.png"
       },
       {
         title: "باكج صربيا",
