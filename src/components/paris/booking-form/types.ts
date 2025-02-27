@@ -37,8 +37,8 @@ export const hotels = [
     price: "5266"
   },
   {
-    name: "Shangri-La Paris",
-    price: "4500"
+    name: "Sofitel Paris Baltimore Tour Eiffel",
+    price: "6625"
   }
 ];
 
@@ -56,7 +56,7 @@ export const hotelsAr = [
     price: "5266"
   },
   {
-    name: "شانغريلا باريس",
-    price: "4500"
+    name: "سوفيتيل باريس بالتيمور تور إيفل",
+    price: "6625"
   }
 ];

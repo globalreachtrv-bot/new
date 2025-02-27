@@ -29,8 +29,8 @@ export const ParisHotelCard = ({
     "جراند أوتيل شانز إليزيه باريس": 4414,
     "Maison Albar Hotels Le Champs-Élysées": 5266,
     "ميزون ألبار أوتيلز لو شانز إليزيه": 5266,
-    "Shangri-La Paris": 4500,
-    "شانغريلا باريس": 4500
+    "Sofitel Paris Baltimore Tour Eiffel": 6625,
+    "سوفيتيل باريس بالتيمور تور إيفل": 6625
   };
 
   return (

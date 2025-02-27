@@ -35,12 +35,12 @@ const ParisOffer = () => {
       images: ["/lovable-uploads/9ae963bc-9450-457f-883b-2bd6d4316b48.png"]
     },
     {
-      title: isEnglish ? "Shangri-La Paris" : "شانغريلا باريس",
+      title: isEnglish ? "Sofitel Paris Baltimore Tour Eiffel" : "سوفيتيل باريس بالتيمور تور إيفل",
       stars: 5,
       description: isEnglish 
         ? "Asian hospitality meets French art de vivre" 
         : "الضيافة الآسيوية تلتقي مع فن الحياة الفرنسي",
-      images: ["/lovable-uploads/e52fd395-0a47-46cb-bf81-9c2d1234512c.png"]
+      images: ["/lovable-uploads/ebb54ae2-f4ec-4d4f-adc0-131225c87cbe.png"]
     }
   ];
 
