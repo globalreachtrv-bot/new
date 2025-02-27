@@ -45,7 +45,7 @@ const LondonTour = () => {
       
       <div className="w-full h-[400px] relative overflow-hidden">
         <img 
-          src="/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png"
+          src="/lovable-uploads/7d5957b5-05ba-46fe-abbd-896dafa33e82.png"
           alt="London Hotels Banner"
           className="w-full h-full object-cover"
         />
