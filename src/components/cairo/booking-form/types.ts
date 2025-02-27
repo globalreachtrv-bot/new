@@ -30,7 +30,7 @@ export const hotels = [
   },
   {
     name: "Sofitel El Gezirah",
-    price: "3800"
+    price: "5902"
   },
   {
     name: "Cairo Marriott Hotel",
@@ -49,7 +49,7 @@ export const hotelsAr = [
   },
   {
     name: "سوفيتيل الجزيرة",
-    price: "3800"
+    price: "5902"
   },
   {
     name: "فندق ماريوت القاهرة",

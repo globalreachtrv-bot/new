@@ -18,7 +18,7 @@ export const cairoHotelsContent: CairoHotelsData = {
       {
         title: "Sofitel El Gezirah",
         stars: 5,
-        description: "Luxury hotel on the banks of the Nile, offering exceptional views and world-class service.\n\nPremium room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 3,800 SAR",
+        description: "Luxury hotel on the banks of the Nile, offering exceptional views and world-class service.\n\nPremium room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 5,902 SAR",
         images: [
           "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png",
           "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png"
@@ -71,7 +71,7 @@ export const cairoHotelsContent: CairoHotelsData = {
         + "مع الإفطار\n"
         + "شامل الضريبة\n"
         + "لمدة 5 أيام\n\n"
-        + "السعر: 3800 ريال",
+        + "السعر: 5,902 ريال",
         images: [
           "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png",
           "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png"
