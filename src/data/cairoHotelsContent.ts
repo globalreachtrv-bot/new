@@ -1,4 +1,3 @@
-
 import { CairoHotelsData } from "@/types/hotel";
 
 export const cairoHotelsContent: CairoHotelsData = {
@@ -10,7 +9,7 @@ export const cairoHotelsContent: CairoHotelsData = {
       {
         title: "Conrad Cairo Hotel - Sofitel Cairo Downtown Nile",
         stars: 5,
-        description: "Experience luxury living at Conrad Cairo. Located in the heart of the city with stunning Nile views.\n\nDeluxe room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 3,600 SAR",
+        description: "Experience luxury living at Conrad Cairo. Located in the heart of the city with stunning Nile views.\n\nDeluxe room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 4,631 SAR",
         images: [
           "/lovable-uploads/8328f71b-ab5b-4792-9db7-06db85f41e02.png",
           "/lovable-uploads/e36ff51a-66d1-4db2-8a2b-eff17280f8e2.png"
@@ -58,7 +57,7 @@ export const cairoHotelsContent: CairoHotelsData = {
         + "مع الإفطار\n"
         + "شامل الضريبة\n"
         + "لمدة 5 أيام\n\n"
-        + "السعر: 3600 ريال",
+        + "السعر: 4,631 ريال",
         images: [
           "/lovable-uploads/8328f71b-ab5b-4792-9db7-06db85f41e02.png",
           "/lovable-uploads/e36ff51a-66d1-4db2-8a2b-eff17280f8e2.png"
