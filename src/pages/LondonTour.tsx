@@ -39,6 +39,34 @@ const LondonTour = () => {
           image: "/lovable-uploads/fb837b05-6fdc-4802-a754-ff71b467d337.png",
           price: "7518",
           stars: 5
+        },
+        {
+          title: "Radisson Blu Edwardian Bond Street, London",
+          description: "Contemporary luxury in the heart of Mayfair",
+          image: "/lovable-uploads/aee5b3a3-0917-4cd7-a1fc-67c2e225c556.png",
+          price: "6813",
+          stars: 5
+        },
+        {
+          title: "The Franklin London - Starhotels Collezione",
+          description: "Elegant boutique hotel in Knightsbridge",
+          image: "/lovable-uploads/95472127-29a4-4561-97bd-2b160d70a083.png",
+          price: "8612",
+          stars: 5
+        },
+        {
+          title: "The Gore London - Starhotels Collezione",
+          description: "Historic charm near Royal Albert Hall",
+          image: "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png",
+          price: "6697",
+          stars: 5
+        },
+        {
+          title: "Sanderson London",
+          description: "Contemporary design hotel in trendy Fitzrovia",
+          image: "/lovable-uploads/32862693-2dfe-4a52-9d07-6dea6c30f24d.png",
+          price: "8837",
+          stars: 5
         }
       ]
     : [
@@ -68,6 +96,34 @@ const LondonTour = () => {
           description: "فخامة بجوار الحدائق الملكية في لندن",
           image: "/lovable-uploads/fb837b05-6fdc-4802-a754-ff71b467d337.png",
           price: "7518",
+          stars: 5
+        },
+        {
+          title: "فندق راديسون بلو إدوارديان بوند ستريت، لندن",
+          description: "فخامة معاصرة في قلب مايفير",
+          image: "/lovable-uploads/aee5b3a3-0917-4cd7-a1fc-67c2e225c556.png",
+          price: "6813",
+          stars: 5
+        },
+        {
+          title: "فندق فرانكلين لندن - ستارهوتيلز كوليزيوني",
+          description: "فندق بوتيك أنيق في نايتسبريدج",
+          image: "/lovable-uploads/95472127-29a4-4561-97bd-2b160d70a083.png",
+          price: "8612",
+          stars: 5
+        },
+        {
+          title: "فندق ذا غور لندن – ستارهوتيلز كوليزيوني",
+          description: "سحر تاريخي بالقرب من قاعة ألبرت الملكية",
+          image: "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png",
+          price: "6697",
+          stars: 5
+        },
+        {
+          title: "فندق ساندرسون لندن",
+          description: "فندق تصميم معاصر في منطقة فيتزروفيا العصرية",
+          image: "/lovable-uploads/32862693-2dfe-4a52-9d07-6dea6c30f24d.png",
+          price: "8837",
           stars: 5
         }
       ];
@@ -99,7 +155,7 @@ const LondonTour = () => {
       </div>
 
       <main className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-7xl mx-auto mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-7xl mx-auto mb-12">
           {displayHotels.map((hotel, index) => (
             <LondonHotelCard
               key={index}

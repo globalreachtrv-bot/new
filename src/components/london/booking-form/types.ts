@@ -39,6 +39,22 @@ export const hotels = [
   {
     name: "The Mandeville Hotel",
     price: "7518"
+  },
+  {
+    name: "Radisson Blu Edwardian Bond Street, London",
+    price: "6813"
+  },
+  {
+    name: "The Franklin London - Starhotels Collezione",
+    price: "8612"
+  },
+  {
+    name: "The Gore London - Starhotels Collezione",
+    price: "6697"
+  },
+  {
+    name: "Sanderson London",
+    price: "8837"
   }
 ];
 
@@ -58,5 +74,21 @@ export const hotelsAr = [
   {
     name: "فندق ذا ماندفيل أوتيل",
     price: "7518"
+  },
+  {
+    name: "فندق راديسون بلو إدوارديان بوند ستريت، لندن",
+    price: "6813"
+  },
+  {
+    name: "فندق فرانكلين لندن - ستارهوتيلز كوليزيوني",
+    price: "8612"
+  },
+  {
+    name: "فندق ذا غور لندن – ستارهوتيلز كوليزيوني",
+    price: "6697"
+  },
+  {
+    name: "فندق ساندرسون لندن",
+    price: "8837"
   }
 ];
