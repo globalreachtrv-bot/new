@@ -22,8 +22,8 @@ const LondonTour = () => {
         {
           title: "The Cumberland London",
           description: "Iconic luxury hotel with unparalleled service",
-          image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
-          price: "3900",
+          image: "/lovable-uploads/114ccd3c-9609-465a-81da-62bc830b0b67.png",
+          price: "7963",
           stars: 5
         },
         {
@@ -52,8 +52,8 @@ const LondonTour = () => {
         {
           title: "فندق كمبرلاند لندن",
           description: "فندق فاخر مميز مع خدمة لا مثيل لها",
-          image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
-          price: "3900",
+          image: "/lovable-uploads/114ccd3c-9609-465a-81da-62bc830b0b67.png",
+          price: "7963",
           stars: 5
         },
         {
