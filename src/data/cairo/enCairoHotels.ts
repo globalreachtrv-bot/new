@@ -47,8 +47,8 @@ export const enCairoHotels: CairoHotelsContent = {
       stars: 5,
       description: "Iconic hotel with exceptional service and stunning views of the Nile.\n\nDeluxe room for 2 persons\nBreakfast included\nTax included\nDuration: 5 days\n\nPrice: 4,191 SAR",
       images: [
-        "/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png",
-        "/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png"
+        "/lovable-uploads/6d25f5d7-d5ed-460e-bb59-fdd6c449802c.png",
+        "/lovable-uploads/6d25f5d7-d5ed-460e-bb59-fdd6c449802c.png"
       ]
     },
     {
