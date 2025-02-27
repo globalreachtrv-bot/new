@@ -33,8 +33,8 @@ export const hotels = [
     price: "4414"
   },
   {
-    name: "The Peninsula Paris",
-    price: "4800"
+    name: "Maison Albar Hotels Le Champs-Élysées",
+    price: "5266"
   },
   {
     name: "Shangri-La Paris",
@@ -52,8 +52,8 @@ export const hotelsAr = [
     price: "4414"
   },
   {
-    name: "ذا بنينسولا باريس",
-    price: "4800"
+    name: "ميزون ألبار أوتيلز لو شانز إليزيه",
+    price: "5266"
   },
   {
     name: "شانغريلا باريس",

@@ -27,8 +27,8 @@ export const ParisHotelCard = ({
     "فندق وارويك باريس": 4953,
     "Grand Hotel Champs-Élysées Paris": 4414,
     "جراند أوتيل شانز إليزيه باريس": 4414,
-    "The Peninsula Paris": 4800,
-    "ذا بنينسولا باريس": 4800,
+    "Maison Albar Hotels Le Champs-Élysées": 5266,
+    "ميزون ألبار أوتيلز لو شانز إليزيه": 5266,
     "Shangri-La Paris": 4500,
     "شانغريلا باريس": 4500
   };

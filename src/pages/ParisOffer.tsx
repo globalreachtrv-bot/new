@@ -27,12 +27,12 @@ const ParisOffer = () => {
       images: ["/lovable-uploads/2c8f36e4-336d-4fe1-9671-0a1a3a5e3649.png"]
     },
     {
-      title: isEnglish ? "The Peninsula Paris" : "ذا بنينسولا باريس",
+      title: isEnglish ? "Maison Albar Hotels Le Champs-Élysées" : "ميزون ألبار أوتيلز لو شانز إليزيه",
       stars: 5,
       description: isEnglish 
         ? "Unparalleled luxury in a historic setting" 
         : "رفاهية لا مثيل لها في موقع تاريخي",
-      images: ["/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"]
+      images: ["/lovable-uploads/9ae963bc-9450-457f-883b-2bd6d4316b48.png"]
     },
     {
       title: isEnglish ? "Shangri-La Paris" : "شانغريلا باريس",
