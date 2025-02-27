@@ -23,7 +23,7 @@ export const hotelsContent: Record<string, HotelsContent> = {
         title: "Bosnia and Herzegovina Package",
         description: "8 days in Sarajevo\nMelek Regency Hotel - 5 stars\nBreakfast included for 2 persons\nAirport pickup included",
         price: "Starting from $1,733",
-        image: "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"
+        image: "public/lovable-uploads/1c5c693b-4aaa-4c2f-aec8-e388aaa222b5.png"
       },
       {
         title: "Istanbul Package - 10 Days",
@@ -78,7 +78,7 @@ export const hotelsContent: Record<string, HotelsContent> = {
         title: "باكج البوسنة والهرسك",
         description: "8 أيام بين سراييفو\nفندق ملك رجنسي ⭐⭐⭐⭐⭐\nمع الافطار لشخصين\nسياره استلام من المطار",
         price: "ابتداء من 6500 ريال",
-        image: "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"
+        image: "public/lovable-uploads/1c5c693b-4aaa-4c2f-aec8-e388aaa222b5.png"
       },
       {
         title: "باكج اسطنبول 10 ايام",
