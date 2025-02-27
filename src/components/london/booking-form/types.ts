@@ -37,8 +37,8 @@ export const hotels = [
     price: "5600"
   },
   {
-    name: "Mandarin Oriental Hyde Park",
-    price: "5900"
+    name: "The Mandeville Hotel",
+    price: "7518"
   }
 ];
 
@@ -56,7 +56,7 @@ export const hotelsAr = [
     price: "5600"
   },
   {
-    name: "ماندارين أورينتال هايد بارك",
-    price: "5900"
+    name: "فندق ذا ماندفيل أوتيل",
+    price: "7518"
   }
 ];

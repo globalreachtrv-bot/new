@@ -34,10 +34,10 @@ const LondonTour = () => {
           stars: 5
         },
         {
-          title: "Mandarin Oriental Hyde Park",
+          title: "The Mandeville Hotel",
           description: "Luxury by the royal parks of London",
-          image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
-          price: "5900",
+          image: "/lovable-uploads/fb837b05-6fdc-4802-a754-ff71b467d337.png",
+          price: "7518",
           stars: 5
         }
       ]
@@ -64,10 +64,10 @@ const LondonTour = () => {
           stars: 5
         },
         {
-          title: "ماندارين أورينتال هايد بارك",
+          title: "فندق ذا ماندفيل أوتيل",
           description: "فخامة بجوار الحدائق الملكية في لندن",
-          image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
-          price: "5900",
+          image: "/lovable-uploads/fb837b05-6fdc-4802-a754-ff71b467d337.png",
+          price: "7518",
           stars: 5
         }
       ];
