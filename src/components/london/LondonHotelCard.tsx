@@ -9,6 +9,7 @@ interface LondonHotelCardProps {
   stars: number;
   description: string;
   image: string;
+  price: string;
   index: number;
 }
 
@@ -17,28 +18,10 @@ export const LondonHotelCard = ({
   stars,
   description,
   image,
+  price,
   index,
 }: LondonHotelCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
-
-  const getPrice = (hotelTitle: string): string => {
-    switch (hotelTitle) {
-      case "The Royal Garden Hotel":
-      case "فندق رويال جاردن":
-        return "4500";
-      case "The Cumberland London":
-      case "فندق كمبرلاند لندن":
-        return "3900";
-      case "The Beau Tree Hotel":
-      case "فندق ذا بو تري":
-        return "5600";
-      case "Mandarin Oriental Hyde Park":
-      case "ماندارين أورينتال هايد بارك":
-        return "5900";
-      default:
-        return "3200";
-    }
-  };
 
   return (
     <motion.div
@@ -99,7 +82,7 @@ export const LondonHotelCard = ({
 
         <div className="mt-auto text-right">
           <p className="text-[#ea384c] font-bold font-tajawal text-lg">
-            {getPrice(title)} {isEnglish ? "SAR" : "ريال"}
+            {price} {isEnglish ? "SAR" : "ريال"}
           </p>
         </div>
       </div>

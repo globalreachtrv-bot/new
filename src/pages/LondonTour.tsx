@@ -5,39 +5,72 @@ import { motion } from "framer-motion";
 import { LanguageContext } from "../App";
 import { LondonHotelBookingForm } from "@/components/london/LondonHotelBookingForm";
 import { LondonHotelCard } from "@/components/london/LondonHotelCard";
+import { hotels, hotelsAr } from "@/components/london/booking-form/types";
 
 const LondonTour = () => {
   const { isEnglish } = useContext(LanguageContext);
 
-  const hotels = [
-    {
-      title: isEnglish ? "The Savoy" : "ذا سافوي",
-      description: isEnglish 
-        ? "Experience luxury and elegance in the heart of London"
-        : "استمتع بالفخامة والأناقة في قلب لندن",
-      image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
-      price: "2,500",
-      stars: 5
-    },
-    {
-      title: isEnglish ? "The Ritz London" : "ذا ريتز لندن",
-      description: isEnglish 
-        ? "Iconic luxury hotel with unparalleled service"
-        : "فندق فاخر مميز مع خدمة لا مثيل لها",
-      image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
-      price: "3,000",
-      stars: 5
-    },
-    {
-      title: isEnglish ? "Claridge's" : "كلاريدجز",
-      description: isEnglish 
-        ? "Art Deco glamour in Mayfair"
-        : "فخامة الآرت ديكو في مايفير",
-      image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
-      price: "2,800",
-      stars: 5
-    }
-  ];
+  const displayHotels = isEnglish 
+    ? [
+        {
+          title: "The Royal Garden Hotel",
+          description: "Experience luxury and elegance in the heart of London",
+          image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
+          price: "4500",
+          stars: 5
+        },
+        {
+          title: "The Cumberland London",
+          description: "Iconic luxury hotel with unparalleled service",
+          image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
+          price: "3900",
+          stars: 5
+        },
+        {
+          title: "The Beau Tree Hotel",
+          description: "Art Deco glamour in Mayfair",
+          image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
+          price: "5600",
+          stars: 5
+        },
+        {
+          title: "Mandarin Oriental Hyde Park",
+          description: "Luxury by the royal parks of London",
+          image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
+          price: "5900",
+          stars: 5
+        }
+      ]
+    : [
+        {
+          title: "فندق رويال جاردن",
+          description: "استمتع بالفخامة والأناقة في قلب لندن",
+          image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
+          price: "4500",
+          stars: 5
+        },
+        {
+          title: "فندق كمبرلاند لندن",
+          description: "فندق فاخر مميز مع خدمة لا مثيل لها",
+          image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
+          price: "3900",
+          stars: 5
+        },
+        {
+          title: "فندق ذا بو تري",
+          description: "فخامة الآرت ديكو في مايفير",
+          image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
+          price: "5600",
+          stars: 5
+        },
+        {
+          title: "ماندارين أورينتال هايد بارك",
+          description: "فخامة بجوار الحدائق الملكية في لندن",
+          image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
+          price: "5900",
+          stars: 5
+        }
+      ];
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -67,7 +100,7 @@ const LondonTour = () => {
 
       <main className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-7xl mx-auto mb-12">
-          {hotels.map((hotel, index) => (
+          {displayHotels.map((hotel, index) => (
             <LondonHotelCard
               key={index}
               {...hotel}
