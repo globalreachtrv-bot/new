@@ -51,9 +51,9 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "Armenia Package",
-        description: "Yerevan & Lake Sevan\n7 days tour\n4-star hotels with breakfast\nAll transfers included",
+        description: "Yerevan & Lake Sevan\n7 days\n5-star hotels with breakfast\nAirport transfers\nGuided tours",
         price: "Starting from $1,600",
-        image: "https://images.unsplash.com/photo-1589998059171-988d887df646"
+        image: "public/lovable-uploads/5f204faa-a87d-4073-9ac1-52d6fa84ee02.png"
       },
       {
         title: "Albania Package",
@@ -106,9 +106,9 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "باكج ارمينيا",
-        description: "يريفان وبحيرة سيفان\n7 أيام\nفنادق 4 نجوم مع الافطار\nشامل جميع التنقلات",
+        description: "يريفان وبحيرة سيفان\n7 أيام\nفنادق 5 نجوم مع الافطار\nشامل الاستقبال والتوديع\nشامل جولات سياحية",
         price: "ابتداء من 6000 ريال",
-        image: "https://images.unsplash.com/photo-1589998059171-988d887df646"
+        image: "public/lovable-uploads/5f204faa-a87d-4073-9ac1-52d6fa84ee02.png"
       },
       {
         title: "باكج البانيا",
