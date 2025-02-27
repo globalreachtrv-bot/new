@@ -31,7 +31,7 @@ const Hotels = () => {
       deals: [
         {
           title: "Bosnia and Herzegovina Package",
-          description: "10 days between Sarajevo & Mostar\n4-star hotels with breakfast for 2 persons\nAll transfers included",
+          description: "8 days in Sarajevo\nMelek Regency Hotel - 5 stars\nBreakfast included for 2 persons\nAirport pickup included\n\n5 days\nDeluxe room\nBreakfast included\nTax included",
           price: "Starting from $1,733",
           image: "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"
         },
@@ -86,7 +86,7 @@ const Hotels = () => {
       deals: [
         {
           title: "باكج البوسنة والهرسك",
-          description: "10 أيام بين سراييفو وموستار\nفنادق 4 نجوم مع الافطار لشخصين\nشامل جميع التنقلات",
+          description: "8 أيام بين سراييفو\nفندق ملك رجنسي  5 نجوم\nمع الافطار لشخصين\nسياره استلام من المطار\n\n٥ أيام\nغرفة ديلوكس\nشامل الإفطار\nشامل الضريبة",
           price: "ابتداء من 6500 ريال",
           image: "https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"
         },
