@@ -51,7 +51,7 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "Armenia Package",
-        description: "Yerevan & Lake Sevan\n7 days\n5-star hotels with breakfast\nAirport transfers\nGuided tours",
+        description: "Yerevan & Lake Sevan\n7 days\n5-star hotels\nBreakfast included for 2 persons\nAirport transfers\nGuided tours",
         price: "Starting from $1,600",
         image: "public/lovable-uploads/5f204faa-a87d-4073-9ac1-52d6fa84ee02.png"
       },
@@ -63,7 +63,7 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "Serbia Package",
-        description: "Belgrade & Novi Sad\n8 days\n4-star hotels with breakfast\nAirport transfers\nGuided tours",
+        description: "Belgrade & Novi Sad\n8 days\n5-star hotels\nBreakfast included for 2 persons\nAirport transfers\nGuided tours",
         price: "Starting from $1,350",
         image: "public/lovable-uploads/230d9da4-79a0-4e41-9ad8-874e87963c58.png"
       }
@@ -76,50 +76,50 @@ export const hotelsContent: Record<string, HotelsContent> = {
     deals: [
       {
         title: "باكج البوسنة والهرسك",
-        description: "8 أيام بين سراييفو\nفندق ملك رجنسي ⭐⭐⭐⭐⭐\nمع الافطار لشخصين\nسياره استلام من المطار",
-        price: "ابتداء من 6500 ريال",
+        description: "8 أيام بين سراييفو\nفندق ملك رجنسي 5 نجوم\nمع الافطار لشخصين\nسياره استلام من المطار",
+        price: "6500 ريال",
         image: "public/lovable-uploads/1c5c693b-4aaa-4c2f-aec8-e388aaa222b5.png"
       },
       {
         title: "باكج اسطنبول 10 ايام",
         description: "اسطنبول - بورصه\nفنادق 4 نجوم\nمع الافطار لشخصين\nاستقبال وتوديع\nجولات سياحيه يومية",
-        price: "ابتداء من 8600 ريال",
+        price: "8600 ريال",
         image: "public/lovable-uploads/e27ae549-46d6-47c5-b97a-0719236febed.png"
       },
       {
         title: "باكج اذربيجان 7 ايام",
         description: "باكو - قبالا\nفنادق 5 نجوم\nمع الافطار لشخصين\nاستقبال وتوديع\nجولات سياحيه يومية",
-        price: "ابتداء من 5300 ريال",
+        price: "5300 ريال",
         image: "public/lovable-uploads/ff0db945-2e38-4100-b4df-6cd55d5683ed.png"
       },
       {
         title: "شمال تركيا",
         description: "طربزون - ازنقول\n10 ايام\nفنادق 5 نجوم\nمع الافطار لشخصين\nسياره استلام من المطار",
-        price: "ابتداء من 7300 ريال",
+        price: "7300 ريال",
         image: "public/lovable-uploads/8b78dcc6-91d5-4f3e-8059-487413c2c288.png"
       },
       {
         title: "باكج جورجيا",
         description: "تبليسي - برجومي - وباتومي\n10 ايام\nفنادق 5 نجوم\nمع الافطار لشخصين\nاستقبال وتوديع\nجولات سياحية مع مرشد",
-        price: "ابتداء من 5600 ريال",
+        price: "5600 ريال",
         image: "public/lovable-uploads/38813c05-c2be-4bb8-94df-22b0722bec13.png"
       },
       {
         title: "باكج ارمينيا",
-        description: "يريفان وبحيرة سيفان\n7 أيام\nفنادق 5 نجوم مع الافطار\nشامل الاستقبال والتوديع\nشامل جولات سياحية",
-        price: "ابتداء من 6000 ريال",
+        description: "يريفان وبحيرة سيفان\n7 أيام\nفنادق 5 نجوم\nمع الافطار لشخصين\nشامل الاستقبال والتوديع\nشامل جولات سياحية",
+        price: "6000 ريال",
         image: "public/lovable-uploads/5f204faa-a87d-4073-9ac1-52d6fa84ee02.png"
       },
       {
         title: "باكج البانيا",
         description: "تيرانا والريفيرا الألبانية\n10 أيام\nفنادق 4 نجوم\nالافطار\nشامل الاستقبال والتوديع\nشامل جولات سياحية",
-        price: "ابتداء من 5250 ريال",
+        price: "5250 ريال",
         image: "public/lovable-uploads/51f88416-f330-4949-a2a3-3881ede39d60.png"
       },
       {
         title: "باكج صربيا",
-        description: "بلغراد ونوفي ساد\n8 أيام\nفنادق 4 نجوم مع الافطار\nشامل الاستقبال والتوديع\nشامل جولات سياحية",
-        price: "ابتداء من 5050 ريال",
+        description: "بلغراد ونوفي ساد\n8 أيام\nفنادق 5 نجوم\nمع الافطار لشخصين\nشامل الاستقبال والتوديع\nشامل جولات سياحية",
+        price: "5050 ريال",
         image: "public/lovable-uploads/230d9da4-79a0-4e41-9ad8-874e87963c58.png"
       }
     ]

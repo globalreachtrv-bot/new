@@ -27,6 +27,11 @@ export const DealCard = ({
   // تحديد نوع الباقة
   const packageType = getPackageType(title);
 
+  // التحقق إذا كان السعر يحتوي على "Starting from" أو "ابتداء من"
+  const formattedPrice = price.includes("Starting from") || price.includes("ابتداء من") 
+    ? price 
+    : `ابتداء من ${price}`;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -51,8 +56,8 @@ export const DealCard = ({
             descriptionLines={descriptionLines} 
             type={packageType} 
           />
-          <p className="text-accent font-tajawal font-bold text-lg bg-accent/5 p-2 rounded-lg inline-block">
-            {price}
+          <p className="text-accent font-tajawal font-bold text-base bg-accent/5 p-2 rounded-lg inline-block">
+            {formattedPrice}
           </p>
         </CardContent>
       </Card>
