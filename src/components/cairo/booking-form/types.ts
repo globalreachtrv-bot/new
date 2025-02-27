@@ -39,6 +39,22 @@ export const hotels = [
   {
     name: "Fairmont Nile City",
     price: "4543"
+  },
+  {
+    name: "InterContinental Cairo Semiramis",
+    price: "4191"
+  },
+  {
+    name: "Ramses Hilton",
+    price: "3437"
+  },
+  {
+    name: "Four Seasons Hotel Cairo at Nile Plaza",
+    price: "7368"
+  },
+  {
+    name: "Sheraton Cairo Hotel",
+    price: "4655"
   }
 ];
 
@@ -58,5 +74,21 @@ export const hotelsAr = [
   {
     name: "فيرمونت النيل",
     price: "4543"
+  },
+  {
+    name: "فندق إنتركونتيننتال القاهرة سميراميس",
+    price: "4191"
+  },
+  {
+    name: "فندق رامسيس هيلتون",
+    price: "3437"
+  },
+  {
+    name: "فندق فور سيزونس القاهرة في نايل بلازا",
+    price: "7368"
+  },
+  {
+    name: "فندق شيراتون القاهرة",
+    price: "4655"
   }
 ];
