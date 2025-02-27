@@ -1,7 +1,8 @@
 
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CalendarDays, Hotel, Users, Car, MapPin, Map } from "lucide-react";
+import { PackageDescription } from "./PackageDescription";
+import { getPackageType } from "./utils/getPackageType";
 
 interface DealCardProps {
   title: string;
@@ -23,15 +24,8 @@ export const DealCard = ({
   // تحويل الوصف إلى مصفوفة من الأسطر
   const descriptionLines = description.split('\n');
   
-  // التحقق مما إذا كانت هذه هي باقة البوسنة والهرسك، اسطنبول، أذربيجان، شمال تركيا، جورجيا، البانيا، أرمينيا أو صربيا
-  const isBosniaPackage = title.includes("Bosnia") || title.includes("البوسنة");
-  const isIstanbulPackage = title.includes("Istanbul") || title.includes("اسطنبول");
-  const isAzerbaijanPackage = title.includes("Azerbaijan") || title.includes("اذربيجان");
-  const isNorthernTurkeyPackage = title.includes("Northern Turkey") || title.includes("شمال تركيا");
-  const isGeorgiaPackage = title.includes("Georgia") || title.includes("جورجيا");
-  const isAlbaniaPackage = title.includes("Albania") || title.includes("البانيا");
-  const isArmeniaPackage = title.includes("Armenia") || title.includes("ارمينيا");
-  const isSerbiaPackage = title.includes("Serbia") || title.includes("صربيا");
+  // تحديد نوع الباقة
+  const packageType = getPackageType(title);
 
   return (
     <motion.div
@@ -53,199 +47,10 @@ export const DealCard = ({
           <CardTitle className="font-tajawal text-xl font-bold text-primary">{title}</CardTitle>
         </CardHeader>
         <CardContent className="p-4 pt-0">
-          {isBosniaPackage ? (
-            <div className="text-gray-600 font-tajawal mb-4 text-base leading-relaxed space-y-2">
-              <div className="flex items-center gap-2">
-                <CalendarDays className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[0]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Hotel className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[1]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Users className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[2]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Car className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[3]}</span>
-              </div>
-            </div>
-          ) : isIstanbulPackage ? (
-            <div className="text-gray-600 font-tajawal mb-4 text-base leading-relaxed space-y-2">
-              <div className="flex items-center gap-2">
-                <MapPin className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[0]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Hotel className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[1]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Users className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[2]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Car className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[3]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CalendarDays className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[4]}</span>
-              </div>
-            </div>
-          ) : isAzerbaijanPackage ? (
-            <div className="text-gray-600 font-tajawal mb-4 text-base leading-relaxed space-y-2">
-              <div className="flex items-center gap-2">
-                <MapPin className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[0]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Hotel className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[1]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Users className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[2]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Car className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[3]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CalendarDays className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[4]}</span>
-              </div>
-            </div>
-          ) : isNorthernTurkeyPackage ? (
-            <div className="text-gray-600 font-tajawal mb-4 text-base leading-relaxed space-y-2">
-              <div className="flex items-center gap-2">
-                <MapPin className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[0]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CalendarDays className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[1]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Hotel className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[2]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Users className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[3]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Car className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[4]}</span>
-              </div>
-            </div>
-          ) : isGeorgiaPackage ? (
-            <div className="text-gray-600 font-tajawal mb-4 text-base leading-relaxed space-y-2">
-              <div className="flex items-center gap-2">
-                <MapPin className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[0]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CalendarDays className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[1]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Hotel className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[2]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Users className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[3]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Car className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[4]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Map className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[5]}</span>
-              </div>
-            </div>
-          ) : isAlbaniaPackage ? (
-            <div className="text-gray-600 font-tajawal mb-4 text-base leading-relaxed space-y-2">
-              <div className="flex items-center gap-2">
-                <MapPin className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[0]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CalendarDays className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[1]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Hotel className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[2]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Users className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[3]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Car className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[4]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Map className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[5]}</span>
-              </div>
-            </div>
-          ) : isArmeniaPackage ? (
-            <div className="text-gray-600 font-tajawal mb-4 text-base leading-relaxed space-y-2">
-              <div className="flex items-center gap-2">
-                <MapPin className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[0]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CalendarDays className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[1]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Hotel className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[2]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Car className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[3]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Map className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[4]}</span>
-              </div>
-            </div>
-          ) : isSerbiaPackage ? (
-            <div className="text-gray-600 font-tajawal mb-4 text-base leading-relaxed space-y-2">
-              <div className="flex items-center gap-2">
-                <MapPin className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[0]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CalendarDays className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[1]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Hotel className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[2]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Car className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[3]}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Map className="h-5 w-5 text-primary" />
-                <span>{descriptionLines[4]}</span>
-              </div>
-            </div>
-          ) : (
-            <p className="text-gray-600 font-tajawal mb-4 whitespace-pre-line text-base leading-relaxed">
-              {description}
-            </p>
-          )}
+          <PackageDescription 
+            descriptionLines={descriptionLines} 
+            type={packageType} 
+          />
           <p className="text-accent font-tajawal font-bold text-lg bg-accent/5 p-2 rounded-lg inline-block">
             {price}
           </p>
