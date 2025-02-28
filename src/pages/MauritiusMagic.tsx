@@ -37,6 +37,15 @@ const MauritiusMagic = () => {
         : "6 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على المحيط\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"],
       price: "13450"
+    },
+    {
+      title: isEnglish ? "C Diamond Boutique Hotel & Resort" : "فندق ومنتجع سي دايموند بوتيك",
+      stars: 5,
+      description: isEnglish 
+        ? "6 Nights\nArrival and departure included\nOcean suite\nAll meals included\nComplete honeymoon program" 
+        : "6 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على المحيط\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+      images: ["/lovable-uploads/ec26ce6b-696c-42bc-af74-0bc8a17c871d.png"],
+      price: "8399"
     }
   ];
 
@@ -69,7 +78,7 @@ const MauritiusMagic = () => {
       </div>
 
       <main className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-7xl mx-auto mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-7xl mx-auto mb-12">
           {hotels.map((hotel, index) => (
             <motion.div
               key={index}
