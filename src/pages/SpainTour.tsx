@@ -1,3 +1,4 @@
+
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -128,7 +129,9 @@ const SpainTour = () => {
           <FeaturesGrid features={text.features} />
 
           <div className="max-w-6xl mx-auto">
-            
+            <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
+              {isEnglish ? "5-Star Luxury Hotels" : "فنادق فاخرة 5 نجوم"}
+            </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {text.hotels.map((hotel, index) => <HotelCard key={index} title={hotel.title} stars={hotel.stars} description={hotel.description} images={hotel.images} index={index} />)}
             </div>
@@ -150,7 +153,9 @@ const SpainTour = () => {
 
           {/* Trip Highlights Cards */}
           <div className="max-w-6xl mx-auto mt-12">
-            
+            <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
+              {isEnglish ? "Trip Highlights" : "معالم الرحلة"}
+            </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {text.tripHighlights.map((highlight, index) => <div key={index} className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300">
                   <div className="flex flex-col items-center gap-4 text-center">
