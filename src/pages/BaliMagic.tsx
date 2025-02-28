@@ -48,12 +48,12 @@ const BaliMagic = () => {
       price: "9000"
     },
     {
-      title: isEnglish ? "Dwaraka Royal Villas" : "دواراكا الفيلات الملكية",
+      title: isEnglish ? "Komaneka Bisma" : "كومانيكا بيسما",
       stars: 5,
       description: isEnglish 
         ? "Family-friendly\n9 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
         : "عائلي\n9 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
-      images: ["/lovable-uploads/4dfbc0cd-898e-45f2-99bf-5ab4f22121e4.png"],
+      images: ["/lovable-uploads/c82a896a-612c-4189-a46f-16fb13a85b69.png"],
       price: "8000"
     },
     {
@@ -66,12 +66,12 @@ const BaliMagic = () => {
       price: "8500"
     },
     {
-      title: isEnglish ? "Dwaraka Royal Villas" : "دواراكا الفيلات الملكية",
+      title: isEnglish ? "Komaneka Bisma (Premium)" : "كومانيكا بيسما (بريميوم)",
       stars: 5,
       description: isEnglish 
         ? "Family-friendly\n9 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
         : "عائلي\n9 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
-      images: ["/lovable-uploads/4dfbc0cd-898e-45f2-99bf-5ab4f22121e4.png"],
+      images: ["/lovable-uploads/c82a896a-612c-4189-a46f-16fb13a85b69.png"],
       price: "9000"
     },
     {
