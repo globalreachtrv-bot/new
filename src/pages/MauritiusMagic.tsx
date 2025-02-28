@@ -18,7 +18,7 @@ const MauritiusMagic = () => {
         ? "6 Nights\nArrival and departure included\nDeluxe villa\nAll meals included\nComplete honeymoon program" 
         : "6 ليالي\nشامل الاستقبال والتوديع\nفيلا ديلوكس\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/0dd61f57-6404-48a2-9fd8-de2ab0b8206a.png"],
-      price: "13000"
+      price: "9099"
     },
     {
       title: isEnglish ? "InterContinental Mauritius Resort" : "منتجع إنتركونتيننتال موريشيوس",
@@ -27,7 +27,7 @@ const MauritiusMagic = () => {
         ? "6 Nights\nArrival and departure included\nLagoon suite\nAll meals included\nComplete honeymoon program" 
         : "6 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على البحيرة\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/20fd4743-c7f5-4d76-a2df-d626d5567f7b.png"],
-      price: "12000"
+      price: "10807"
     },
     {
       title: isEnglish ? "Veranda Pointe aux Biches, Mauritius" : "فيراندا بوينت أوكس بيشيز، موريشيوس",
@@ -36,7 +36,7 @@ const MauritiusMagic = () => {
         ? "6 Nights\nArrival and departure included\nOcean suite\nAll meals included\nComplete honeymoon program" 
         : "6 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على المحيط\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"],
-      price: "19200"
+      price: "13450"
     }
   ];
 
