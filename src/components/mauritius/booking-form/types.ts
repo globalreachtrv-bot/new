@@ -36,6 +36,22 @@ export const resorts = [
   {
     name: "C Diamond Boutique Hotel & Resort",
     price: "8399"
+  },
+  {
+    name: "Heritage Le Telfair Golf & Wellness Resort",
+    price: "9294"
+  },
+  {
+    name: "Shangri-La Le Touessrok Resort & Spa",
+    price: "9294"
+  },
+  {
+    name: "Four Seasons Resort Mauritius at Anahita",
+    price: "9294"
+  },
+  {
+    name: "Outrigger Mauritius Beach Resort",
+    price: "9294"
   }
 ];
 
@@ -55,5 +71,21 @@ export const resortsAr = [
   {
     name: "فندق ومنتجع سي دايموند بوتيك",
     price: "8399"
+  },
+  {
+    name: "منتجع هيريتاج لو تلفير للجولف والعافية",
+    price: "9294"
+  },
+  {
+    name: "منتجع وسبا شانغريلا لو توسروك",
+    price: "9294"
+  },
+  {
+    name: "منتجع فور سيزونز موريشيوس في أناهيتا",
+    price: "9294"
+  },
+  {
+    name: "منتجع أوتريجر موريشيوس الشاطئي",
+    price: "9294"
   }
 ];

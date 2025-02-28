@@ -46,6 +46,43 @@ const MauritiusMagic = () => {
         : "6 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على المحيط\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/ec26ce6b-696c-42bc-af74-0bc8a17c871d.png"],
       price: "8399"
+    },
+    // New resort cards with the same details
+    {
+      title: isEnglish ? "Heritage Le Telfair Golf & Wellness Resort" : "منتجع هيريتاج لو تلفير للجولف والعافية",
+      stars: 5,
+      description: isEnglish 
+        ? "6 Nights\nArrival and departure included\nLagoon suite\nAll meals included\nComplete honeymoon program" 
+        : "6 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على البحيرة\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+      images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"],
+      price: "9294"
+    },
+    {
+      title: isEnglish ? "Shangri-La Le Touessrok Resort & Spa" : "منتجع وسبا شانغريلا لو توسروك",
+      stars: 5,
+      description: isEnglish 
+        ? "6 Nights\nArrival and departure included\nLagoon suite\nAll meals included\nComplete honeymoon program" 
+        : "6 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على البحيرة\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+      images: ["/lovable-uploads/20fd4743-c7f5-4d76-a2df-d626d5567f7b.png"],
+      price: "9294"
+    },
+    {
+      title: isEnglish ? "Four Seasons Resort Mauritius at Anahita" : "منتجع فور سيزونز موريشيوس في أناهيتا",
+      stars: 5,
+      description: isEnglish 
+        ? "6 Nights\nArrival and departure included\nLagoon suite\nAll meals included\nComplete honeymoon program" 
+        : "6 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على البحيرة\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+      images: ["/lovable-uploads/0dd61f57-6404-48a2-9fd8-de2ab0b8206a.png"],
+      price: "9294"
+    },
+    {
+      title: isEnglish ? "Outrigger Mauritius Beach Resort" : "منتجع أوتريجر موريشيوس الشاطئي",
+      stars: 5,
+      description: isEnglish 
+        ? "6 Nights\nArrival and departure included\nLagoon suite\nAll meals included\nComplete honeymoon program" 
+        : "6 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على البحيرة\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+      images: ["/lovable-uploads/ec26ce6b-696c-42bc-af74-0bc8a17c871d.png"],
+      price: "9294"
     }
   ];
 
