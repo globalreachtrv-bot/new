@@ -23,11 +23,11 @@ export type FormValues = z.infer<typeof formSchema>;
 export const resorts = [
   {
     name: "The Westin Turtle Bay Resort & Spa, Mauritius",
-    price: "9099"
+    price: "6544"
   },
   {
     name: "InterContinental Mauritius Resort",
-    price: "10807"
+    price: "9294"
   },
   {
     name: "Veranda Pointe aux Biches, Mauritius",
@@ -42,11 +42,11 @@ export const resorts = [
 export const resortsAr = [
   {
     name: "منتجع وسبا ويستين تورتل باي، موريشيوس",
-    price: "9099"
+    price: "6544"
   },
   {
     name: "منتجع إنتركونتيننتال موريشيوس",
-    price: "10807"
+    price: "9294"
   },
   {
     name: "فيراندا بوينت أوكس بيشيز، موريشيوس",
