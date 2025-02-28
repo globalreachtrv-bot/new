@@ -41,11 +41,11 @@ const PolandTour = () => {
           images: ["/lovable-uploads/99d20b17-a61a-45d7-b56b-cbc73cf2302e.png"]
         },
         {
-          title: "Aries Hotel & Spa",
+          title: "Bambi Chalets",
           stars: 5,
-          description: "Mountain luxury with traditional Highland charm",
+          description: "Authentic wooden chalets with stunning mountain views",
           price: "$220/night",
-          images: ["https://images.unsplash.com/photo-1496307653780-42ee777d4833"]
+          images: ["/lovable-uploads/a82f1e91-cfe9-4f02-a93d-1cae8fa75df4.png"]
         }
       ],
       formLabels: {
@@ -82,11 +82,11 @@ const PolandTour = () => {
           images: ["/lovable-uploads/99d20b17-a61a-45d7-b56b-cbc73cf2302e.png"]
         },
         {
-          title: "آريس هوتل & سبا",
+          title: "اكواخ بامبي",
           stars: 5,
-          description: "فخامة جبلية مع سحر المرتفعات التقليدي",
+          description: "أكواخ خشبية أصيلة مع إطلالات رائعة على الجبال",
           price: "$220/ليلة",
-          images: ["https://images.unsplash.com/photo-1496307653780-42ee777d4833"]
+          images: ["/lovable-uploads/a82f1e91-cfe9-4f02-a93d-1cae8fa75df4.png"]
         }
       ],
       formLabels: {
