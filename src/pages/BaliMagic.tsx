@@ -48,13 +48,13 @@ const BaliMagic = () => {
       price: "10257"
     },
     {
-      title: isEnglish ? "Dwaraka Royal Villas" : "دواراكا الفيلات الملكية",
+      title: isEnglish ? "Kayumanis Ubud Resort" : "منتجع كايون أوبود",
       stars: 5,
       description: isEnglish 
         ? "Family-friendly\n9 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
         : "عائلي\n9 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
-      images: ["/lovable-uploads/b3aeabb0-479c-4be5-bf83-cdea744f3152.png"],
-      price: "11725"
+      images: ["/lovable-uploads/d3017742-e9cb-4f03-afd0-020f623a04d4.png"],
+      price: "9385"
     },
     {
       title: isEnglish ? "Kajane Mua" : "كاجاني موا",

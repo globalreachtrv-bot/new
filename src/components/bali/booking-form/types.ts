@@ -38,8 +38,8 @@ export const resorts = [
     price: "10257"
   },
   {
-    name: "Dwaraka Royal Villas",
-    price: "11725"
+    name: "Kayumanis Ubud Resort",
+    price: "9385"
   },
   {
     name: "Kajane Mua",
@@ -73,8 +73,8 @@ export const resortsAr = [
     price: "10257"
   },
   {
-    name: "دواراكا الفيلات الملكية",
-    price: "11725"
+    name: "منتجع كايون أوبود",
+    price: "9385"
   },
   {
     name: "كاجاني موا",
