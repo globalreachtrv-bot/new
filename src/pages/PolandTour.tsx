@@ -34,11 +34,11 @@ const PolandTour = () => {
           images: ["/lovable-uploads/887094b9-7912-41df-b08d-59e7c348b1f2.png"]
         },
         {
-          title: "Sheraton Grand Krakow",
+          title: "Metropolitan Boutique Hotel Krakow",
           stars: 5,
-          description: "Riverside luxury with old town views",
+          description: "Elegant boutique hotel in the historic district",
           price: "$180/night",
-          images: ["https://images.unsplash.com/photo-1518005020951-eccb494ad742"]
+          images: ["/lovable-uploads/99d20b17-a61a-45d7-b56b-cbc73cf2302e.png"]
         },
         {
           title: "Aries Hotel & Spa",
@@ -75,11 +75,11 @@ const PolandTour = () => {
           images: ["/lovable-uploads/887094b9-7912-41df-b08d-59e7c348b1f2.png"]
         },
         {
-          title: "شيراتون جراند كراكوف",
+          title: "فندق متروبوليتان البوتيكي كراكوف",
           stars: 5,
-          description: "فخامة على ضفاف النهر مع إطلالات على البلدة القديمة",
+          description: "فندق بوتيكي أنيق في الحي التاريخي",
           price: "$180/ليلة",
-          images: ["https://images.unsplash.com/photo-1518005020951-eccb494ad742"]
+          images: ["/lovable-uploads/99d20b17-a61a-45d7-b56b-cbc73cf2302e.png"]
         },
         {
           title: "آريس هوتل & سبا",
