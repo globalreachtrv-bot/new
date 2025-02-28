@@ -14,6 +14,13 @@ import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import VisaApplication from "./pages/VisaApplication";
 import PolandTour from "./pages/PolandTour";
+import AustriaTour from "./pages/AustriaTour";
+import ItalyTour from "./pages/ItalyTour";
+import RussiaTour from "./pages/RussiaTour";
+import SpainTour from "./pages/SpainTour";
+import SwitzerlandTour from "./pages/SwitzerlandTour";
+import CzechTour from "./pages/CzechTour";
+import NetherlandsTour from "./pages/NetherlandsTour";
 import CairoHotels from "./pages/CairoHotels";
 import ParisOffer from "./pages/ParisOffer";
 import MaldivesOffer from "./pages/MaldivesOffer";
@@ -60,8 +67,15 @@ const App = () => {
               <Route path="/contact" element={<Contact />} />
               <Route path="/about" element={<AboutUs />} />
 
-              {/* Tour Routes */}
+              {/* European Tour Routes */}
               <Route path="/poland-tour" element={<PolandTour />} />
+              <Route path="/austria-tour" element={<AustriaTour />} />
+              <Route path="/italy-tour" element={<ItalyTour />} />
+              <Route path="/russia-tour" element={<RussiaTour />} />
+              <Route path="/spain-tour" element={<SpainTour />} />
+              <Route path="/switzerland-tour" element={<SwitzerlandTour />} />
+              <Route path="/czech-tour" element={<CzechTour />} />
+              <Route path="/netherlands-tour" element={<NetherlandsTour />} />
               <Route path="/london-tour" element={<LondonTour />} />
 
               {/* Hotel Routes */}

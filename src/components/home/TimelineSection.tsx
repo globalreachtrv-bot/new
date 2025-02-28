@@ -82,6 +82,34 @@ export const TimelineSection = () => {
       case 'بولندا':
         navigate('/poland-tour');
         break;
+      case 'austria':
+      case 'النمسا':
+        navigate('/austria-tour');
+        break;
+      case 'italy':
+      case 'إيطاليا':
+        navigate('/italy-tour');
+        break;
+      case 'russia':
+      case 'روسيا':
+        navigate('/russia-tour');
+        break;
+      case 'spain':
+      case 'إسبانيا':
+        navigate('/spain-tour');
+        break;
+      case 'switzerland':
+      case 'سويسرا':
+        navigate('/switzerland-tour');
+        break;
+      case 'czech republic':
+      case 'جمهورية التشيك':
+        navigate('/czech-tour');
+        break;
+      case 'netherlands':
+      case 'هولندا':
+        navigate('/netherlands-tour');
+        break;
       default:
         navigate('/contact');
     }
@@ -137,7 +165,7 @@ export const TimelineSection = () => {
                       <Button 
                         onClick={(e) => {
                           e.stopPropagation();
-                          navigate('/contact');
+                          handleCountryClick(item.country);
                         }}
                         className="w-full max-w-[200px] bg-white/10 hover:bg-white/20 text-white font-tajawal"
                       >
