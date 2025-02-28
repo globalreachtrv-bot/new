@@ -8,6 +8,8 @@ import { HeroSection } from "@/components/poland-tour/HeroSection";
 import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
 import { BookingForm } from "@/components/poland-tour/BookingForm";
 import { BookingsTable } from "@/components/poland-tour/BookingsTable";
+import { Car, Hotel, Coffee, MapPin } from "lucide-react";
+
 const SpainTour = () => {
   const {
     isEnglish
@@ -20,10 +22,10 @@ const SpainTour = () => {
       subtitle: "Unforgettable Journey Through Spain",
       features: ["Private airport transfers", "5-star luxury hotels", "Daily gourmet breakfast", "Flamenco shows included"],
       additionalFeatures: [
-        "Guided tours of historic sites", 
-        "Wine tasting experiences", 
-        "Beach day excursions", 
-        "Traditional Spanish cooking classes"
+        "Car pickup and drop-off at airport", 
+        "5-star luxury hotels", 
+        "Daily gourmet breakfast", 
+        "Prime hotel locations"
       ],
       hotels: [{
         title: "Madrid Royal Palace",
@@ -59,10 +61,10 @@ const SpainTour = () => {
       subtitle: "رحلة لا تُنسى عبر إسبانيا",
       features: ["نقل خاص من المطار", "فنادق فاخرة 5 نجوم", "إفطار فاخر يومياً", "عروض فلامنكو مشمولة"],
       additionalFeatures: [
-        "جولات إرشادية للمواقع التاريخية", 
-        "تجارب تذوق النبيذ", 
-        "رحلات يومية إلى الشاطئ", 
-        "دروس الطبخ الإسباني التقليدي"
+        "سياره من المطار استلام وتسليم", 
+        "فنادق فاخرة 5 نجوم", 
+        "إفطار فاخر يومياً", 
+        "موقع مميزه للفنادق"
       ],
       hotels: [{
         title: "قصر مدريد الملكي",
@@ -128,7 +130,13 @@ const SpainTour = () => {
                   key={index}
                   className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300"
                 >
-                  <p className="text-white font-tajawal">{feature}</p>
+                  <div className="flex flex-col items-center gap-4 text-center">
+                    {index === 0 ? <Car className="w-8 h-8 text-amber-400" /> :
+                     index === 1 ? <Hotel className="w-8 h-8 text-amber-400" /> :
+                     index === 2 ? <Coffee className="w-8 h-8 text-amber-400" /> :
+                     <MapPin className="w-8 h-8 text-amber-400" />}
+                    <p className="text-white font-tajawal">{feature}</p>
+                  </div>
                 </div>
               ))}
             </div>
