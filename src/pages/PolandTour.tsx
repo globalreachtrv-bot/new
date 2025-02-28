@@ -27,11 +27,11 @@ const PolandTour = () => {
       ],
       hotels: [
         {
-          title: "InterContinental Warsaw",
+          title: "Mercure Warszawa Grand",
           stars: 5,
           description: "5-star luxury in the heart of Warsaw",
           price: "$200/night",
-          images: ["https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"]
+          images: ["/lovable-uploads/887094b9-7912-41df-b08d-59e7c348b1f2.png"]
         },
         {
           title: "Sheraton Grand Krakow",
@@ -68,11 +68,11 @@ const PolandTour = () => {
       ],
       hotels: [
         {
-          title: "إنتركونتيننتال وارسو",
+          title: "ميركيور وارسزاوا غراند",
           stars: 5,
           description: "فندق 5 نجوم في قلب وارسو",
           price: "$200/ليلة",
-          images: ["https://images.unsplash.com/photo-1488972685288-c3fd157d7c7a"]
+          images: ["/lovable-uploads/887094b9-7912-41df-b08d-59e7c348b1f2.png"]
         },
         {
           title: "شيراتون جراند كراكوف",
