@@ -80,7 +80,7 @@ const BaliMagic = () => {
       description: isEnglish 
         ? "Family-friendly\n9 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
         : "عائلي\n9 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
-      images: ["/lovable-uploads/9ae963bc-9450-457f-883b-2bd6d4316b48.png"],
+      images: ["/lovable-uploads/0eba50c3-24f0-4416-94b9-d2f2b6678dd3.png"],
       price: "9500"
     },
   ];
