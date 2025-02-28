@@ -1,3 +1,4 @@
+
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -18,6 +19,12 @@ const SpainTour = () => {
       description: "Experience the vibrant culture, food and architecture of Spain",
       subtitle: "Unforgettable Journey Through Spain",
       features: ["Private airport transfers", "5-star luxury hotels", "Daily gourmet breakfast", "Flamenco shows included"],
+      additionalFeatures: [
+        "Guided tours of historic sites", 
+        "Wine tasting experiences", 
+        "Beach day excursions", 
+        "Traditional Spanish cooking classes"
+      ],
       hotels: [{
         title: "Madrid Royal Palace",
         stars: 5,
@@ -51,6 +58,12 @@ const SpainTour = () => {
       description: "استمتع بالثقافة النابضة بالحياة والطعام والعمارة في إسبانيا",
       subtitle: "رحلة لا تُنسى عبر إسبانيا",
       features: ["نقل خاص من المطار", "فنادق فاخرة 5 نجوم", "إفطار فاخر يومياً", "عروض فلامنكو مشمولة"],
+      additionalFeatures: [
+        "جولات إرشادية للمواقع التاريخية", 
+        "تجارب تذوق النبيذ", 
+        "رحلات يومية إلى الشاطئ", 
+        "دروس الطبخ الإسباني التقليدي"
+      ],
       hotels: [{
         title: "قصر مدريد الملكي",
         stars: 5,
@@ -102,6 +115,22 @@ const SpainTour = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {text.hotels.map((hotel, index) => <HotelCard key={index} title={hotel.title} stars={hotel.stars} description={hotel.description} images={hotel.images} index={index} />)}
+            </div>
+          </div>
+          
+          <div className="max-w-6xl mx-auto mt-12">
+            <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
+              {isEnglish ? "Additional Experiences" : "تجارب إضافية"}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {text.additionalFeatures.map((feature, index) => (
+                <div 
+                  key={index}
+                  className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300"
+                >
+                  <p className="text-white font-tajawal">{feature}</p>
+                </div>
+              ))}
             </div>
           </div>
 
