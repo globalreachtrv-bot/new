@@ -36,7 +36,7 @@ const MauritiusMagic = () => {
         ? "6 Nights\nArrival and departure included\nOcean suite\nAll meals included\nComplete honeymoon program" 
         : "6 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على المحيط\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"],
-      price: "13450"
+      price: "5391"
     },
     {
       title: isEnglish ? "C Diamond Boutique Hotel & Resort" : "فندق ومنتجع سي دايموند بوتيك",

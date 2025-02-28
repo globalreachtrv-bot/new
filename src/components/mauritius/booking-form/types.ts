@@ -31,7 +31,7 @@ export const resorts = [
   },
   {
     name: "Veranda Pointe aux Biches, Mauritius",
-    price: "13450"
+    price: "5391"
   },
   {
     name: "C Diamond Boutique Hotel & Resort",
@@ -50,7 +50,7 @@ export const resortsAr = [
   },
   {
     name: "فيراندا بوينت أوكس بيشيز، موريشيوس",
-    price: "13450"
+    price: "5391"
   },
   {
     name: "فندق ومنتجع سي دايموند بوتيك",
