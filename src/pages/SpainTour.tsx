@@ -25,10 +25,10 @@ const SpainTour = () => {
       ],
       hotels: [
         {
-          title: "Barcelona Royal Suites",
+          title: "Madrid Royal Palace",
           stars: 5,
-          description: "Luxury suites near La Sagrada Familia",
-          price: "$235/night",
+          description: "Luxury hotel in the heart of Madrid with panoramic city views",
+          price: "$250/night",
           images: ["/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png"]
         },
         {
@@ -66,10 +66,10 @@ const SpainTour = () => {
       ],
       hotels: [
         {
-          title: "أجنحة برشلونة الملكية",
+          title: "قصر مدريد الملكي",
           stars: 5,
-          description: "أجنحة فاخرة بالقرب من لا ساغرادا فاميليا",
-          price: "$235/ليلة",
+          description: "فندق فاخر في قلب مدريد مع إطلالات بانورامية على المدينة",
+          price: "$250/ليلة",
           images: ["/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png"]
         },
         {
