@@ -82,6 +82,17 @@ export const PackageDescription = ({ descriptionLines, type }: PackageDescriptio
         </>
       )}
       
+      {type === 'armenia' && (
+        <>
+          <DescriptionItem icon={<MapPin {...iconProps} />} text={descriptionLines[0]} />
+          <DescriptionItem icon={<CalendarDays {...iconProps} />} text={descriptionLines[1]} />
+          <DescriptionItem icon={<Hotel {...iconProps} />} text={descriptionLines[2]} />
+          <DescriptionItem icon={<Users {...iconProps} />} text={descriptionLines[3]} />
+          <DescriptionItem icon={<Car {...iconProps} />} text={descriptionLines[4]} />
+          <DescriptionItem icon={<Map {...iconProps} />} text={descriptionLines[5]} />
+        </>
+      )}
+      
       {type === 'albania' && (
         <>
           <DescriptionItem icon={<MapPin {...iconProps} />} text={descriptionLines[0]} />
@@ -93,23 +104,14 @@ export const PackageDescription = ({ descriptionLines, type }: PackageDescriptio
         </>
       )}
       
-      {type === 'armenia' && (
-        <>
-          <DescriptionItem icon={<MapPin {...iconProps} />} text={descriptionLines[0]} />
-          <DescriptionItem icon={<CalendarDays {...iconProps} />} text={descriptionLines[1]} />
-          <DescriptionItem icon={<Hotel {...iconProps} />} text={descriptionLines[2]} />
-          <DescriptionItem icon={<Car {...iconProps} />} text={descriptionLines[3]} />
-          <DescriptionItem icon={<Map {...iconProps} />} text={descriptionLines[4]} />
-        </>
-      )}
-      
       {type === 'serbia' && (
         <>
           <DescriptionItem icon={<MapPin {...iconProps} />} text={descriptionLines[0]} />
           <DescriptionItem icon={<CalendarDays {...iconProps} />} text={descriptionLines[1]} />
           <DescriptionItem icon={<Hotel {...iconProps} />} text={descriptionLines[2]} />
-          <DescriptionItem icon={<Car {...iconProps} />} text={descriptionLines[3]} />
-          <DescriptionItem icon={<Map {...iconProps} />} text={descriptionLines[4]} />
+          <DescriptionItem icon={<Users {...iconProps} />} text={descriptionLines[3]} />
+          <DescriptionItem icon={<Car {...iconProps} />} text={descriptionLines[4]} />
+          <DescriptionItem icon={<Map {...iconProps} />} text={descriptionLines[5]} />
         </>
       )}
     </div>
