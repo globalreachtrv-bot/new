@@ -17,6 +17,7 @@ const SpainTour = () => {
     en: {
       title: "10-Day Spain Package",
       description: "Experience the vibrant culture, food and architecture of Spain",
+      subtitle: "Unforgettable Journey Through Spain",
       features: [
         "Private airport transfers",
         "5-star luxury hotels",
@@ -27,7 +28,7 @@ const SpainTour = () => {
         {
           title: "Madrid Royal Palace",
           stars: 5,
-          description: "Luxury hotel in the heart of Madrid with panoramic city views",
+          description: "Luxury hotel in the heart of Madrid with panoramic city views - Barcelona Madrid",
           price: "$250/night",
           images: ["/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png"]
         },
@@ -58,6 +59,7 @@ const SpainTour = () => {
     ar: {
       title: "باقة إسبانيا - 10 أيام",
       description: "استمتع بالثقافة النابضة بالحياة والطعام والعمارة في إسبانيا",
+      subtitle: "رحلة لا تُنسى عبر إسبانيا",
       features: [
         "نقل خاص من المطار",
         "فنادق فاخرة 5 نجوم",
@@ -68,7 +70,7 @@ const SpainTour = () => {
         {
           title: "قصر مدريد الملكي",
           stars: 5,
-          description: "فندق فاخر في قلب مدريد مع إطلالات بانورامية على المدينة",
+          description: "فندق فاخر في قلب مدريد مع إطلالات بانورامية على المدينة - برشلونة مدريد",
           price: "$250/ليلة",
           images: ["/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png"]
         },
@@ -112,6 +114,11 @@ const SpainTour = () => {
         <div className="absolute inset-0 z-0 opacity-20 bg-[url('/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png')] bg-cover bg-center"></div>
         <div className="relative z-10 container mx-auto px-4">
           <HeroSection title={text.title} description={text.description} />
+          
+          <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
+            {text.subtitle}
+          </h2>
+          
           <FeaturesGrid features={text.features} />
 
           <div className="max-w-6xl mx-auto">
