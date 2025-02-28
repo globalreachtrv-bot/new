@@ -15,8 +15,8 @@ const BaliMagic = () => {
       title: isEnglish ? "Hilton Bali Resort" : "منتجع هيلتون بالي",
       stars: 5,
       description: isEnglish 
-        ? "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program" 
-        : "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+        ? "7 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
+        : "7 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"],
       price: "5000"
     },
@@ -24,8 +24,8 @@ const BaliMagic = () => {
       title: isEnglish ? "Inaya Putri Bali Resort" : "منتجع إنايا بوتري بالي",
       stars: 5,
       description: isEnglish 
-        ? "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program" 
-        : "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+        ? "7 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
+        : "7 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png"],
       price: "7560"
     },
@@ -33,8 +33,8 @@ const BaliMagic = () => {
       title: isEnglish ? "The Westin Nusa Dua Bali Resort" : "منتجع ذا ويستن نوسا دوا بالي",
       stars: 5,
       description: isEnglish 
-        ? "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program" 
-        : "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+        ? "7 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
+        : "7 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"],
       price: "8000"
     },
@@ -42,8 +42,8 @@ const BaliMagic = () => {
       title: isEnglish ? "The Seminyak Beach Resort & Spa" : "منتجع وسبا ذا سيمينياك بيتش",
       stars: 5,
       description: isEnglish 
-        ? "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program" 
-        : "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+        ? "7 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
+        : "7 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/e52fd395-0a47-46cb-bf81-9c2d1234512c.png"],
       price: "9000"
     },
