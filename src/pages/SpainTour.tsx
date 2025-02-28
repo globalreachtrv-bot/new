@@ -8,7 +8,7 @@ import { HeroSection } from "@/components/poland-tour/HeroSection";
 import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
 import { BookingForm } from "@/components/poland-tour/BookingForm";
 import { BookingsTable } from "@/components/poland-tour/BookingsTable";
-import { Car, Hotel, Coffee, MapPin } from "lucide-react";
+import { Car, Hotel, Coffee, MapPin, PlaneTakeoff, Waves, Users, CalendarDays } from "lucide-react";
 
 const SpainTour = () => {
   const {
@@ -19,13 +19,30 @@ const SpainTour = () => {
     en: {
       title: "10-Day Spain Package",
       description: "Experience the vibrant culture, food and architecture of Spain",
-      subtitle: "Unforgettable Journey Through Spain",
+      subtitle: "Package 1: Barcelona Madrid",
       features: ["Private airport transfers", "5-star luxury hotels", "Daily gourmet breakfast", "Flamenco shows included"],
       additionalFeatures: [
         "Car pickup and drop-off at airport", 
         "5-star luxury hotels", 
         "Daily gourmet breakfast", 
         "Prime hotel locations"
+      ],
+      tripHighlights: [
+        {
+          title: "Barcelona City Tour",
+          description: "Explore the stunning Sagrada Familia and Park Güell",
+          icon: "plane"
+        },
+        {
+          title: "Madrid Royal Palace",
+          description: "Visit the official residence of the Spanish Royal Family",
+          icon: "waves"
+        },
+        {
+          title: "Spanish Cuisine Experience",
+          description: "Enjoy authentic paella and tapas cooking classes",
+          icon: "users"
+        }
       ],
       hotels: [{
         title: "Madrid Royal Palace",
@@ -58,13 +75,30 @@ const SpainTour = () => {
     ar: {
       title: "باقة إسبانيا - 10 أيام",
       description: "استمتع بالثقافة النابضة بالحياة والطعام والعمارة في إسبانيا",
-      subtitle: "رحلة لا تُنسى عبر إسبانيا",
+      subtitle: "باكج 1 برشلونا مدريد",
       features: ["نقل خاص من المطار", "فنادق فاخرة 5 نجوم", "إفطار فاخر يومياً", "عروض فلامنكو مشمولة"],
       additionalFeatures: [
         "سياره من المطار استلام وتسليم", 
         "فنادق فاخرة 5 نجوم", 
         "إفطار فاخر يومياً", 
         "موقع مميزه للفنادق"
+      ],
+      tripHighlights: [
+        {
+          title: "جولة مدينة برشلونة",
+          description: "استكشف كنيسة ساجرادا فاميليا الرائعة وحديقة جويل",
+          icon: "plane"
+        },
+        {
+          title: "القصر الملكي في مدريد",
+          description: "زيارة المقر الرسمي للعائلة الملكية الإسبانية",
+          icon: "waves"
+        },
+        {
+          title: "تجربة المطبخ الإسباني",
+          description: "استمتع بدروس طهي البايلا والتاباس الأصيلة",
+          icon: "users"
+        }
       ],
       hotels: [{
         title: "قصر مدريد الملكي",
@@ -136,6 +170,29 @@ const SpainTour = () => {
                      index === 2 ? <Coffee className="w-8 h-8 text-amber-400" /> :
                      <MapPin className="w-8 h-8 text-amber-400" />}
                     <p className="text-white font-tajawal">{feature}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Trip Highlights Cards */}
+          <div className="max-w-6xl mx-auto mt-12">
+            <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
+              {isEnglish ? "Trip Highlights" : "معالم الرحلة"}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {text.tripHighlights.map((highlight, index) => (
+                <div 
+                  key={index}
+                  className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300"
+                >
+                  <div className="flex flex-col items-center gap-4 text-center">
+                    {highlight.icon === "plane" ? <PlaneTakeoff className="w-8 h-8 text-amber-400" /> :
+                     highlight.icon === "waves" ? <Waves className="w-8 h-8 text-amber-400" /> :
+                     <Users className="w-8 h-8 text-amber-400" />}
+                    <h3 className="text-xl font-bold text-white font-tajawal">{highlight.title}</h3>
+                    <p className="text-white/80 font-tajawal">{highlight.description}</p>
                   </div>
                 </div>
               ))}
