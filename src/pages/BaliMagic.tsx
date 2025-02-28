@@ -47,6 +47,42 @@ const BaliMagic = () => {
       images: ["/lovable-uploads/151694bc-05b8-41ed-81e3-8605eb262c78.png"],
       price: "9000"
     },
+    {
+      title: isEnglish ? "Dwaraka Royal Villas" : "دواراكا الفيلات الملكية",
+      stars: 5,
+      description: isEnglish 
+        ? "Family-friendly\n9 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
+        : "عائلي\n9 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
+      images: ["/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"],
+      price: "8000"
+    },
+    {
+      title: isEnglish ? "Kajane Mua" : "كاجاني موا",
+      stars: 5,
+      description: isEnglish 
+        ? "Family-friendly\n9 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
+        : "عائلي\n9 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
+      images: ["/lovable-uploads/51b661bb-6a4c-4191-904e-94b30ad44938.png"],
+      price: "8500"
+    },
+    {
+      title: isEnglish ? "Dwaraka Royal Villas" : "دواراكا الفيلات الملكية",
+      stars: 5,
+      description: isEnglish 
+        ? "Family-friendly\n9 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
+        : "عائلي\n9 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
+      images: ["/lovable-uploads/a3e45b11-b443-4a4c-a19b-a9d2dfe5448b.png"],
+      price: "9000"
+    },
+    {
+      title: isEnglish ? "Maya Ubud Resort & Spa" : "منتجع وسبا مايا أوبود",
+      stars: 5,
+      description: isEnglish 
+        ? "Family-friendly\n9 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
+        : "عائلي\n9 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
+      images: ["/lovable-uploads/9ae963bc-9450-457f-883b-2bd6d4316b48.png"],
+      price: "9500"
+    },
   ];
 
   return (
