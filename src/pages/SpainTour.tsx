@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -8,45 +7,36 @@ import { HeroSection } from "@/components/poland-tour/HeroSection";
 import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
 import { BookingForm } from "@/components/poland-tour/BookingForm";
 import { BookingsTable } from "@/components/poland-tour/BookingsTable";
-
 const SpainTour = () => {
-  const { isEnglish } = useContext(LanguageContext);
+  const {
+    isEnglish
+  } = useContext(LanguageContext);
   const [bookings, setBookings] = useState<any[]>([]);
-
   const content = {
     en: {
       title: "10-Day Spain Package",
       description: "Experience the vibrant culture, food and architecture of Spain",
       subtitle: "Unforgettable Journey Through Spain",
-      features: [
-        "Private airport transfers",
-        "5-star luxury hotels",
-        "Daily gourmet breakfast",
-        "Flamenco shows included"
-      ],
-      hotels: [
-        {
-          title: "Madrid Royal Palace",
-          stars: 5,
-          description: "Luxury hotel in the heart of Madrid with panoramic city views - Barcelona Madrid",
-          price: "$250/night",
-          images: ["/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png"]
-        },
-        {
-          title: "Madrid Palace Hotel",
-          stars: 5,
-          description: "Elegant hotel in central Madrid",
-          price: "$225/night",
-          images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"]
-        },
-        {
-          title: "Seville Andalusian Resort",
-          stars: 5,
-          description: "Luxury resort with authentic Spanish atmosphere",
-          price: "$215/night",
-          images: ["/lovable-uploads/b2fc7451-0f46-4450-a39e-9043f7477bec.png"]
-        }
-      ],
+      features: ["Private airport transfers", "5-star luxury hotels", "Daily gourmet breakfast", "Flamenco shows included"],
+      hotels: [{
+        title: "Madrid Royal Palace",
+        stars: 5,
+        description: "Luxury hotel in the heart of Madrid with panoramic city views - Barcelona Madrid",
+        price: "$250/night",
+        images: ["/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png"]
+      }, {
+        title: "Madrid Palace Hotel",
+        stars: 5,
+        description: "Elegant hotel in central Madrid",
+        price: "$225/night",
+        images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"]
+      }, {
+        title: "Seville Andalusian Resort",
+        stars: 5,
+        description: "Luxury resort with authentic Spanish atmosphere",
+        price: "$215/night",
+        images: ["/lovable-uploads/b2fc7451-0f46-4450-a39e-9043f7477bec.png"]
+      }],
       formLabels: {
         name: "Full Name",
         people: "Number of People",
@@ -60,35 +50,26 @@ const SpainTour = () => {
       title: "باقة إسبانيا - 10 أيام",
       description: "استمتع بالثقافة النابضة بالحياة والطعام والعمارة في إسبانيا",
       subtitle: "رحلة لا تُنسى عبر إسبانيا",
-      features: [
-        "نقل خاص من المطار",
-        "فنادق فاخرة 5 نجوم",
-        "إفطار فاخر يومياً",
-        "عروض فلامنكو مشمولة"
-      ],
-      hotels: [
-        {
-          title: "قصر مدريد الملكي",
-          stars: 5,
-          description: "فندق فاخر في قلب مدريد مع إطلالات بانورامية على المدينة - برشلونة مدريد",
-          price: "$250/ليلة",
-          images: ["/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png"]
-        },
-        {
-          title: "فندق قصر مدريد",
-          stars: 5,
-          description: "فندق أنيق في وسط مدريد",
-          price: "$225/ليلة",
-          images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"]
-        },
-        {
-          title: "منتجع إشبيلية الأندلسي",
-          stars: 5,
-          description: "منتجع فاخر بأجواء إسبانية أصيلة",
-          price: "$215/ليلة",
-          images: ["/lovable-uploads/b2fc7451-0f46-4450-a39e-9043f7477bec.png"]
-        }
-      ],
+      features: ["نقل خاص من المطار", "فنادق فاخرة 5 نجوم", "إفطار فاخر يومياً", "عروض فلامنكو مشمولة"],
+      hotels: [{
+        title: "قصر مدريد الملكي",
+        stars: 5,
+        description: "فندق فاخر في قلب مدريد مع إطلالات بانورامية على المدينة - برشلونة مدريد",
+        price: "$250/ليلة",
+        images: ["/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png"]
+      }, {
+        title: "فندق قصر مدريد",
+        stars: 5,
+        description: "فندق أنيق في وسط مدريد",
+        price: "$225/ليلة",
+        images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"]
+      }, {
+        title: "منتجع إشبيلية الأندلسي",
+        stars: 5,
+        description: "منتجع فاخر بأجواء إسبانية أصيلة",
+        price: "$215/ليلة",
+        images: ["/lovable-uploads/b2fc7451-0f46-4450-a39e-9043f7477bec.png"]
+      }],
       formLabels: {
         name: "الاسم الكامل",
         people: "عدد الأشخاص",
@@ -99,15 +80,11 @@ const SpainTour = () => {
       }
     }
   };
-
   const handleSubmit = (formData: any) => {
     setBookings([...bookings, formData]);
   };
-
   const text = isEnglish ? content.en : content.ar;
-
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-amber-900 to-gray-900">
+  return <div className="min-h-screen bg-gradient-to-b from-gray-900 via-amber-900 to-gray-900">
       <Navbar />
       
       <div className="relative pt-24 pb-16">
@@ -122,20 +99,9 @@ const SpainTour = () => {
           <FeaturesGrid features={text.features} />
 
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-white mb-8 text-center font-tajawal">
-              {isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
-            </h2>
+            
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {text.hotels.map((hotel, index) => (
-                <HotelCard
-                  key={index}
-                  title={hotel.title}
-                  stars={hotel.stars}
-                  description={hotel.description}
-                  images={hotel.images}
-                  index={index}
-                />
-              ))}
+              {text.hotels.map((hotel, index) => <HotelCard key={index} title={hotel.title} stars={hotel.stars} description={hotel.description} images={hotel.images} index={index} />)}
             </div>
           </div>
 
@@ -144,21 +110,13 @@ const SpainTour = () => {
               <h3 className="text-2xl font-bold text-white mb-6 text-center font-tajawal">
                 {isEnglish ? "Book Your Trip" : "احجز رحلتك"}
               </h3>
-              <BookingForm
-                formLabels={text.formLabels}
-                onSubmit={handleSubmit}
-              />
+              <BookingForm formLabels={text.formLabels} onSubmit={handleSubmit} />
             </Card>
           </div>
 
-          <BookingsTable
-            bookings={bookings}
-            formLabels={text.formLabels}
-          />
+          <BookingsTable bookings={bookings} formLabels={text.formLabels} />
         </div>
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default SpainTour;
