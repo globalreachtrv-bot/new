@@ -22,38 +22,38 @@ export type FormValues = z.infer<typeof formSchema>;
 
 export const resorts = [
   {
-    name: "Four Seasons Resort Bali at Jimbaran Bay",
+    name: "Hilton Bali Resort",
     price: "5000"
   },
   {
-    name: "The Ritz-Carlton Bali, Nusa Dua",
+    name: "Inaya Putri Bali Resort",
     price: "7560"
   },
   {
-    name: "Mandapa, a Ritz-Carlton Reserve",
+    name: "The Westin Nusa Dua Bali Resort",
     price: "8000"
   },
   {
-    name: "Amankila Luxury Resort",
+    name: "The Seminyak Beach Resort & Spa",
     price: "9000"
   }
 ];
 
 export const resortsAr = [
   {
-    name: "فور سيزونز ريزورت بالي في خليج جيمباران",
+    name: "منتجع هيلتون بالي",
     price: "5000"
   },
   {
-    name: "ريتز كارلتون بالي، نوسا دوا",
+    name: "منتجع إنايا بوتري بالي",
     price: "7560"
   },
   {
-    name: "ماندابا، ريتز كارلتون ريزيرف",
+    name: "منتجع ذا ويستن نوسا دوا بالي",
     price: "8000"
   },
   {
-    name: "أمانكيلا المنتجع الفاخر",
+    name: "منتجع وسبا ذا سيمينياك بيتش",
     price: "9000"
   }
 ];

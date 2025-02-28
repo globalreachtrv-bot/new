@@ -12,7 +12,7 @@ const BaliMagic = () => {
 
   const hotels = [
     {
-      title: isEnglish ? "Four Seasons Resort Bali at Jimbaran Bay" : "فور سيزونز ريزورت بالي في خليج جيمباران",
+      title: isEnglish ? "Hilton Bali Resort" : "منتجع هيلتون بالي",
       stars: 5,
       description: isEnglish 
         ? "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program" 
@@ -21,7 +21,7 @@ const BaliMagic = () => {
       price: "5000"
     },
     {
-      title: isEnglish ? "The Ritz-Carlton Bali, Nusa Dua" : "ريتز كارلتون بالي، نوسا دوا",
+      title: isEnglish ? "Inaya Putri Bali Resort" : "منتجع إنايا بوتري بالي",
       stars: 5,
       description: isEnglish 
         ? "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program" 
@@ -30,7 +30,7 @@ const BaliMagic = () => {
       price: "7560"
     },
     {
-      title: isEnglish ? "Mandapa, a Ritz-Carlton Reserve" : "ماندابا، ريتز كارلتون ريزيرف",
+      title: isEnglish ? "The Westin Nusa Dua Bali Resort" : "منتجع ذا ويستن نوسا دوا بالي",
       stars: 5,
       description: isEnglish 
         ? "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program" 
@@ -39,7 +39,7 @@ const BaliMagic = () => {
       price: "8000"
     },
     {
-      title: isEnglish ? "Amankila Luxury Resort" : "أمانكيلا المنتجع الفاخر",
+      title: isEnglish ? "The Seminyak Beach Resort & Spa" : "منتجع وسبا ذا سيمينياك بيتش",
       stars: 5,
       description: isEnglish 
         ? "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program" 
