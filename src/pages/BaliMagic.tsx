@@ -48,7 +48,7 @@ const BaliMagic = () => {
       price: "9000"
     },
     {
-      title: isEnglish ? "Komaneka Bisma" : "كومانيكا بيسما",
+      title: isEnglish ? "Dwaraka Royal Villas" : "دواراكا الفيلات الملكية",
       stars: 5,
       description: isEnglish 
         ? "Family-friendly\n9 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
@@ -66,7 +66,7 @@ const BaliMagic = () => {
       price: "8500"
     },
     {
-      title: isEnglish ? "Komaneka Bisma (Premium)" : "كومانيكا بيسما (بريميوم)",
+      title: isEnglish ? "Dwaraka Royal Villas (Premium)" : "دواراكا الفيلات الملكية (بريميوم)",
       stars: 5,
       description: isEnglish 
         ? "Family-friendly\n9 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 

@@ -38,7 +38,7 @@ export const resorts = [
     price: "9000"
   },
   {
-    name: "Komaneka Bisma",
+    name: "Dwaraka Royal Villas",
     price: "8000"
   },
   {
@@ -46,7 +46,7 @@ export const resorts = [
     price: "8500"
   },
   {
-    name: "Komaneka Bisma (Premium)",
+    name: "Dwaraka Royal Villas (Premium)",
     price: "9000"
   },
   {
@@ -73,7 +73,7 @@ export const resortsAr = [
     price: "9000"
   },
   {
-    name: "كومانيكا بيسما",
+    name: "دواراكا الفيلات الملكية",
     price: "8000"
   },
   {
@@ -81,7 +81,7 @@ export const resortsAr = [
     price: "8500"
   },
   {
-    name: "كومانيكا بيسما (بريميوم)",
+    name: "دواراكا الفيلات الملكية (بريميوم)",
     price: "9000"
   },
   {
