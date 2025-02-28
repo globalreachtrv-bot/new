@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { DestinationsChart } from "@/components/hotels/DestinationsChart";
 import { DealsGrid } from "@/components/hotels/DealsGrid";
 import { hotelsContent } from "@/data/hotelsContent";
+import { HotelPackageBookingForm } from "@/components/hotels/HotelPackageBookingForm";
 
 const Hotels = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -52,6 +53,13 @@ const Hotels = () => {
 
           <DestinationsChart title={text.chartTitle} />
           <DealsGrid deals={text.deals} onDealClick={handleDealClick} />
+          
+          <div className="max-w-3xl mx-auto mt-16">
+            <h2 className="text-3xl font-bold text-center mb-8 font-tajawal text-white">
+              {isEnglish ? "Book Your Package" : "احجز باكج السفر الخاص بك"}
+            </h2>
+            <HotelPackageBookingForm />
+          </div>
         </main>
       </div>
     </div>
