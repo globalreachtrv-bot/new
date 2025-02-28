@@ -2,97 +2,13 @@
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
-import { HotelCard } from "@/components/hotels/HotelCard";
 import { Card } from "@/components/ui/card";
 import { HeroSection } from "@/components/poland-tour/HeroSection";
-import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
-import { BookingForm } from "@/components/poland-tour/BookingForm";
-import { BookingsTable } from "@/components/poland-tour/BookingsTable";
-import { Car, Hotel, Coffee, MapPin, PlaneTakeoff, Waves, Umbrella } from "lucide-react";
-
-// Hotel timeline component to replace "Island excursions included"
-const HotelTimeline = () => {
-  return (
-    <div className="bg-white rounded-lg overflow-hidden shadow-md">
-      <div className="bg-orange-500 text-white font-bold text-center py-2">
-        HOTEL
-      </div>
-      <div className="p-2 space-y-3">
-        <div className="flex items-center gap-3">
-          <div className="flex-shrink-0 relative">
-            <div className="w-10 h-10 bg-orange-400 rounded-full flex items-center justify-center">
-              <Hotel className="w-5 h-5 text-white" />
-            </div>
-            <div className="absolute top-0 right-0 w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
-              1
-            </div>
-          </div>
-          <div className="bg-gray-100 rounded p-2 flex-1">
-            <div className="font-semibold">AVANI SUKHUMVIT BANGKOK</div>
-            <div className="flex justify-between text-xs">
-              <div>
-                <div className="text-gray-500">Check In</div>
-                <div>01/04/2025</div>
-              </div>
-              <div>
-                <div className="text-gray-500">Check Out</div>
-                <div>02/04/2025</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div className="flex items-center gap-3">
-          <div className="flex-shrink-0 relative">
-            <div className="w-10 h-10 bg-cyan-500 rounded-full flex items-center justify-center">
-              <Hotel className="w-5 h-5 text-white" />
-            </div>
-            <div className="absolute top-0 right-0 w-5 h-5 bg-cyan-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
-              2
-            </div>
-          </div>
-          <div className="bg-gray-100 rounded p-2 flex-1">
-            <div className="font-semibold">DEWA PHUKET RESORT</div>
-            <div className="flex justify-between text-xs">
-              <div>
-                <div className="text-gray-500">Check In</div>
-                <div>02/04/2025</div>
-              </div>
-              <div>
-                <div className="text-gray-500">Check Out</div>
-                <div>08/04/2025</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div className="flex items-center gap-3">
-          <div className="flex-shrink-0 relative">
-            <div className="w-10 h-10 bg-orange-400 rounded-full flex items-center justify-center">
-              <Hotel className="w-5 h-5 text-white" />
-            </div>
-            <div className="absolute top-0 right-0 w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
-              3
-            </div>
-          </div>
-          <div className="bg-gray-100 rounded p-2 flex-1">
-            <div className="font-semibold">DOUBLETREE BY HILTON</div>
-            <div className="flex justify-between text-xs">
-              <div>
-                <div className="text-gray-500">Check In</div>
-                <div>08/04/2025</div>
-              </div>
-              <div>
-                <div className="text-gray-500">Check Out</div>
-                <div>11/04/2025</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
+import { MapPin, PlaneTakeoff, Waves, Umbrella, Car, Hotel, Coffee } from "lucide-react";
+import { HotelTimeline } from "@/components/thailand/HotelTimeline";
+import { PackageFeatures } from "@/components/thailand/PackageFeatures";
+import { HotelSection } from "@/components/thailand/HotelSection";
+import { BookingSection } from "@/components/thailand/BookingSection";
 
 const ThailandPackages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -226,39 +142,17 @@ const ThailandPackages = () => {
             {text.subtitle}
           </h2>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-12">
-            {text.features.map((feature, index) => (
-              <div 
-                key={index} 
-                className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300"
-              >
-                <div className="flex flex-col items-center gap-4 text-center">
-                  {index === 0 ? <Car className="w-8 h-8 text-green-400" /> : 
-                   index === 1 ? <Hotel className="w-8 h-8 text-green-400" /> : 
-                   <Coffee className="w-8 h-8 text-green-400" />}
-                  <p className="text-white font-tajawal">{feature}</p>
-                </div>
-              </div>
-            ))}
+          <PackageFeatures features={text.features}>
             <div className="md:col-span-3">
               <HotelTimeline />
             </div>
-          </div>
+          </PackageFeatures>
 
-          <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {text.hotels.map((hotel, index) => (
-                <HotelCard 
-                  key={index} 
-                  title={hotel.title} 
-                  stars={hotel.stars} 
-                  description={hotel.description} 
-                  images={hotel.images} 
-                  index={index} 
-                />
-              ))}
-            </div>
-          </div>
+          <HotelSection 
+            title={isEnglish ? "5-Star Luxury Hotels" : "فنادق فاخرة 5 نجوم"}
+            hotels={text.hotels}
+            isEnglish={isEnglish}
+          />
           
           <div className="max-w-6xl mx-auto mt-12">
             <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
@@ -282,31 +176,18 @@ const ThailandPackages = () => {
             </div>
           </div>
 
-          <div className="max-w-6xl mx-auto mt-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {text.fourStarHotels.map((hotel, index) => (
-                <HotelCard 
-                  key={index} 
-                  title={hotel.title} 
-                  stars={hotel.stars} 
-                  description={hotel.description} 
-                  images={hotel.images} 
-                  index={index} 
-                />
-              ))}
-            </div>
-          </div>
+          <HotelSection 
+            title={isEnglish ? "4-Star Comfortable Hotels" : "فنادق مريحة 4 نجوم"}
+            hotels={text.fourStarHotels}
+            isEnglish={isEnglish}
+          />
 
-          <div className="max-w-lg mx-auto mt-12">
-            <Card className="p-8 bg-white/5 backdrop-blur-lg border border-white/10">
-              <h3 className="text-2xl font-bold text-white mb-6 text-center font-tajawal">
-                {isEnglish ? "Book Your Trip" : "احجز رحلتك"}
-              </h3>
-              <BookingForm formLabels={text.formLabels} onSubmit={handleSubmit} />
-            </Card>
-          </div>
-
-          <BookingsTable bookings={bookings} formLabels={text.formLabels} />
+          <BookingSection 
+            formLabels={text.formLabels}
+            bookings={bookings}
+            isEnglish={isEnglish}
+            onSubmit={handleSubmit}
+          />
         </div>
       </div>
     </div>
