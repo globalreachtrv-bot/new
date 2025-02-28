@@ -10,6 +10,90 @@ import { BookingForm } from "@/components/poland-tour/BookingForm";
 import { BookingsTable } from "@/components/poland-tour/BookingsTable";
 import { Car, Hotel, Coffee, MapPin, PlaneTakeoff, Waves, Umbrella } from "lucide-react";
 
+// Hotel timeline component to replace "Island excursions included"
+const HotelTimeline = () => {
+  return (
+    <div className="bg-white rounded-lg overflow-hidden shadow-md">
+      <div className="bg-orange-500 text-white font-bold text-center py-2">
+        HOTEL
+      </div>
+      <div className="p-2 space-y-3">
+        <div className="flex items-center gap-3">
+          <div className="flex-shrink-0 relative">
+            <div className="w-10 h-10 bg-orange-400 rounded-full flex items-center justify-center">
+              <Hotel className="w-5 h-5 text-white" />
+            </div>
+            <div className="absolute top-0 right-0 w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+              1
+            </div>
+          </div>
+          <div className="bg-gray-100 rounded p-2 flex-1">
+            <div className="font-semibold">AVANI SUKHUMVIT BANGKOK</div>
+            <div className="flex justify-between text-xs">
+              <div>
+                <div className="text-gray-500">Check In</div>
+                <div>01/04/2025</div>
+              </div>
+              <div>
+                <div className="text-gray-500">Check Out</div>
+                <div>02/04/2025</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div className="flex items-center gap-3">
+          <div className="flex-shrink-0 relative">
+            <div className="w-10 h-10 bg-cyan-500 rounded-full flex items-center justify-center">
+              <Hotel className="w-5 h-5 text-white" />
+            </div>
+            <div className="absolute top-0 right-0 w-5 h-5 bg-cyan-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+              2
+            </div>
+          </div>
+          <div className="bg-gray-100 rounded p-2 flex-1">
+            <div className="font-semibold">DEWA PHUKET RESORT</div>
+            <div className="flex justify-between text-xs">
+              <div>
+                <div className="text-gray-500">Check In</div>
+                <div>02/04/2025</div>
+              </div>
+              <div>
+                <div className="text-gray-500">Check Out</div>
+                <div>08/04/2025</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div className="flex items-center gap-3">
+          <div className="flex-shrink-0 relative">
+            <div className="w-10 h-10 bg-orange-400 rounded-full flex items-center justify-center">
+              <Hotel className="w-5 h-5 text-white" />
+            </div>
+            <div className="absolute top-0 right-0 w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+              3
+            </div>
+          </div>
+          <div className="bg-gray-100 rounded p-2 flex-1">
+            <div className="font-semibold">DOUBLETREE BY HILTON</div>
+            <div className="flex justify-between text-xs">
+              <div>
+                <div className="text-gray-500">Check In</div>
+                <div>08/04/2025</div>
+              </div>
+              <div>
+                <div className="text-gray-500">Check Out</div>
+                <div>11/04/2025</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const ThailandPackages = () => {
   const { isEnglish } = useContext(LanguageContext);
   const [bookings, setBookings] = useState<any[]>([]);
@@ -19,7 +103,7 @@ const ThailandPackages = () => {
       title: "10-Day Thailand Package",
       description: "Experience the tropical paradise, vibrant culture, and stunning beaches of Thailand",
       subtitle: "Package 1: Bangkok - Phuket",
-      features: ["Private airport transfers", "5-star luxury hotels", "Daily breakfast buffet", "Island excursions included"],
+      features: ["Private airport transfers", "5-star luxury hotels", "Daily breakfast buffet"],
       additionalFeatures: ["Car pickup and drop-off at airport", "5-star luxury hotels", "Daily breakfast buffet", "Prime hotel locations"],
       fourStarHotels: [{
         title: "Bangkok City View",
@@ -72,7 +156,7 @@ const ThailandPackages = () => {
       title: "باقة تايلاند - 10 أيام",
       description: "استمتع بالجنة الاستوائية والثقافة النابضة بالحياة والشواطئ الخلابة في تايلاند",
       subtitle: "باكج 1: بانكوك - بوكيت",
-      features: ["نقل خاص من المطار", "فنادق فاخرة 5 نجوم", "بوفيه إفطار يومي", "رحلات للجزر مشمولة"],
+      features: ["نقل خاص من المطار", "فنادق فاخرة 5 نجوم", "بوفيه إفطار يومي"],
       additionalFeatures: ["سياره من المطار استلام وتسليم", "فنادق فاخرة 5 نجوم", "بوفيه إفطار يومي", "موقع مميزه للفنادق"],
       fourStarHotels: [{
         title: "بانكوك سيتي فيو",
@@ -142,7 +226,24 @@ const ThailandPackages = () => {
             {text.subtitle}
           </h2>
           
-          <FeaturesGrid features={text.features} />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-12">
+            {text.features.map((feature, index) => (
+              <div 
+                key={index} 
+                className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300"
+              >
+                <div className="flex flex-col items-center gap-4 text-center">
+                  {index === 0 ? <Car className="w-8 h-8 text-green-400" /> : 
+                   index === 1 ? <Hotel className="w-8 h-8 text-green-400" /> : 
+                   <Coffee className="w-8 h-8 text-green-400" />}
+                  <p className="text-white font-tajawal">{feature}</p>
+                </div>
+              </div>
+            ))}
+            <div className="md:col-span-3">
+              <HotelTimeline />
+            </div>
+          </div>
 
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
