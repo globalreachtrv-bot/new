@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -9,7 +8,6 @@ import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
 import { BookingForm } from "@/components/poland-tour/BookingForm";
 import { BookingsTable } from "@/components/poland-tour/BookingsTable";
 import { Car, Hotel, Coffee, MapPin, PlaneTakeoff, Waves, Users, CalendarDays } from "lucide-react";
-
 const SpainTour = () => {
   const {
     isEnglish
@@ -166,9 +164,7 @@ const SpainTour = () => {
 
           {/* 4-Star Hotels Section (Replacing Trip Highlights) */}
           <div className="max-w-6xl mx-auto mt-12">
-            <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
-              {isEnglish ? "4-Star Hotels" : "فنادق 4 نجوم"}
-            </h2>
+            
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {text.fourStarHotels.map((hotel, index) => <HotelCard key={index} title={hotel.title} stars={hotel.stars} description={hotel.description} images={hotel.images} index={index} />)}
             </div>
