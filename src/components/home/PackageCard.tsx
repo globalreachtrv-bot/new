@@ -41,6 +41,18 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
     setImageError(true);
   };
 
+  // Function to format description with HTML content
+  const renderDescription = () => {
+    const descLines = pkg.description.split('\n');
+    return descLines.map((line, index) => (
+      <p 
+        key={index} 
+        className="text-gray-600 font-tajawal mb-1"
+        dangerouslySetInnerHTML={{ __html: line }}
+      />
+    ));
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -59,7 +71,9 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
       </div>
       <div className="p-6 flex flex-col h-[calc(100%-12rem)]">
         <h3 className="text-2xl font-tajawal font-bold text-primary mb-2">{pkg.title}</h3>
-        <p className="text-gray-600 font-tajawal mb-4">{pkg.description}</p>
+        <div className="mb-4">
+          {renderDescription()}
+        </div>
         {pkg.price && <p className="text-accent font-tajawal font-bold mb-4">{pkg.price}</p>}
         <div className="mt-auto">
           <Button 

@@ -13,7 +13,7 @@ const IndonesiaPackages = () => {
       title: isEnglish ? "Mona More Package" : "باكج مونا مور",
       description: isEnglish 
         ? "11 Nights and 12 Days\nJakarta - Bali - Punchak\nLuxury Resort\nPrivate Tours & Activities\nAll Transfers Included" 
-        : "11 ليلة و12 يومًا\nفي جاكرتا - بالي - بونشاك\nمنتجع فاخر\nجولات ونشاطات خاصة\nجميع التنقلات مشمولة",
+        : `11 ليلة و12 يومًا\nفي <span class="text-[#ea384c] font-bold">جاكرتا - بالي - بونشاك</span>\nمنتجع فاخر\nجولات ونشاطات خاصة\nجميع التنقلات مشمولة`,
       price: isEnglish ? "From $1,200" : "ابتداء من 7,915 ريال",
       image: "/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"
     },
@@ -21,7 +21,7 @@ const IndonesiaPackages = () => {
       title: isEnglish ? "Java & Bali Adventure" : "باكج ارض الاحلام",
       description: isEnglish 
         ? "10 Days\nCultural Tours\nBeach Resort\nFull Board Package" 
-        : "10 ليالي 11 يوم في بونشاك - باندونغ - جاكرتا\nاستمتع بجمال الطبيعة الخلابة\nرحلة لا تُنسى\nتمنحك الراحة والمتعة في آن واحد",
+        : `10 ليالي 11 يوم في <span class="text-[#ea384c] font-bold">بونشاك - باندونغ - جاكرتا</span>\nاستمتع بجمال الطبيعة الخلابة\nرحلة لا تُنسى\nتمنحك الراحة والمتعة في آن واحد`,
       price: isEnglish ? "From $1,500" : "ابتداء من 5,950 ريال",
       image: "/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"
     }
