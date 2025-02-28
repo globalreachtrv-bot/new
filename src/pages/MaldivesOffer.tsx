@@ -17,25 +17,25 @@ const MaldivesOffer = () => {
         {
           name: "Nooe Maldives Resort",
           description: "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
-          price: "14,000 SAR",
+          price: "18,322 SAR",
           image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png"
         },
         {
           name: "Joy Island Resort",
           description: "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
-          price: "14,000 SAR",
+          price: "20,000 SAR",
           image: "/lovable-uploads/51b661bb-6a4c-4191-904e-94b30ad44938.png"
         },
         {
           name: "Kandima Maldives Resort",
           description: "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
-          price: "14,000 SAR",
+          price: "20,375 SAR",
           image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
         },
         {
           name: "Madifushi Resort",
           description: "4 Nights\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
-          price: "14,000 SAR",
+          price: "20,525 SAR",
           image: "/lovable-uploads/4a2f141b-adc4-4353-9e74-8a71918d8fb2.png"
         }
       ],
@@ -51,24 +51,24 @@ const MaldivesOffer = () => {
           name: "منتجع Nooe Maldives",
           description: "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png",
-          price: "14,000 ريال"
+          price: "18,322 ريال"
         },
         {
           name: "منتجع Joy Island",
           description: "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
-          price: "14,000 ريال",
+          price: "20,000 ريال",
           image: "/lovable-uploads/51b661bb-6a4c-4191-904e-94b30ad44938.png"
         },
         {
           name: "منتجع Kandima Maldives",
           description: "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
-          price: "14,000 ريال",
+          price: "20,375 ريال",
           image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
         },
         {
           name: "منتجع Madifushi Resort",
           description: "4 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
-          price: "14,000 ريال",
+          price: "20,525 ريال",
           image: "/lovable-uploads/4a2f141b-adc4-4353-9e74-8a71918d8fb2.png"
         }
       ],

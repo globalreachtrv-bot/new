@@ -23,37 +23,37 @@ export type FormValues = z.infer<typeof formSchema>;
 export const resorts = [
   {
     name: "Nooe Maldives Resort",
-    price: "14000"
+    price: "18322"
   },
   {
     name: "Joy Island Resort",
-    price: "14000"
+    price: "20000"
   },
   {
     name: "Kandima Maldives Resort",
-    price: "14000"
+    price: "20375"
   },
   {
     name: "Madifushi Resort",
-    price: "14000"
+    price: "20525"
   }
 ];
 
 export const resortsAr = [
   {
     name: "منتجع Nooe Maldives",
-    price: "14000"
+    price: "18322"
   },
   {
     name: "منتجع Joy Island",
-    price: "14000"
+    price: "20000"
   },
   {
     name: "منتجع Kandima Maldives",
-    price: "14000"
+    price: "20375"
   },
   {
     name: "منتجع Madifushi Resort",
-    price: "14000"
+    price: "20525"
   }
 ];
