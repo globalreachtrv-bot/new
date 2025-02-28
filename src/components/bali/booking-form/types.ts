@@ -46,8 +46,8 @@ export const resorts = [
     price: "8500"
   },
   {
-    name: "Dwaraka Royal Villas (Premium)",
-    price: "9000"
+    name: "Pita Maha Resort & Spa",
+    price: "6677"
   },
   {
     name: "Maya Ubud Resort & Spa",
@@ -81,8 +81,8 @@ export const resortsAr = [
     price: "8500"
   },
   {
-    name: "دواراكا الفيلات الملكية (بريميوم)",
-    price: "9000"
+    name: "منتجع وسبا بيتا مها",
+    price: "6677"
   },
   {
     name: "منتجع وسبا مايا أوبود",

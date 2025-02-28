@@ -66,13 +66,13 @@ const BaliMagic = () => {
       price: "8500"
     },
     {
-      title: isEnglish ? "Dwaraka Royal Villas (Premium)" : "دواراكا الفيلات الملكية (بريميوم)",
+      title: isEnglish ? "Pita Maha Resort & Spa" : "منتجع وسبا بيتا مها",
       stars: 5,
       description: isEnglish 
         ? "Family-friendly\n9 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
         : "عائلي\n9 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
-      images: ["/lovable-uploads/b3aeabb0-479c-4be5-bf83-cdea744f3152.png"],
-      price: "9000"
+      images: ["/lovable-uploads/0e320fd9-dd52-4fb3-abe6-952e759e01e1.png"],
+      price: "6677"
     },
     {
       title: isEnglish ? "Maya Ubud Resort & Spa" : "منتجع وسبا مايا أوبود",
