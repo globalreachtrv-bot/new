@@ -23,7 +23,7 @@ export const hotelsContent: Record<string, HotelsContent> = {
         title: "Bosnia and Herzegovina Package",
         description: "8 days in Sarajevo\nMelek Regency Hotel - 5 stars\nBreakfast included for 2 persons\nAirport pickup included",
         price: "Starting from $1,733",
-        image: "public/lovable-uploads/1c5c693b-4aaa-4c2f-aec8-e388aaa222b5.png"
+        image: "/lovable-uploads/331982b4-c45f-4e62-8a68-48351f1377f7.png"
       },
       {
         title: "Istanbul Package - 10 Days",
@@ -35,13 +35,13 @@ export const hotelsContent: Record<string, HotelsContent> = {
         title: "Azerbaijan Package - 7 Days",
         description: "Baku - Gabala\n5-star hotels\nBreakfast included for 2 persons\nAirport transfers\nDaily touristic tours",
         price: "Starting from $1,413",
-        image: "public/lovable-uploads/ff0db945-2e38-4100-b4df-6cd55d5683ed.png"
+        image: "/lovable-uploads/c4110423-e10f-4a24-bef0-d158eb12a725.png"
       },
       {
         title: "Northern Turkey",
         description: "Trabzon - Uzungol\n10 days\n5-star hotels\nBreakfast included for 2 persons\nAirport pickup included",
         price: "Starting from $1,947",
-        image: "public/lovable-uploads/8b78dcc6-91d5-4f3e-8059-487413c2c288.png"
+        image: "/lovable-uploads/bc9486a9-42c2-4435-b658-42f6e4c28225.png"
       },
       {
         title: "Georgia Package",
@@ -78,7 +78,7 @@ export const hotelsContent: Record<string, HotelsContent> = {
         title: "باكج البوسنة والهرسك",
         description: "8 أيام بين سراييفو\nفندق ملك رجنسي 5 نجوم\nمع الافطار لشخصين\nسياره استلام من المطار",
         price: "6500 ريال",
-        image: "public/lovable-uploads/1c5c693b-4aaa-4c2f-aec8-e388aaa222b5.png"
+        image: "/lovable-uploads/331982b4-c45f-4e62-8a68-48351f1377f7.png"
       },
       {
         title: "باكج اسطنبول 10 ايام",
@@ -90,13 +90,13 @@ export const hotelsContent: Record<string, HotelsContent> = {
         title: "باكج اذربيجان 7 ايام",
         description: "باكو - قبالا\nفنادق 5 نجوم\nمع الافطار لشخصين\nاستقبال وتوديع\nجولات سياحيه يومية",
         price: "5300 ريال",
-        image: "public/lovable-uploads/ff0db945-2e38-4100-b4df-6cd55d5683ed.png"
+        image: "/lovable-uploads/c4110423-e10f-4a24-bef0-d158eb12a725.png"
       },
       {
         title: "شمال تركيا",
         description: "طربزون - ازنقول\n10 ايام\nفنادق 5 نجوم\nمع الافطار لشخصين\nسياره استلام من المطار",
         price: "7300 ريال",
-        image: "public/lovable-uploads/8b78dcc6-91d5-4f3e-8059-487413c2c288.png"
+        image: "/lovable-uploads/bc9486a9-42c2-4435-b658-42f6e4c28225.png"
       },
       {
         title: "باكج جورجيا",
