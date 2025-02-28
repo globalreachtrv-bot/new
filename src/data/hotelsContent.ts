@@ -106,7 +106,7 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "باكج ارمينيا",
-        description: "يريفان وبحيرة سيفان\n7 أيام\nفنادق 5 نجوم\nمع الافطار لشخصين\nشامل الاستقبال والتوديع\nشامل جولات سياحية",
+        description: "يريفان وبحيرة سيفان\n7 أيام\nفنادق 4 نجوم\nالافطار\nشامل الاستقبال والتوديع\nشامل جولات سياحية",
         price: "6000 ريال",
         image: "public/lovable-uploads/5f204faa-a87d-4073-9ac1-52d6fa84ee02.png"
       },
@@ -118,7 +118,7 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "باكج صربيا",
-        description: "بلغراد ونوفي ساد\n8 أيام\nفنادق 5 نجوم\nمع الافطار لشخصين\nشامل الاستقبال والتوديع\nشامل جولات سياحية",
+        description: "بلغراد ونوفي ساد\n8 أيام\nفنادق 4 نجوم\nالافطار\nشامل الاستقبال والتوديع\nشامل جولات سياحية",
         price: "5050 ريال",
         image: "public/lovable-uploads/230d9da4-79a0-4e41-9ad8-874e87963c58.png"
       }
