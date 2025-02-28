@@ -140,9 +140,7 @@ const SpainTour = () => {
           <FeaturesGrid features={text.features} />
 
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
-              {isEnglish ? "5-Star Luxury Hotels" : "فنادق فاخرة 5 نجوم"}
-            </h2>
+            
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {text.hotels.map((hotel, index) => <HotelCard key={index} title={hotel.title} stars={hotel.stars} description={hotel.description} images={hotel.images} index={index} />)}
             </div>
