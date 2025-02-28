@@ -2,12 +2,10 @@
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
-import { HotelCard } from "@/components/hotels/HotelCard";
-import { Card } from "@/components/ui/card";
 import { HeroSection } from "@/components/poland-tour/HeroSection";
 import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
-import { BookingForm } from "@/components/poland-tour/BookingForm";
-import { BookingsTable } from "@/components/poland-tour/BookingsTable";
+import { HotelSection } from "@/components/thailand/HotelSection";
+import { BookingSection } from "@/components/thailand/BookingSection";
 
 const AustriaTour = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -114,39 +112,17 @@ const AustriaTour = () => {
           <HeroSection title={text.title} description={text.description} />
           <FeaturesGrid features={text.features} />
 
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-white mb-8 text-center font-tajawal">
-              {isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {text.hotels.map((hotel, index) => (
-                <HotelCard
-                  key={index}
-                  title={hotel.title}
-                  stars={hotel.stars}
-                  description={hotel.description}
-                  images={hotel.images}
-                  index={index}
-                />
-              ))}
-            </div>
-          </div>
+          <HotelSection 
+            title={isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
+            hotels={text.hotels}
+            isEnglish={isEnglish}
+          />
 
-          <div className="max-w-lg mx-auto mt-12">
-            <Card className="p-8 bg-white/5 backdrop-blur-lg border border-white/10">
-              <h3 className="text-2xl font-bold text-white mb-6 text-center font-tajawal">
-                {isEnglish ? "Book Your Trip" : "احجز رحلتك"}
-              </h3>
-              <BookingForm
-                formLabels={text.formLabels}
-                onSubmit={handleSubmit}
-              />
-            </Card>
-          </div>
-
-          <BookingsTable
-            bookings={bookings}
+          <BookingSection 
             formLabels={text.formLabels}
+            bookings={bookings}
+            isEnglish={isEnglish}
+            onSubmit={handleSubmit}
           />
         </div>
       </div>
