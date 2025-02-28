@@ -111,7 +111,7 @@ const PolandTour = () => {
       <Navbar />
       
       <div className="relative pt-24 pb-16">
-        <div className="absolute inset-0 z-0 opacity-20 bg-[url('/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png')] bg-cover bg-center"></div>
+        <div className="absolute inset-0 z-0 opacity-20 bg-[url('/lovable-uploads/f345564f-9d8c-40e0-96c3-a5795e6e6e67.png')] bg-cover bg-center"></div>
         <div className="relative z-10 container mx-auto px-4">
           <HeroSection title={text.title} description={text.description} />
           <FeaturesGrid features={text.features} />
