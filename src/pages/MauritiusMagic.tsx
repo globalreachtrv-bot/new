@@ -58,6 +58,10 @@ const MauritiusMagic = () => {
           src={hotels[0].images[0]}
           alt="Mauritius Hotels Banner"
           className="w-full h-full object-cover"
+          onError={(e) => {
+            console.error("Image failed to load:", e.currentTarget.src);
+            e.currentTarget.src = "/placeholder.svg"; // Use placeholder if image fails to load
+          }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 flex items-center justify-center">
           <motion.div 
@@ -92,6 +96,10 @@ const MauritiusMagic = () => {
                   src={hotel.images[0]}
                   alt={hotel.title}
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                  onError={(e) => {
+                    console.error("Hotel image failed to load:", hotel.title, e.currentTarget.src);
+                    e.currentTarget.src = "/placeholder.svg"; // Use placeholder if image fails to load
+                  }}
                 />
                 <div className="absolute top-2 right-2 flex items-center gap-0.5 bg-black/50 backdrop-blur-sm rounded-full px-3 py-1">
                   {[...Array(hotel.stars)].map((_, i) => (
