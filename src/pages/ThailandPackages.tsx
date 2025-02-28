@@ -1,87 +1,213 @@
-import { useContext } from "react";
+
+import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
-import { PackageCard } from "@/components/home/PackageCard";
-import { motion } from "framer-motion";
+import { HotelCard } from "@/components/hotels/HotelCard";
+import { Card } from "@/components/ui/card";
+import { HeroSection } from "@/components/poland-tour/HeroSection";
+import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
+import { BookingForm } from "@/components/poland-tour/BookingForm";
+import { BookingsTable } from "@/components/poland-tour/BookingsTable";
+import { Car, Hotel, Coffee, MapPin, PlaneTakeoff, Waves, Umbrella } from "lucide-react";
 
 const ThailandPackages = () => {
   const { isEnglish } = useContext(LanguageContext);
-
-  const packages = [
-    {
-      title: isEnglish ? "Bangkok & Pattaya Combo" : "باقة بانكوك وباتايا",
-      description: isEnglish 
-        ? "7 Days\nLuxury Hotels\nDomestic Flights\nAll Transfers\nCity Tours" 
-        : "7 أيام\nفنادق فاخرة\nطيران داخلي\nجميع التنقلات\nجولات في المدينة",
-      price: isEnglish ? "From $800" : "من 800 دولار",
-      image: "/lovable-uploads/51b661bb-6a4c-4191-904e-94b30ad44938.png"
+  const [bookings, setBookings] = useState<any[]>([]);
+  
+  const content = {
+    en: {
+      title: "10-Day Thailand Package",
+      description: "Experience the tropical paradise, vibrant culture, and stunning beaches of Thailand",
+      subtitle: "Package 1: Bangkok - Phuket",
+      features: ["Private airport transfers", "5-star luxury hotels", "Daily breakfast buffet", "Island excursions included"],
+      additionalFeatures: ["Car pickup and drop-off at airport", "5-star luxury hotels", "Daily breakfast buffet", "Prime hotel locations"],
+      fourStarHotels: [{
+        title: "Bangkok City View",
+        stars: 4,
+        description: "Contemporary hotel located near Bangkok's main attractions and shopping districts",
+        price: "$150/night",
+        images: ["/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png"]
+      }, {
+        title: "Phuket Beach Resort",
+        stars: 4,
+        description: "Comfortable resort with beach access and stunning views",
+        price: "$175/night",
+        images: ["/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"]
+      }, {
+        title: "Chiang Mai Riverside",
+        stars: 4,
+        description: "Charming hotel with traditional Thai design and modern amenities",
+        price: "$145/night",
+        images: ["/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"]
+      }],
+      hotels: [{
+        title: "Bangkok Luxury Palace",
+        stars: 5,
+        description: "Elegant luxury hotel in the heart of Bangkok with city skyline views",
+        price: "$220/night",
+        images: ["/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png"]
+      }, {
+        title: "Phuket Paradise Resort",
+        stars: 5,
+        description: "Exquisite beachfront resort with private villas and infinity pools",
+        price: "$275/night",
+        images: ["/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"]
+      }, {
+        title: "Phi Phi Island Retreat",
+        stars: 5,
+        description: "Exclusive island resort with panoramic ocean views and luxury amenities",
+        price: "$295/night",
+        images: ["/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"]
+      }],
+      formLabels: {
+        name: "Full Name",
+        people: "Number of People",
+        date: "Travel Date",
+        mobile: "Mobile Number",
+        email: "Email (Optional)",
+        submit: "Book Now"
+      }
     },
-    {
-      title: isEnglish ? "Phuket Paradise" : "جنة بوكيت",
-      description: isEnglish 
-        ? "6 Days\nBeach Resort\nDomestic Flights\nIsland Tours" 
-        : "6 أيام\nمنتجع شاطئي\nطيران داخلي\nجولات في الجزر",
-      price: isEnglish ? "From $900" : "من 900 دولار",
-      image: "/lovable-uploads/e9a084bc-abe2-4049-ad62-a149fb1ca7b5.png"
-    },
-    {
-      title: isEnglish ? "Chiang Mai Explorer" : "استكشاف شيانغ ماي",
-      description: isEnglish 
-        ? "5 Days\nCultural Experience\nDomestic Flights\nTemple Tours" 
-        : "5 أيام\nتجربة ثقافية\nطيران داخلي\nجولات المعابد",
-      price: isEnglish ? "From $750" : "من 750 دولار",
-      image: "/lovable-uploads/db28a811-a1c1-4818-b956-e5bd8073e10c.png"
-    },
-    {
-      title: isEnglish ? "Koh Samui Bliss" : "نعيم كوه ساموي",
-      description: isEnglish 
-        ? "8 Days\nLuxury Villa\nDomestic Flights\nBeach Activities" 
-        : "8 أيام\nفيلا فاخرة\nطيران داخلي\nنشاطات شاطئية",
-      price: isEnglish ? "From $1,100" : "من 1,100 دولار",
-      image: "/lovable-uploads/e355b54a-5a2b-4afc-ba44-ca075210361f.png"
+    ar: {
+      title: "باقة تايلاند - 10 أيام",
+      description: "استمتع بالجنة الاستوائية والثقافة النابضة بالحياة والشواطئ الخلابة في تايلاند",
+      subtitle: "باكج 1: بانكوك - بوكيت",
+      features: ["نقل خاص من المطار", "فنادق فاخرة 5 نجوم", "بوفيه إفطار يومي", "رحلات للجزر مشمولة"],
+      additionalFeatures: ["سياره من المطار استلام وتسليم", "فنادق فاخرة 5 نجوم", "بوفيه إفطار يومي", "موقع مميزه للفنادق"],
+      fourStarHotels: [{
+        title: "بانكوك سيتي فيو",
+        stars: 4,
+        description: "فندق عصري يقع بالقرب من معالم بانكوك الرئيسية ومناطق التسوق",
+        price: "$150/ليلة",
+        images: ["/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png"]
+      }, {
+        title: "منتجع بوكيت بيتش",
+        stars: 4,
+        description: "منتجع مريح مع إمكانية الوصول إلى الشاطئ وإطلالات رائعة",
+        price: "$175/ليلة",
+        images: ["/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"]
+      }, {
+        title: "تشيانغ ماي ريفرسايد",
+        stars: 4,
+        description: "فندق ساحر بتصميم تايلاندي تقليدي ومرافق حديثة",
+        price: "$145/ليلة",
+        images: ["/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"]
+      }],
+      hotels: [{
+        title: "قصر بانكوك الفاخر",
+        stars: 5,
+        description: "فندق فاخر أنيق في قلب بانكوك مع إطلالات على أفق المدينة",
+        price: "$220/ليلة",
+        images: ["/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png"]
+      }, {
+        title: "منتجع بوكيت بارادايس",
+        stars: 5,
+        description: "منتجع راقٍ على الشاطئ مع فيلات خاصة وحمامات سباحة لا نهائية",
+        price: "$275/ليلة",
+        images: ["/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"]
+      }, {
+        title: "في في آيلاند ريتريت",
+        stars: 5,
+        description: "منتجع حصري في الجزيرة مع إطلالات بانورامية على المحيط ومرافق فاخرة",
+        price: "$295/ليلة",
+        images: ["/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"]
+      }],
+      formLabels: {
+        name: "الاسم الكامل",
+        people: "عدد الأشخاص",
+        date: "تاريخ السفر",
+        mobile: "رقم الجوال",
+        email: "البريد الإلكتروني (اختياري)",
+        submit: "احجز الآن"
+      }
     }
-  ];
+  };
 
+  const handleSubmit = (formData: any) => {
+    setBookings([...bookings, formData]);
+  };
+  
+  const text = isEnglish ? content.en : content.ar;
+  
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-green-900 to-gray-900">
       <Navbar />
       
-      <div className="w-full h-[300px] relative overflow-hidden">
-        <img 
-          src={packages[0].image}
-          alt="Thailand Packages Banner"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 flex items-center justify-center">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center"
-          >
-            <h1 className="text-4xl md:text-5xl font-bold text-white font-tajawal mb-4">
-              {isEnglish ? "Thailand Packages" : "باقات تايلند"}
-            </h1>
-            <p className="text-xl text-white/90 font-tajawal">
-              {isEnglish 
-                ? "Explore the beauty of Thailand" 
-                : "اكتشف جمال تايلند"}
-            </p>
-          </motion.div>
+      <div className="relative pt-24 pb-16">
+        <div className="absolute inset-0 z-0 opacity-20 bg-[url('/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png')] bg-cover bg-center"></div>
+        <div className="relative z-10 container mx-auto px-4">
+          <HeroSection title={text.title} description={text.description} />
+          
+          <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
+            {text.subtitle}
+          </h2>
+          
+          <FeaturesGrid features={text.features} />
+
+          <div className="max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {text.hotels.map((hotel, index) => (
+                <HotelCard 
+                  key={index} 
+                  title={hotel.title} 
+                  stars={hotel.stars} 
+                  description={hotel.description} 
+                  images={hotel.images} 
+                  index={index} 
+                />
+              ))}
+            </div>
+          </div>
+          
+          <div className="max-w-6xl mx-auto mt-12">
+            <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
+              {isEnglish ? "Package 2: Bangkok - Chiang Mai - Krabi" : "باكج 2: بانكوك - تشيانغ ماي - كرابي"}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {text.additionalFeatures.map((feature, index) => (
+                <div 
+                  key={index} 
+                  className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300"
+                >
+                  <div className="flex flex-col items-center gap-4 text-center">
+                    {index === 0 ? <Car className="w-8 h-8 text-green-400" /> : 
+                     index === 1 ? <Hotel className="w-8 h-8 text-green-400" /> : 
+                     index === 2 ? <Coffee className="w-8 h-8 text-green-400" /> : 
+                     <MapPin className="w-8 h-8 text-green-400" />}
+                    <p className="text-white font-tajawal">{feature}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="max-w-6xl mx-auto mt-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {text.fourStarHotels.map((hotel, index) => (
+                <HotelCard 
+                  key={index} 
+                  title={hotel.title} 
+                  stars={hotel.stars} 
+                  description={hotel.description} 
+                  images={hotel.images} 
+                  index={index} 
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="max-w-lg mx-auto mt-12">
+            <Card className="p-8 bg-white/5 backdrop-blur-lg border border-white/10">
+              <h3 className="text-2xl font-bold text-white mb-6 text-center font-tajawal">
+                {isEnglish ? "Book Your Trip" : "احجز رحلتك"}
+              </h3>
+              <BookingForm formLabels={text.formLabels} onSubmit={handleSubmit} />
+            </Card>
+          </div>
+
+          <BookingsTable bookings={bookings} formLabels={text.formLabels} />
         </div>
       </div>
-
-      <main className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {packages.map((pkg, index) => (
-            <PackageCard
-              key={index}
-              package={pkg}
-              buttonText={isEnglish ? "Book Now" : "احجز الآن"}
-              onClick={() => console.log(`Booking ${pkg.title}`)}
-            />
-          ))}
-        </div>
-      </main>
     </div>
   );
 };
