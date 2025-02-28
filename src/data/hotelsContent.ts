@@ -47,25 +47,25 @@ export const hotelsContent: Record<string, HotelsContent> = {
         title: "Georgia Package",
         description: "Tbilisi - Borjomi - Batumi\n10 days\n5-star hotels\nBreakfast included for 2 persons\nAirport transfers\nGuided tours",
         price: "Starting from $1,500",
-        image: "public/lovable-uploads/38813c05-c2be-4bb8-94df-22b0722bec13.png"
+        image: "/lovable-uploads/22ccb1fe-56e7-4207-8638-bfb0a6d7aff1.png"
       },
       {
         title: "Armenia Package",
         description: "Yerevan & Lake Sevan\n7 days\n5-star hotels\nBreakfast included for 2 persons\nAirport transfers\nGuided tours",
         price: "Starting from $1,600",
-        image: "public/lovable-uploads/5f204faa-a87d-4073-9ac1-52d6fa84ee02.png"
+        image: "/lovable-uploads/c38e7230-873f-4dbf-8262-0edfecc49f10.png"
       },
       {
         title: "Albania Package",
         description: "Tirana & Albanian Riviera\n10 days\n4-star hotels\nBreakfast included\nAirport transfers\nDaily touristic tours",
         price: "Starting from $1,400",
-        image: "public/lovable-uploads/51f88416-f330-4949-a2a3-3881ede39d60.png"
+        image: "/lovable-uploads/4d70bc9f-eb6c-4d82-b6eb-87794e378042.png"
       },
       {
         title: "Serbia Package",
         description: "Belgrade & Novi Sad\n8 days\n5-star hotels\nBreakfast included for 2 persons\nAirport transfers\nGuided tours",
         price: "Starting from $1,350",
-        image: "public/lovable-uploads/230d9da4-79a0-4e41-9ad8-874e87963c58.png"
+        image: "/lovable-uploads/a28f8088-1869-4337-bfc4-245b9c3c9e03.png"
       }
     ]
   },
@@ -102,26 +102,27 @@ export const hotelsContent: Record<string, HotelsContent> = {
         title: "باكج جورجيا",
         description: "تبليسي - برجومي - وباتومي\n10 ايام\nفنادق 5 نجوم\nمع الافطار لشخصين\nاستقبال وتوديع\nجولات سياحية مع مرشد",
         price: "5600 ريال",
-        image: "public/lovable-uploads/38813c05-c2be-4bb8-94df-22b0722bec13.png"
+        image: "/lovable-uploads/22ccb1fe-56e7-4207-8638-bfb0a6d7aff1.png"
       },
       {
         title: "باكج ارمينيا",
         description: "يريفان وبحيرة سيفان\n7 أيام\nفنادق 4 نجوم\nمع الافطار لشخصين\nشامل الاستقبال والتوديع\nشامل جولات سياحية",
         price: "6000 ريال",
-        image: "public/lovable-uploads/5f204faa-a87d-4073-9ac1-52d6fa84ee02.png"
+        image: "/lovable-uploads/c38e7230-873f-4dbf-8262-0edfecc49f10.png"
       },
       {
         title: "باكج البانيا",
         description: "تيرانا والريفيرا الألبانية\n10 أيام\nفنادق 4 نجوم\nالافطار\nشامل الاستقبال والتوديع\nشامل جولات سياحية",
         price: "5250 ريال",
-        image: "public/lovable-uploads/51f88416-f330-4949-a2a3-3881ede39d60.png"
+        image: "/lovable-uploads/4d70bc9f-eb6c-4d82-b6eb-87794e378042.png"
       },
       {
         title: "باكج صربيا",
         description: "بلغراد ونوفي ساد\n8 أيام\nفنادق 4 نجوم\nمع الافطار لشخصين\nشامل الاستقبال والتوديع\nشامل جولات سياحية",
         price: "5050 ريال",
-        image: "public/lovable-uploads/230d9da4-79a0-4e41-9ad8-874e87963c58.png"
+        image: "/lovable-uploads/a28f8088-1869-4337-bfc4-245b9c3c9e03.png"
       }
     ]
   }
 };
+
