@@ -120,7 +120,7 @@ const SpainTour = () => {
           
           <div className="max-w-6xl mx-auto mt-12">
             <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
-              {isEnglish ? "Additional Experiences" : "تجارب إضافية"}
+              {isEnglish ? "Package 2: Barcelona Valencia Madrid" : "باكج 2 برشلونا فالنسيا مدريد"}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {text.additionalFeatures.map((feature, index) => (
