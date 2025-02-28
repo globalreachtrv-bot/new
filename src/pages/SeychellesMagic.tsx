@@ -25,7 +25,7 @@ const SeychellesMagic = () => {
       description: isEnglish 
         ? "7 Nights\nArrival and departure included\nOcean view villa\nAll meals included\nComplete honeymoon program" 
         : "7 ليالي\nشامل الاستقبال والتوديع\nفيلا تطل على المحيط\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
-      images: ["/lovable-uploads/9f6bca0e-1f06-440f-bdb4-6c96af346d0b.png"],
+      images: ["/lovable-uploads/55355d79-c137-42be-aebd-1a16e0982f28.png"],
       price: "17500"
     },
     {
