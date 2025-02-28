@@ -36,6 +36,22 @@ export const resorts = [
   {
     name: "The Seminyak Beach Resort & Spa",
     price: "9000"
+  },
+  {
+    name: "Dwaraka Royal Villas",
+    price: "8000"
+  },
+  {
+    name: "Kajane Mua",
+    price: "8500"
+  },
+  {
+    name: "Dwaraka Royal Villas (Premium)",
+    price: "9000"
+  },
+  {
+    name: "Maya Ubud Resort & Spa",
+    price: "9500"
   }
 ];
 
@@ -55,5 +71,21 @@ export const resortsAr = [
   {
     name: "منتجع وسبا ذا سيمينياك بيتش",
     price: "9000"
+  },
+  {
+    name: "دواراكا الفيلات الملكية",
+    price: "8000"
+  },
+  {
+    name: "كاجاني موا",
+    price: "8500"
+  },
+  {
+    name: "دواراكا الفيلات الملكية (بريميوم)",
+    price: "9000"
+  },
+  {
+    name: "منتجع وسبا مايا أوبود",
+    price: "9500"
   }
 ];
