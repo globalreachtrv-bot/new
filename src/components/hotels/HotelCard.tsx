@@ -1,6 +1,7 @@
 
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
+import { useState } from "react";
 
 interface HotelCardProps {
   title: string;
@@ -17,6 +18,13 @@ export const HotelCard = ({
   images, 
   index 
 }: HotelCardProps) => {
+  const [imageError, setImageError] = useState(false);
+
+  const handleImageError = () => {
+    console.error("Failed to load hotel image:", title, images[0]);
+    setImageError(true);
+  };
+
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
@@ -26,9 +34,10 @@ export const HotelCard = ({
     >
       <div className="h-[200px] relative">
         <img 
-          src={images[0]}
+          src={imageError ? "/placeholder.svg" : images[0]}
           alt={title}
           className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+          onError={handleImageError}
         />
         <div className="absolute top-2 right-2 flex items-center gap-0.5 bg-black/50 backdrop-blur-sm rounded-full px-3 py-1">
           {[...Array(stars)].map((_, i) => (

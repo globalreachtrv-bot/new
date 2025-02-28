@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PackageDescription } from "./PackageDescription";
 import { getPackageType } from "./utils/getPackageType";
+import { useState } from "react";
 
 interface DealCardProps {
   title: string;
@@ -21,6 +22,8 @@ export const DealCard = ({
   index, 
   onClick 
 }: DealCardProps) => {
+  const [imageError, setImageError] = useState(false);
+  
   // تحويل الوصف إلى مصفوفة من الأسطر
   const descriptionLines = description.split('\n');
   
@@ -31,6 +34,11 @@ export const DealCard = ({
   const formattedPrice = price.includes("Starting from") || price.includes("ابتداء من") 
     ? price 
     : `ابتداء من ${price}`;
+
+  const handleImageError = () => {
+    console.error("Failed to load image:", image);
+    setImageError(true);
+  };
 
   return (
     <motion.div
@@ -43,9 +51,10 @@ export const DealCard = ({
       <Card className="bg-white/80 backdrop-blur-sm overflow-hidden hover:shadow-lg transition-shadow duration-300 h-full">
         <div className="h-48 overflow-hidden">
           <img 
-            src={image} 
+            src={imageError ? "/placeholder.svg" : image} 
             alt={title}
             className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+            onError={handleImageError}
           />
         </div>
         <CardHeader className="p-4">

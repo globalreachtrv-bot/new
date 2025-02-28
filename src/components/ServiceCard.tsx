@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 interface ServiceCardProps {
@@ -12,6 +12,7 @@ interface ServiceCardProps {
 
 export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardProps) => {
   const navigate = useNavigate();
+  const [iconError, setIconError] = useState(false);
 
   const handleClick = () => {
     console.log('ServiceCard clicked:', title);

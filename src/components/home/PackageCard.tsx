@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import { Button } from "../ui/button";
 import { LanguageContext } from "../../App";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 interface Package {
@@ -22,6 +22,7 @@ interface PackageCardProps {
 export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
+  const [imageError, setImageError] = useState(false);
 
   const handleClick = () => {
     console.log("Package clicked:", pkg.title);
@@ -35,6 +36,11 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
     }
   };
 
+  const handleImageError = () => {
+    console.error("Failed to load image:", pkg.image);
+    setImageError(true);
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -45,9 +51,10 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
     >
       <div className="relative h-48">
         <img 
-          src={pkg.image} 
+          src={imageError ? "/placeholder.svg" : pkg.image} 
           alt={pkg.title}
           className="w-full h-full object-cover"
+          onError={handleImageError}
         />
       </div>
       <div className="p-6 flex flex-col h-[calc(100%-12rem)]">

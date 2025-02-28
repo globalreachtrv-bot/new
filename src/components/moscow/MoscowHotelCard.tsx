@@ -1,7 +1,7 @@
 
 import { motion } from "framer-motion";
 import { Star, Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { LanguageContext } from "../../App";
 
 interface MoscowHotelCardProps {
@@ -20,6 +20,12 @@ export const MoscowHotelCard = ({
   index,
 }: MoscowHotelCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
+  const [imageError, setImageError] = useState(false);
+
+  const handleImageError = () => {
+    console.error("Failed to load hotel image:", title, image);
+    setImageError(true);
+  };
 
   const getPrice = (hotelTitle: string): string => {
     switch (hotelTitle) {
@@ -55,9 +61,10 @@ export const MoscowHotelCard = ({
     >
       <div className="h-[200px] overflow-hidden">
         <img
-          src={image}
+          src={imageError ? "/placeholder.svg" : image}
           alt={title}
           className="w-full h-full object-cover"
+          onError={handleImageError}
         />
       </div>
       <div className="p-4 flex-1 flex flex-col">
