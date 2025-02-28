@@ -12,29 +12,29 @@ const MauritiusMagic = () => {
 
   const hotels = [
     {
-      title: isEnglish ? "Four Seasons Resort Mauritius at Anahita" : "فور سيزونز ريزورت موريشيوس في أناهيتا",
+      title: isEnglish ? "The Westin Turtle Bay Resort & Spa, Mauritius" : "منتجع وسبا ويستين تورتل باي، موريشيوس",
       stars: 5,
       description: isEnglish 
-        ? "4 Nights\nArrival and departure included\nDeluxe villa\nAll meals included\nComplete honeymoon program" 
-        : "4 ليالي\nشامل الاستقبال والتوديع\nفيلا ديلوكس\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+        ? "6 Nights\nArrival and departure included\nDeluxe villa\nAll meals included\nComplete honeymoon program" 
+        : "6 ليالي\nشامل الاستقبال والتوديع\nفيلا ديلوكس\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/9a3444c2-f6c4-4322-af4c-88f18f9c836d.png"],
       price: "13000"
     },
     {
-      title: isEnglish ? "One&Only Le Saint Géran" : "ون آند أونلي لو سان جيران",
+      title: isEnglish ? "InterContinental Mauritius Resort" : "منتجع إنتركونتيننتال موريشيوس",
       stars: 5,
       description: isEnglish 
-        ? "4 Nights\nArrival and departure included\nLagoon suite\nAll meals included\nComplete honeymoon program" 
-        : "4 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على البحيرة\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+        ? "6 Nights\nArrival and departure included\nLagoon suite\nAll meals included\nComplete honeymoon program" 
+        : "6 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على البحيرة\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/616930b4-8c8f-4d4c-a5ba-83962c657cae.png"],
       price: "12000"
     },
     {
-      title: isEnglish ? "The St. Regis Mauritius Resort" : "سانت ريجيس موريشيوس ريزورت",
+      title: isEnglish ? "Veranda Pointe aux Biches, Mauritius" : "فيراندا بوينت أوكس بيشيز، موريشيوس",
       stars: 5,
       description: isEnglish 
-        ? "4 Nights\nArrival and departure included\nOcean suite\nAll meals included\nComplete honeymoon program" 
-        : "4 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على المحيط\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+        ? "6 Nights\nArrival and departure included\nOcean suite\nAll meals included\nComplete honeymoon program" 
+        : "6 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على المحيط\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/c32f7916-1d6e-4ce7-bc0c-8970a76a0f2d.png"],
       price: "19200"
     }
