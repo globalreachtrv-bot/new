@@ -9,28 +9,28 @@ const SpecialRequests = () => {
 
   const properties = [
     {
-      title: isEnglish ? "Marbella Villas" : "فلل ماربيا",
+      title: isEnglish ? "Marbella Villas - Spain" : "فلل ماربيا - اسبانيا",
       image: "/lovable-uploads/4f7512ab-42c9-45d0-8046-1fe5d738df07.png",
       description: isEnglish 
         ? "Luxury villas with private pools and stunning views"
         : "فلل فاخرة مع مسابح خاصة وإطلالات خلابة"
     },
     {
-      title: isEnglish ? "Premium Resorts" : "منتجعات فاخرة",
+      title: isEnglish ? "Premium Resorts - Greece" : "منتجعات فاخرة - اليونان",
       image: "/lovable-uploads/311b0a2f-dbc3-46ef-a489-e6ccd17d6f28.png",
       description: isEnglish 
         ? "World-class resorts with exceptional services"
         : "منتجعات عالمية مع خدمات استثنائية"
     },
     {
-      title: isEnglish ? "Country Houses" : "بيوت ريفية",
+      title: isEnglish ? "Country Houses - Giethoorn Netherlands" : "بيوت ريفية - جيثورن هولندا",
       image: "/lovable-uploads/a3b649fa-f61c-4c36-ad79-9fb367f1a3ab.png",
       description: isEnglish 
         ? "Authentic country houses surrounded by nature"
         : "بيوت ريفية أصيلة محاطة بالطبيعة"
     },
     {
-      title: isEnglish ? "Cozy Cottages" : "أكواخ دافئة",
+      title: isEnglish ? "Zakopane Cottages - Poland" : "أكواخ زوكوباني - بولندا",
       image: "/lovable-uploads/a3e45b11-b443-4a4c-a19b-a9d2dfe5448b.png",
       description: isEnglish 
         ? "Charming cottages for a unique experience"
