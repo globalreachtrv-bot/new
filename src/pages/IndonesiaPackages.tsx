@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -9,10 +10,10 @@ const IndonesiaPackages = () => {
 
   const packages = [
     {
-      title: isEnglish ? "Bali Paradise Package" : "باقة جنة بالي",
+      title: isEnglish ? "Mona More Package" : "باكج مونا مور",
       description: isEnglish 
-        ? "7 Days\nLuxury Resort\nPrivate Tours & Activities\nAll Transfers Included" 
-        : "7 أيام\nمنتجع فاخر\nجولات ونشاطات خاصة\nجميع التنقلات مشمولة",
+        ? "11 Nights and 12 Days\nJakarta - Bali - Punchak\nLuxury Resort\nPrivate Tours & Activities\nAll Transfers Included" 
+        : "11 ليلة و12 يومًا\nفي جاكرتا - بالي - بونشاك\nمنتجع فاخر\nجولات ونشاطات خاصة\nجميع التنقلات مشمولة",
       price: isEnglish ? "From $1,200" : "من 1,200 دولار",
       image: "/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"
     },

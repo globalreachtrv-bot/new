@@ -5,7 +5,7 @@ export const getAsiaPackagesContent = (isEnglish: boolean) => ({
     {
       title: isEnglish ? "Indonesia Paradise" : "إندونيسيا",
       price: isEnglish ? "12,000 SAR" : "12,000 ريال",
-      description: isEnglish ? "7 days in luxury water villas" : "7 أيام في فيلات فاخرة على الماء",
+      description: isEnglish ? "11 Nights and 12 Days in Jakarta - Bali - Punchak" : "11 ليلة و12 يومًا في جاكرتا - بالي - بونشاك",
       image: "/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png",
       link: "/indonesia-packages"
     },
