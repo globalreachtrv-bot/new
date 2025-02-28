@@ -9,6 +9,7 @@ import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
 import { BookingForm } from "@/components/poland-tour/BookingForm";
 import { BookingsTable } from "@/components/poland-tour/BookingsTable";
 import { Car, Hotel, Coffee, MapPin, PlaneTakeoff, Waves, Users, CalendarDays } from "lucide-react";
+
 const SpainTour = () => {
   const {
     isEnglish
@@ -21,18 +22,24 @@ const SpainTour = () => {
       subtitle: "Package 1: Barcelona Madrid",
       features: ["Private airport transfers", "5-star luxury hotels", "Daily gourmet breakfast", "Flamenco shows included"],
       additionalFeatures: ["Car pickup and drop-off at airport", "5-star luxury hotels", "Daily gourmet breakfast", "Prime hotel locations"],
-      tripHighlights: [{
-        title: "Barcelona City Tour",
-        description: "Explore the stunning Sagrada Familia and Park Güell",
-        icon: "plane"
+      fourStarHotels: [{
+        title: "Barcelona Urban Hotel",
+        stars: 4,
+        description: "Contemporary hotel located near La Rambla with easy access to main attractions",
+        price: "$180/night",
+        images: ["/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"]
       }, {
-        title: "Madrid Royal Palace",
-        description: "Visit the official residence of the Spanish Royal Family",
-        icon: "waves"
+        title: "Madrid Central Suites",
+        stars: 4,
+        description: "Comfortable suites in the heart of Madrid, walking distance to major sites",
+        price: "$165/night",
+        images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"]
       }, {
-        title: "Spanish Cuisine Experience",
-        description: "Enjoy authentic paella and tapas cooking classes",
-        icon: "users"
+        title: "Valencia Beachfront Resort",
+        stars: 4,
+        description: "Beautiful resort with sea views and modern amenities",
+        price: "$175/night",
+        images: ["/lovable-uploads/b2fc7451-0f46-4450-a39e-9043f7477bec.png"]
       }],
       hotels: [{
         title: "Madrid Royal Palace",
@@ -68,18 +75,24 @@ const SpainTour = () => {
       subtitle: "باكج 1 برشلونا مدريد",
       features: ["نقل خاص من المطار", "فنادق فاخرة 5 نجوم", "إفطار فاخر يومياً", "عروض فلامنكو مشمولة"],
       additionalFeatures: ["سياره من المطار استلام وتسليم", "فنادق فاخرة 5 نجوم", "إفطار فاخر يومياً", "موقع مميزه للفنادق"],
-      tripHighlights: [{
-        title: "جولة مدينة برشلونة",
-        description: "استكشف كنيسة ساجرادا فاميليا الرائعة وحديقة جويل",
-        icon: "plane"
+      fourStarHotels: [{
+        title: "فندق برشلونة الحضري",
+        stars: 4,
+        description: "فندق عصري يقع بالقرب من لا رامبلا مع سهولة الوصول إلى المعالم الرئيسية",
+        price: "$180/ليلة",
+        images: ["/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"]
       }, {
-        title: "القصر الملكي في مدريد",
-        description: "زيارة المقر الرسمي للعائلة الملكية الإسبانية",
-        icon: "waves"
+        title: "أجنحة مدريد سنترال",
+        stars: 4,
+        description: "أجنحة مريحة في قلب مدريد، على مسافة قريبة من المواقع الرئيسية",
+        price: "$165/ليلة",
+        images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"]
       }, {
-        title: "تجربة المطبخ الإسباني",
-        description: "استمتع بدروس طهي البايلا والتاباس الأصيلة",
-        icon: "users"
+        title: "منتجع فالنسيا على الشاطئ",
+        stars: 4,
+        description: "منتجع جميل مع إطلالات على البحر ومرافق حديثة",
+        price: "$175/ليلة",
+        images: ["/lovable-uploads/b2fc7451-0f46-4450-a39e-9043f7477bec.png"]
       }],
       hotels: [{
         title: "قصر مدريد الملكي",
@@ -151,19 +164,13 @@ const SpainTour = () => {
             </div>
           </div>
 
-          {/* Trip Highlights Cards */}
+          {/* 4-Star Hotels Section (Replacing Trip Highlights) */}
           <div className="max-w-6xl mx-auto mt-12">
             <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
-              {isEnglish ? "Trip Highlights" : "معالم الرحلة"}
+              {isEnglish ? "4-Star Hotels" : "فنادق 4 نجوم"}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {text.tripHighlights.map((highlight, index) => <div key={index} className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300">
-                  <div className="flex flex-col items-center gap-4 text-center">
-                    {highlight.icon === "plane" ? <PlaneTakeoff className="w-8 h-8 text-amber-400" /> : highlight.icon === "waves" ? <Waves className="w-8 h-8 text-amber-400" /> : <Users className="w-8 h-8 text-amber-400" />}
-                    <h3 className="text-xl font-bold text-white font-tajawal">{highlight.title}</h3>
-                    <p className="text-white/80 font-tajawal">{highlight.description}</p>
-                  </div>
-                </div>)}
+              {text.fourStarHotels.map((hotel, index) => <HotelCard key={index} title={hotel.title} stars={hotel.stars} description={hotel.description} images={hotel.images} index={index} />)}
             </div>
           </div>
 
