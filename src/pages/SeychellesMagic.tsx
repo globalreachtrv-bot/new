@@ -45,7 +45,7 @@ const SeychellesMagic = () => {
       
       <div className="w-full h-[300px] relative overflow-hidden">
         <img 
-          src="/lovable-uploads/a0493999-c3b3-4fc3-b8cd-f90ee0acd10c.png"
+          src={hotels[0].images[0]}
           alt="Seychelles Hotels Banner"
           className="w-full h-full object-cover"
         />
