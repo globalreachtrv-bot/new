@@ -11,7 +11,7 @@ const SeychellesMagic = () => {
 
   const hotels = [
     {
-      title: isEnglish ? "Four Seasons Resort Seychelles" : "فور سيزونز ريزورت سيشل",
+      title: isEnglish ? "Constance Ephelia Mahe" : "كونستانس إيفليا ماهي",
       stars: 5,
       description: isEnglish 
         ? "7 Nights\nArrival and departure included\nPrivate villa with pool\nAll meals included\nComplete honeymoon program" 
@@ -20,7 +20,7 @@ const SeychellesMagic = () => {
       price: "15000"
     },
     {
-      title: isEnglish ? "Six Senses Zil Pasyon" : "سيكس سينسز زيل باسيون",
+      title: isEnglish ? "Kempinski Seychelles" : "كيمبينسكي سيشيل",
       stars: 5,
       description: isEnglish 
         ? "7 Nights\nArrival and departure included\nOcean view villa\nAll meals included\nComplete honeymoon program" 
@@ -29,7 +29,7 @@ const SeychellesMagic = () => {
       price: "17500"
     },
     {
-      title: isEnglish ? "Banyan Tree Seychelles" : "بانيان تري سيشل",
+      title: isEnglish ? "Hilton Seychelles Northolme" : "هيلتون سيشيل نورثولم",
       stars: 5,
       description: isEnglish 
         ? "7 Nights\nArrival and departure included\nColonial villa\nAll meals included\nComplete honeymoon program" 

@@ -22,30 +22,30 @@ export type FormValues = z.infer<typeof formSchema>;
 
 export const resorts = [
   {
-    name: "Four Seasons Resort Seychelles",
+    name: "Constance Ephelia Mahe",
     price: "15000"
   },
   {
-    name: "Six Senses Zil Pasyon",
+    name: "Kempinski Seychelles",
     price: "17500"
   },
   {
-    name: "Banyan Tree Seychelles",
+    name: "Hilton Seychelles Northolme",
     price: "18000"
   }
 ];
 
 export const resortsAr = [
   {
-    name: "فور سيزونز ريزورت سيشل",
+    name: "كونستانس إيفليا ماهي",
     price: "15000"
   },
   {
-    name: "سيكس سينسز زيل باسيون",
+    name: "كيمبينسكي سيشيل",
     price: "17500"
   },
   {
-    name: "بانيان تري سيشل",
+    name: "هيلتون سيشيل نورثولم",
     price: "18000"
   }
 ];
