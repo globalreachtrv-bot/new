@@ -23,7 +23,7 @@ export type FormValues = z.infer<typeof formSchema>;
 export const resorts = [
   {
     name: "Hilton Bali Resort",
-    price: "5000"
+    price: "5614"
   },
   {
     name: "Inaya Putri Bali Resort",
@@ -31,15 +31,15 @@ export const resorts = [
   },
   {
     name: "The Westin Nusa Dua Bali Resort",
-    price: "8000"
+    price: "7293"
   },
   {
     name: "The Seminyak Beach Resort & Spa",
-    price: "9000"
+    price: "10257"
   },
   {
     name: "Dwaraka Royal Villas",
-    price: "8000"
+    price: "11725"
   },
   {
     name: "Kajane Mua",
@@ -58,7 +58,7 @@ export const resorts = [
 export const resortsAr = [
   {
     name: "منتجع هيلتون بالي",
-    price: "5000"
+    price: "5614"
   },
   {
     name: "منتجع إنايا بوتري بالي",
@@ -66,15 +66,15 @@ export const resortsAr = [
   },
   {
     name: "منتجع ذا ويستن نوسا دوا بالي",
-    price: "8000"
+    price: "7293"
   },
   {
     name: "منتجع وسبا ذا سيمينياك بيتش",
-    price: "9000"
+    price: "10257"
   },
   {
     name: "دواراكا الفيلات الملكية",
-    price: "8000"
+    price: "11725"
   },
   {
     name: "كاجاني موا",

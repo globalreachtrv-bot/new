@@ -18,7 +18,7 @@ const BaliMagic = () => {
         ? "9 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
         : "9 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/df7f90b3-6970-4eb8-b187-144cc2e4ffd5.png"],
-      price: "5000"
+      price: "5614"
     },
     {
       title: isEnglish ? "Inaya Putri Bali Resort" : "منتجع إنايا بوتري بالي",
@@ -36,7 +36,7 @@ const BaliMagic = () => {
         ? "9 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
         : "9 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/88220613-a6a9-416a-ab88-64b97d84282c.png"],
-      price: "8000"
+      price: "7293"
     },
     {
       title: isEnglish ? "The Seminyak Beach Resort & Spa" : "منتجع وسبا ذا سيمينياك بيتش",
@@ -45,7 +45,7 @@ const BaliMagic = () => {
         ? "9 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
         : "9 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/151694bc-05b8-41ed-81e3-8605eb262c78.png"],
-      price: "9000"
+      price: "10257"
     },
     {
       title: isEnglish ? "Dwaraka Royal Villas" : "دواراكا الفيلات الملكية",
@@ -54,7 +54,7 @@ const BaliMagic = () => {
         ? "Family-friendly\n9 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
         : "عائلي\n9 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/b3aeabb0-479c-4be5-bf83-cdea744f3152.png"],
-      price: "8000"
+      price: "11725"
     },
     {
       title: isEnglish ? "Kajane Mua" : "كاجاني موا",
