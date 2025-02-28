@@ -35,7 +35,7 @@ const BaliMagic = () => {
       description: isEnglish 
         ? "7 Nights\nArrival and departure included\nOverwater villa\nBreakfast for two included\nComplete honeymoon program" 
         : "7 ليالي\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل الافطار لشخصين\nبرنامج شهر عسل متكامل",
-      images: ["/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"],
+      images: ["/lovable-uploads/88220613-a6a9-416a-ab88-64b97d84282c.png"],
       price: "8000"
     },
     {
