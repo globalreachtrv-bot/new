@@ -49,7 +49,10 @@ export const VisaCard = ({
             <p className="text-gray-600 font-tajawal text-sm mb-2 line-clamp-2">{description}</p>
             <p className="text-gray-600 font-tajawal text-sm mb-3">{duration}</p>
           </div>
-          <p className="text-accent font-tajawal font-bold text-sm">{price}</p>
+          <p className="text-accent font-tajawal font-bold text-sm flex items-center">
+            {price.replace("ريال", "")}
+            <img src="/lovable-uploads/e7d609a9-45d2-4f8c-9b19-fbd47f2adec3.png" alt="Currency" className="inline-block h-3.5 w-3.5 ml-1" />
+          </p>
         </CardContent>
       </Card>
     </motion.div>

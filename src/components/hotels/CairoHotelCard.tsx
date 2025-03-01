@@ -89,8 +89,13 @@ export const CairoHotelCard = ({
         </div>
 
         <div className="flex items-center justify-center h-[40px]">
-          <p className="text-[#ea384c] font-bold font-tajawal text-lg">
-            {price} {isEnglish ? "SAR" : "ريال"}
+          <p className="text-[#ea384c] font-bold font-tajawal text-lg flex items-center">
+            {price} 
+            <img 
+              src="/lovable-uploads/e7d609a9-45d2-4f8c-9b19-fbd47f2adec3.png" 
+              alt="Currency" 
+              className="inline-block h-4 w-4 ml-1" 
+            />
           </p>
         </div>
       </div>

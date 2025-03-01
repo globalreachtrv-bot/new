@@ -111,8 +111,13 @@ export const MoscowHotelCard = ({
         </div>
 
         <div className="mt-auto text-right">
-          <p className="text-[#ea384c] font-bold font-tajawal text-lg">
-            {getPrice(title)} {isEnglish ? "SAR" : "ريال"}
+          <p className="text-[#ea384c] font-bold font-tajawal text-lg flex items-center justify-end">
+            {getPrice(title)} 
+            <img 
+              src="/lovable-uploads/e7d609a9-45d2-4f8c-9b19-fbd47f2adec3.png" 
+              alt="Currency" 
+              className="inline-block h-4 w-4 mr-1 ml-1" 
+            />
           </p>
         </div>
       </div>
