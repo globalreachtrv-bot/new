@@ -10,11 +10,11 @@ import { PackageFeatures } from "@/components/thailand/PackageFeatures";
 import { HotelSection } from "@/components/thailand/HotelSection";
 import { BookingSection } from "@/components/thailand/BookingSection";
 import { Separator } from "@/components/ui/separator";
-
 const ThailandPackages = () => {
-  const { isEnglish } = useContext(LanguageContext);
+  const {
+    isEnglish
+  } = useContext(LanguageContext);
   const [bookings, setBookings] = useState<any[]>([]);
-  
   const content = {
     en: {
       title: "10-Day Thailand Package",
@@ -125,15 +125,11 @@ const ThailandPackages = () => {
       }
     }
   };
-
   const handleSubmit = (formData: any) => {
     setBookings([...bookings, formData]);
   };
-  
   const text = isEnglish ? content.en : content.ar;
-  
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-green-900 to-gray-900">
+  return <div className="min-h-screen bg-gradient-to-b from-gray-900 via-green-900 to-gray-900">
       <Navbar />
       
       <div className="relative pt-24 pb-16">
@@ -151,11 +147,7 @@ const ThailandPackages = () => {
             </div>
           </PackageFeatures>
 
-          <HotelSection 
-            title={isEnglish ? "5-Star Luxury Hotels" : "فنادق فاخرة 5 نجوم"}
-            hotels={text.hotels}
-            isEnglish={isEnglish}
-          />
+          <HotelSection title={isEnglish ? "5-Star Luxury Hotels" : "فنادق فاخرة 5 نجوم"} hotels={text.hotels} isEnglish={isEnglish} />
           
           {/* Add separator here */}
           <div className="max-w-6xl mx-auto my-16">
@@ -167,20 +159,7 @@ const ThailandPackages = () => {
               {text.subtitle2}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {text.additionalFeatures.map((feature, index) => (
-                <div 
-                  key={index} 
-                  className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300"
-                >
-                  <div className="flex flex-col items-center gap-4 text-center">
-                    {index === 0 ? <Car className="w-8 h-8 text-green-400" /> : 
-                     index === 1 ? <Hotel className="w-8 h-8 text-green-400" /> : 
-                     index === 2 ? <Coffee className="w-8 h-8 text-green-400" /> : 
-                     <MapPin className="w-8 h-8 text-green-400" />}
-                    <p className="text-white font-tajawal">{feature}</p>
-                  </div>
-                </div>
-              ))}
+              {text.additionalFeatures.map((feature, index) => {})}
             </div>
           </div>
           
@@ -193,22 +172,11 @@ const ThailandPackages = () => {
             </PackageFeatures>
           </div>
 
-          <HotelSection 
-            title={isEnglish ? "4-Star Comfortable Hotels" : "فنادق مريحة 4 نجوم"}
-            hotels={text.fourStarHotels}
-            isEnglish={isEnglish}
-          />
+          <HotelSection title={isEnglish ? "4-Star Comfortable Hotels" : "فنادق مريحة 4 نجوم"} hotels={text.fourStarHotels} isEnglish={isEnglish} />
 
-          <BookingSection 
-            formLabels={text.formLabels}
-            bookings={bookings}
-            isEnglish={isEnglish}
-            onSubmit={handleSubmit}
-          />
+          <BookingSection formLabels={text.formLabels} bookings={bookings} isEnglish={isEnglish} onSubmit={handleSubmit} />
         </div>
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default ThailandPackages;
