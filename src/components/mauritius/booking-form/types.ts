@@ -51,7 +51,7 @@ export const resorts = [
   },
   {
     name: "Outrigger Mauritius Beach Resort",
-    price: "9294"
+    price: "5835"
   }
 ];
 
@@ -86,6 +86,6 @@ export const resortsAr = [
   },
   {
     name: "منتجع أوتريجر موريشيوس الشاطئي",
-    price: "9294"
+    price: "5835"
   }
 ];

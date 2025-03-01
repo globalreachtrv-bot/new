@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -81,8 +80,8 @@ const MauritiusMagic = () => {
       description: isEnglish 
         ? "6 Nights\nArrival and departure included\nLagoon suite\nAll meals included\nComplete honeymoon program" 
         : "6 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على البحيرة\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
-      images: ["/lovable-uploads/ec26ce6b-696c-42bc-af74-0bc8a17c871d.png"],
-      price: "9294"
+      images: ["/lovable-uploads/033540c3-fe47-438c-9ac5-b8da17fbcd5a.png"],
+      price: "5835"
     }
   ];
 
