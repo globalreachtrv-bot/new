@@ -22,7 +22,9 @@ export const HotelTimeline = () => {
             </div>
           </div>
           <div className="bg-gray-100 rounded p-2 flex-1">
-            <div className="font-semibold">AVANI SUKHUMVIT BANGKOK</div>
+            <div className="font-semibold">
+              {isEnglish ? "AVANI SUKHUMVIT BANGKOK" : "أفاني سوخومفيت بانكوك"}
+            </div>
             <div className="flex justify-between text-xs">
               <div className="font-medium text-gray-700" style={{ fontSize: 'inherit' }}>
                 {isEnglish ? "Breakfast included for two" : "شامل الافطار لشخصين"}
@@ -47,7 +49,9 @@ export const HotelTimeline = () => {
             </div>
           </div>
           <div className="bg-gray-100 rounded p-2 flex-1">
-            <div className="font-semibold">DEWA PHUKET RESORT</div>
+            <div className="font-semibold">
+              {isEnglish ? "DEWA PHUKET RESORT" : "منتجع ديوا بوكيت"}
+            </div>
             <div className="flex justify-between text-xs">
               <div className="font-medium text-gray-700" style={{ fontSize: 'inherit' }}>
                 {isEnglish ? "Breakfast included for two" : "شامل الافطار لشخصين"}
@@ -72,7 +76,9 @@ export const HotelTimeline = () => {
             </div>
           </div>
           <div className="bg-gray-100 rounded p-2 flex-1">
-            <div className="font-semibold">DOUBLETREE BY HILTON</div>
+            <div className="font-semibold">
+              {isEnglish ? "DOUBLETREE BY HILTON" : "دبل تري باي هيلتون"}
+            </div>
             <div className="flex justify-between text-xs">
               <div className="font-medium text-gray-700" style={{ fontSize: 'inherit' }}>
                 {isEnglish ? "Breakfast included for two" : "شامل الافطار لشخصين"}
