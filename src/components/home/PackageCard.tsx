@@ -4,6 +4,7 @@ import { Button } from "../ui/button";
 import { LanguageContext } from "../../App";
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { DollarSign } from "lucide-react";
 
 interface Package {
   title: string;
@@ -52,6 +53,9 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
       />
     ));
   };
+  
+  // Format the price by removing ريال if present
+  const formattedPrice = pkg.price ? pkg.price.replace(/ريال/g, "").trim() : "";
 
   return (
     <motion.div
@@ -74,7 +78,12 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
         <div className="mb-4">
           {renderDescription()}
         </div>
-        {pkg.price && <p className="text-accent font-tajawal font-bold mb-4">{pkg.price}</p>}
+        {pkg.price && (
+          <div className="flex items-center mb-4">
+            <p className="text-accent font-tajawal font-bold">{formattedPrice}</p>
+            <DollarSign className="h-5 w-5 text-green-500 ml-1" />
+          </div>
+        )}
         <div className="mt-auto">
           <Button 
             onClick={handleClick}

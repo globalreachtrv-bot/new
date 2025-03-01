@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Ticket } from "lucide-react";
+import { Ticket, DollarSign } from "lucide-react";
 import { motion } from "framer-motion";
 
 interface VisaCardProps {
@@ -22,6 +22,9 @@ export const VisaCard = ({
   onClick, 
   index 
 }: VisaCardProps) => {
+  // Replace ريال with empty string
+  const formattedPrice = price.replace(/ريال/g, "").trim();
+  
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -49,7 +52,10 @@ export const VisaCard = ({
             <p className="text-gray-600 font-tajawal text-sm mb-2 line-clamp-2">{description}</p>
             <p className="text-gray-600 font-tajawal text-sm mb-3">{duration}</p>
           </div>
-          <p className="text-accent font-tajawal font-bold text-sm">{price}</p>
+          <div className="flex items-center">
+            <p className="text-accent font-tajawal font-bold text-sm">{formattedPrice}</p>
+            <DollarSign className="h-4 w-4 text-green-500 ml-1" />
+          </div>
         </CardContent>
       </Card>
     </motion.div>

@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Card } from "@/components/ui/card";
+import { DollarSign } from "lucide-react";
 import { MaldivesBookingForm } from "@/components/maldives/MaldivesBookingForm";
 
 const MaldivesOffer = () => {
@@ -17,25 +18,25 @@ const MaldivesOffer = () => {
         {
           name: "Nooe Maldives Resort",
           description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
-          price: "18,322 SAR",
+          price: "18,322",
           image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png"
         },
         {
           name: "Joy Island Resort",
           description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
-          price: "20,000 SAR",
+          price: "20,000",
           image: "/lovable-uploads/51b661bb-6a4c-4191-904e-94b30ad44938.png"
         },
         {
           name: "Kandima Maldives Resort",
           description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
-          price: "20,375 SAR",
+          price: "20,375",
           image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
         },
         {
           name: "Madifushi Resort",
           description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
-          price: "20,525 SAR",
+          price: "20,525",
           image: "/lovable-uploads/4a2f141b-adc4-4353-9e74-8a71918d8fb2.png"
         }
       ],
@@ -51,24 +52,24 @@ const MaldivesOffer = () => {
           name: "منتجع Nooe Maldives",
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png",
-          price: "18,322 ريال"
+          price: "18,322"
         },
         {
           name: "منتجع Joy Island",
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
-          price: "20,000 ريال",
+          price: "20,000",
           image: "/lovable-uploads/51b661bb-6a4c-4191-904e-94b30ad44938.png"
         },
         {
           name: "منتجع Kandima Maldives",
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
-          price: "20,375 ريال",
+          price: "20,375",
           image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
         },
         {
           name: "منتجع Madifushi Resort",
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
-          price: "20,525 ريال",
+          price: "20,525",
           image: "/lovable-uploads/4a2f141b-adc4-4353-9e74-8a71918d8fb2.png"
         }
       ],
@@ -122,10 +123,11 @@ const MaldivesOffer = () => {
                   <p className="text-sm text-gray-600 font-tajawal whitespace-pre-line">
                     {resort.description}
                   </p>
-                  <div className="pt-2">
-                    <p className="text-[#ea384c] font-bold font-tajawal text-lg mb-2">
+                  <div className="pt-2 flex items-center">
+                    <p className="text-[#ea384c] font-bold font-tajawal text-lg">
                       {resort.price}
                     </p>
+                    <DollarSign className="h-5 w-5 text-green-500 ml-1" />
                   </div>
                 </div>
               </Card>

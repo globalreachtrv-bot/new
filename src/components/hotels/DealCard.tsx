@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PackageDescription } from "./PackageDescription";
 import { getPackageType } from "./utils/getPackageType";
 import { useState } from "react";
+import { DollarSign } from "lucide-react";
 
 interface DealCardProps {
   title: string;
@@ -30,10 +31,10 @@ export const DealCard = ({
   // تحديد نوع الباقة
   const packageType = getPackageType(title);
 
-  // التحقق إذا كان السعر يحتوي على "Starting from" أو "ابتداء من"
+  // Format the price text
   const formattedPrice = price.includes("Starting from") || price.includes("ابتداء من") 
-    ? price 
-    : `ابتداء من ${price}`;
+    ? price.replace("ريال", "").trim()
+    : `ابتداء من ${price.replace("ريال", "").trim()}`;
 
   const handleImageError = () => {
     console.error("Failed to load image:", image);
@@ -65,9 +66,12 @@ export const DealCard = ({
             descriptionLines={descriptionLines} 
             type={packageType} 
           />
-          <p className="text-accent font-tajawal font-bold text-base bg-accent/5 p-2 rounded-lg inline-block">
-            {formattedPrice}
-          </p>
+          <div className="flex items-center bg-accent/5 p-2 rounded-lg">
+            <p className="text-accent font-tajawal font-bold text-base">
+              {formattedPrice}
+            </p>
+            <DollarSign className="h-5 w-5 text-green-500 ml-1" />
+          </div>
         </CardContent>
       </Card>
     </motion.div>
