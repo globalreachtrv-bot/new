@@ -1,4 +1,5 @@
-import { Hotel, DollarSign } from "lucide-react";
+
+import { Hotel } from "lucide-react";
 import { useContext } from "react";
 import { LanguageContext } from "../../App";
 export const HotelTimeline = () => {
@@ -98,7 +99,6 @@ export const HotelTimeline = () => {
               {isEnglish ? "Package Price" : "سعر الباكج"}
             </div>
             <div className="flex items-center">
-              <DollarSign className="w-5 h-5 text-green-400 mr-1" />
               <span className="font-bold text-green-300 text-xl">7,216 ريال</span>
             </div>
           </div>
