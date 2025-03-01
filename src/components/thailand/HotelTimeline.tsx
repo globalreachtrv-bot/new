@@ -1,13 +1,11 @@
-
 import { Hotel, Coffee, Tag } from "lucide-react";
 import { useContext } from "react";
 import { LanguageContext } from "../../App";
-
 export const HotelTimeline = () => {
-  const { isEnglish } = useContext(LanguageContext);
-  
-  return (
-    <div className="bg-white rounded-lg overflow-hidden shadow-md">
+  const {
+    isEnglish
+  } = useContext(LanguageContext);
+  return <div className="bg-white rounded-lg overflow-hidden shadow-md">
       <div className="bg-orange-500 text-white font-bold text-center py-2">
         {isEnglish ? "HOTEL" : "الفندق"}
       </div>
@@ -26,7 +24,9 @@ export const HotelTimeline = () => {
               {isEnglish ? "AVANI SUKHUMVIT BANGKOK" : "أفاني سوخومفيت بانكوك"}
             </div>
             <div className="flex justify-between text-xs">
-              <div className="font-medium text-gray-700" style={{ fontSize: 'inherit' }}>
+              <div className="font-medium text-gray-700" style={{
+              fontSize: 'inherit'
+            }}>
                 {isEnglish ? "Breakfast included for two" : "شامل الافطار لشخصين"}
               </div>
               <div>
@@ -53,7 +53,9 @@ export const HotelTimeline = () => {
               {isEnglish ? "DEWA PHUKET RESORT" : "منتجع ديوا بوكيت"}
             </div>
             <div className="flex justify-between text-xs">
-              <div className="font-medium text-gray-700" style={{ fontSize: 'inherit' }}>
+              <div className="font-medium text-gray-700" style={{
+              fontSize: 'inherit'
+            }}>
                 {isEnglish ? "Breakfast included for two" : "شامل الافطار لشخصين"}
               </div>
               <div>
@@ -80,7 +82,9 @@ export const HotelTimeline = () => {
               {isEnglish ? "DOUBLETREE BY HILTON" : "دبل تري باي هيلتون"}
             </div>
             <div className="flex justify-between text-xs">
-              <div className="font-medium text-gray-700" style={{ fontSize: 'inherit' }}>
+              <div className="font-medium text-gray-700" style={{
+              fontSize: 'inherit'
+            }}>
                 {isEnglish ? "Breakfast included for two" : "شامل الافطار لشخصين"}
               </div>
               <div>
@@ -97,9 +101,7 @@ export const HotelTimeline = () => {
         <div className="flex items-center gap-3 mt-4 bg-gray-100 rounded p-3">
           <div className="flex items-center gap-2">
             <Coffee className="w-5 h-5 text-orange-500" />
-            <span className="font-medium text-gray-700">
-              {isEnglish ? "Daily breakfast buffet" : "بوفيه إفطار يومي"}
-            </span>
+            
           </div>
           <div className="flex items-center gap-2 ml-auto">
             <Tag className="w-5 h-5 text-green-500" />
@@ -107,6 +109,5 @@ export const HotelTimeline = () => {
           </div>
         </div>
       </div>
-    </div>
-  );
+    </div>;
 };
