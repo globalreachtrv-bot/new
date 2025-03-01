@@ -1,5 +1,5 @@
 
-import { Hotel } from "lucide-react";
+import { Hotel, Coffee, Tag } from "lucide-react";
 import { useContext } from "react";
 import { LanguageContext } from "../../App";
 
@@ -90,6 +90,20 @@ export const HotelTimeline = () => {
                 <div className="font-bold text-center">3</div>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Daily breakfast buffet and package price */}
+        <div className="flex items-center gap-3 mt-4 bg-gray-100 rounded p-3">
+          <div className="flex items-center gap-2">
+            <Coffee className="w-5 h-5 text-orange-500" />
+            <span className="font-medium text-gray-700">
+              {isEnglish ? "Daily breakfast buffet" : "بوفيه إفطار يومي"}
+            </span>
+          </div>
+          <div className="flex items-center gap-2 ml-auto">
+            <Tag className="w-5 h-5 text-green-500" />
+            <span className="font-bold text-green-600">7,216 ريال</span>
           </div>
         </div>
       </div>
