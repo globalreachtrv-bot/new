@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -140,20 +139,7 @@ const ThailandPackages = () => {
               {text.subtitle2}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {text.additionalFeatures.map((feature, index) => (
-                <div 
-                  key={index} 
-                  className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300"
-                >
-                  <div className="flex flex-col items-center gap-4 text-center">
-                    {index === 0 ? <Car className="w-8 h-8 text-green-400" /> : 
-                     index === 1 ? <Hotel className="w-8 h-8 text-green-400" /> :
-                     index === 2 ? <Coffee className="w-8 h-8 text-green-400" /> : 
-                     <MapPin className="w-8 h-8 text-green-400" />}
-                    <p className="text-white font-tajawal">{feature}</p>
-                  </div>
-                </div>
-              ))}
+              {text.additionalFeatures.map((feature, index) => {})}
             </div>
           </div>
           
