@@ -46,8 +46,8 @@ export const resorts = [
     price: "9294"
   },
   {
-    name: "Four Seasons Resort Mauritius at Anahita",
-    price: "9294"
+    name: "The Westin Turtle Bay Resort & Spa, Mauritius",
+    price: "7793"
   },
   {
     name: "Outrigger Mauritius Beach Resort",
@@ -81,8 +81,8 @@ export const resortsAr = [
     price: "9294"
   },
   {
-    name: "منتجع فور سيزونز موريشيوس في أناهيتا",
-    price: "9294"
+    name: "منتجع وسبا ويستن موريشيوس خليج السلاحف",
+    price: "7793"
   },
   {
     name: "منتجع أوتريجر موريشيوس الشاطئي",

@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -66,13 +67,13 @@ const MauritiusMagic = () => {
       price: "9294"
     },
     {
-      title: isEnglish ? "Four Seasons Resort Mauritius at Anahita" : "منتجع فور سيزونز موريشيوس في أناهيتا",
+      title: isEnglish ? "The Westin Turtle Bay Resort & Spa, Mauritius" : "منتجع وسبا ويستن موريشيوس خليج السلاحف",
       stars: 5,
       description: isEnglish 
         ? "6 Nights\nArrival and departure included\nLagoon suite\nAll meals included\nComplete honeymoon program" 
         : "6 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على البحيرة\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
-      images: ["/lovable-uploads/0dd61f57-6404-48a2-9fd8-de2ab0b8206a.png"],
-      price: "9294"
+      images: ["/lovable-uploads/ea13b7a2-4644-4d0c-b647-af26b1e84ade.png"],
+      price: "7793"
     },
     {
       title: isEnglish ? "Outrigger Mauritius Beach Resort" : "منتجع أوتريجر موريشيوس الشاطئي",
