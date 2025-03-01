@@ -1,6 +1,6 @@
 
 import { ReactNode } from "react";
-import { Car, Hotel, Coffee } from "lucide-react";
+import { Car, Hotel, Coffee, PlaneTakeoff } from "lucide-react";
 
 interface PackageFeaturesProps {
   features: string[];
@@ -17,7 +17,8 @@ export const PackageFeatures = ({ features, children }: PackageFeaturesProps) =>
         >
           <div className="flex flex-col items-center gap-4 text-center">
             {index === 0 ? <Car className="w-8 h-8 text-green-400" /> : 
-             index === 1 ? <Hotel className="w-8 h-8 text-green-400" /> : 
+             index === 1 ? <PlaneTakeoff className="w-8 h-8 text-green-400" /> :
+             index === 2 ? <Hotel className="w-8 h-8 text-green-400" /> : 
              <Coffee className="w-8 h-8 text-green-400" />}
             <p className="text-white font-tajawal">{feature}</p>
           </div>

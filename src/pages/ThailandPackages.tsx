@@ -1,3 +1,4 @@
+
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -19,7 +20,7 @@ const ThailandPackages = () => {
       title: "10-Day Thailand Package",
       description: "Experience the tropical paradise, vibrant culture, and stunning beaches of Thailand",
       subtitle: "Package 1: Bangkok - Phuket",
-      features: ["Private airport transfers", "5-star luxury hotels", "Daily breakfast buffet"],
+      features: ["Private airport transfers", "Includes domestic flights", "5-star luxury hotels", "Daily breakfast buffet"],
       additionalFeatures: ["Car pickup and drop-off at airport", "5-star luxury hotels", "Daily breakfast buffet", "Prime hotel locations"],
       fourStarHotels: [{
         title: "Bangkok City View",
@@ -72,7 +73,7 @@ const ThailandPackages = () => {
       title: "باقة تايلاند - 10 أيام",
       description: "استمتع بالجنة الاستوائية والثقافة النابضة بالحياة والشواطئ الخلابة في تايلاند",
       subtitle: "باكج 1: بانكوك - بوكيت",
-      features: ["نقل خاص من المطار", "فنادق فاخرة 5 نجوم", "بوفيه إفطار يومي"],
+      features: ["نقل خاص من المطار", "شامل الطيران الداخلي", "فنادق فاخرة 5 نجوم", "بوفيه إفطار يومي"],
       additionalFeatures: ["سياره من المطار استلام وتسليم", "فنادق فاخرة 5 نجوم", "بوفيه إفطار يومي", "موقع مميزه للفنادق"],
       fourStarHotels: [{
         title: "بانكوك سيتي فيو",
