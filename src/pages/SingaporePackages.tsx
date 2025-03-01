@@ -1,136 +1,79 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
-import { HeroSection } from "@/components/poland-tour/HeroSection";
-import { MapPin, PlaneTakeoff, Waves, Umbrella, Car, Hotel, Coffee } from "lucide-react";
-import { BookingSection } from "@/components/thailand/BookingSection";
-import { Separator } from "@/components/ui/separator";
-import { PackageFeatures } from "@/components/thailand/PackageFeatures";
-import { HotelSection } from "@/components/thailand/HotelSection";
+import { PackageCard } from "@/components/home/PackageCard";
+import { motion } from "framer-motion";
 
 const SingaporePackages = () => {
   const { isEnglish } = useContext(LanguageContext);
-  
-  const content = {
-    en: {
-      title: "6-Day Singapore Discovery",
-      description: "Explore the modern city-state with its stunning architecture, gardens, and cultural diversity",
-      subtitle: "Package: Singapore City Experience",
-      features: ["Private airport transfers", "Guided city tours", "5-star luxury hotels", "Daily breakfast buffet"],
-      hotels: [{
-        title: "Marina Bay Sands",
-        stars: 5,
-        description: "Iconic hotel with rooftop infinity pool offering breathtaking views of Singapore's skyline",
-        price: "365 SAR/night",
-        images: ["/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png"]
-      }, {
-        title: "Fullerton Hotel Singapore",
-        stars: 5,
-        description: "Historic luxury hotel set in a heritage building with views of Marina Bay",
-        price: "295 SAR/night",
-        images: ["/lovable-uploads/990eb21b-9a7d-4024-9bf9-2cd329f4c6dd.png"]
-      }, {
-        title: "Pan Pacific Singapore",
-        stars: 5,
-        description: "Contemporary luxury hotel connected to Marina Square mall and close to major attractions",
-        price: "275 SAR/night",
-        images: ["/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"]
-      }]
+
+  const packages = [
+    {
+      title: isEnglish ? "City Explorer Package" : "باقة استكشاف المدينة",
+      description: isEnglish 
+        ? "4 Days\nLuxury Hotel\nCity Tours\nSentosa Visit" 
+        : "4 أيام\nفندق فاخر\nجولات في المدينة\nزيارة سنتوسا",
+      price: isEnglish ? "From $800" : "من 800 دولار",
+      image: "/lovable-uploads/95472127-29a4-4561-97bd-2b160d70a083.png"
     },
-    ar: {
-      title: "اكتشاف سنغافورة - 6 أيام",
-      description: "استكشف المدينة العصرية بهندستها المعمارية المذهلة وحدائقها وتنوعها الثقافي",
-      subtitle: "باكج: تجربة مدينة سنغافورة",
-      features: ["نقل خاص من المطار", "جولات مدينة مع مرشد", "فنادق فاخرة 5 نجوم", "بوفيه إفطار يومي"],
-      hotels: [{
-        title: "مارينا باي ساندز",
-        stars: 5,
-        description: "فندق أيقوني مع مسبح لا نهائي على السطح يوفر إطلالات خلابة على أفق سنغافورة",
-        price: "365 ريال/ليلة",
-        images: ["/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png"]
-      }, {
-        title: "فندق فولرتون سنغافورة",
-        stars: 5,
-        description: "فندق فاخر تاريخي يقع في مبنى تراثي مع إطلالات على خليج مارينا",
-        price: "295 ريال/ليلة",
-        images: ["/lovable-uploads/990eb21b-9a7d-4024-9bf9-2cd329f4c6dd.png"]
-      }, {
-        title: "بان باسيفيك سنغافورة",
-        stars: 5,
-        description: "فندق فاخر عصري متصل بمجمع مارينا سكوير ومول وقريب من المعالم الرئيسية",
-        price: "275 ريال/ليلة",
-        images: ["/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"]
-      }]
+    {
+      title: isEnglish ? "Family Fun Package" : "باقة المرح العائلي",
+      description: isEnglish 
+        ? "5 Days\nFamily Suite\nUniversal Studios\nGardens by the Bay" 
+        : "5 أيام\nجناح عائلي\nيونيفرسال ستوديوز\nحدائق الخليج",
+      price: isEnglish ? "From $1,200" : "من 1,200 دولار",
+      image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
+    },
+    {
+      title: isEnglish ? "Luxury Escape Package" : "باقة الهروب الفاخر",
+      description: isEnglish 
+        ? "6 Days\n5-Star Resort\nMarina Bay Sands\nGourmet Dining" 
+        : "6 أيام\nمنتجع 5 نجوم\nمارينا باي ساندز\nمطاعم فاخرة",
+      price: isEnglish ? "From $1,500" : "من 1,500 دولار",
+      image: "/lovable-uploads/990eb21b-9a7d-4024-9bf9-2cd329f4c6dd.png"
     }
-  };
-  
-  const text = isEnglish ? content.en : content.ar;
-  
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-cyan-900 to-gray-900">
+    <div className="min-h-screen bg-gray-50">
       <Navbar />
       
-      <div className="relative pt-24 pb-16">
-        <div className="absolute inset-0 z-0 opacity-20 bg-[url('/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png')] bg-cover bg-center"></div>
-        <div className="relative z-10 container mx-auto px-4">
-          <HeroSection title={text.title} description={text.description} />
-          
-          <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
-            {text.subtitle}
-          </h2>
-          
-          <PackageFeatures features={text.features}>
-            <div className="md:col-span-3">
-              <div className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
-                <h3 className="text-xl font-bold text-white mb-4 font-tajawal">
-                  {isEnglish ? "6 Days Itinerary" : "برنامج 6 أيام"}
-                </h3>
-                <div className="space-y-4">
-                  <div className="grid grid-cols-3 gap-4 text-white">
-                    <div className="col-span-1 font-medium font-tajawal">
-                      {isEnglish ? "Marina Bay Sands" : "مارينا باي ساندز"}
-                    </div>
-                    <div className="col-span-2 font-tajawal">
-                      {isEnglish ? "2 Nights" : "2 ليالي"}
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-3 gap-4 text-white">
-                    <div className="col-span-1 font-medium font-tajawal">
-                      {isEnglish ? "Fullerton Hotel Singapore" : "فندق فولرتون سنغافورة"}
-                    </div>
-                    <div className="col-span-2 font-tajawal">
-                      {isEnglish ? "2 Nights" : "2 ليالي"}
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-3 gap-4 text-white">
-                    <div className="col-span-1 font-medium font-tajawal">
-                      {isEnglish ? "Pan Pacific Singapore" : "بان باسيفيك سنغافورة"}
-                    </div>
-                    <div className="col-span-2 font-tajawal">
-                      {isEnglish ? "2 Nights" : "2 ليالي"}
-                    </div>
-                  </div>
-                  <div className="pt-4 border-t border-white/20">
-                    <div className="grid grid-cols-3 gap-4 text-white">
-                      <div className="col-span-1 font-medium font-tajawal">
-                        {isEnglish ? "Package Price" : "سعر الباكج"}
-                      </div>
-                      <div className="col-span-2 font-bold text-xl font-tajawal">
-                        8,900 {isEnglish ? "SAR" : "ريال"}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </PackageFeatures>
-
-          <HotelSection title={isEnglish ? "5-Star Luxury Hotels" : "فنادق فاخرة 5 نجوم"} hotels={text.hotels} isEnglish={isEnglish} />
-          
-          <BookingSection isEnglish={isEnglish} />
+      <div className="w-full h-[300px] relative overflow-hidden">
+        <img 
+          src={packages[0].image}
+          alt="Singapore Packages Banner"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 flex items-center justify-center">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center"
+          >
+            <h1 className="text-4xl md:text-5xl font-bold text-white font-tajawal mb-4">
+              {isEnglish ? "Singapore Packages" : "باقات سنغافورة"}
+            </h1>
+            <p className="text-xl text-white/90 font-tajawal">
+              {isEnglish 
+                ? "Explore the Lion City" 
+                : "اكتشف مدينة الأسد"}
+            </p>
+          </motion.div>
         </div>
       </div>
+
+      <main className="container mx-auto px-4 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {packages.map((pkg, index) => (
+            <PackageCard
+              key={index}
+              package={pkg}
+              buttonText={isEnglish ? "Book Now" : "احجز الآن"}
+              onClick={() => console.log(`Booking ${pkg.title}`)}
+            />
+          ))}
+        </div>
+      </main>
     </div>
   );
 };
