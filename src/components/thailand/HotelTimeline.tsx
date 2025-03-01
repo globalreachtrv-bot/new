@@ -1,13 +1,11 @@
-
 import { Hotel, DollarSign } from "lucide-react";
 import { useContext } from "react";
 import { LanguageContext } from "../../App";
-
 export const HotelTimeline = () => {
-  const { isEnglish } = useContext(LanguageContext);
-  
-  return (
-    <div className="bg-white/10 backdrop-blur-md rounded-xl border border-white/20 overflow-hidden shadow-lg hover:bg-white/15 transition-all duration-300">
+  const {
+    isEnglish
+  } = useContext(LanguageContext);
+  return <div className="bg-white/10 backdrop-blur-md rounded-xl border border-white/20 overflow-hidden shadow-lg hover:bg-white/15 transition-all duration-300">
       <div className="bg-green-600/80 text-white font-bold text-center py-3">
         {isEnglish ? "HOTEL ITINERARY" : "برنامج الإقامة"}
       </div>
@@ -94,8 +92,8 @@ export const HotelTimeline = () => {
         </div>
 
         {/* Package price */}
-        <div className="bg-white/15 backdrop-blur-sm rounded-lg p-4">
-          <div className="flex items-center justify-center gap-2">
+        <div className="bg-white/15 backdrop-blur-sm p-4 mx-[56px] my-[15px] py-[13px] px-0 rounded-full">
+          <div className="flex items-center justify-center gap-2 my-[13px]">
             <div className="text-white font-medium">
               {isEnglish ? "Package Price" : "سعر الباكج"}
             </div>
@@ -106,6 +104,5 @@ export const HotelTimeline = () => {
           </div>
         </div>
       </div>
-    </div>
-  );
+    </div>;
 };
