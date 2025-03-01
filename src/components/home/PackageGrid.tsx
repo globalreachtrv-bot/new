@@ -34,7 +34,12 @@ export const PackageGrid = ({ title, packages, buttonText, className, onPackageC
             {packages.map((pkg, index) => (
               <PackageCard
                 key={index}
-                package={pkg}
+                package={{
+                  title: pkg.title,
+                  description: pkg.description,
+                  price: pkg.price || "",
+                  image: pkg.image
+                }}
                 buttonText={buttonText}
                 onClick={() => onPackageClick?.(pkg.title)}
               />

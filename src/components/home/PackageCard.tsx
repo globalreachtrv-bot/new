@@ -8,7 +8,7 @@ interface PackageProps {
   description: string;
   price: string;
   image: string;
-  buttonText: string;
+  buttonText?: string;
   onClick?: () => void;
 }
 
