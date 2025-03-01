@@ -1,3 +1,4 @@
+
 import { Card } from "@/components/ui/card";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -14,11 +15,25 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Upload } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-interface BookingSectionProps {
+
+export interface BookingSectionProps {
   isEnglish: boolean;
+  formLabels?: {
+    name: string;
+    people: string;
+    date: string;
+    mobile: string;
+    email: string;
+    submit: string;
+  };
+  bookings?: any[];
+  onSubmit?: (formData: any) => void;
 }
+
 export const BookingSection = ({
-  isEnglish
+  isEnglish,
+  formLabels,
+  onSubmit: externalOnSubmit
 }: BookingSectionProps) => {
   const [files, setFiles] = useState<File[]>([]);
   const [uploading, setUploading] = useState(false);
@@ -29,7 +44,13 @@ export const BookingSection = ({
       price: ""
     }
   });
+  
   async function onSubmit(values: FormValues) {
+    if (externalOnSubmit) {
+      externalOnSubmit(values);
+      return;
+    }
+    
     try {
       setUploading(true);
       console.log("Submitting booking:", values);
@@ -59,15 +80,18 @@ export const BookingSection = ({
       setUploading(false);
     }
   }
+  
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       const newFiles = Array.from(e.target.files);
       setFiles(prev => [...prev, ...newFiles]);
     }
   };
+  
   const removeFile = (index: number) => {
     setFiles(prev => prev.filter((_, i) => i !== index));
   };
+  
   return <div className="max-w-3xl mx-auto">
       <h2 className="text-3xl font-bold text-center mb-8 font-tajawal text-white py-[44px] my-[12px]">
         {isEnglish ? "Book Your 10 Days Trip" : "احجز رحلتك ١٠ أيام"}
