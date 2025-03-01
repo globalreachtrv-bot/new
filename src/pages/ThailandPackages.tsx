@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -6,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { HeroSection } from "@/components/poland-tour/HeroSection";
 import { MapPin, PlaneTakeoff, Waves, Umbrella, Car, Hotel, Coffee } from "lucide-react";
 import { HotelTimeline } from "@/components/thailand/HotelTimeline";
+import { HotelTimelinePackage2 } from "@/components/thailand/HotelTimelinePackage2";
 import { PackageFeatures } from "@/components/thailand/PackageFeatures";
 import { HotelSection } from "@/components/thailand/HotelSection";
 import { BookingSection } from "@/components/thailand/BookingSection";
@@ -20,6 +20,7 @@ const ThailandPackages = () => {
       title: "10-Day Thailand Package",
       description: "Experience the tropical paradise, vibrant culture, and stunning beaches of Thailand",
       subtitle: "Package 1: Bangkok - Phuket",
+      subtitle2: "Package 2: Phuket - Krabi - Bangkok",
       features: ["Private airport transfers", "Includes domestic flights", "5-star luxury hotels", "Daily breakfast buffet"],
       additionalFeatures: ["Car pickup and drop-off at airport", "5-star luxury hotels", "Daily breakfast buffet", "Prime hotel locations"],
       fourStarHotels: [{
@@ -73,6 +74,7 @@ const ThailandPackages = () => {
       title: "باقة تايلاند - 10 أيام",
       description: "استمتع بالجنة الاستوائية والثقافة النابضة بالحياة والشواطئ الخلابة في تايلاند",
       subtitle: "باكج 1: بانكوك - بوكيت",
+      subtitle2: "باكج 2: بوكيت - كرابي - بانكوك",
       features: ["نقل خاص من المطار", "شامل الطيران الداخلي", "فنادق فاخرة 5 نجوم", "بوفيه إفطار يومي"],
       additionalFeatures: ["سياره من المطار استلام وتسليم", "فنادق فاخرة 5 نجوم", "بوفيه إفطار يومي", "موقع مميزه للفنادق"],
       fourStarHotels: [{
@@ -162,7 +164,7 @@ const ThailandPackages = () => {
           
           <div className="max-w-6xl mx-auto mt-12">
             <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
-              {isEnglish ? "Package 2: Bangkok - Chiang Mai - Krabi" : "باكج 2: بانكوك - تشيانغ ماي - كرابي"}
+              {text.subtitle2}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {text.additionalFeatures.map((feature, index) => (
@@ -180,6 +182,15 @@ const ThailandPackages = () => {
                 </div>
               ))}
             </div>
+          </div>
+          
+          {/* Add the new HotelTimelinePackage2 component */}
+          <div className="max-w-6xl mx-auto mt-12">
+            <PackageFeatures features={text.features}>
+              <div className="md:col-span-3">
+                <HotelTimelinePackage2 />
+              </div>
+            </PackageFeatures>
           </div>
 
           <HotelSection 
