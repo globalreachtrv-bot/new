@@ -18,9 +18,19 @@ import { supabase } from "@/integrations/supabase/client";
 
 interface BookingSectionProps {
   isEnglish: boolean;
+  bookings?: any[];
+  formLabels?: {
+    name: string;
+    people: string;
+    date: string;
+    mobile: string;
+    email: string;
+    submit: string;
+  };
+  onSubmit?: (formData: any) => void;
 }
 
-export const BookingSection = ({ isEnglish }: BookingSectionProps) => {
+export const BookingSection = ({ isEnglish, bookings = [], formLabels, onSubmit }: BookingSectionProps) => {
   const [files, setFiles] = useState<File[]>([]);
   const [uploading, setUploading] = useState(false);
   
@@ -32,7 +42,12 @@ export const BookingSection = ({ isEnglish }: BookingSectionProps) => {
     }
   });
   
-  async function onSubmit(values: FormValues) {
+  async function handleSubmit(values: FormValues) {
+    if (onSubmit) {
+      onSubmit(values);
+      return;
+    }
+    
     try {
       setUploading(true);
       console.log("Submitting booking:", values);
@@ -82,7 +97,7 @@ export const BookingSection = ({ isEnglish }: BookingSectionProps) => {
       </h2>
       
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 bg-white/95 p-6 rounded-xl shadow-lg">
+        <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6 bg-white/95 p-6 rounded-xl shadow-lg">
           <PackageSelect form={form} isEnglish={isEnglish} />
           <DatePicker form={form} isEnglish={isEnglish} />
           <PersonalInfoFields form={form} isEnglish={isEnglish} />
