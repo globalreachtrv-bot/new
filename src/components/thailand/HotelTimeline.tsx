@@ -1,11 +1,15 @@
 
 import { Hotel } from "lucide-react";
+import { useContext } from "react";
+import { LanguageContext } from "../../App";
 
 export const HotelTimeline = () => {
+  const { isEnglish } = useContext(LanguageContext);
+  
   return (
     <div className="bg-white rounded-lg overflow-hidden shadow-md">
       <div className="bg-orange-500 text-white font-bold text-center py-2">
-        HOTEL
+        {isEnglish ? "HOTEL" : "الفندق"}
       </div>
       <div className="p-2 space-y-3">
         <div className="flex items-center gap-3">
@@ -21,12 +25,16 @@ export const HotelTimeline = () => {
             <div className="font-semibold">AVANI SUKHUMVIT BANGKOK</div>
             <div className="flex justify-between text-xs">
               <div>
-                <div className="text-gray-500">Check In</div>
+                <div className="text-gray-500">
+                  {isEnglish ? "Check In" : "تسجيل الدخول"}
+                </div>
                 <div>01/04/2025</div>
               </div>
               <div>
-                <div className="text-gray-500">Check Out</div>
-                <div>02/04/2025</div>
+                <div className="text-gray-500">
+                  {isEnglish ? "Nights" : "عدد الليالي"}
+                </div>
+                <div className="font-bold text-center">1</div>
               </div>
             </div>
           </div>
@@ -45,12 +53,16 @@ export const HotelTimeline = () => {
             <div className="font-semibold">DEWA PHUKET RESORT</div>
             <div className="flex justify-between text-xs">
               <div>
-                <div className="text-gray-500">Check In</div>
+                <div className="text-gray-500">
+                  {isEnglish ? "Check In" : "تسجيل الدخول"}
+                </div>
                 <div>02/04/2025</div>
               </div>
               <div>
-                <div className="text-gray-500">Check Out</div>
-                <div>08/04/2025</div>
+                <div className="text-gray-500">
+                  {isEnglish ? "Nights" : "عدد الليالي"}
+                </div>
+                <div className="font-bold text-center">6</div>
               </div>
             </div>
           </div>
@@ -69,12 +81,16 @@ export const HotelTimeline = () => {
             <div className="font-semibold">DOUBLETREE BY HILTON</div>
             <div className="flex justify-between text-xs">
               <div>
-                <div className="text-gray-500">Check In</div>
+                <div className="text-gray-500">
+                  {isEnglish ? "Check In" : "تسجيل الدخول"}
+                </div>
                 <div>08/04/2025</div>
               </div>
               <div>
-                <div className="text-gray-500">Check Out</div>
-                <div>11/04/2025</div>
+                <div className="text-gray-500">
+                  {isEnglish ? "Nights" : "عدد الليالي"}
+                </div>
+                <div className="font-bold text-center">3</div>
               </div>
             </div>
           </div>
