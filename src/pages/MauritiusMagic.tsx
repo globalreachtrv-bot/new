@@ -4,7 +4,7 @@ import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
-import { Star, DollarSign } from "lucide-react";
+import { Star } from "lucide-react";
 import { MauritiusBookingForm } from "@/components/mauritius/MauritiusBookingForm";
 
 const MauritiusMagic = () => {
@@ -151,12 +151,9 @@ const MauritiusMagic = () => {
                 <p className="text-sm text-gray-600 font-tajawal whitespace-pre-line leading-relaxed flex-grow">
                   {hotel.description}
                 </p>
-                <div className="flex items-center mt-4">
-                  <span className="text-[#ea384c] font-bold font-tajawal text-xl">
-                    {hotel.price}
-                  </span>
-                  <DollarSign className="h-5 w-5 text-green-500 ml-1" />
-                </div>
+                <p className="text-[#ea384c] font-bold font-tajawal text-xl mt-4">
+                  {hotel.price} {isEnglish ? "SAR" : "ريال"}
+                </p>
               </div>
             </motion.div>
           ))}

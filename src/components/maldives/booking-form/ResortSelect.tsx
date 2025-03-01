@@ -4,7 +4,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { UseFormReturn } from "react-hook-form";
 import { FormValues, resorts, resortsAr } from "./types";
-import { DollarSign } from "lucide-react";
 
 interface ResortSelectProps {
   form: UseFormReturn<FormValues>;
@@ -57,19 +56,14 @@ export const ResortSelect = ({ form, isEnglish }: ResortSelectProps) => {
         render={({ field }) => (
           <FormItem>
             <FormLabel className="font-tajawal">
-              {isEnglish ? "Price (SAR)" : "السعر"}
+              {isEnglish ? "Price (SAR)" : "السعر (ريال)"}
             </FormLabel>
             <FormControl>
-              <div className="relative">
-                <Input 
-                  readOnly
-                  value={field.value ? field.value : ""}
-                  className="font-tajawal bg-gray-100 pr-12"
-                />
-                <div className="absolute inset-y-0 right-0 flex items-center pr-3">
-                  <DollarSign className="h-5 w-5 text-green-500" />
-                </div>
-              </div>
+              <Input 
+                readOnly
+                value={field.value ? `${field.value} ${isEnglish ? "SAR" : "ريال"}` : ""}
+                className="font-tajawal bg-gray-100"
+              />
             </FormControl>
           </FormItem>
         )}
