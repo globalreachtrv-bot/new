@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -9,6 +8,7 @@ import { HotelTimeline } from "@/components/thailand/HotelTimeline";
 import { PackageFeatures } from "@/components/thailand/PackageFeatures";
 import { HotelSection } from "@/components/thailand/HotelSection";
 import { BookingSection } from "@/components/thailand/BookingSection";
+import { Separator } from "@/components/ui/separator";
 
 const ThailandPackages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -153,6 +153,11 @@ const ThailandPackages = () => {
             hotels={text.hotels}
             isEnglish={isEnglish}
           />
+          
+          {/* Add separator here */}
+          <div className="max-w-6xl mx-auto my-16">
+            <Separator className="h-1 bg-white/20" />
+          </div>
           
           <div className="max-w-6xl mx-auto mt-12">
             <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
