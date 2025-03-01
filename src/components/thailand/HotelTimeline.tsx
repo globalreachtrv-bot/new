@@ -24,11 +24,8 @@ export const HotelTimeline = () => {
           <div className="bg-gray-100 rounded p-2 flex-1">
             <div className="font-semibold">AVANI SUKHUMVIT BANGKOK</div>
             <div className="flex justify-between text-xs">
-              <div>
-                <div className="text-gray-500">
-                  {isEnglish ? "Check In" : "تسجيل الدخول"}
-                </div>
-                <div>01/04/2025</div>
+              <div className="font-medium text-gray-700" style={{ fontSize: 'inherit' }}>
+                {isEnglish ? "Breakfast included for two" : "شامل الافطار لشخصين"}
               </div>
               <div>
                 <div className="text-gray-500">
@@ -52,11 +49,8 @@ export const HotelTimeline = () => {
           <div className="bg-gray-100 rounded p-2 flex-1">
             <div className="font-semibold">DEWA PHUKET RESORT</div>
             <div className="flex justify-between text-xs">
-              <div>
-                <div className="text-gray-500">
-                  {isEnglish ? "Check In" : "تسجيل الدخول"}
-                </div>
-                <div>02/04/2025</div>
+              <div className="font-medium text-gray-700" style={{ fontSize: 'inherit' }}>
+                {isEnglish ? "Breakfast included for two" : "شامل الافطار لشخصين"}
               </div>
               <div>
                 <div className="text-gray-500">
@@ -80,11 +74,8 @@ export const HotelTimeline = () => {
           <div className="bg-gray-100 rounded p-2 flex-1">
             <div className="font-semibold">DOUBLETREE BY HILTON</div>
             <div className="flex justify-between text-xs">
-              <div>
-                <div className="text-gray-500">
-                  {isEnglish ? "Check In" : "تسجيل الدخول"}
-                </div>
-                <div>08/04/2025</div>
+              <div className="font-medium text-gray-700" style={{ fontSize: 'inherit' }}>
+                {isEnglish ? "Breakfast included for two" : "شامل الافطار لشخصين"}
               </div>
               <div>
                 <div className="text-gray-500">
