@@ -44,7 +44,7 @@ const CairoHotels = () => {
     },
     {
       title: isEnglish ? "Marriott Beach Resort Sharm El Sheikh" : "ماريوت الشاطىء شرم الشيخ",
-      images: ["https://images.unsplash.com/photo-1520250497591-112f2f40a3f4"],
+      images: ["/lovable-uploads/003d27cb-133b-4866-b1bc-de48a77d6670.png"],
       price: isEnglish ? "950 SAR" : "950 ريال",
       stars: 5,
       description: isEnglish 
