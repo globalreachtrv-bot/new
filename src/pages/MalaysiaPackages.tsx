@@ -3,17 +3,28 @@ import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { PackageCard } from "@/components/home/PackageCard";
 import { motion } from "framer-motion";
+import { Hotel, Star, Plane, Coffee, Car, Calendar } from "lucide-react";
 
 const MalaysiaPackages = () => {
   const { isEnglish } = useContext(LanguageContext);
 
   const packages = [
     {
-      title: isEnglish ? "Kuala Lumpur City Break" : "عطلة كوالالمبور",
+      title: isEnglish ? "Kuala Lumpur City Break" : "بكج شهر عسل 1",
       description: isEnglish 
         ? "5 Days\nLuxury Hotels\nCity Tours\nAll Transfers" 
-        : "5 أيام\nفنادق فاخرة\nجولات في المدينة\nجميع التنقلات",
-      price: isEnglish ? "From $700" : "من 700 دولار",
+        : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> المدة: 10 ليالٍ و11 يومًا</span>
+<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> "سلانغور - بينانغ - لانكاوي - كوالالمبور"</span>
+<span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> فنادق 5 نجوم</span>
+<span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> الإفطار لشخصين</span>
+<span class="flex items-center gap-1"><Car className="w-4 h-4 text-green-500" /> خدمة الاستقبال والتوصيل</span>
+<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> تذاكر طيران داخلية</span>
+<span class="font-bold mt-2">فنادق الباقة:</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع صنواي</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق دبل تري ريزورت باي هيلتون بينانغ</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> منتجع برجايا لانكاوي</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع بولمان كوالالمبور سيتي سنتر</span>`,
+      price: isEnglish ? "From $700" : "9,487 ريال",
       image: "/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png"
     },
     {

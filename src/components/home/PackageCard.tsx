@@ -4,6 +4,7 @@ import { Button } from "../ui/button";
 import { LanguageContext } from "../../App";
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Hotel, Star, Plane, Coffee, Car, Calendar } from "lucide-react";
 
 interface Package {
   title: string;
@@ -41,16 +42,33 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
     setImageError(true);
   };
 
-  // Function to format description with HTML content
+  // Function to format description with HTML content including icons
   const renderDescription = () => {
     const descLines = pkg.description.split('\n');
-    return descLines.map((line, index) => (
-      <p 
-        key={index} 
-        className="text-gray-600 font-tajawal mb-1"
-        dangerouslySetInnerHTML={{ __html: line }}
-      />
-    ));
+    return descLines.map((line, index) => {
+      // Check if the line includes icon placeholders
+      if (line.includes("<Calendar") || line.includes("<Plane") || 
+          line.includes("<Star") || line.includes("<Coffee") || 
+          line.includes("<Car") || line.includes("<Hotel")) {
+        // Return the raw HTML to be rendered
+        return (
+          <p 
+            key={index} 
+            className="text-gray-600 font-tajawal mb-1"
+            dangerouslySetInnerHTML={{ __html: line }}
+          />
+        );
+      }
+      
+      // Regular line without icon
+      return (
+        <p 
+          key={index} 
+          className="text-gray-600 font-tajawal mb-1"
+          dangerouslySetInnerHTML={{ __html: line }}
+        />
+      );
+    });
   };
 
   return (
