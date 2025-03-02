@@ -17,7 +17,7 @@ const CairoHotels = () => {
   const sharmResorts = [
     {
       title: isEnglish ? "Rixos Premium Seagate" : "ريكسوس بريميوم سيجيت",
-      images: ["https://images.unsplash.com/photo-1566073771259-6a8506099945"],
+      images: ["/lovable-uploads/46c409f2-0cec-4392-8350-9ff719792b78.png"],
       price: isEnglish ? "850 SAR" : "850 ريال",
       stars: 5,
       description: isEnglish 
