@@ -1,5 +1,6 @@
 
 import { motion } from "framer-motion";
+import { Button } from "../ui/button";
 import { LanguageContext } from "../../App";
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -76,7 +77,7 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
       whileInView={{ opacity: 1, y: 0 }}
       whileHover={{ scale: 1.05 }}
       transition={{ duration: 0.3 }}
-      className="bg-white/80 backdrop-blur-sm rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition-all border border-white/20 flex flex-col h-full"
+      className="bg-white/80 backdrop-blur-sm rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition-all border border-white/20"
     >
       <div className="relative h-48">
         <img 
@@ -86,13 +87,19 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
           onError={handleImageError}
         />
       </div>
-      <div className="p-6 flex flex-col flex-grow">
+      <div className="p-6 flex flex-col h-[calc(100%-12rem)]">
         <h3 className="text-2xl font-tajawal font-bold text-primary mb-2">{pkg.title}</h3>
-        <div className="mb-4 flex-grow">
+        <div className="mb-4">
           {renderDescription()}
         </div>
-        <div className="mt-auto pt-2">
-          {pkg.price && <p className="text-accent font-tajawal font-bold text-center">{pkg.price}</p>}
+        {pkg.price && <p className="text-accent font-tajawal font-bold mb-4">{pkg.price}</p>}
+        <div className="mt-auto">
+          <Button 
+            onClick={handleClick}
+            className="w-full font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white"
+          >
+            {buttonText}
+          </Button>
         </div>
       </div>
     </motion.div>
