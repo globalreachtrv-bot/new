@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -13,7 +14,7 @@ const MalaysiaPackages = () => {
       title: isEnglish ? "Kuala Lumpur City Break" : "بكج شهر عسل 1",
       description: isEnglish 
         ? "5 Days\nLuxury Hotels\nCity Tours\nAll Transfers" 
-        : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> المدة: 10 ليالٍ و11 يومًا</span>
+        : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 10 ليالٍ و11 يومًا</span></span>
 <span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> "سلانغور - بينانغ - لانكاوي - كوالالمبور"</span>
 <span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> فنادق 5 نجوم</span>
 <span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> الإفطار لشخصين</span>
