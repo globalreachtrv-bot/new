@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -33,7 +34,7 @@ const CairoHotels = () => {
         : "٥ أيام\nغرفة ديلوكس\nشامل الإفطار\nشامل الضريبة"
     },
     {
-      title: isEnglish ? "Four Seasons Resort" : "فور سيزونز ريزورت",
+      title: isEnglish ? "Mövenpick Resort Sharm El Sheikh" : "منتجع موڤنبيك شرم الشيخ",
       images: ["https://images.unsplash.com/photo-1540541338287-41700207dee6"],
       price: isEnglish ? "1200 SAR" : "1200 ريال",
       stars: 5,
@@ -42,7 +43,7 @@ const CairoHotels = () => {
         : "٥ أيام\nغرفة ديلوكس\nشامل الإفطار\nشامل الضريبة"
     },
     {
-      title: isEnglish ? "Steigenberger Alcazar" : "شتايجنبرجر الكازار",
+      title: isEnglish ? "Marriott Beach Resort Sharm El Sheikh" : "ماريوت الشاطىء شرم الشيخ",
       images: ["https://images.unsplash.com/photo-1520250497591-112f2f40a3f4"],
       price: isEnglish ? "950 SAR" : "950 ريال",
       stars: 5,
