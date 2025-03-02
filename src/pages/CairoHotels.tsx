@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -17,7 +16,7 @@ const CairoHotels = () => {
   const sharmResorts = [
     {
       title: isEnglish ? "Rixos Premium Seagate" : "ريكسوس بريميوم سيجيت",
-      image: "https://images.unsplash.com/photo-1566073771259-6a8506099945",
+      images: ["https://images.unsplash.com/photo-1566073771259-6a8506099945"],
       price: isEnglish ? "850 SAR" : "850 ريال",
       stars: 5,
       description: isEnglish 
@@ -26,7 +25,7 @@ const CairoHotels = () => {
     },
     {
       title: isEnglish ? "Baron Resort Sharm El Sheikh" : "بارون ريزورت شرم الشيخ",
-      image: "https://images.unsplash.com/photo-1582719508461-905c673771fd",
+      images: ["https://images.unsplash.com/photo-1582719508461-905c673771fd"],
       price: isEnglish ? "750 SAR" : "750 ريال",
       stars: 5,
       description: isEnglish 
@@ -35,7 +34,7 @@ const CairoHotels = () => {
     },
     {
       title: isEnglish ? "Four Seasons Resort" : "فور سيزونز ريزورت",
-      image: "https://images.unsplash.com/photo-1540541338287-41700207dee6",
+      images: ["https://images.unsplash.com/photo-1540541338287-41700207dee6"],
       price: isEnglish ? "1200 SAR" : "1200 ريال",
       stars: 5,
       description: isEnglish 
@@ -44,7 +43,7 @@ const CairoHotels = () => {
     },
     {
       title: isEnglish ? "Steigenberger Alcazar" : "شتايجنبرجر الكازار",
-      image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4",
+      images: ["https://images.unsplash.com/photo-1520250497591-112f2f40a3f4"],
       price: isEnglish ? "950 SAR" : "950 ريال",
       stars: 5,
       description: isEnglish 
@@ -102,8 +101,7 @@ const CairoHotels = () => {
               <CairoHotelCard
                 key={`sharm-${index}`}
                 title={resort.title}
-                image={resort.image}
-                price={resort.price}
+                images={resort.images}
                 stars={resort.stars}
                 description={resort.description}
                 onBookNow={() => {}}
