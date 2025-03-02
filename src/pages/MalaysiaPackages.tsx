@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -29,12 +28,21 @@ const MalaysiaPackages = () => {
       image: "/lovable-uploads/8f931583-df4d-445b-bac8-dedf79e663a4.png"
     },
     {
-      title: isEnglish ? "Langkawi Paradise" : "جنة لانكاوي",
+      title: isEnglish ? "Langkawi Paradise" : "باكج شهر عسل 2",
       description: isEnglish 
         ? "7 Days\nBeach Resort\nIsland Tours\nAll Inclusive" 
-        : "7 أيام\nمنتجع شاطئي\nجولات في الجزر\nإقامة شاملة",
-      price: isEnglish ? "From $900" : "من 900 دولار",
-      image: "/lovable-uploads/e67d772c-6261-43b4-aaf8-ba5caaea2a73.png"
+        : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 10 ليالٍ و11 يومًا</span></span>
+<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> "سلانغور - بينانغ - كوالالمبور"</span>
+<span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> فنادق 5 نجوم</span>
+<span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> الإفطار لشخصين</span>
+<span class="flex items-center gap-1"><Car className="w-4 h-4 text-green-500" /> خدمة الاستقبال والتوصيل</span>
+<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> تذاكر طيران داخلية</span>
+<span class="font-bold mt-2">فنادق الباقة:</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع صنواي</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> منتجع باركرويال بينانغ</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق W كوالالمبور</span>`,
+      price: isEnglish ? "From $900" : "9,478 ريال",
+      image: "/lovable-uploads/2d174590-40b9-49b9-82a7-89d198dfa5f8.png"
     },
     {
       title: isEnglish ? "Penang Heritage" : "تراث بينانج",
