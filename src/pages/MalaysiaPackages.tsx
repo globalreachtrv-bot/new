@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -14,7 +15,7 @@ const MalaysiaPackages = () => {
       description: isEnglish 
         ? "5 Days\nLuxury Hotels\nCity Tours\nAll Transfers" 
         : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 10 ليالٍ و11 يومًا</span></span>
-<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> "سلانغور - بينانغ - لانكاوي - كوالالمبور"</span>
+<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"سلانغور - بينانغ - لانكاوي - كوالالمبور"</span></span>
 <span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> فنادق 5 نجوم</span>
 <span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> الإفطار لشخصين</span>
 <span class="flex items-center gap-1"><Car className="w-4 h-4 text-green-500" /> خدمة الاستقبال والتوصيل</span>
@@ -32,7 +33,7 @@ const MalaysiaPackages = () => {
       description: isEnglish 
         ? "7 Days\nBeach Resort\nIsland Tours\nAll Inclusive" 
         : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 10 ليالٍ و11 يومًا</span></span>
-<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> "سلانغور - بينانغ - كوالالمبور"</span>
+<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"سلانغور - بينانغ - كوالالمبور"</span></span>
 <span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> فنادق 5 نجوم</span>
 <span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> الإفطار لشخصين</span>
 <span class="flex items-center gap-1"><Car className="w-4 h-4 text-green-500" /> خدمة الاستقبال والتوصيل</span>
@@ -49,7 +50,7 @@ const MalaysiaPackages = () => {
       description: isEnglish 
         ? "6 Days\nCultural Tours\nTemple Visits\nFood Tours" 
         : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 12 ليالٍ و13 يومًا</span></span>
-<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> "سلانغور - سنغافورة - بينانغ - كوالالمبور"</span>
+<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"سلانغور - سنغافورة - بينانغ - كوالالمبور"</span></span>
 <span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> فنادق 5 نجوم</span>
 <span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> الإفطار لشخصين</span>
 <span class="flex items-center gap-1"><Car className="w-4 h-4 text-green-500" /> خدمة الاستقبال والتوصيل</span>
@@ -57,7 +58,7 @@ const MalaysiaPackages = () => {
 <span class="font-bold mt-2">فنادق الباقة:</span>
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع صنواي</span>
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق أسكوت رافلز بليس سنغافورة</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> شانغريلا جولدن ساندز، بينانغ</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> شانغريلا جولدن ساندس، بينانغ</span>
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع بولمان كوالالمبور سيتي سنتر</span>`,
       price: isEnglish ? "From $750" : "13,618 ريال",
       image: "/lovable-uploads/47327ce4-6759-423a-beea-7c7fb5347357.png"
