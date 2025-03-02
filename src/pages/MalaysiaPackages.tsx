@@ -45,12 +45,22 @@ const MalaysiaPackages = () => {
       image: "/lovable-uploads/2d174590-40b9-49b9-82a7-89d198dfa5f8.png"
     },
     {
-      title: isEnglish ? "Penang Heritage" : "تراث بينانج",
+      title: isEnglish ? "Penang Heritage" : "باكج VIP",
       description: isEnglish 
         ? "6 Days\nCultural Tours\nTemple Visits\nFood Tours" 
-        : "6 أيام\nجولات ثقافية\nزيارات المعابد\nجولات طعام",
-      price: isEnglish ? "From $750" : "من 750 دولار",
-      image: "/lovable-uploads/ee6c4306-aea2-4201-b176-0c797a1fc984.png"
+        : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 12 ليالٍ و13 يومًا</span></span>
+<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> "سلانغور - سنغافورة - بينانغ - كوالالمبور"</span>
+<span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> فنادق 5 نجوم</span>
+<span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> الإفطار لشخصين</span>
+<span class="flex items-center gap-1"><Car className="w-4 h-4 text-green-500" /> خدمة الاستقبال والتوصيل</span>
+<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> تذاكر طيران داخلية و سنغفورا</span>
+<span class="font-bold mt-2">فنادق الباقة:</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع صنواي</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق أسكوت رافلز بليس سنغافورة</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> شانغريلا جولدن ساندز، بينانغ</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع بولمان كوالالمبور سيتي سنتر</span>`,
+      price: isEnglish ? "From $750" : "13,618 ريال",
+      image: "/lovable-uploads/47327ce4-6759-423a-beea-7c7fb5347357.png"
     },
     {
       title: isEnglish ? "Borneo Adventure" : "مغامرة بورنيو",
