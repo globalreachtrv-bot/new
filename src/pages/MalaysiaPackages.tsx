@@ -13,7 +13,17 @@ const MalaysiaPackages = () => {
     {
       title: isEnglish ? "Kuala Lumpur City Break" : "بكج شهر عسل 1",
       description: isEnglish 
-        ? "5 Days\nLuxury Hotels\nCity Tours\nAll Transfers" 
+        ? `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">Duration: 10 Nights & 11 Days</span></span>
+<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"Selangor - Penang - Langkawi - Kuala Lumpur"</span></span>
+<span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> 5-Star Hotels</span>
+<span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> Breakfast for Two</span>
+<span class="flex items-center gap-1"><Car className="w-4 h-4 text-green-500" /> Airport Transfers</span>
+<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> Domestic Flight Tickets</span>
+<span class="font-bold mt-2">Package Hotels:</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Sunway Resort Hotel</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> DoubleTree Resort by Hilton Penang</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Berjaya Langkawi Resort</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Pullman Kuala Lumpur City Centre Hotel & Residences</span>`
         : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 10 ليالٍ و11 يومًا</span></span>
 <span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"سلانغور - بينانغ - لانكاوي - كوالالمبور"</span></span>
 <span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> فنادق 5 نجوم</span>
@@ -31,7 +41,16 @@ const MalaysiaPackages = () => {
     {
       title: isEnglish ? "Langkawi Paradise" : "باكج شهر عسل 2",
       description: isEnglish 
-        ? "7 Days\nBeach Resort\nIsland Tours\nAll Inclusive" 
+        ? `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">Duration: 10 Nights & 11 Days</span></span>
+<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"Selangor - Penang - Kuala Lumpur"</span></span>
+<span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> 5-Star Hotels</span>
+<span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> Breakfast for Two</span>
+<span class="flex items-center gap-1"><Car className="w-4 h-4 text-green-500" /> Airport Transfers</span>
+<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> Domestic Flight Tickets</span>
+<span class="font-bold mt-2">Package Hotels:</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Sunway Resort Hotel</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> PARKROYAL Penang Resort</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> W Kuala Lumpur</span>`
         : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 10 ليالٍ و11 يومًا</span></span>
 <span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"سلانغور - بينانغ - كوالالمبور"</span></span>
 <span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> فنادق 5 نجوم</span>
@@ -48,7 +67,17 @@ const MalaysiaPackages = () => {
     {
       title: isEnglish ? "Penang Heritage" : "باكج VIP",
       description: isEnglish 
-        ? "6 Days\nCultural Tours\nTemple Visits\nFood Tours" 
+        ? `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">Duration: 12 Nights & 13 Days</span></span>
+<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"Selangor - Singapore - Penang - Kuala Lumpur"</span></span>
+<span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> 5-Star Hotels</span>
+<span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> Breakfast for Two</span>
+<span class="flex items-center gap-1"><Car className="w-4 h-4 text-green-500" /> Airport Transfers</span>
+<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> Domestic & Singapore Flight Tickets</span>
+<span class="font-bold mt-2">Package Hotels:</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Sunway Resort Hotel</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Ascott Raffles Place Singapore</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Shangri-La Golden Sands, Penang</span>
+<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Pullman Kuala Lumpur City Centre Hotel & Residences</span>`
         : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 12 ليالٍ و13 يومًا</span></span>
 <span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"سلانغور - سنغافورة - بينانغ - كوالالمبور"</span></span>
 <span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> فنادق 5 نجوم</span>
