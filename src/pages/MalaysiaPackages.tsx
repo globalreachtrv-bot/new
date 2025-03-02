@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -93,15 +94,17 @@ const MalaysiaPackages = () => {
       </div>
 
       <main className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {packages.map((pkg, index) => (
-            <PackageCard
-              key={index}
-              package={pkg}
-              buttonText={isEnglish ? "Book Now" : "احجز الآن"}
-              onClick={() => console.log(`Booking ${pkg.title}`)}
-            />
-          ))}
+        <div className="flex justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl">
+            {packages.map((pkg, index) => (
+              <PackageCard
+                key={index}
+                package={pkg}
+                buttonText={isEnglish ? "Book Now" : "احجز الآن"}
+                onClick={() => console.log(`Booking ${pkg.title}`)}
+              />
+            ))}
+          </div>
         </div>
       </main>
     </div>
