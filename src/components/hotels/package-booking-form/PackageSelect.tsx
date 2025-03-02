@@ -59,20 +59,11 @@ export const PackageSelect = ({ form, isEnglish }: PackageSelectProps) => {
               {isEnglish ? "Price" : "السعر"}
             </FormLabel>
             <FormControl>
-              <div className="relative">
-                <Input 
-                  readOnly
-                  value={field.value || ""}
-                  className="font-tajawal bg-gray-100 pr-8"
-                />
-                <div className="absolute right-2 top-1/2 transform -translate-y-1/2">
-                  <img 
-                    src="/lovable-uploads/e7d609a9-45d2-4f8c-9b19-fbd47f2adec3.png" 
-                    alt="Currency" 
-                    className="h-4 w-4" 
-                  />
-                </div>
-              </div>
+              <Input 
+                readOnly
+                value={field.value ? field.value : ""}
+                className="font-tajawal bg-gray-100"
+              />
             </FormControl>
           </FormItem>
         )}

@@ -66,8 +66,7 @@ export const DealCard = ({
             type={packageType} 
           />
           <p className="text-accent font-tajawal font-bold text-base bg-accent/5 p-2 rounded-lg inline-block">
-            {formattedPrice.replace("ريال", "")} 
-            <img src="/lovable-uploads/e7d609a9-45d2-4f8c-9b19-fbd47f2adec3.png" alt="Currency" className="inline-block h-4 w-4 ml-1" />
+            {formattedPrice}
           </p>
         </CardContent>
       </Card>

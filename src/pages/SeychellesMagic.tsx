@@ -96,9 +96,8 @@ const SeychellesMagic = () => {
                 <p className="text-sm text-gray-600 font-tajawal whitespace-pre-line leading-relaxed flex-grow">
                   {hotel.description}
                 </p>
-                <p className="text-[#ea384c] font-bold font-tajawal text-xl mt-4 flex items-center">
-                  {hotel.price} 
-                  <img src="/lovable-uploads/e7d609a9-45d2-4f8c-9b19-fbd47f2adec3.png" alt="Currency" className="inline-block h-5 w-5 ml-1" />
+                <p className="text-[#ea384c] font-bold font-tajawal text-xl mt-4">
+                  {hotel.price} {isEnglish ? "SAR" : "ريال"}
                 </p>
               </div>
             </motion.div>
