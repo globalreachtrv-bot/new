@@ -12,6 +12,46 @@ const CairoHotels = () => {
 
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = cairoHotelsContent[currentLang];
+  
+  // Sharm El Sheikh resorts data
+  const sharmResorts = [
+    {
+      title: isEnglish ? "Rixos Premium Seagate" : "ريكسوس بريميوم سيجيت",
+      image: "https://images.unsplash.com/photo-1566073771259-6a8506099945",
+      price: isEnglish ? "850 SAR" : "850 ريال",
+      stars: 5,
+      description: isEnglish 
+        ? "5 Days\nDeluxe Room\nBreakfast Included\nTax Included" 
+        : "٥ أيام\nغرفة ديلوكس\nشامل الإفطار\nشامل الضريبة"
+    },
+    {
+      title: isEnglish ? "Baron Resort Sharm El Sheikh" : "بارون ريزورت شرم الشيخ",
+      image: "https://images.unsplash.com/photo-1582719508461-905c673771fd",
+      price: isEnglish ? "750 SAR" : "750 ريال",
+      stars: 5,
+      description: isEnglish 
+        ? "5 Days\nDeluxe Room\nBreakfast Included\nTax Included" 
+        : "٥ أيام\nغرفة ديلوكس\nشامل الإفطار\nشامل الضريبة"
+    },
+    {
+      title: isEnglish ? "Four Seasons Resort" : "فور سيزونز ريزورت",
+      image: "https://images.unsplash.com/photo-1540541338287-41700207dee6",
+      price: isEnglish ? "1200 SAR" : "1200 ريال",
+      stars: 5,
+      description: isEnglish 
+        ? "5 Days\nDeluxe Room\nBreakfast Included\nTax Included" 
+        : "٥ أيام\nغرفة ديلوكس\nشامل الإفطار\nشامل الضريبة"
+    },
+    {
+      title: isEnglish ? "Steigenberger Alcazar" : "شتايجنبرجر الكازار",
+      image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4",
+      price: isEnglish ? "950 SAR" : "950 ريال",
+      stars: 5,
+      description: isEnglish 
+        ? "5 Days\nDeluxe Room\nBreakfast Included\nTax Included" 
+        : "٥ أيام\nغرفة ديلوكس\nشامل الإفطار\nشامل الضريبة"
+    }
+  ];
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -50,6 +90,28 @@ const CairoHotels = () => {
               index={index}
             />
           ))}
+        </div>
+        
+        {/* Sharm El Sheikh Resorts Section */}
+        <div className="mt-16 mb-12">
+          <h2 className="text-3xl font-bold text-center mb-8 font-tajawal">
+            {isEnglish ? "Sharm El Sheikh Resorts" : "منتجعات شرم الشيخ"}
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-7xl mx-auto">
+            {sharmResorts.map((resort, index) => (
+              <CairoHotelCard
+                key={`sharm-${index}`}
+                title={resort.title}
+                image={resort.image}
+                price={resort.price}
+                stars={resort.stars}
+                description={resort.description}
+                onBookNow={() => {}}
+                bookNowText={text.bookNow}
+                index={index + text.hotels.length}
+              />
+            ))}
+          </div>
         </div>
 
         <div className="max-w-3xl mx-auto">
