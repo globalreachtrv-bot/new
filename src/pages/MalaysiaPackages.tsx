@@ -61,14 +61,6 @@ const MalaysiaPackages = () => {
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع بولمان كوالالمبور سيتي سنتر</span>`,
       price: isEnglish ? "From $750" : "13,618 ريال",
       image: "/lovable-uploads/47327ce4-6759-423a-beea-7c7fb5347357.png"
-    },
-    {
-      title: isEnglish ? "Borneo Adventure" : "مغامرة بورنيو",
-      description: isEnglish 
-        ? "8 Days\nNature Resort\nWildlife Tours\nPrivate Guide" 
-        : "8 أيام\nمنتجع طبيعي\nجولات برية\nمرشد خاص",
-      price: isEnglish ? "From $1,100" : "من 1,100 دولار",
-      image: "/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"
     }
   ];
 
