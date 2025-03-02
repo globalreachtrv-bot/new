@@ -54,7 +54,7 @@ const MauritiusMagic = () => {
       description: isEnglish 
         ? "6 Nights\nArrival and departure included\nLagoon suite\nAll meals included\nComplete honeymoon program" 
         : "6 ليالي\nشامل الاستقبال والتوديع\nجناح يطل على البحيرة\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
-      images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"],
+      images: ["/lovable-uploads/5d38b7c0-301f-4a75-9c41-ad2d9b162ced.png"],
       price: "9294"
     },
     {
