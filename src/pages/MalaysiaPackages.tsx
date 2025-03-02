@@ -25,7 +25,7 @@ const MalaysiaPackages = () => {
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> منتجع برجايا لانكاوي</span>
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع بولمان كوالالمبور سيتي سنتر</span>`,
       price: isEnglish ? "From $700" : "9,487 ريال",
-      image: "/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png"
+      image: "/lovable-uploads/8f931583-df4d-445b-bac8-dedf79e663a4.png"
     },
     {
       title: isEnglish ? "Langkawi Paradise" : "جنة لانكاوي",
