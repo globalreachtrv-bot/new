@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -93,7 +94,7 @@ const MalaysiaPackages = () => {
       </div>
 
       <main className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 justify-items-center max-w-5xl mx-auto">
           {packages.map((pkg, index) => (
             <PackageCard
               key={index}
