@@ -1,3 +1,4 @@
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Form } from "@/components/ui/form";
@@ -13,11 +14,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Upload } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+
 export function MoscowHotelBookingForm() {
-  const {
-    isEnglish
-  } = useContext(LanguageContext);
+  const { isEnglish } = useContext(LanguageContext);
   const [files, setFiles] = useState<File[]>([]);
+  
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -25,6 +26,7 @@ export function MoscowHotelBookingForm() {
       price: ""
     }
   });
+
   async function onSubmit(values: FormValues) {
     try {
       console.log("Submitting booking:", values);
@@ -38,12 +40,13 @@ export function MoscowHotelBookingForm() {
       files.forEach((file, index) => {
         formData.append(`file${index}`, file);
       });
-      const {
-        error
-      } = await supabase.functions.invoke('send-booking-email', {
+      
+      const { error } = await supabase.functions.invoke('send-booking-email', {
         body: formData
       });
+      
       if (error) throw error;
+      
       toast.success(isEnglish ? "Booking request sent successfully!" : "تم إرسال طلب الحجز بنجاح!");
       form.reset();
       setFiles([]);
@@ -52,26 +55,22 @@ export function MoscowHotelBookingForm() {
       toast.error(isEnglish ? "Error sending booking request. Please try again." : "خطأ في إرسال طلب الحجز. يرجى المحاولة مرة أخرى.");
     }
   }
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       const newFiles = Array.from(e.target.files);
       setFiles(prev => [...prev, ...newFiles]);
     }
   };
-  return <Form {...form}>
+
+  return (
+    <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 bg-white/95 p-6 rounded-xl shadow-lg">
         <HotelSelect form={form} isEnglish={isEnglish} />
         <DatePicker form={form} isEnglish={isEnglish} />
         <PersonalInfoFields form={form} isEnglish={isEnglish} />
-        
-        <div className="space-y-2">
-          
-          <div className="flex justify-center">
-            
-          </div>
-        </div>
-
         <SubmitButton isEnglish={isEnglish} />
       </form>
-    </Form>;
+    </Form>
+  );
 }

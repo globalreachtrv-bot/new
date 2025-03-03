@@ -29,8 +29,8 @@ export const hotels = [
     price: "3200"
   },
   {
-    name: "Ritz-Carlton Moscow",
-    price: "10200"
+    name: "Hyatt Regency Moscow Petrovsky Park",
+    price: "3500"
   },
   {
     name: "Four Seasons Hotel Moscow",
@@ -53,8 +53,24 @@ export const hotels = [
     price: "2562"
   },
   {
-    name: "Holiday Inn Moscow",
+    name: "Penta Hotel Moscow, Arbat",
     price: "3200"
+  },
+  {
+    name: "Boutique Hotel Arbat",
+    price: "3511"
+  },
+  {
+    name: "Hotel Prosko Moscow",
+    price: "3264"
+  },
+  {
+    name: "Hotel Mercure Arbat Moskva",
+    price: "4737"
+  },
+  {
+    name: "Intermark Residence Hotel & Resort",
+    price: "6359"
   }
 ];
 
@@ -64,8 +80,8 @@ export const hotelsAr = [
     price: "3200"
   },
   {
-    name: "ريتز كارلتون موسكو",
-    price: "10200"
+    name: "حياة ريجنسي موسكو بتروفسكي بارك",
+    price: "3500"
   },
   {
     name: "فندق فور سيزونز موسكو",
@@ -88,7 +104,23 @@ export const hotelsAr = [
     price: "2562"
   },
   {
-    name: "هوليداي إن موسكو",
+    name: "فندق بنتا موسكو، أربات",
     price: "3200"
+  },
+  {
+    name: "فندق بوتيك أربات",
+    price: "3511"
+  },
+  {
+    name: "فندق بروسكو موسكو",
+    price: "3264"
+  },
+  {
+    name: "فندق ميركيور أربات موسكفا",
+    price: "4737"
+  },
+  {
+    name: "فندق ومنتجع إنترمارك ريزيدنس",
+    price: "6359"
   }
 ];
