@@ -1,11 +1,9 @@
-
 import { Navbar } from "@/components/Navbar";
 import { useContext } from "react";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../App";
 import { LondonHotelBookingForm } from "@/components/london/LondonHotelBookingForm";
 import { LondonHotelCard } from "@/components/london/LondonHotelCard";
-import { hotels, hotelsAr } from "@/components/london/booking-form/types";
 import { londonHotelsEn, londonHotelsAr, LondonHotel } from "@/data/london/londonHotelsData";
 
 const LondonTour = () => {
