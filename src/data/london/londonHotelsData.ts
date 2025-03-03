@@ -80,7 +80,7 @@ export const londonHotelsEn = [
   {
     title: "Millennium London Knightsbridge",
     description: "Modern luxury in London's shopping district",
-    image: "/placeholder.svg",
+    image: "/lovable-uploads/aabe53c7-e1f2-42b0-9d3f-94bed114829d.png",
     price: "8507",
     stars: 5
   }
@@ -167,7 +167,7 @@ export const londonHotelsAr = [
   {
     title: "فندق ميلينيوم لندن نايتسبريدج",
     description: "فخامة عصرية في منطقة التسوق بلندن",
-    image: "/placeholder.svg",
+    image: "/lovable-uploads/aabe53c7-e1f2-42b0-9d3f-94bed114829d.png",
     price: "8507",
     stars: 5
   }
