@@ -73,6 +73,7 @@ const MoscowOffers = () => {
         : "إقامة مريحة في موسكو",
       image: "/lovable-uploads/57b6e0b9-c9ee-4ad5-ad8c-25f3f3b14369.png"
     },
+    
     // Adding the 4 new hotels
     {
       title: isEnglish ? "Boutique Hotel Arbat" : "فندق بوتيك أربات",
@@ -98,7 +99,7 @@ const MoscowOffers = () => {
       description: isEnglish 
         ? "7 Nights\nDeluxe Room\nBreakfast Included\nTax Included" 
         : "٧ ليالي\nغرفة ديلوكس\nإفطار مجاني\nشامل الضريبة",
-      image: "/placeholder.svg",
+      image: "/lovable-uploads/620ac010-f571-4edd-bbd8-3ecd1410bbc9.png",
       price: isEnglish ? "4737 SAR" : "4737 ريال"
     },
     {
