@@ -48,7 +48,7 @@ const ParisOffer = () => {
       description: isEnglish 
         ? "Elegant boutique hotel in the heart of the Latin Quarter" 
         : "فندق بوتيك أنيق في قلب الحي اللاتيني",
-      images: ["/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png"]
+      images: ["/lovable-uploads/6e18dabb-1687-497a-bcdb-cce8e4f7a140.png"]
     },
     {
       title: isEnglish ? "Hotel Dame des Arts" : "فندق دام ديس آرتس",
