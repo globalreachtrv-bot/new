@@ -1,4 +1,3 @@
-
 export const londonHotelsEn = [
   {
     title: "The Royal Garden Hotel",
@@ -66,7 +65,7 @@ export const londonHotelsEn = [
   {
     title: "Crowne Plaza London Kensington",
     description: "Elegant accommodations in prestigious Kensington",
-    image: "/placeholder.svg",
+    image: "/lovable-uploads/5df3630b-aa08-496c-bf29-dc5474e17126.png",
     price: "5047",
     stars: 5
   },
@@ -153,7 +152,7 @@ export const londonHotelsAr = [
   {
     title: "كراون بلازا لندن كنسينغتون",
     description: "إقامة أنيقة في كنسينغتون الراقية",
-    image: "/placeholder.svg",
+    image: "/lovable-uploads/5df3630b-aa08-496c-bf29-dc5474e17126.png",
     price: "5047",
     stars: 5
   },
