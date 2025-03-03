@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -56,7 +55,7 @@ const ParisOffer = () => {
       description: isEnglish 
         ? "Contemporary luxury with panoramic rooftop views of Paris" 
         : "فخامة معاصرة مع إطلالات بانورامية من السطح على باريس",
-      images: ["/lovable-uploads/2c8f36e4-336d-4fe1-9671-0a1a3a5e3649.png"]
+      images: ["/lovable-uploads/0e33c37e-10fd-4fba-81d2-79066fa72d08.png"]
     },
     {
       title: isEnglish ? "Hotel Elysee Secret" : "فندق إيليزي سيكريت",
