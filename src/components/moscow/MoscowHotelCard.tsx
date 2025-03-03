@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import { Star, Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
 import { useContext, useState } from "react";
@@ -10,6 +9,7 @@ interface MoscowHotelCardProps {
   description: string;
   image: string;
   index: number;
+  price?: string;
 }
 
 export const MoscowHotelCard = ({
@@ -18,6 +18,7 @@ export const MoscowHotelCard = ({
   description,
   image,
   index,
+  price,
 }: MoscowHotelCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
   const [imageError, setImageError] = useState(false);
@@ -28,6 +29,12 @@ export const MoscowHotelCard = ({
   };
 
   const getPrice = (hotelTitle: string): string => {
+    // If price is provided directly, use it
+    if (price) {
+      return price;
+    }
+    
+    // Otherwise use the mapping for existing hotels
     switch (hotelTitle) {
       case "Ritz-Carlton Moscow":
       case "ريتز كارلتون موسكو":
@@ -112,7 +119,7 @@ export const MoscowHotelCard = ({
 
         <div className="mt-auto text-right">
           <p className="text-[#ea384c] font-bold font-tajawal text-lg">
-            {getPrice(title)} {isEnglish ? "SAR" : "ريال"}
+            {price || getPrice(title)} {isEnglish ? "SAR" : "ريال"}
           </p>
         </div>
       </div>

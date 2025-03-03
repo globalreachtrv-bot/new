@@ -73,6 +73,43 @@ const MoscowOffers = () => {
         ? "Comfortable stay in Moscow" 
         : "إقامة مريحة في موسكو",
       image: "/lovable-uploads/57b6e0b9-c9ee-4ad5-ad8c-25f3f3b14369.png"
+    },
+    // Adding the 4 new hotels
+    {
+      title: isEnglish ? "Boutique Hotel Arbat" : "فندق بوتيك أربات",
+      stars: 4,
+      description: isEnglish 
+        ? "7 Nights\nDeluxe Room\nBreakfast Included\nTax Included" 
+        : "٧ ليالي\nغرفة ديلوكس\nإفطار مجاني\nشامل الضريبة",
+      image: "/placeholder.svg",
+      price: isEnglish ? "3511 SAR" : "3511 ريال"
+    },
+    {
+      title: isEnglish ? "Hotel Prosko Moscow" : "فندق بروسكو موسكو",
+      stars: 4,
+      description: isEnglish 
+        ? "7 Nights\nDeluxe Room\nBreakfast Included\nTax Included" 
+        : "٧ ليالي\nغرفة ديلوكس\nإفطار مجاني\nشامل الضريبة",
+      image: "/placeholder.svg",
+      price: isEnglish ? "3264 SAR" : "3264 ريال"
+    },
+    {
+      title: isEnglish ? "Hotel Mercure Arbat Moskva" : "فندق ميركيور أربات موسكفا",
+      stars: 4,
+      description: isEnglish 
+        ? "7 Nights\nDeluxe Room\nBreakfast Included\nTax Included" 
+        : "٧ ليالي\nغرفة ديلوكس\nإفطار مجاني\nشامل الضريبة",
+      image: "/placeholder.svg",
+      price: isEnglish ? "4737 SAR" : "4737 ريال"
+    },
+    {
+      title: isEnglish ? "Intermark Residence Hotel & Resort" : "فندق ومنتجع إنترمارك ريزيدنس",
+      stars: 5,
+      description: isEnglish 
+        ? "7 Nights\nDeluxe Room\nBreakfast Included\nTax Included" 
+        : "٧ ليالي\nغرفة ديلوكس\nإفطار مجاني\nشامل الضريبة",
+      image: "/placeholder.svg",
+      price: isEnglish ? "6359 SAR" : "6359 ريال"
     }
   ];
 
