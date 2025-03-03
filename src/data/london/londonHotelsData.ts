@@ -1,3 +1,4 @@
+
 export const londonHotelsEn = [
   {
     title: "The Royal Garden Hotel",
@@ -72,7 +73,7 @@ export const londonHotelsEn = [
   {
     title: "Regency London The Churchill",
     description: "Upscale hotel with classic British charm",
-    image: "/placeholder.svg",
+    image: "/lovable-uploads/b23a0524-9e4e-4831-a96e-2e0d4e13cad7.png",
     price: "16095",
     stars: 5
   },
@@ -159,7 +160,7 @@ export const londonHotelsAr = [
   {
     title: "فندق ريجنسي لندن ذا تشرشل",
     description: "فندق راقي بسحر بريطاني كلاسيكي",
-    image: "/placeholder.svg",
+    image: "/lovable-uploads/b23a0524-9e4e-4831-a96e-2e0d4e13cad7.png",
     price: "16095",
     stars: 5
   },
