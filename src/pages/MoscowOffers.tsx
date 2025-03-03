@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { MoscowHeader } from "@/components/moscow/MoscowHeader";
 import { MoscowHotelsGrid } from "@/components/moscow/MoscowHotelsGrid";
@@ -90,7 +89,7 @@ const MoscowOffers = () => {
       description: isEnglish 
         ? "7 Nights\nDeluxe Room\nBreakfast Included\nTax Included" 
         : "٧ ليالي\nغرفة ديلوكس\nإفطار مجاني\nشامل الضريبة",
-      image: "/placeholder.svg",
+      image: "/lovable-uploads/81ad15d7-4e66-4ac9-b781-caae5db61d42.png",
       price: isEnglish ? "3264 SAR" : "3264 ريال"
     },
     {
