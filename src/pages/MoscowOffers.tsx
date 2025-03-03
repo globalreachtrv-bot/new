@@ -81,7 +81,7 @@ const MoscowOffers = () => {
       description: isEnglish 
         ? "7 Nights\nDeluxe Room\nBreakfast Included\nTax Included" 
         : "٧ ليالي\nغرفة ديلوكس\nإفطار مجاني\nشامل الضريبة",
-      image: "/placeholder.svg",
+      image: "/lovable-uploads/ff32e8e2-8de8-4f3e-b046-ad3963178a07.png",
       price: isEnglish ? "3511 SAR" : "3511 ريال"
     },
     {
