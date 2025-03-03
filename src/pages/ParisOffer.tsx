@@ -72,7 +72,7 @@ const ParisOffer = () => {
       description: isEnglish 
         ? "Modern comfort in the prestigious 8th arrondissement" 
         : "راحة عصرية في الدائرة الثامنة المرموقة",
-      images: ["/lovable-uploads/ebb54ae2-f4ec-4d4f-adc0-131225c87cbe.png"]
+      images: ["/lovable-uploads/b76534f9-d157-4c57-a036-d419f590d711.png"]
     }
   ];
 
