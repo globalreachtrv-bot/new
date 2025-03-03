@@ -71,7 +71,7 @@ const LondonTour = () => {
         {
           title: "The Clermont London, Victoria",
           description: "Sophisticated luxury in a historic building",
-          image: "/placeholder.svg",
+          image: "/lovable-uploads/ed18b203-10e9-4036-986d-75a5ec883a5a.png",
           price: "6981",
           stars: 5
         },
@@ -157,7 +157,7 @@ const LondonTour = () => {
         {
           title: "فندق ذا كليرمونت لندن، فيكتوريا",
           description: "فخامة راقية في مبنى تاريخي",
-          image: "/placeholder.svg",
+          image: "/lovable-uploads/ed18b203-10e9-4036-986d-75a5ec883a5a.png",
           price: "6981",
           stars: 5
         },
