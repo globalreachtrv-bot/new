@@ -3,7 +3,8 @@ import { FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/comp
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { UseFormReturn } from "react-hook-form";
-import { FormValues, hotels, hotelsAr } from "./types";
+import { FormValues } from "./types";
+import { londonHotelsEn, londonHotelsAr, LondonHotel } from "@/data/london/londonHotelsData";
 
 interface HotelSelectProps {
   form: UseFormReturn<FormValues>;
@@ -11,10 +12,10 @@ interface HotelSelectProps {
 }
 
 export const HotelSelect = ({ form, isEnglish }: HotelSelectProps) => {
-  const hotelList = isEnglish ? hotels : hotelsAr;
+  const hotelList = isEnglish ? londonHotelsEn : londonHotelsAr;
 
   const handleHotelChange = (value: string) => {
-    const selectedHotel = hotelList.find(h => h.name === value);
+    const selectedHotel = hotelList.find(h => h.title === value);
     form.setValue("hotel", value);
     if (selectedHotel) {
       form.setValue("price", selectedHotel.price);
@@ -39,8 +40,8 @@ export const HotelSelect = ({ form, isEnglish }: HotelSelectProps) => {
               </FormControl>
               <SelectContent className="bg-white">
                 {hotelList.map((hotel) => (
-                  <SelectItem key={hotel.name} value={hotel.name} className="font-tajawal">
-                    {hotel.name}
+                  <SelectItem key={hotel.title} value={hotel.title} className="font-tajawal">
+                    {hotel.title}
                   </SelectItem>
                 ))}
               </SelectContent>
