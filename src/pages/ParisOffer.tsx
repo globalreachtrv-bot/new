@@ -11,35 +11,35 @@ const ParisOffer = () => {
 
   const hotels = [
     {
-      title: isEnglish ? "Royal Saint Michel Hotel" : "فندق رويال سانت ميشيل",
+      title: isEnglish ? "Warwick Paris Hotel" : "فندق وارويك باريس",
       stars: 5,
       description: isEnglish 
-        ? "Luxury hotel in the heart of Paris with panoramic views" 
-        : "فندق فاخر في قلب باريس مع إطلالات بانورامية",
+        ? "Experience luxury and elegance in the heart of Paris - Champs-Elysées" 
+        : "استمتع بالفخامة والأناقة في قلب باريس - الشانزليزيه",
       images: ["/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png"]
     },
     {
-      title: isEnglish ? "Dame des Arts Hotel" : "فندق دام ديس آرتس",
+      title: isEnglish ? "Grand Hotel Champs-Élysées Paris" : "جراند أوتيل شانز إليزيه باريس",
       stars: 5,
       description: isEnglish 
-        ? "Elegant boutique hotel with artistic flair" 
-        : "فندق بوتيك أنيق بلمسة فنية",
+        ? "Modern comfort meets Parisian charm" 
+        : "الراحة العصرية تلتقي مع سحر باريس",
       images: ["/lovable-uploads/2c8f36e4-336d-4fe1-9671-0a1a3a5e3649.png"]
     },
     {
-      title: isEnglish ? "Elysee Secret Hotel" : "فندق إيليزي سيكريت",
+      title: isEnglish ? "Maison Albar Hotels Le Champs-Élysées" : "ميزون ألبار أوتيلز لو شانز إليزيه",
       stars: 5,
       description: isEnglish 
-        ? "A hidden gem near the famous Champs-Élysées" 
-        : "جوهرة مخفية بالقرب من جادة الشانزليزيه الشهيرة",
+        ? "Unparalleled luxury in a historic setting" 
+        : "رفاهية لا مثيل لها في موقع تاريخي",
       images: ["/lovable-uploads/9ae963bc-9450-457f-883b-2bd6d4316b48.png"]
     },
     {
-      title: isEnglish ? "NH Paris Champs-Élysées" : "فندق إن إتش باريس شانز إليزيه",
+      title: isEnglish ? "Sofitel Paris Baltimore Tour Eiffel" : "سوفيتيل باريس بالتيمور تور إيفل",
       stars: 5,
       description: isEnglish 
-        ? "Modern comfort with a perfect location" 
-        : "راحة عصرية مع موقع مثالي",
+        ? "Asian hospitality meets French art de vivre" 
+        : "الضيافة الآسيوية تلتقي مع فن الحياة الفرنسي",
       images: ["/lovable-uploads/ebb54ae2-f4ec-4d4f-adc0-131225c87cbe.png"]
     }
   ];
@@ -83,7 +83,7 @@ const ParisOffer = () => {
 
         <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold text-center mb-8 font-tajawal">
-            {isEnglish ? "Book Your 5 Days Stay" : "احجز إقامتك 5 أيام"}
+            {isEnglish ? "Book Your 4 Nights Stay" : "احجز إقامتك 4 ليالي"}
           </h2>
           <ParisHotelBookingForm />
         </div>
