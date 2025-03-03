@@ -39,6 +39,22 @@ export const hotels = [
   {
     name: "Sofitel Paris Baltimore Tour Eiffel",
     price: "6625"
+  },
+  {
+    name: "Hotel Royal Saint Michel",
+    price: "4473"
+  },
+  {
+    name: "Hotel Dame des Arts",
+    price: "7229"
+  },
+  {
+    name: "Hotel Elysee Secret",
+    price: "5378"
+  },
+  {
+    name: "NH Paris Champs-Élysées Hotel",
+    price: "5119"
   }
 ];
 
@@ -58,5 +74,21 @@ export const hotelsAr = [
   {
     name: "سوفيتيل باريس بالتيمور تور إيفل",
     price: "6625"
+  },
+  {
+    name: "فندق رويال سانت ميشيل",
+    price: "4473"
+  },
+  {
+    name: "فندق دام ديس آرتس",
+    price: "7229"
+  },
+  {
+    name: "فندق إيليزي سيكريت",
+    price: "5378"
+  },
+  {
+    name: "فندق إن إتش باريس شانز إليزيه",
+    price: "5119"
   }
 ];

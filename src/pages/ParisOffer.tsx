@@ -41,6 +41,38 @@ const ParisOffer = () => {
         ? "Asian hospitality meets French art de vivre" 
         : "الضيافة الآسيوية تلتقي مع فن الحياة الفرنسي",
       images: ["/lovable-uploads/ebb54ae2-f4ec-4d4f-adc0-131225c87cbe.png"]
+    },
+    {
+      title: isEnglish ? "Hotel Royal Saint Michel" : "فندق رويال سانت ميشيل",
+      stars: 5,
+      description: isEnglish 
+        ? "Elegant boutique hotel in the heart of the Latin Quarter" 
+        : "فندق بوتيك أنيق في قلب الحي اللاتيني",
+      images: ["/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png"]
+    },
+    {
+      title: isEnglish ? "Hotel Dame des Arts" : "فندق دام ديس آرتس",
+      stars: 5,
+      description: isEnglish 
+        ? "Contemporary luxury with panoramic rooftop views of Paris" 
+        : "فخامة معاصرة مع إطلالات بانورامية من السطح على باريس",
+      images: ["/lovable-uploads/2c8f36e4-336d-4fe1-9671-0a1a3a5e3649.png"]
+    },
+    {
+      title: isEnglish ? "Hotel Elysee Secret" : "فندق إيليزي سيكريت",
+      stars: 5,
+      description: isEnglish 
+        ? "Intimate boutique hotel steps away from Champs-Élysées" 
+        : "فندق بوتيك حميمي على بعد خطوات من الشانز إليزيه",
+      images: ["/lovable-uploads/9ae963bc-9450-457f-883b-2bd6d4316b48.png"]
+    },
+    {
+      title: isEnglish ? "NH Paris Champs-Élysées Hotel" : "فندق إن إتش باريس شانز إليزيه",
+      stars: 5,
+      description: isEnglish 
+        ? "Modern comfort in the prestigious 8th arrondissement" 
+        : "راحة عصرية في الدائرة الثامنة المرموقة",
+      images: ["/lovable-uploads/ebb54ae2-f4ec-4d4f-adc0-131225c87cbe.png"]
     }
   ];
 

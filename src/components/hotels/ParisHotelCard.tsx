@@ -30,7 +30,15 @@ export const ParisHotelCard = ({
     "Maison Albar Hotels Le Champs-Élysées": 5266,
     "ميزون ألبار أوتيلز لو شانز إليزيه": 5266,
     "Sofitel Paris Baltimore Tour Eiffel": 6625,
-    "سوفيتيل باريس بالتيمور تور إيفل": 6625
+    "سوفيتيل باريس بالتيمور تور إيفل": 6625,
+    "Hotel Royal Saint Michel": 4473,
+    "فندق رويال سانت ميشيل": 4473,
+    "Hotel Dame des Arts": 7229,
+    "فندق دام ديس آرتس": 7229,
+    "Hotel Elysee Secret": 5378,
+    "فندق إيليزي سيكريت": 5378,
+    "NH Paris Champs-Élysées Hotel": 5119,
+    "فندق إن إتش باريس شانز إليزيه": 5119
   };
 
   return (
