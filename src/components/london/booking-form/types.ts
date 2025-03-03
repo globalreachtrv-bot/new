@@ -55,6 +55,22 @@ export const hotels = [
   {
     name: "Sanderson London",
     price: "8837"
+  },
+  {
+    name: "The Clermont London, Victoria",
+    price: "6981"
+  },
+  {
+    name: "Crowne Plaza London Kensington",
+    price: "5047"
+  },
+  {
+    name: "Regency London The Churchill",
+    price: "16095"
+  },
+  {
+    name: "Millennium London Knightsbridge",
+    price: "8507"
   }
 ];
 
@@ -90,5 +106,21 @@ export const hotelsAr = [
   {
     name: "فندق ساندرسون لندن",
     price: "8837"
+  },
+  {
+    name: "فندق ذا كليرمونت لندن، فيكتوريا",
+    price: "6981"
+  },
+  {
+    name: "كراون بلازا لندن كنسينغتون",
+    price: "5047"
+  },
+  {
+    name: "فندق ريجنسي لندن ذا تشرشل",
+    price: "16095"
+  },
+  {
+    name: "فندق ميلينيوم لندن نايتسبريدج",
+    price: "8507"
   }
 ];

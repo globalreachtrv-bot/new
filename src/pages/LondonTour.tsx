@@ -67,6 +67,34 @@ const LondonTour = () => {
           image: "/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png",
           price: "8837",
           stars: 5
+        },
+        {
+          title: "The Clermont London, Victoria",
+          description: "Sophisticated luxury in a historic building",
+          image: "/placeholder.svg",
+          price: "6981",
+          stars: 5
+        },
+        {
+          title: "Crowne Plaza London Kensington",
+          description: "Elegant accommodations in prestigious Kensington",
+          image: "/placeholder.svg",
+          price: "5047",
+          stars: 5
+        },
+        {
+          title: "Regency London The Churchill",
+          description: "Upscale hotel with classic British charm",
+          image: "/placeholder.svg",
+          price: "16095",
+          stars: 5
+        },
+        {
+          title: "Millennium London Knightsbridge",
+          description: "Modern luxury in London's shopping district",
+          image: "/placeholder.svg",
+          price: "8507",
+          stars: 5
         }
       ]
     : [
@@ -124,6 +152,34 @@ const LondonTour = () => {
           description: "فندق تصميم معاصر في منطقة فيتزروفيا العصرية",
           image: "/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png",
           price: "8837",
+          stars: 5
+        },
+        {
+          title: "فندق ذا كليرمونت لندن، فيكتوريا",
+          description: "فخامة راقية في مبنى تاريخي",
+          image: "/placeholder.svg",
+          price: "6981",
+          stars: 5
+        },
+        {
+          title: "كراون بلازا لندن كنسينغتون",
+          description: "إقامة أنيقة في كنسينغتون الراقية",
+          image: "/placeholder.svg",
+          price: "5047",
+          stars: 5
+        },
+        {
+          title: "فندق ريجنسي لندن ذا تشرشل",
+          description: "فندق راقي بسحر بريطاني كلاسيكي",
+          image: "/placeholder.svg",
+          price: "16095",
+          stars: 5
+        },
+        {
+          title: "فندق ميلينيوم لندن نايتسبريدج",
+          description: "فخامة عصرية في منطقة التسوق بلندن",
+          image: "/placeholder.svg",
+          price: "8507",
           stars: 5
         }
       ];
