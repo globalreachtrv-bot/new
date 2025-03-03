@@ -23,14 +23,14 @@ export const ParisHotelCard = ({
 
   // قائمة الأسعار للفنادق
   const hotelPrices: { [key: string]: number } = {
-    "Warwick Paris Hotel": 4953,
-    "فندق وارويك باريس": 4953,
-    "Grand Hotel Champs-Élysées Paris": 4414,
-    "جراند أوتيل شانز إليزيه باريس": 4414,
-    "Maison Albar Hotels Le Champs-Élysées": 5266,
-    "ميزون ألبار أوتيلز لو شانز إليزيه": 5266,
-    "Sofitel Paris Baltimore Tour Eiffel": 6625,
-    "سوفيتيل باريس بالتيمور تور إيفل": 6625
+    "Royal Saint Michel Hotel": 4473,
+    "فندق رويال سانت ميشيل": 4473,
+    "Dame des Arts Hotel": 7229,
+    "فندق دام ديس آرتس": 7229,
+    "Elysee Secret Hotel": 5378,
+    "فندق إيليزي سيكريت": 5378,
+    "NH Paris Champs-Élysées": 5119,
+    "فندق إن إتش باريس شانز إليزيه": 5119
   };
 
   return (

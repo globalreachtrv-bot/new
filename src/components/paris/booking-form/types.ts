@@ -25,38 +25,38 @@ export type FormValues = z.infer<typeof formSchema>;
 
 export const hotels = [
   {
-    name: "Warwick Paris Hotel",
-    price: "4953"
+    name: "Royal Saint Michel Hotel",
+    price: "4473"
   },
   {
-    name: "Grand Hotel Champs-Élysées Paris",
-    price: "4414"
+    name: "Dame des Arts Hotel",
+    price: "7229"
   },
   {
-    name: "Maison Albar Hotels Le Champs-Élysées",
-    price: "5266"
+    name: "Elysee Secret Hotel",
+    price: "5378"
   },
   {
-    name: "Sofitel Paris Baltimore Tour Eiffel",
-    price: "6625"
+    name: "NH Paris Champs-Élysées",
+    price: "5119"
   }
 ];
 
 export const hotelsAr = [
   {
-    name: "فندق وارويك باريس",
-    price: "4953"
+    name: "فندق رويال سانت ميشيل",
+    price: "4473"
   },
   {
-    name: "جراند أوتيل شانز إليزيه باريس",
-    price: "4414"
+    name: "فندق دام ديس آرتس",
+    price: "7229"
   },
   {
-    name: "ميزون ألبار أوتيلز لو شانز إليزيه",
-    price: "5266"
+    name: "فندق إيليزي سيكريت",
+    price: "5378"
   },
   {
-    name: "سوفيتيل باريس بالتيمور تور إيفل",
-    price: "6625"
+    name: "فندق إن إتش باريس شانز إليزيه",
+    price: "5119"
   }
 ];
