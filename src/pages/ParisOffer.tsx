@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -63,7 +64,7 @@ const ParisOffer = () => {
       description: isEnglish 
         ? "Intimate boutique hotel steps away from Champs-Élysées" 
         : "فندق بوتيك حميمي على بعد خطوات من الشانز إليزيه",
-      images: ["/lovable-uploads/9ae963bc-9450-457f-883b-2bd6d4316b48.png"]
+      images: ["/lovable-uploads/a1d3df5a-3224-464e-ba8f-54fb31b617b7.png"]
     },
     {
       title: isEnglish ? "NH Paris Champs-Élysées Hotel" : "فندق إن إتش باريس شانز إليزيه",
