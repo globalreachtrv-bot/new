@@ -54,11 +54,11 @@ const ThailandPackages = () => {
         price: "$275/night",
         images: ["/lovable-uploads/87e0b31b-49b9-46b5-9ec2-febf3be81a98.png"]
       }, {
-        title: "Phi Phi Island Retreat",
+        title: "DOUBLETREE BY HILTON",
         stars: 5,
-        description: "Exclusive island resort with panoramic ocean views and luxury amenities",
+        description: "Exclusive hotel with panoramic city views and luxury amenities",
         price: "$295/night",
-        images: ["/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"]
+        images: ["/lovable-uploads/5b38db8b-86a4-4ac0-8280-0883f6093d74.png"]
       }]
     },
     ar: {
@@ -100,11 +100,11 @@ const ThailandPackages = () => {
         price: "$275/ليلة",
         images: ["/lovable-uploads/87e0b31b-49b9-46b5-9ec2-febf3be81a98.png"]
       }, {
-        title: "في في آيلاند ريتريت",
+        title: "دبل تري باي هيلتون",
         stars: 5,
-        description: "منتجع حصري في الجزيرة مع إطلالات بانورامية على المحيط ومرافق فاخرة",
+        description: "فندق حصري مع إطلالات بانورامية على المدينة ومرافق فاخرة",
         price: "$295/ليلة",
-        images: ["/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"]
+        images: ["/lovable-uploads/5b38db8b-86a4-4ac0-8280-0883f6093d74.png"]
       }]
     }
   };
