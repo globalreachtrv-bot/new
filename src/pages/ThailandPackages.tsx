@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -43,11 +42,11 @@ const ThailandPackages = () => {
         images: ["/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"]
       }],
       hotels: [{
-        title: "Bangkok Luxury Palace",
+        title: "AVANI Sukhumvit Bangkok Hotel",
         stars: 5,
-        description: "Elegant luxury hotel in the heart of Bangkok with city skyline views",
+        description: "Elegant hotel located in the Sukhumvit area, close to shopping spots like Ekkamai Gateway",
         price: "$220/night",
-        images: ["/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png"]
+        images: ["/lovable-uploads/13933b64-7d89-4fea-a042-10f543d6a4c0.png"]
       }, {
         title: "Phuket Paradise Resort",
         stars: 5,
@@ -89,11 +88,11 @@ const ThailandPackages = () => {
         images: ["/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"]
       }],
       hotels: [{
-        title: "قصر بانكوك الفاخر",
+        title: "فندق أفاني سوكومفيت بانكوك",
         stars: 5,
-        description: "فندق فاخر أنيق في قلب بانكوك مع إطلالات على أفق المدينة",
+        description: "يقع الفندق في منطقة سوكومفيت وبالقرب من أماكن التسوق مثل بوابة إيكاماي",
         price: "$220/ليلة",
-        images: ["/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png"]
+        images: ["/lovable-uploads/13933b64-7d89-4fea-a042-10f543d6a4c0.png"]
       }, {
         title: "منتجع بوكيت بارادايس",
         stars: 5,

@@ -1,4 +1,3 @@
-
 import { Hotel } from "lucide-react";
 import { useContext } from "react";
 import { LanguageContext } from "../../App";
@@ -22,7 +21,7 @@ export const HotelTimeline = () => {
           </div>
           <div className="bg-white/15 backdrop-blur-sm rounded-lg p-3 flex-1">
             <div className="font-semibold text-white">
-              {isEnglish ? "AVANI SUKHUMVIT BANGKOK" : "أفاني سوخومفيت بانكوك"}
+              {isEnglish ? "AVANI SUKHUMVIT BANGKOK" : "أفاني سوكومفيت بانكوك"}
             </div>
             <div className="flex justify-between text-sm mt-1">
               <div className="font-medium text-green-300">
