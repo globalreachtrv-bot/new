@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -36,11 +35,11 @@ const ThailandPackages = () => {
         price: "$175/night",
         images: ["/lovable-uploads/a9654f20-c45a-4420-8c19-3975f3062bde.png"]
       }, {
-        title: "Chiang Mai Riverside",
+        title: "AVANI+ Riverside Bangkok Hotel",
         stars: 4,
         description: "Charming hotel with traditional Thai design and modern amenities",
         price: "$145/night",
-        images: ["/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"]
+        images: ["/lovable-uploads/e433c5f1-0557-4a29-8c2b-35271ab1cf1d.png"]
       }],
       hotels: [{
         title: "AVANI Sukhumvit Bangkok Hotel",
@@ -82,11 +81,11 @@ const ThailandPackages = () => {
         price: "$175/ليلة",
         images: ["/lovable-uploads/a9654f20-c45a-4420-8c19-3975f3062bde.png"]
       }, {
-        title: "تشيانغ ماي ريفرسايد",
+        title: "أفاني+ ريفرسايد بانكوك هوتيل",
         stars: 4,
         description: "فندق ساحر بتصميم تايلاندي تقليدي ومرافق حديثة",
         price: "$145/ليلة",
-        images: ["/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"]
+        images: ["/lovable-uploads/e433c5f1-0557-4a29-8c2b-35271ab1cf1d.png"]
       }],
       hotels: [{
         title: "فندق أفاني سوكومفيت بانكوك",
