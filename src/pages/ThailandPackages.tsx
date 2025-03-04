@@ -48,11 +48,11 @@ const ThailandPackages = () => {
         price: "$220/night",
         images: ["/lovable-uploads/13933b64-7d89-4fea-a042-10f543d6a4c0.png"]
       }, {
-        title: "Phuket Paradise Resort",
+        title: "Dewa Phuket Resort",
         stars: 5,
         description: "Exquisite beachfront resort with private villas and infinity pools",
         price: "$275/night",
-        images: ["/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"]
+        images: ["/lovable-uploads/87e0b31b-49b9-46b5-9ec2-febf3be81a98.png"]
       }, {
         title: "Phi Phi Island Retreat",
         stars: 5,
@@ -94,11 +94,11 @@ const ThailandPackages = () => {
         price: "$220/ليلة",
         images: ["/lovable-uploads/13933b64-7d89-4fea-a042-10f543d6a4c0.png"]
       }, {
-        title: "منتجع بوكيت بارادايس",
+        title: "منتجع ديوا بوكيت",
         stars: 5,
         description: "منتجع راقٍ على الشاطئ مع فيلات خاصة وحمامات سباحة لا نهائية",
         price: "$275/ليلة",
-        images: ["/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"]
+        images: ["/lovable-uploads/87e0b31b-49b9-46b5-9ec2-febf3be81a98.png"]
       }, {
         title: "في في آيلاند ريتريت",
         stars: 5,
