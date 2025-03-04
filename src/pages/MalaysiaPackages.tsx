@@ -1,9 +1,12 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { PackageCard } from "@/components/home/PackageCard";
 import { motion } from "framer-motion";
 import { Hotel, Star, Plane, Coffee, Car, Calendar } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
+import { BookingSection } from "@/components/malaysia/BookingSection";
 
 const MalaysiaPackages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -94,7 +97,7 @@ const MalaysiaPackages = () => {
 ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-blue-900 to-gray-900">
       <Navbar />
       
       <div className="w-full h-[300px] relative overflow-hidden">
@@ -121,18 +124,29 @@ const MalaysiaPackages = () => {
         </div>
       </div>
 
-      <main className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {packages.map((pkg, index) => (
-            <PackageCard
-              key={index}
-              package={pkg}
-              buttonText={isEnglish ? "Book Now" : "احجز الآن"}
-              onClick={() => console.log(`Booking ${pkg.title}`)}
-            />
-          ))}
+      <div className="relative pt-8 pb-16">
+        <div className="absolute inset-0 z-0 opacity-20 bg-[url('/lovable-uploads/8f931583-df4d-445b-bac8-dedf79e663a4.png')] bg-cover bg-center"></div>
+        <div className="relative z-10 container mx-auto px-4">
+          <main className="py-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {packages.map((pkg, index) => (
+                <PackageCard
+                  key={index}
+                  package={pkg}
+                  buttonText={isEnglish ? "Book Now" : "احجز الآن"}
+                  onClick={() => console.log(`Booking ${pkg.title}`)}
+                />
+              ))}
+            </div>
+          </main>
+          
+          <div className="max-w-6xl mx-auto my-16">
+            <Separator className="h-1 bg-white/20" />
+          </div>
+          
+          <BookingSection isEnglish={isEnglish} />
         </div>
-      </main>
+      </div>
     </div>
   );
 };
