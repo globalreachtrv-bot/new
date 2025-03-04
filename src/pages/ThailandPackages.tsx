@@ -30,11 +30,11 @@ const ThailandPackages = () => {
         price: "$150/night",
         images: ["/lovable-uploads/f4031097-bde0-4173-8cfe-3264e3b87449.png"]
       }, {
-        title: "Phuket Beach Resort",
+        title: "Centara Grand Beach Resort and Villas Krabi",
         stars: 4,
         description: "Comfortable resort with beach access and stunning views",
         price: "$175/night",
-        images: ["/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"]
+        images: ["/lovable-uploads/a9654f20-c45a-4420-8c19-3975f3062bde.png"]
       }, {
         title: "Chiang Mai Riverside",
         stars: 4,
@@ -76,11 +76,11 @@ const ThailandPackages = () => {
         price: "$150/ليلة",
         images: ["/lovable-uploads/f4031097-bde0-4173-8cfe-3264e3b87449.png"]
       }, {
-        title: "منتجع بوكيت بيتش",
+        title: "سنتارا جراند بيتش ريزورت وفيلات كرابي",
         stars: 4,
         description: "منتجع مريح مع إمكانية الوصول إلى الشاطئ وإطلالات رائعة",
         price: "$175/ليلة",
-        images: ["/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"]
+        images: ["/lovable-uploads/a9654f20-c45a-4420-8c19-3975f3062bde.png"]
       }, {
         title: "تشيانغ ماي ريفرسايد",
         stars: 4,
