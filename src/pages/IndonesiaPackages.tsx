@@ -2,71 +2,153 @@
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
-import { PackageCard } from "@/components/home/PackageCard";
-import { motion } from "framer-motion";
+import { Card } from "@/components/ui/card";
+import { MapPin, PlaneTakeoff, Waves, Umbrella, Car, Hotel, Coffee, Star } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
+import { IndonesiaBookingSection } from "@/components/malaysia/IndonesiaBookingSection";
 
 const IndonesiaPackages = () => {
   const { isEnglish } = useContext(LanguageContext);
-
-  const packages = [
-    {
-      title: isEnglish ? "Mona More Package" : "باكج مونا مور",
-      description: isEnglish 
-        ? "11 Nights and 12 Days\nJakarta - Bali - Punchak\nLuxury Resort\nPrivate Tours & Activities\nAll Transfers Included" 
-        : `11 ليلة و12 يومًا\nفي <span class="text-[#ea384c] font-bold">جاكرتا - بالي - بونشاك</span>\nمنتجع فاخر\nجولات ونشاطات خاصة\nجميع التنقلات مشمولة`,
-      price: isEnglish ? "From $1,200" : "ابتداء من 7,915 ريال",
-      image: "/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"
+  
+  const content = {
+    en: {
+      title: "Indonesia Packages",
+      description: "Experience the tropical paradise, vibrant culture, and stunning landscapes of Indonesia",
+      features: ["Private airport transfers", "Includes domestic flights", "5-star luxury hotels", "Daily breakfast buffet"],
+      additionalFeatures: ["Private airport transfers", "5-star luxury hotels", "Breakfast for two", "Prime resort locations"],
+      hotels: [{
+        title: "Padma Resort Ubud",
+        stars: 5,
+        description: "Luxury resort with infinity pool overlooking lush jungle",
+        price: "$220/night",
+        images: ["/lovable-uploads/f4031097-bde0-4173-8cfe-3264e3b87449.png"]
+      }, {
+        title: "Grand Hyatt Jakarta",
+        stars: 5,
+        description: "Prestigious hotel in the heart of Jakarta's business district",
+        price: "$245/night",
+        images: ["/lovable-uploads/87e0b31b-49b9-46b5-9ec2-febf3be81a98.png"]
+      }, {
+        title: "Ayana Resort Bali",
+        stars: 5,
+        description: "World-class beachfront resort with private villas and infinity pools",
+        price: "$295/night",
+        images: ["/lovable-uploads/5b38db8b-86a4-4ac0-8280-0883f6093d74.png"]
+      }]
     },
-    {
-      title: isEnglish ? "Java & Bali Adventure" : "باكج ارض الاحلام",
-      description: isEnglish 
-        ? "10 Days\nCultural Tours\nBeach Resort\nFull Board Package" 
-        : `10 ليالي 11 يوم في <span class="text-[#ea384c] font-bold">بونشاك - باندونغ - جاكرتا</span>\nاستمتع بجمال الطبيعة الخلابة\nرحلة لا تُنسى\nتمنحك الراحة والمتعة في آن واحد`,
-      price: isEnglish ? "From $1,500" : "ابتداء من 5,950 ريال",
-      image: "/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"
+    ar: {
+      title: "باقات إندونيسيا",
+      description: "استمتع بالجنة الاستوائية والثقافة النابضة بالحياة والمناظر الطبيعية الخلابة في إندونيسيا",
+      features: ["خدمة نقل خاصة من المطار", "تشمل رحلات الطيران الداخلية", "فنادق فاخرة 5 نجوم", "إفطار يومي"],
+      additionalFeatures: ["خدمة الاستقبال والتوصيل", "فنادق 5 نجوم", "الإفطار لشخصين", "مواقع منتجعات مميزة"],
+      hotels: [{
+        title: "منتجع بادما أوبود",
+        stars: 5,
+        description: "منتجع فاخر مع حمام سباحة لا نهائي يطل على غابة خضراء",
+        price: "$220/ليلة",
+        images: ["/lovable-uploads/f4031097-bde0-4173-8cfe-3264e3b87449.png"]
+      }, {
+        title: "جراند حياة جاكرتا",
+        stars: 5,
+        description: "فندق مرموق في قلب منطقة الأعمال في جاكرتا",
+        price: "$245/ليلة",
+        images: ["/lovable-uploads/87e0b31b-49b9-46b5-9ec2-febf3be81a98.png"]
+      }, {
+        title: "أيانا ريزورت بالي",
+        stars: 5,
+        description: "منتجع راقي على الشاطئ مع فيلات خاصة وحمامات سباحة لا نهائية",
+        price: "$295/ليلة",
+        images: ["/lovable-uploads/5b38db8b-86a4-4ac0-8280-0883f6093d74.png"]
+      }]
     }
-  ];
+  };
+
+  const text = isEnglish ? content.en : content.ar;
+  const isRtl = !isEnglish;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-green-900 to-gray-900">
       <Navbar />
       
-      <div className="w-full h-[300px] relative overflow-hidden">
-        <img 
-          src={packages[0].image}
-          alt="Indonesia Packages Banner"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 flex items-center justify-center">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center"
-          >
-            <h1 className="text-4xl md:text-5xl font-bold text-white font-tajawal mb-4">
-              {isEnglish ? "Indonesia Packages" : "باقات إندونيسيا"}
-            </h1>
-            <p className="text-xl text-white/90 font-tajawal">
-              {isEnglish 
-                ? "Discover the magic of Indonesia" 
-                : "اكتشف سحر إندونيسيا"}
-            </p>
-          </motion.div>
+      <div className="relative pt-24 pb-16">
+        <div className="absolute inset-0 z-0 opacity-20 bg-[url('/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png')] bg-cover bg-center"></div>
+        <div className="relative z-10 container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 font-tajawal">{text.title}</h1>
+            <p className="text-xl text-white/80 max-w-3xl mx-auto font-tajawal">{text.description}</p>
+          </div>
+          
+          <div className="max-w-6xl mx-auto mt-12">
+            <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
+              {isEnglish ? "Premium Indonesia Experience" : "تجربة إندونيسيا الفاخرة"}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" dir={isRtl ? "rtl" : "ltr"}>
+              {text.additionalFeatures.map((feature, index) => (
+                <Card key={index} className="bg-white/10 backdrop-blur-sm p-4 flex items-center gap-2 border-white/20">
+                  <div className="bg-white/10 rounded-full p-2">
+                    {index === 0 && <Car className="w-5 h-5 text-white" />}
+                    {index === 1 && <Star className="w-5 h-5 text-white" />}
+                    {index === 2 && <Coffee className="w-5 h-5 text-white" />}
+                    {index === 3 && <MapPin className="w-5 h-5 text-white" />}
+                  </div>
+                  <div className="text-white text-sm font-tajawal">{feature}</div>
+                </Card>
+              ))}
+            </div>
+          </div>
+          
+          <div className="max-w-6xl mx-auto mt-16">
+            <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
+              {isEnglish ? "Featured Destinations" : "الوجهات المميزة"}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="bg-white/10 backdrop-blur-sm overflow-hidden rounded-lg border border-white/20">
+                <div className="relative h-48">
+                  <img src="/lovable-uploads/f4031097-bde0-4173-8cfe-3264e3b87449.png" alt="Bali" className="w-full h-full object-cover" />
+                  <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent p-3">
+                    <h3 className="text-white font-semibold font-tajawal">{isEnglish ? "Bali" : "بالي"}</h3>
+                  </div>
+                </div>
+                <div className="p-4 text-white text-sm font-tajawal">
+                  {isEnglish ? "Discover the island of gods with stunning beaches and vibrant culture" : "اكتشف جزيرة الآلهة بشواطئها الخلابة وثقافتها النابضة بالحياة"}
+                </div>
+              </div>
+              
+              <div className="bg-white/10 backdrop-blur-sm overflow-hidden rounded-lg border border-white/20">
+                <div className="relative h-48">
+                  <img src="/lovable-uploads/87e0b31b-49b9-46b5-9ec2-febf3be81a98.png" alt="Jakarta" className="w-full h-full object-cover" />
+                  <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent p-3">
+                    <h3 className="text-white font-semibold font-tajawal">{isEnglish ? "Jakarta" : "جاكرتا"}</h3>
+                  </div>
+                </div>
+                <div className="p-4 text-white text-sm font-tajawal">
+                  {isEnglish ? "Explore the vibrant capital city with its rich history and modern attractions" : "استكشف العاصمة النابضة بالحياة بتاريخها الغني ومعالمها الحديثة"}
+                </div>
+              </div>
+              
+              <div className="bg-white/10 backdrop-blur-sm overflow-hidden rounded-lg border border-white/20">
+                <div className="relative h-48">
+                  <img src="/lovable-uploads/5b38db8b-86a4-4ac0-8280-0883f6093d74.png" alt="Lombok" className="w-full h-full object-cover" />
+                  <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent p-3">
+                    <h3 className="text-white font-semibold font-tajawal">{isEnglish ? "Lombok" : "لومبوك"}</h3>
+                  </div>
+                </div>
+                <div className="p-4 text-white text-sm font-tajawal">
+                  {isEnglish ? "Enjoy the pristine beaches and magnificent landscapes of this hidden gem" : "استمتع بالشواطئ البكر والمناظر الطبيعية الرائعة في هذه الجوهرة المخفية"}
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          {/* Add separator here */}
+          <div className="max-w-6xl mx-auto my-16">
+            <Separator className="h-1 bg-white/20" />
+          </div>
+          
+          {/* Add booking section */}
+          <IndonesiaBookingSection isEnglish={isEnglish} />
         </div>
       </div>
-
-      <main className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {packages.map((pkg, index) => (
-            <PackageCard
-              key={index}
-              package={pkg}
-              buttonText={isEnglish ? "Book Now" : "احجز الآن"}
-              onClick={() => console.log(`Booking ${pkg.title}`)}
-            />
-          ))}
-        </div>
-      </main>
     </div>
   );
 };
