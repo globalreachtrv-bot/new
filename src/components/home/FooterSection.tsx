@@ -11,13 +11,13 @@ export const FooterSection = () => {
       copyright: "© 2025 All rights reserved to Fursan Najd Travel & Tourism",
       terms: "Terms & Conditions",
       about: "About Us",
-      altText: "Ministry of Tourism"
+      altText: "Ministry Logos"
     },
     ar: {
       copyright: "© جميع الحقوق محفوظة لوكالة فرسان نجد للسفر والسياحة 2025",
       terms: "الشروط والأحكام",
       about: "من نحن",
-      altText: "وزارة السياحة"
+      altText: "شعارات الوزارات"
     }
   };
 
@@ -78,7 +78,7 @@ export const FooterSection = () => {
             </div>
             
             <img
-              src="/lovable-uploads/6f36f050-2dbc-4852-bbcb-49880bd8556e.png"
+              src="/lovable-uploads/1e98a8a8-3851-4340-9187-ccb13bdb4688.png"
               alt={text.altText}
               className="h-14 w-auto"
             />
