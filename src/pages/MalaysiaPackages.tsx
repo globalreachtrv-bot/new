@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -24,7 +23,7 @@ const MalaysiaPackages = () => {
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> DoubleTree Resort by Hilton Penang</span>
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Berjaya Langkawi Resort</span>
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Pullman Kuala Lumpur City Centre Hotel & Residences</span>`
-        : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 10 ليالٍ و11 يومًا</span></span>
+      : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 10 ليالٍ و11 يومًا</span></span>
 <span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"سلانغور - بينانغ - لانكاوي - كوالالمبور"</span></span>
 <span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> فنادق 5 نجوم</span>
 <span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> الإفطار لشخصين</span>
@@ -35,13 +34,13 @@ const MalaysiaPackages = () => {
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق دبل تري ريزورت باي هيلتون بينانغ</span>
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> منتجع برجايا لانكاوي</span>
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع بولمان كوالالمبور سيتي سنتر</span>`,
-      price: isEnglish ? "From $700" : "9,487 ريال",
-      image: "/lovable-uploads/8f931583-df4d-445b-bac8-dedf79e663a4.png"
-    },
-    {
-      title: isEnglish ? "Langkawi Paradise" : "باكج شهر عسل 2",
-      description: isEnglish 
-        ? `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">Duration: 10 Nights & 11 Days</span></span>
+    price: isEnglish ? "From $700" : "9,487 ريال",
+    image: "/lovable-uploads/8f931583-df4d-445b-bac8-dedf79e663a4.png"
+  },
+  {
+    title: isEnglish ? "Langkawi Paradise" : "باكج شهر عسل 2",
+    description: isEnglish 
+      ? `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">Duration: 10 Nights & 11 Days</span></span>
 <span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"Selangor - Penang - Kuala Lumpur"</span></span>
 <span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> 5-Star Hotels</span>
 <span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> Breakfast for Two</span>
@@ -51,7 +50,7 @@ const MalaysiaPackages = () => {
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Sunway Resort Hotel</span>
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> PARKROYAL Penang Resort</span>
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> W Kuala Lumpur</span>`
-        : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 10 ليالٍ و11 يومًا</span></span>
+      : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 10 ليالٍ و11 يومًا</span></span>
 <span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"سلانغور - بينانغ - كوالالمبور"</span></span>
 <span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> فنادق 5 نجوم</span>
 <span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> الإفطار لشخصين</span>
@@ -61,13 +60,13 @@ const MalaysiaPackages = () => {
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع صنواي</span>
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> منتجع باركرويال بينانغ</span>
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق W كوالالمبور</span>`,
-      price: isEnglish ? "From $900" : "9,478 ريال",
-      image: "/lovable-uploads/2d174590-40b9-49b9-82a7-89d198dfa5f8.png"
-    },
-    {
-      title: isEnglish ? "Penang Heritage" : "باكج VIP",
-      description: isEnglish 
-        ? `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">Duration: 12 Nights & 13 Days</span></span>
+    price: isEnglish ? "From $900" : "9,478 ريال",
+    image: "/lovable-uploads/2d174590-40b9-49b9-82a7-89d198dfa5f8.png"
+  },
+  {
+    title: isEnglish ? "Penang Heritage" : "باكج VIP",
+    description: isEnglish 
+      ? `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">Duration: 12 Nights & 13 Days</span></span>
 <span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"Selangor - Singapore - Penang - Kuala Lumpur"</span></span>
 <span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> 5-Star Hotels</span>
 <span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> Breakfast for Two</span>
@@ -78,7 +77,7 @@ const MalaysiaPackages = () => {
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Ascott Raffles Place Singapore</span>
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Shangri-La Golden Sands, Penang</span>
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Pullman Kuala Lumpur City Centre Hotel & Residences</span>`
-        : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 12 ليالٍ و13 يومًا</span></span>
+      : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 12 ليالٍ و13 يومًا</span></span>
 <span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"سلانغور - سنغافورة - بينانغ - كوالالمبور"</span></span>
 <span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> فنادق 5 نجوم</span>
 <span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> الإفطار لشخصين</span>
@@ -89,10 +88,10 @@ const MalaysiaPackages = () => {
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق أسكوت رافلز بليس سنغافورة</span>
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> شانغريلا جولدن ساندس، بينانغ</span>
 <span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع بولمان كوالالمبور سيتي سنتر</span>`,
-      price: isEnglish ? "From $750" : "13,618 ريال",
-      image: "/lovable-uploads/47327ce4-6759-423a-beea-7c7fb5347357.png"
-    }
-  ];
+    price: isEnglish ? "From $750" : "13,618 ريال",
+    image: "/lovable-uploads/47327ce4-6759-423a-beea-7c7fb5347357.png"
+  }
+];
 
   return (
     <div className="min-h-screen bg-gray-50">
