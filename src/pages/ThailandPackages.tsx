@@ -1,3 +1,4 @@
+
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -23,11 +24,11 @@ const ThailandPackages = () => {
       features: ["Private airport transfers", "Includes domestic flights", "5-star luxury hotels", "Daily breakfast buffet"],
       additionalFeatures: ["Car pickup and drop-off at airport", "5-star luxury hotels", "Daily breakfast buffet", "Prime hotel locations"],
       fourStarHotels: [{
-        title: "Bangkok City View",
+        title: "Villa Tantawan Resort and Spa",
         stars: 4,
-        description: "Contemporary hotel located near Bangkok's main attractions and shopping districts",
+        description: "Luxury 3-bedroom villas with private pool, spa tub and free WiFi",
         price: "$150/night",
-        images: ["/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png"]
+        images: ["/lovable-uploads/f4031097-bde0-4173-8cfe-3264e3b87449.png"]
       }, {
         title: "Phuket Beach Resort",
         stars: 4,
@@ -69,11 +70,11 @@ const ThailandPackages = () => {
       features: ["نقل خاص من المطار", "شامل الطيران الداخلي", "فنادق فاخرة 5 نجوم", "بوفيه إفطار يومي"],
       additionalFeatures: ["سياره من المطار استلام وتسليم", "فنادق فاخرة 5 نجوم", "بوفيه إفطار يومي", "موقع مميزه للفنادق"],
       fourStarHotels: [{
-        title: "بانكوك سيتي فيو",
+        title: "فيلا تانتاوان ريزورت آند سبا",
         stars: 4,
-        description: "فندق عصري يقع بالقرب من معالم بانكوك الرئيسية ومناطق التسوق",
+        description: "فيلات فاخرة من 3 غرف نوم مع مسبح خاص وحوض سبا وخدمة الواي فاي المجانية",
         price: "$150/ليلة",
-        images: ["/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png"]
+        images: ["/lovable-uploads/f4031097-bde0-4173-8cfe-3264e3b87449.png"]
       }, {
         title: "منتجع بوكيت بيتش",
         stars: 4,
