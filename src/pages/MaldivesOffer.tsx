@@ -15,27 +15,27 @@ const MaldivesOffer = () => {
       subtitle: "Choose your perfect honeymoon resort",
       resorts: [
         {
-          name: "Nooe Maldives Resort",
+          name: "Hideaway Beach Resort & Spa",
           description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
-          price: "18,322 SAR",
+          price: "17,300 SAR",
           image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png"
         },
         {
-          name: "Joy Island Resort",
+          name: "Hard Rock Hotel Maldives",
           description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
-          price: "20,000 SAR",
+          price: "23,380 SAR",
           image: "/lovable-uploads/51b661bb-6a4c-4191-904e-94b30ad44938.png"
         },
         {
-          name: "Kandima Maldives Resort",
+          name: "Velassaru Maldives Resort",
           description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
-          price: "20,375 SAR",
+          price: "19,400 SAR",
           image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
         },
         {
-          name: "Madifushi Resort",
+          name: "Dusit Thani Maldives Resort",
           description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
-          price: "20,525 SAR",
+          price: "16,760 SAR",
           image: "/lovable-uploads/4a2f141b-adc4-4353-9e74-8a71918d8fb2.png"
         }
       ],
@@ -48,27 +48,27 @@ const MaldivesOffer = () => {
       subtitle: "اختر منتجعك المثالي لشهر العسل",
       resorts: [
         {
-          name: "منتجع Nooe Maldives",
+          name: "منتجع وسبا هيداوي بيتش",
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png",
-          price: "18,322 ريال"
+          price: "17,300 ريال"
         },
         {
-          name: "منتجع Joy Island",
+          name: "منتجع هارد روك المالديف",
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
-          price: "20,000 ريال",
+          price: "23,380 ريال",
           image: "/lovable-uploads/51b661bb-6a4c-4191-904e-94b30ad44938.png"
         },
         {
-          name: "منتجع Kandima Maldives",
+          name: "منتجع فيلاسارو المالديف",
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
-          price: "20,375 ريال",
+          price: "19,400 ريال",
           image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
         },
         {
-          name: "منتجع Madifushi Resort",
+          name: "منتجع دوسيت ثاني المالديف",
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
-          price: "20,525 ريال",
+          price: "16,760 ريال",
           image: "/lovable-uploads/4a2f141b-adc4-4353-9e74-8a71918d8fb2.png"
         }
       ],

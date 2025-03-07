@@ -22,38 +22,38 @@ export type FormValues = z.infer<typeof formSchema>;
 
 export const resorts = [
   {
-    name: "Nooe Maldives Resort",
-    price: "18322"
+    name: "منتجع وسبا هيداوي بيتش",
+    price: "17300"
   },
   {
-    name: "Joy Island Resort",
-    price: "20000"
+    name: "منتجع هارد روك المالديف",
+    price: "23380"
   },
   {
-    name: "Kandima Maldives Resort",
-    price: "20375"
+    name: "منتجع فيلاسارو المالديف",
+    price: "19400"
   },
   {
-    name: "Madifushi Resort",
-    price: "20525"
+    name: "منتجع دوسيت ثاني المالديف",
+    price: "16760"
   }
 ];
 
 export const resortsAr = [
   {
-    name: "منتجع Nooe Maldives",
-    price: "18322"
+    name: "منتجع وسبا هيداوي بيتش",
+    price: "17300"
   },
   {
-    name: "منتجع Joy Island",
-    price: "20000"
+    name: "منتجع هارد روك المالديف",
+    price: "23380"
   },
   {
-    name: "منتجع Kandima Maldives",
-    price: "20375"
+    name: "منتجع فيلاسارو المالديف",
+    price: "19400"
   },
   {
-    name: "منتجع Madifushi Resort",
-    price: "20525"
+    name: "منتجع دوسيت ثاني المالديف",
+    price: "16760"
   }
 ];
