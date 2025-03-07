@@ -39,19 +39,19 @@ export const resorts = [
   },
   {
     name: "منتجع Nooe Maldives",
-    price: "24500"
+    price: "18322"
   },
   {
     name: "منتجع Joy Island",
-    price: "28300"
+    price: "20000"
   },
   {
     name: "منتجع Kandima Maldives",
-    price: "32200"
+    price: "20375"
   },
   {
     name: "منتجع Madifushi Resort",
-    price: "26750"
+    price: "20525"
   }
 ];
 
@@ -74,18 +74,18 @@ export const resortsAr = [
   },
   {
     name: "منتجع Nooe Maldives",
-    price: "24500"
+    price: "18322"
   },
   {
     name: "منتجع Joy Island",
-    price: "28300"
+    price: "20000"
   },
   {
     name: "منتجع Kandima Maldives",
-    price: "32200"
+    price: "20375"
   },
   {
     name: "منتجع Madifushi Resort",
-    price: "26750"
+    price: "20525"
   }
 ];
