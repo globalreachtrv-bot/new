@@ -40,27 +40,27 @@ const MaldivesOffer = () => {
         },
         {
           name: "Nooe Maldives Resort",
-          description: "5 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
+          description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "24,500 SAR",
-          image: "/lovable-uploads/c32f7916-1d6e-4ce7-bc0c-8970a76a0f2d.png"
+          image: "/lovable-uploads/91e25250-1867-494b-9234-0c4702a03323.png"
         },
         {
           name: "Joy Island Resort",
-          description: "5 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
+          description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "28,300 SAR",
-          image: "/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png"
+          image: "/lovable-uploads/152b3018-6bc8-439c-a3a4-f209a349639d.png"
         },
         {
           name: "Kandima Maldives Resort",
           description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "32,200 SAR",
-          image: "/lovable-uploads/616930b4-8c8f-4d4c-a5ba-83962c657cae.png"
+          image: "/lovable-uploads/0316ccfe-3e1e-449e-9eb0-01aea4bdfe70.png"
         },
         {
           name: "Madifushi Resort",
-          description: "5 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
+          description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "26,750 SAR",
-          image: "/lovable-uploads/9a3444c2-f6c4-4322-af4c-88f18f9c836d.png"
+          image: "/lovable-uploads/642da53b-ac92-43d9-8b58-3e3aebf4fa1d.png"
         }
       ],
       form: {
@@ -97,27 +97,27 @@ const MaldivesOffer = () => {
         },
         {
           name: "منتجع Nooe Maldives",
-          description: "5 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+          description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "24,500 ريال",
-          image: "/lovable-uploads/c32f7916-1d6e-4ce7-bc0c-8970a76a0f2d.png"
+          image: "/lovable-uploads/91e25250-1867-494b-9234-0c4702a03323.png"
         },
         {
           name: "منتجع Joy Island",
-          description: "5 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+          description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "28,300 ريال",
-          image: "/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png"
+          image: "/lovable-uploads/152b3018-6bc8-439c-a3a4-f209a349639d.png"
         },
         {
           name: "منتجع Kandima Maldives",
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "32,200 ريال",
-          image: "/lovable-uploads/616930b4-8c8f-4d4c-a5ba-83962c657cae.png"
+          image: "/lovable-uploads/0316ccfe-3e1e-449e-9eb0-01aea4bdfe70.png"
         },
         {
           name: "منتجع Madifushi Resort",
-          description: "5 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+          description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "26,750 ريال",
-          image: "/lovable-uploads/9a3444c2-f6c4-4322-af4c-88f18f9c836d.png"
+          image: "/lovable-uploads/642da53b-ac92-43d9-8b58-3e3aebf4fa1d.png"
         }
       ],
       form: {
