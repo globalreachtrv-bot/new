@@ -8,7 +8,7 @@ import { SingaporeBookingForm } from "@/components/singapore/SingaporeBookingFor
 
 const SingaporePackages = () => {
   const { isEnglish } = useContext(LanguageContext);
-  const [showBookingForm, setShowBookingForm] = useState(false);
+  const [showBookingForm, setShowBookingForm] = useState(true); // Changed to true to show booking form by default
 
   const packages = [
     {
