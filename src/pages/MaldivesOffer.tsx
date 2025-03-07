@@ -51,13 +51,13 @@ const MaldivesOffer = () => {
           image: "/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png"
         },
         {
-          name: "Waldorf Astoria Maldives",
+          name: "Kandima Maldives Resort",
           description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "32,200 SAR",
           image: "/lovable-uploads/616930b4-8c8f-4d4c-a5ba-83962c657cae.png"
         },
         {
-          name: "Conrad Maldives",
+          name: "Madifushi Resort",
           description: "5 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "26,750 SAR",
           image: "/lovable-uploads/9a3444c2-f6c4-4322-af4c-88f18f9c836d.png"
@@ -108,13 +108,13 @@ const MaldivesOffer = () => {
           image: "/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png"
         },
         {
-          name: "والدورف أستوريا المالديف",
+          name: "منتجع Kandima Maldives",
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "32,200 ريال",
           image: "/lovable-uploads/616930b4-8c8f-4d4c-a5ba-83962c657cae.png"
         },
         {
-          name: "كونراد المالديف",
+          name: "منتجع Madifushi Resort",
           description: "5 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "26,750 ريال",
           image: "/lovable-uploads/9a3444c2-f6c4-4322-af4c-88f18f9c836d.png"

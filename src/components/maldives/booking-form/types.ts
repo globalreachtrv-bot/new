@@ -46,11 +46,11 @@ export const resorts = [
     price: "28300"
   },
   {
-    name: "والدورف أستوريا المالديف",
+    name: "منتجع Kandima Maldives",
     price: "32200"
   },
   {
-    name: "كونراد المالديف",
+    name: "منتجع Madifushi Resort",
     price: "26750"
   }
 ];
@@ -81,11 +81,11 @@ export const resortsAr = [
     price: "28300"
   },
   {
-    name: "والدورف أستوريا المالديف",
+    name: "منتجع Kandima Maldives",
     price: "32200"
   },
   {
-    name: "كونراد المالديف",
+    name: "منتجع Madifushi Resort",
     price: "26750"
   }
 ];
