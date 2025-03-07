@@ -17,7 +17,7 @@ const MaldivesOffer = () => {
           name: "Hideaway Beach Resort & Spa",
           description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "17,300 SAR",
-          image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png"
+          image: "/lovable-uploads/c1385ede-9428-4c38-b7cb-23d814f2c2f7.png"
         },
         {
           name: "Hard Rock Hotel Maldives",
@@ -74,7 +74,7 @@ const MaldivesOffer = () => {
           name: "منتجع وسبا هيداوي بيتش",
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "17,300 ريال",
-          image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png"
+          image: "/lovable-uploads/c1385ede-9428-4c38-b7cb-23d814f2c2f7.png"
         },
         {
           name: "منتجع هارد روك المالديف",
