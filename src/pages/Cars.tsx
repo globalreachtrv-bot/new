@@ -1,4 +1,3 @@
-
 import * as React from "react";
 import { useContext, useState } from "react";
 import { Navbar } from "@/components/Navbar";
@@ -81,6 +80,13 @@ const Cars: React.FC = () => {
           price: "Starting from $80/day",
           features: "Automatic, 5 Seats, Full Options",
           image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          title: "Car Rental in Bosnia and Herzegovina",
+          description: "Small Cars, 4x4 or Van",
+          price: "Starting from 300 SAR/day",
+          features: "Various options available, Automatic transmission",
+          image: "/lovable-uploads/8203b863-76ce-4ddd-b5d1-cdf0f2ff3f8b.png"
         }
       ]
     },
@@ -127,6 +133,13 @@ const Cars: React.FC = () => {
           price: "تبدأ من 300 ريال/يوم",
           features: "أوتوماتيك، 5 مقاعد، مواصفات كاملة",
           image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80"
+        },
+        {
+          title: "تأجير سيارة في البوسنة والهرسك",
+          description: "سيارات صغيرة أو دفع رباعي أو فان",
+          price: "ابتداء من 300 ريال/يوم",
+          features: "خيارات متنوعة متاحة، ناقل حركة أوتوماتيكي",
+          image: "/lovable-uploads/8203b863-76ce-4ddd-b5d1-cdf0f2ff3f8b.png"
         }
       ]
     }
@@ -173,6 +186,7 @@ const Cars: React.FC = () => {
     { value: "mxp", label: isEnglish ? "Milan Airport" : "مطار ميلانو" },
     { value: "vlc", label: isEnglish ? "Valencia Airport" : "مطار فالنسيا" },
     { value: "bud", label: isEnglish ? "Budapest Airport" : "مطار بودابست" },
+    { value: "sjj", label: isEnglish ? "Sarajevo Airport" : "مطار سراييفو" },
     { value: "dxb", label: isEnglish ? "Dubai Airport" : "مطار دبي" }
   ];
 
@@ -195,7 +209,7 @@ const Cars: React.FC = () => {
         </motion.div>
 
         {/* بطاقات العروض */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
           {text.deals.map((deal, index) => (
             <motion.div
               key={index}
