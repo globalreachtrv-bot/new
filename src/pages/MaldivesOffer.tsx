@@ -50,8 +50,8 @@ const MaldivesOffer = () => {
         {
           name: "منتجع وسبا هيداوي بيتش",
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
-          image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png",
-          price: "17,300 ريال"
+          price: "17,300 ريال",
+          image: "/lovable-uploads/85409ac3-8fc8-4fa8-8075-3f854a85572c.png"
         },
         {
           name: "منتجع هارد روك المالديف",
@@ -107,7 +107,7 @@ const MaldivesOffer = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <Card className="overflow-hidden hover:shadow-xl transition-shadow">
+              <Card className="overflow-hidden hover:shadow-xl transition-shadow h-full">
                 <div className="h-48 overflow-hidden">
                   <img 
                     src={resort.image} 
