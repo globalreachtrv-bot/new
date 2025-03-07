@@ -18,11 +18,11 @@ const CairoHotels = () => {
     {
       title: isEnglish ? "Rixos Premium Seagate" : "ريكسوس بريميوم سيجيت",
       images: ["/lovable-uploads/46c409f2-0cec-4392-8350-9ff719792b78.png"],
-      price: isEnglish ? "850 SAR" : "850 ريال",
+      price: isEnglish ? "8,042 SAR" : "8,042 ريال",
       stars: 5,
       description: isEnglish 
-        ? "5 Days\nDeluxe Room\nBreakfast Included\nTax Included" 
-        : "٥ أيام\nغرفة ديلوكس\nشامل الإفطار\nشامل الضريبة"
+        ? "5 Days\nDeluxe Room\nAll meals included\nTax Included" 
+        : "٥ أيام\nغرفة ديلوكس\nشامل جميع الوجبات\nشامل الضريبة"
     },
     {
       title: isEnglish ? "Baron Resort Sharm El Sheikh" : "بارون ريزورت شرم الشيخ",
