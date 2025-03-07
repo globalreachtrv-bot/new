@@ -37,6 +37,30 @@ const MaldivesOffer = () => {
           description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "16,760 SAR",
           image: "/lovable-uploads/4a2f141b-adc4-4353-9e74-8a71918d8fb2.png"
+        },
+        {
+          name: "Emerald Maldives Resort",
+          description: "5 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
+          price: "24,500 SAR",
+          image: "/lovable-uploads/c32f7916-1d6e-4ce7-bc0c-8970a76a0f2d.png"
+        },
+        {
+          name: "Anantara Kihavah Villas",
+          description: "5 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
+          price: "28,300 SAR",
+          image: "/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png"
+        },
+        {
+          name: "Waldorf Astoria Maldives",
+          description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
+          price: "32,200 SAR",
+          image: "/lovable-uploads/616930b4-8c8f-4d4c-a5ba-83962c657cae.png"
+        },
+        {
+          name: "Conrad Maldives",
+          description: "5 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
+          price: "26,750 SAR",
+          image: "/lovable-uploads/9a3444c2-f6c4-4322-af4c-88f18f9c836d.png"
         }
       ],
       form: {
@@ -70,6 +94,30 @@ const MaldivesOffer = () => {
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "16,760 ريال",
           image: "/lovable-uploads/4a2f141b-adc4-4353-9e74-8a71918d8fb2.png"
+        },
+        {
+          name: "منتجع إيمرالد المالديف",
+          description: "5 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+          price: "24,500 ريال",
+          image: "/lovable-uploads/c32f7916-1d6e-4ce7-bc0c-8970a76a0f2d.png"
+        },
+        {
+          name: "أنانتارا كيهافا فيلاز",
+          description: "5 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+          price: "28,300 ريال",
+          image: "/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png"
+        },
+        {
+          name: "والدورف أستوريا المالديف",
+          description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+          price: "32,200 ريال",
+          image: "/lovable-uploads/616930b4-8c8f-4d4c-a5ba-83962c657cae.png"
+        },
+        {
+          name: "كونراد المالديف",
+          description: "5 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+          price: "26,750 ريال",
+          image: "/lovable-uploads/9a3444c2-f6c4-4322-af4c-88f18f9c836d.png"
         }
       ],
       form: {
