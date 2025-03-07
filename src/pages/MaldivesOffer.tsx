@@ -39,13 +39,13 @@ const MaldivesOffer = () => {
           image: "/lovable-uploads/4a2f141b-adc4-4353-9e74-8a71918d8fb2.png"
         },
         {
-          name: "Emerald Maldives Resort",
+          name: "Nooe Maldives Resort",
           description: "5 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "24,500 SAR",
           image: "/lovable-uploads/c32f7916-1d6e-4ce7-bc0c-8970a76a0f2d.png"
         },
         {
-          name: "Anantara Kihavah Villas",
+          name: "Joy Island Resort",
           description: "5 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "28,300 SAR",
           image: "/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png"
@@ -96,13 +96,13 @@ const MaldivesOffer = () => {
           image: "/lovable-uploads/4a2f141b-adc4-4353-9e74-8a71918d8fb2.png"
         },
         {
-          name: "منتجع إيمرالد المالديف",
+          name: "منتجع Nooe Maldives",
           description: "5 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "24,500 ريال",
           image: "/lovable-uploads/c32f7916-1d6e-4ce7-bc0c-8970a76a0f2d.png"
         },
         {
-          name: "أنانتارا كيهافا فيلاز",
+          name: "منتجع Joy Island",
           description: "5 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "28,300 ريال",
           image: "/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png"

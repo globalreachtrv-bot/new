@@ -38,11 +38,11 @@ export const resorts = [
     price: "16760"
   },
   {
-    name: "منتجع إيمرالد المالديف",
+    name: "منتجع Nooe Maldives",
     price: "24500"
   },
   {
-    name: "أنانتارا كيهافا فيلاز",
+    name: "منتجع Joy Island",
     price: "28300"
   },
   {
@@ -73,11 +73,11 @@ export const resortsAr = [
     price: "16760"
   },
   {
-    name: "منتجع إيمرالد المالديف",
+    name: "منتجع Nooe Maldives",
     price: "24500"
   },
   {
-    name: "أنانتارا كيهافا فيلاز",
+    name: "منتجع Joy Island",
     price: "28300"
   },
   {
