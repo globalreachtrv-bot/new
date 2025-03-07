@@ -27,29 +27,29 @@ const CairoHotels = () => {
     {
       title: isEnglish ? "Baron Resort Sharm El Sheikh" : "بارون ريزورت شرم الشيخ",
       images: ["https://images.unsplash.com/photo-1582719508461-905c673771fd"],
-      price: isEnglish ? "750 SAR" : "750 ريال",
+      price: isEnglish ? "3,387 SAR" : "3,387 ريال",
       stars: 5,
       description: isEnglish 
-        ? "5 Days\nDeluxe Room\nBreakfast Included\nTax Included" 
-        : "٥ أيام\nغرفة ديلوكس\nشامل الإفطار\nشامل الضريبة"
+        ? "5 Days\nDeluxe Room\nAll meals included\nTax Included" 
+        : "٥ أيام\nغرفة ديلوكس\nشامل جميع الوجبات\nشامل الضريبة"
     },
     {
       title: isEnglish ? "Mövenpick Resort Sharm El Sheikh" : "منتجع موڤنبيك شرم الشيخ",
       images: ["https://images.unsplash.com/photo-1540541338287-41700207dee6"],
-      price: isEnglish ? "1200 SAR" : "1200 ريال",
+      price: isEnglish ? "3,013 SAR" : "3,013 ريال",
       stars: 5,
       description: isEnglish 
-        ? "5 Days\nDeluxe Room\nBreakfast Included\nTax Included" 
-        : "٥ أيام\nغرفة ديلوكس\nشامل الإفطار\nشامل الضريبة"
+        ? "5 Days\nDeluxe Room\nAll meals included\nTax Included" 
+        : "٥ أيام\nغرفة ديلوكس\nشامل جميع الوجبات\nشامل الضريبة"
     },
     {
       title: isEnglish ? "Marriott Beach Resort Sharm El Sheikh" : "ماريوت الشاطىء شرم الشيخ",
       images: ["/lovable-uploads/003d27cb-133b-4866-b1bc-de48a77d6670.png"],
-      price: isEnglish ? "950 SAR" : "950 ريال",
+      price: isEnglish ? "2,926 SAR" : "2,926 ريال",
       stars: 5,
       description: isEnglish 
-        ? "5 Days\nDeluxe Room\nBreakfast Included\nTax Included" 
-        : "٥ أيام\nغرفة ديلوكس\nشامل الإفطار\nشامل الضريبة"
+        ? "5 Days\nDeluxe Room\nAll meals included\nTax Included" 
+        : "٥ أيام\nغرفة ديلوكس\nشامل جميع الوجبات\nشامل الضريبة"
     }
   ];
 

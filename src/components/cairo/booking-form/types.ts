@@ -55,6 +55,22 @@ export const hotels = [
   {
     name: "Sheraton Cairo Hotel",
     price: "4655"
+  },
+  {
+    name: "Rixos Premium Seagate",
+    price: "8042"
+  },
+  {
+    name: "Baron Resort Sharm El Sheikh",
+    price: "3387"
+  },
+  {
+    name: "Mövenpick Resort Sharm El Sheikh",
+    price: "3013"
+  },
+  {
+    name: "Marriott Beach Resort Sharm El Sheikh",
+    price: "2926"
   }
 ];
 
@@ -90,5 +106,21 @@ export const hotelsAr = [
   {
     name: "فندق شيراتون القاهرة",
     price: "4655"
+  },
+  {
+    name: "ريكسوس بريميوم سيجيت",
+    price: "8042"
+  },
+  {
+    name: "بارون ريزورت شرم الشيخ",
+    price: "3387"
+  },
+  {
+    name: "منتجع موڤنبيك شرم الشيخ",
+    price: "3013"
+  },
+  {
+    name: "ماريوت الشاطىء شرم الشيخ",
+    price: "2926"
   }
 ];
