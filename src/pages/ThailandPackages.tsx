@@ -10,10 +10,10 @@ import { PackageFeatures } from "@/components/thailand/PackageFeatures";
 import { HotelSection } from "@/components/thailand/HotelSection";
 import { BookingSection } from "@/components/thailand/BookingSection";
 import { Separator } from "@/components/ui/separator";
-
 const ThailandPackages = () => {
-  const { isEnglish } = useContext(LanguageContext);
-  
+  const {
+    isEnglish
+  } = useContext(LanguageContext);
   const content = {
     en: {
       title: "10-Day Thailand Package",
@@ -108,11 +108,8 @@ const ThailandPackages = () => {
       }]
     }
   };
-
   const text = isEnglish ? content.en : content.ar;
-
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-green-900 to-gray-900">
+  return <div className="min-h-screen bg-gradient-to-b from-gray-900 via-green-900 to-gray-900">
       <Navbar />
       
       <div className="relative pt-24 pb-16">
@@ -142,17 +139,7 @@ const ThailandPackages = () => {
               {text.subtitle2}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {text.additionalFeatures.map((feature, index) => (
-                <Card key={index} className="bg-white/10 backdrop-blur-sm p-4 flex items-center gap-2 border-white/20">
-                  <div className="bg-white/10 rounded-full p-2">
-                    {index === 0 && <Car className="w-5 h-5 text-white" />}
-                    {index === 1 && <Hotel className="w-5 h-5 text-white" />}
-                    {index === 2 && <Coffee className="w-5 h-5 text-white" />}
-                    {index === 3 && <MapPin className="w-5 h-5 text-white" />}
-                  </div>
-                  <div className="text-white text-sm">{feature}</div>
-                </Card>
-              ))}
+              {text.additionalFeatures.map((feature, index) => {})}
             </div>
           </div>
           
@@ -170,8 +157,6 @@ const ThailandPackages = () => {
           <BookingSection isEnglish={isEnglish} />
         </div>
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default ThailandPackages;
