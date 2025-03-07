@@ -10,26 +10,26 @@ const SingaporePackages = () => {
 
   const packages = [
     {
-      title: isEnglish ? "City Explorer Package" : "باقة استكشاف المدينة",
+      title: isEnglish ? "5 Days Package" : "باكج 5 أيام",
       description: isEnglish 
-        ? "4 Days\nLuxury Hotel\nCity Tours\nSentosa Visit" 
-        : "4 أيام\nفندق فاخر\nجولات في المدينة\nزيارة سنتوسا",
+        ? "5 Days\n5-Star Hotel\nBreakfast Included\nAirport Transfers\nCity Tours" 
+        : "5 أيام\nفندق 5 نجوم\nشامل الإفطار\nشامل الاستقبال والتوديع\nشامل الجولات السياحية",
       price: isEnglish ? "From $800" : "من 800 دولار",
       image: "/lovable-uploads/95472127-29a4-4561-97bd-2b160d70a083.png"
     },
     {
-      title: isEnglish ? "Family Fun Package" : "باقة المرح العائلي",
+      title: isEnglish ? "6 Days Package" : "باكج 6 أيام",
       description: isEnglish 
-        ? "5 Days\nFamily Suite\nUniversal Studios\nGardens by the Bay" 
-        : "5 أيام\nجناح عائلي\nيونيفرسال ستوديوز\nحدائق الخليج",
+        ? "6 Days\n5-Star Hotel\nBreakfast Included\nAirport Transfers\nCity Tours" 
+        : "6 أيام\nفندق 5 نجوم\nشامل الإفطار\nشامل الاستقبال والتوديع\nشامل الجولات السياحية",
       price: isEnglish ? "From $1,200" : "من 1,200 دولار",
       image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
     },
     {
-      title: isEnglish ? "Luxury Escape Package" : "باقة الهروب الفاخر",
+      title: isEnglish ? "8 Days Package" : "باكج 8 أيام",
       description: isEnglish 
-        ? "6 Days\n5-Star Resort\nMarina Bay Sands\nGourmet Dining" 
-        : "6 أيام\nمنتجع 5 نجوم\nمارينا باي ساندز\nمطاعم فاخرة",
+        ? "8 Days\n5-Star Hotel\nBreakfast Included\nAirport Transfers\nCity Tours" 
+        : "8 أيام\nفندق 5 نجوم\nشامل الإفطار\nشامل الاستقبال والتوديع\nشامل الجولات السياحية",
       price: isEnglish ? "From $1,500" : "من 1,500 دولار",
       image: "/lovable-uploads/990eb21b-9a7d-4024-9bf9-2cd329f4c6dd.png"
     }
