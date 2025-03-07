@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -24,7 +23,7 @@ const MaldivesOffer = () => {
           name: "Hard Rock Hotel Maldives",
           description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "23,380 SAR",
-          image: "/lovable-uploads/51b661bb-6a4c-4191-904e-94b30ad44938.png"
+          image: "/lovable-uploads/20af4fcd-7538-4677-8e2e-723271097b57.png"
         },
         {
           name: "Velassaru Maldives Resort",
@@ -81,7 +80,7 @@ const MaldivesOffer = () => {
           name: "منتجع هارد روك المالديف",
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "23,380 ريال",
-          image: "/lovable-uploads/51b661bb-6a4c-4191-904e-94b30ad44938.png"
+          image: "/lovable-uploads/20af4fcd-7538-4677-8e2e-723271097b57.png"
         },
         {
           name: "منتجع فيلاسارو المالديف",
@@ -197,4 +196,3 @@ const MaldivesOffer = () => {
 };
 
 export default MaldivesOffer;
-
