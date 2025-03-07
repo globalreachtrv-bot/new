@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -40,7 +41,7 @@ const SingaporePackages = () => {
       
       <div className="w-full h-[300px] relative overflow-hidden">
         <img 
-          src={packages[0].image}
+          src="/lovable-uploads/87d90ed3-6ab2-47c2-bbda-d97cfdc72f16.png"
           alt="Singapore Packages Banner"
           className="w-full h-full object-cover"
         />
@@ -55,8 +56,8 @@ const SingaporePackages = () => {
             </h1>
             <p className="text-xl text-white/90 font-tajawal">
               {isEnglish 
-                ? "Explore the Lion City" 
-                : "اكتشف مدينة الأسد"}
+                ? "Explore the Dream City" 
+                : "اكتشف مدينة الأحلام"}
             </p>
           </motion.div>
         </div>
