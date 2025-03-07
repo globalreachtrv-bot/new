@@ -4,6 +4,7 @@ import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { PackageCard } from "@/components/home/PackageCard";
 import { motion } from "framer-motion";
+import { IndonesiaBookingForm } from "@/components/indonesia/booking-form/IndonesiaBookingForm";
 
 const IndonesiaPackages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -56,15 +57,22 @@ const IndonesiaPackages = () => {
       </div>
 
       <main className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
           {packages.map((pkg, index) => (
             <PackageCard
               key={index}
               package={pkg}
               buttonText={isEnglish ? "Book Now" : "احجز الآن"}
-              onClick={() => console.log(`Booking ${pkg.title}`)}
+              onClick={() => {
+                const bookingSection = document.getElementById('booking-section');
+                if (bookingSection) bookingSection.scrollIntoView({ behavior: 'smooth' });
+              }}
             />
           ))}
+        </div>
+        
+        <div id="booking-section" className="max-w-4xl mx-auto">
+          <IndonesiaBookingForm />
         </div>
       </main>
     </div>
