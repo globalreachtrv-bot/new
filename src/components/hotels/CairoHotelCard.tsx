@@ -23,13 +23,13 @@ export const CairoHotelCard = ({
 }: CairoHotelCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
 
-  // استخراج السعر من وصف الفندق بشكل أكثر دقة
-  const getPrice = (description: string) => {
-    const priceMatch = description.match(/Price: (\d+,?\d*) SAR|السعر: (\d+,?\d*) ريال/);
-    return priceMatch ? (priceMatch[1] || priceMatch[2]) : "";
+  // Extract price directly from the price property instead of from description
+  const extractPriceFromDescription = (description: string) => {
+    const priceMatch = description.match(/(\d+,\d+)/);
+    return priceMatch ? priceMatch[0] : "";
   };
 
-  const price = getPrice(description);
+  const price = extractPriceFromDescription(description);
 
   return (
     <motion.div 
@@ -77,7 +77,7 @@ export const CairoHotelCard = ({
           <div className="flex items-center gap-2 text-gray-600">
             <Coffee className="w-3 h-3" />
             <span className="text-xs font-tajawal">
-              {isEnglish ? "Breakfast Included" : "شامل الإفطار"}
+              {isEnglish ? "All meals included" : "شامل جميع الوجبات"}
             </span>
           </div>
           <div className="flex items-center gap-2 text-gray-600">
