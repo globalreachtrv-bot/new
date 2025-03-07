@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -36,7 +35,7 @@ const MaldivesOffer = () => {
           name: "Dusit Thani Maldives Resort",
           description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "16,760 SAR",
-          image: "/lovable-uploads/4a2f141b-adc4-4353-9e74-8a71918d8fb2.png"
+          image: "/lovable-uploads/6cc8b39a-3ab2-47a6-b99c-45ab487b1a88.png"
         },
         {
           name: "Nooe Maldives Resort",
@@ -93,7 +92,7 @@ const MaldivesOffer = () => {
           name: "منتجع دوسيت ثاني المالديف",
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "16,760 ريال",
-          image: "/lovable-uploads/4a2f141b-adc4-4353-9e74-8a71918d8fb2.png"
+          image: "/lovable-uploads/6cc8b39a-3ab2-47a6-b99c-45ab487b1a88.png"
         },
         {
           name: "منتجع Nooe Maldives",
