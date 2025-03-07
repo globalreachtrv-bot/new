@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext } from "react";
@@ -29,7 +30,7 @@ const MaldivesOffer = () => {
           name: "Velassaru Maldives Resort",
           description: "4 Nights\nSeaplane transport\nArrival and departure included\nOverwater villa\nAll meals included\nComplete honeymoon program",
           price: "19,400 SAR",
-          image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
+          image: "/lovable-uploads/cf57459c-11ee-4fd6-9f56-286ed9cd7a6f.png"
         },
         {
           name: "Dusit Thani Maldives Resort",
@@ -86,7 +87,7 @@ const MaldivesOffer = () => {
           name: "منتجع فيلاسارو المالديف",
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "19,400 ريال",
-          image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
+          image: "/lovable-uploads/cf57459c-11ee-4fd6-9f56-286ed9cd7a6f.png"
         },
         {
           name: "منتجع دوسيت ثاني المالديف",
@@ -196,3 +197,4 @@ const MaldivesOffer = () => {
 };
 
 export default MaldivesOffer;
+
