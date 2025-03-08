@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -11,7 +10,6 @@ import { PackageFeatures } from "@/components/thailand/PackageFeatures";
 import { HotelSection } from "@/components/thailand/HotelSection";
 import { BookingSection } from "@/components/thailand/BookingSection";
 import { Separator } from "@/components/ui/separator";
-
 const ThailandPackages = () => {
   const {
     isEnglish
@@ -141,19 +139,7 @@ const ThailandPackages = () => {
               {text.subtitle2}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {text.additionalFeatures.map((feature, index) => (
-                <Card key={index} className="bg-white/10 backdrop-blur-sm text-white p-4 border-0">
-                  <div className="flex flex-col items-center text-center">
-                    <div className="p-2 rounded-full bg-white/20 mb-3">
-                      {index === 0 && <Car className="h-5 w-5" />}
-                      {index === 1 && <Hotel className="h-5 w-5" />}
-                      {index === 2 && <Coffee className="h-5 w-5" />}
-                      {index === 3 && <MapPin className="h-5 w-5" />}
-                    </div>
-                    <p className="text-sm font-tajawal">{feature}</p>
-                  </div>
-                </Card>
-              ))}
+              {text.additionalFeatures.map((feature, index) => {})}
             </div>
           </div>
           
@@ -173,5 +159,4 @@ const ThailandPackages = () => {
       </div>
     </div>;
 };
-
 export default ThailandPackages;
