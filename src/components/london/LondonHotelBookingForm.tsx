@@ -1,5 +1,5 @@
 
-import { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import { Form } from "@/components/ui/form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -34,7 +34,7 @@ export const LondonHotelBookingForm = ({ selectedHotel }: LondonHotelBookingForm
   });
 
   // Update form when selected hotel changes
-  React.useEffect(() => {
+  useEffect(() => {
     if (selectedHotel) {
       form.setValue("hotel", selectedHotel.title);
       form.setValue("price", selectedHotel.price);
