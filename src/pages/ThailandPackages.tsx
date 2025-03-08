@@ -10,10 +10,10 @@ import { PackageFeatures } from "@/components/thailand/PackageFeatures";
 import { HotelSection } from "@/components/thailand/HotelSection";
 import { BookingSection } from "@/components/thailand/BookingSection";
 import { Separator } from "@/components/ui/separator";
+
 const ThailandPackages = () => {
-  const {
-    isEnglish
-  } = useContext(LanguageContext);
+  const { isEnglish } = useContext(LanguageContext);
+  
   const content = {
     en: {
       title: "10-Day Thailand Package",
@@ -108,8 +108,11 @@ const ThailandPackages = () => {
       }]
     }
   };
+
   const text = isEnglish ? content.en : content.ar;
-  return <div className="min-h-screen bg-gradient-to-b from-gray-900 via-green-900 to-gray-900">
+  
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-green-900 to-gray-900">
       <Navbar />
       
       <div className="relative pt-24 pb-16">
@@ -139,7 +142,15 @@ const ThailandPackages = () => {
               {text.subtitle2}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {text.additionalFeatures.map((feature, index) => {})}
+              {text.additionalFeatures.map((feature, index) => (
+                <div key={index} className="bg-white/10 backdrop-blur-sm p-4 rounded-lg flex items-center gap-3">
+                  {index === 0 && <Car className="h-5 w-5 text-green-400" />}
+                  {index === 1 && <Hotel className="h-5 w-5 text-purple-400" />}
+                  {index === 2 && <Coffee className="h-5 w-5 text-amber-400" />}
+                  {index === 3 && <MapPin className="h-5 w-5 text-red-400" />}
+                  <span className="text-white font-tajawal">{feature}</span>
+                </div>
+              ))}
             </div>
           </div>
           
@@ -157,6 +168,8 @@ const ThailandPackages = () => {
           <BookingSection isEnglish={isEnglish} />
         </div>
       </div>
-    </div>;
+    </div>
+  );
 };
+
 export default ThailandPackages;
