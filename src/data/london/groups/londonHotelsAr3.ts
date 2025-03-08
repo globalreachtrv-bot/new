@@ -19,7 +19,7 @@ export const londonHotelsAr3: LondonHotel[] = [
   {
     title: "فندق ذا مونتكالم ماربل آرتش",
     description: "تجربة فاخرة في قلب لندن",
-    image: "/lovable-uploads/5541304b-644f-4803-9f63-05d3a01fc49a.png",
+    image: "/lovable-uploads/c9456e8c-5e0a-4977-a291-8e2e850e4aff.png",
     price: "5255",
     stars: 5
   },
