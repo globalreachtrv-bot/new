@@ -1,11 +1,13 @@
 
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
+import { SpecialRequestForm } from "@/components/special-requests/SpecialRequestForm";
 
 const SpecialRequests = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const [selectedProperty, setSelectedProperty] = useState<string>("");
 
   const properties = [
     {
@@ -37,6 +39,15 @@ const SpecialRequests = () => {
         : "أكواخ ساحرة لتجربة فريدة"
     }
   ];
+
+  const handlePropertyClick = (title: string) => {
+    setSelectedProperty(title);
+    // Smooth scroll to the form
+    const formElement = document.getElementById('booking-form');
+    if (formElement) {
+      formElement.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -74,7 +85,8 @@ const SpecialRequests = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
-              className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow"
+              className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow cursor-pointer"
+              onClick={() => handlePropertyClick(property.title)}
             >
               <div className="h-48 overflow-hidden">
                 <img
@@ -90,9 +102,25 @@ const SpecialRequests = () => {
                 <p className="text-gray-600 font-tajawal text-sm">
                   {property.description}
                 </p>
+                <div className="mt-4 flex justify-end">
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="px-4 py-2 bg-accent text-white rounded-lg font-tajawal text-sm hover:bg-accent/90 transition-colors"
+                  >
+                    {isEnglish ? "Book Now" : "احجز الآن"}
+                  </motion.button>
+                </div>
               </div>
             </motion.div>
           ))}
+        </div>
+
+        <div id="booking-form" className="mt-16">
+          <h2 className="text-3xl font-bold text-center mb-8 font-tajawal text-primary">
+            {isEnglish ? "Book Your Special Accommodation" : "احجز إقامتك الخاصة"}
+          </h2>
+          <SpecialRequestForm selectedProperty={selectedProperty} />
         </div>
       </main>
     </div>
