@@ -22,26 +22,41 @@ export function MaldivesBookingForm({ selectedResort }: MaldivesBookingFormProps
   const { isEnglish } = useContext(LanguageContext);
   const [isSubmitting, setIsSubmitting] = useState(false);
   
+  // Set default checkout date to 5 days after arrival
+  const defaultCheckoutDate = new Date();
+  defaultCheckoutDate.setDate(defaultCheckoutDate.getDate() + 5);
+  
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       email: "",
       price: "",
       date: new Date(),
-      checkOut: new Date(new Date().setDate(new Date().getDate() + 5)), // 5 days from now
+      checkOut: defaultCheckoutDate,
       fullName: "",
       guests: "2",
       phone: "",
+      resort: "",
     },
   });
 
   // Update form when selectedResort changes
   useEffect(() => {
     if (selectedResort) {
-      form.setValue("hotel", selectedResort.title);
+      form.setValue("resort", selectedResort.title);
       form.setValue("price", selectedResort.price.replace(',', '').replace(' SAR', '').replace(' ريال', ''));
     }
   }, [selectedResort, form]);
+
+  // Update checkout date when arrival date changes
+  useEffect(() => {
+    const arrivalDate = form.watch("date");
+    if (arrivalDate) {
+      const newCheckoutDate = new Date(arrivalDate);
+      newCheckoutDate.setDate(newCheckoutDate.getDate() + 5);
+      form.setValue("checkOut", newCheckoutDate);
+    }
+  }, [form.watch("date")]);
 
   async function onSubmit(values: FormValues) {
     try {
@@ -57,7 +72,7 @@ export function MaldivesBookingForm({ selectedResort }: MaldivesBookingFormProps
       toast.success(isEnglish ? "Booking request sent successfully!" : "تم إرسال طلب الحجز بنجاح!");
       form.reset({
         date: new Date(),
-        checkOut: new Date(new Date().setDate(new Date().getDate() + 5)),
+        checkOut: defaultCheckoutDate,
       });
     } catch (error) {
       console.error('Error submitting booking:', error);
@@ -98,7 +113,11 @@ export function MaldivesBookingForm({ selectedResort }: MaldivesBookingFormProps
           </motion.div>
           
           <motion.div variants={itemVariants}>
-            <DatePicker form={form} isEnglish={isEnglish} />
+            <DatePicker 
+              form={form} 
+              isEnglish={isEnglish} 
+              checkoutLabel={isEnglish ? "Checkout Date (5 days package)" : "تاريخ المغادرة (باقة 5 أيام)"}
+            />
           </motion.div>
           
           <motion.div variants={itemVariants}>

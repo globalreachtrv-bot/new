@@ -4,7 +4,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { UseFormReturn } from "react-hook-form";
 import { FormValues } from "./types";
-import { useEffect } from "react";
 
 interface ResortSelectProps {
   form: UseFormReturn<FormValues>;
@@ -38,7 +37,7 @@ export const ResortSelect = ({ form, isEnglish, selectedResort }: ResortSelectPr
   // Handle resort selection changes
   const handleResortChange = (value: string) => {
     const selectedResort = resorts.find(r => r.name === value);
-    form.setValue("hotel", value);
+    form.setValue("resort", value);
     if (selectedResort) {
       form.setValue("price", selectedResort.price);
     }
@@ -48,7 +47,7 @@ export const ResortSelect = ({ form, isEnglish, selectedResort }: ResortSelectPr
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <FormField
         control={form.control}
-        name="hotel"
+        name="resort"
         render={({ field }) => (
           <FormItem>
             <FormLabel className="font-tajawal">
