@@ -1,17 +1,27 @@
 
 import { Button } from "@/components/ui/button";
+import { Loader2 } from "lucide-react";
 
 interface SubmitButtonProps {
   isEnglish: boolean;
+  isLoading?: boolean;
 }
 
-export const SubmitButton = ({ isEnglish }: SubmitButtonProps) => {
+export function SubmitButton({ isEnglish, isLoading = false }: SubmitButtonProps) {
   return (
     <Button 
       type="submit" 
-      className="w-full bg-gradient-to-r from-[#2B4C7E] to-[#567EBF] hover:from-[#1E3557] hover:to-[#3A5A9E] text-white font-tajawal text-lg py-6"
+      className="w-full font-tajawal text-lg bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:from-purple-600 hover:to-pink-600 shadow-md"
+      disabled={isLoading}
     >
-      {isEnglish ? "Send Booking Request" : "إرسال طلب الحجز"}
+      {isLoading ? (
+        <div className="flex items-center gap-2">
+          <Loader2 className="h-4 w-4 animate-spin" />
+          {isEnglish ? "Submitting..." : "جاري الإرسال..."}
+        </div>
+      ) : (
+        isEnglish ? "Submit Booking Request" : "إرسال طلب الحجز"
+      )}
     </Button>
   );
-};
+}

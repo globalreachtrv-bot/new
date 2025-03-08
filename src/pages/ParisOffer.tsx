@@ -1,13 +1,14 @@
 
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { ParisHotelCard } from "@/components/hotels/ParisHotelCard";
 import { ParisHotelBookingForm } from "@/components/paris/ParisHotelBookingForm";
 
 const ParisOffer = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const [selectedHotel, setSelectedHotel] = useState<{ title: string; price: string } | null>(null);
 
   const hotels = [
     {
@@ -76,6 +77,10 @@ const ParisOffer = () => {
     }
   ];
 
+  const handleBookNow = (hotel: { title: string; price: string }) => {
+    setSelectedHotel(hotel);
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
@@ -109,15 +114,16 @@ const ParisOffer = () => {
               key={index}
               {...hotel}
               index={index}
+              onBookNow={handleBookNow}
             />
           ))}
         </div>
 
         <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold text-center mb-8 font-tajawal">
-            {isEnglish ? "Book Your 4 Nights Stay" : "احجز إقامتك 4 ليالي"}
+            {isEnglish ? "Book Your 5 Nights Stay" : "احجز إقامتك 5 ليالي"}
           </h2>
-          <ParisHotelBookingForm />
+          <ParisHotelBookingForm selectedHotel={selectedHotel} />
         </div>
       </main>
     </div>

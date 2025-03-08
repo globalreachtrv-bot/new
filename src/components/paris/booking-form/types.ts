@@ -9,6 +9,7 @@ export const formSchema = z.object({
   date: z.date({
     required_error: "Please select a date",
   }),
+  checkOut: z.date().optional(),
   fullName: z.string().min(2, {
     message: "Name must be at least 2 characters",
   }),
