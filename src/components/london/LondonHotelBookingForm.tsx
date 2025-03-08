@@ -9,6 +9,8 @@ import { HotelSelect } from "./booking-form/HotelSelect";
 import { PersonalInfoFields } from "./booking-form/PersonalInfoFields";
 import { SubmitButton } from "./booking-form/SubmitButton";
 import { FormValues, formSchema } from "./booking-form/types";
+import { motion } from "framer-motion";
+import { toast } from "sonner";
 
 interface LondonHotelBookingFormProps {
   selectedHotel?: { title: string; price: string };
@@ -45,19 +47,64 @@ export const LondonHotelBookingForm = ({ selectedHotel }: LondonHotelBookingForm
   function onSubmit(values: FormValues) {
     console.log(values);
     // Here you would typically submit the form to your backend
-    alert(isEnglish ? "Booking submitted successfully!" : "تم إرسال الحجز بنجاح!");
+    toast.success(isEnglish ? "Booking submitted successfully!" : "تم إرسال الحجز بنجاح!");
+    form.reset({
+      ...form.getValues(),
+      name: "",
+      email: "",
+      phone: "",
+    });
   }
 
+  const formVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: {
+        duration: 0.5,
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 10 },
+    visible: { opacity: 1, y: 0 }
+  };
+
   return (
-    <div id="booking-form" className="bg-white/90 backdrop-blur-sm p-6 rounded-lg shadow-lg">
+    <motion.div 
+      id="booking-form" 
+      className="bg-white/90 backdrop-blur-sm p-8 rounded-2xl shadow-xl border border-gray-100"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      variants={formVariants}
+    >
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <HotelSelect form={form} isEnglish={isEnglish} selectedHotel={hotelData} />
-          <DatePicker form={form} isEnglish={isEnglish} />
-          <PersonalInfoFields form={form} isEnglish={isEnglish} />
-          <SubmitButton isEnglish={isEnglish} />
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+          <motion.div variants={itemVariants}>
+            <HotelSelect form={form} isEnglish={isEnglish} selectedHotel={hotelData} />
+          </motion.div>
+          
+          <motion.div variants={itemVariants}>
+            <DatePicker form={form} isEnglish={isEnglish} />
+          </motion.div>
+          
+          <motion.div variants={itemVariants}>
+            <PersonalInfoFields form={form} isEnglish={isEnglish} />
+          </motion.div>
+          
+          <motion.div 
+            variants={itemVariants}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <SubmitButton isEnglish={isEnglish} />
+          </motion.div>
         </form>
       </Form>
-    </div>
+    </motion.div>
   );
 };
