@@ -8,3 +8,4 @@ RewriteCond %{REQUEST_FILENAME} !-d
 
 # Rewrite all requests to the root
 RewriteRule ^(.*)$ index.html [QSA,L]
+

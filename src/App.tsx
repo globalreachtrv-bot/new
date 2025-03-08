@@ -53,7 +53,7 @@ const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
-        <BrowserRouter>
+        <BrowserRouter basename="/">
           <TooltipProvider>
             <Toaster />
             <Sonner />
