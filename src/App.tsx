@@ -63,7 +63,9 @@ const App = () => {
               <Route path="/package" element={<Packages />} />
               {/* Redirect old hotels route to new package route */}
               <Route path="/hotels" element={<Navigate to="/package" replace />} />
-              <Route path="/flights" element={<Flights />} />
+              <Route path="/cruise" element={<Flights />} />
+              {/* Redirect old flights route to new cruise route */}
+              <Route path="/flights" element={<Navigate to="/cruise" replace />} />
               <Route path="/visas" element={<Visas />} />
               <Route path="/cars" element={<Cars />} />
               <Route path="/contact" element={<Contact />} />
