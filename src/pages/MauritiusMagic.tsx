@@ -1,14 +1,16 @@
 
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
-import { Star } from "lucide-react";
+import { Star, Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
 import { MauritiusBookingForm } from "@/components/mauritius/MauritiusBookingForm";
+import { Button } from "@/components/ui/button";
 
 const MauritiusMagic = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const [selectedResort, setSelectedResort] = useState<{ title: string; price: string } | null>(null);
 
   const hotels = [
     {
@@ -86,6 +88,18 @@ const MauritiusMagic = () => {
     }
   ];
 
+  const handleBookNow = (hotel: { title: string; price: string }) => {
+    setSelectedResort(hotel);
+    
+    // Scroll to booking form
+    setTimeout(() => {
+      const bookingForm = document.getElementById('booking-form');
+      if (bookingForm) {
+        bookingForm.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 100);
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
@@ -126,9 +140,9 @@ const MauritiusMagic = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
-              className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col"
+              className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col h-full"
             >
-              <div className="h-[200px] relative">
+              <div className="h-[180px] relative">
                 <img 
                   src={hotel.images[0]}
                   alt={hotel.title}
@@ -148,12 +162,52 @@ const MauritiusMagic = () => {
                 <h3 className="text-lg font-bold font-tajawal text-gray-900 mb-2 line-clamp-1">
                   {hotel.title}
                 </h3>
-                <p className="text-sm text-gray-600 font-tajawal whitespace-pre-line leading-relaxed flex-grow">
-                  {hotel.description}
-                </p>
-                <p className="text-[#ea384c] font-bold font-tajawal text-xl mt-4">
-                  {hotel.price} {isEnglish ? "SAR" : "ريال"}
-                </p>
+                
+                <div className="space-y-1.5 flex-grow mt-2">
+                  <div className="flex items-center gap-2 text-gray-600">
+                    <Calendar className="w-3 h-3" />
+                    <span className="text-xs font-tajawal">
+                      {isEnglish ? "6 Nights" : "٦ ليالي"}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 text-gray-600">
+                    <BedDouble className="w-3 h-3" />
+                    <span className="text-xs font-tajawal">
+                      {isEnglish ? "Deluxe Room" : "غرفة ديلوكس"}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 text-gray-600">
+                    <Coffee className="w-3 h-3" />
+                    <span className="text-xs font-tajawal">
+                      {isEnglish ? "All meals included" : "شامل جميع الوجبات"}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 text-gray-600">
+                    <Receipt className="w-3 h-3" />
+                    <span className="text-xs font-tajawal">
+                      {isEnglish ? "Tax Included" : "شامل الضريبة"}
+                    </span>
+                  </div>
+                </div>
+                
+                <div className="flex items-center justify-between mt-4">
+                  <p className="text-[#ea384c] font-bold font-tajawal text-xl">
+                    {hotel.price} {isEnglish ? "SAR" : "ريال"}
+                  </p>
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <Button 
+                      onClick={() => handleBookNow({ title: hotel.title, price: hotel.price })}
+                      variant="outline" 
+                      size="sm" 
+                      className="font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 text-white border-transparent hover:from-purple-600 hover:to-pink-600 hover:text-white"
+                    >
+                      {isEnglish ? "Book Now" : "احجز الآن"}
+                    </Button>
+                  </motion.div>
+                </div>
               </div>
             </motion.div>
           ))}
@@ -165,7 +219,7 @@ const MauritiusMagic = () => {
             animate={{ opacity: 1, y: 0 }}
             className="bg-white rounded-xl shadow-lg p-8"
           >
-            <MauritiusBookingForm />
+            <MauritiusBookingForm selectedResort={selectedResort} />
           </motion.div>
         </div>
       </main>
