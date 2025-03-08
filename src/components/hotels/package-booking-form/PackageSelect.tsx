@@ -4,13 +4,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { UseFormReturn } from "react-hook-form";
 import { FormValues, getPackages } from "./types";
+import { useEffect } from "react";
 
 interface PackageSelectProps {
   form: UseFormReturn<FormValues>;
   isEnglish: boolean;
+  selectedPackage?: { title: string; price: string } | null;
 }
 
-export const PackageSelect = ({ form, isEnglish }: PackageSelectProps) => {
+export const PackageSelect = ({ form, isEnglish, selectedPackage }: PackageSelectProps) => {
   const packages = getPackages(isEnglish);
 
   const handlePackageChange = (value: string) => {
@@ -18,8 +20,23 @@ export const PackageSelect = ({ form, isEnglish }: PackageSelectProps) => {
     form.setValue("hotel", value);
     if (selectedPackage) {
       form.setValue("price", selectedPackage.price);
+      form.setValue("days", selectedPackage.days);
     }
   };
+
+  // Update form when selectedPackage changes
+  useEffect(() => {
+    if (selectedPackage) {
+      form.setValue("hotel", selectedPackage.title);
+      form.setValue("price", selectedPackage.price);
+      
+      // Find the package days
+      const matchedPackage = packages.find(p => p.name === selectedPackage.title);
+      if (matchedPackage) {
+        form.setValue("days", matchedPackage.days);
+      }
+    }
+  }, [selectedPackage, form, packages]);
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -31,7 +48,7 @@ export const PackageSelect = ({ form, isEnglish }: PackageSelectProps) => {
             <FormLabel className="font-tajawal">
               {isEnglish ? "Select Package" : "اختر الباكج"}
             </FormLabel>
-            <Select onValueChange={handlePackageChange} defaultValue={field.value}>
+            <Select onValueChange={handlePackageChange} defaultValue={field.value} value={field.value}>
               <FormControl>
                 <SelectTrigger className="bg-white font-tajawal">
                   <SelectValue placeholder={isEnglish ? "Select Package" : "اختر الباكج"} />
@@ -40,7 +57,7 @@ export const PackageSelect = ({ form, isEnglish }: PackageSelectProps) => {
               <SelectContent className="bg-white max-h-[300px]">
                 {packages.map((pkg) => (
                   <SelectItem key={pkg.name} value={pkg.name} className="font-tajawal">
-                    {pkg.name} - {pkg.price}
+                    {pkg.name} - {pkg.price} {isEnglish ? "SAR" : "ريال"}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -61,7 +78,7 @@ export const PackageSelect = ({ form, isEnglish }: PackageSelectProps) => {
             <FormControl>
               <Input 
                 readOnly
-                value={field.value ? field.value : ""}
+                value={field.value ? `${field.value} ${isEnglish ? "SAR" : "ريال"}` : ""}
                 className="font-tajawal bg-gray-100"
               />
             </FormControl>

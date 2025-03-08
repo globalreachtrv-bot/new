@@ -1,32 +1,54 @@
 
 import { DealCard } from "./DealCard";
+import { motion } from "framer-motion";
 
 interface Deal {
   title: string;
   description: string;
   price: string;
   image: string;
+  link: string;
 }
 
 interface DealsGridProps {
   deals: Deal[];
   onDealClick: (title: string) => void;
+  onBookNow?: (deal: { title: string; price: string }) => void;
 }
 
-export const DealsGrid = ({ deals, onDealClick }: DealsGridProps) => {
+export const DealsGrid = ({ deals, onDealClick, onBookNow }: DealsGridProps) => {
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
+    }
+  };
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-[1400px] mx-auto">
-      {deals.map((deal, index) => (
-        <DealCard
-          key={index}
-          title={deal.title}
-          description={deal.description}
-          price={deal.price}
-          image={deal.image}
-          index={index}
-          onClick={() => onDealClick(deal.title)}
-        />
-      ))}
-    </div>
+    <motion.div
+      className="mt-10"
+      variants={container}
+      initial="hidden"
+      animate="show"
+    >
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {deals.map((deal, index) => (
+          <DealCard
+            key={index}
+            title={deal.title}
+            description={deal.description}
+            price={deal.price}
+            bookNowText={deal.title.includes("London") || deal.title.includes("لندن") ? "Explore" : "Book Now"}
+            image={deal.image}
+            index={index}
+            onClick={() => onDealClick(deal.title)}
+            onBookNow={onBookNow ? () => onBookNow(deal) : undefined}
+          />
+        ))}
+      </div>
+    </motion.div>
   );
 };

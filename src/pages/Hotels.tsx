@@ -1,5 +1,5 @@
 
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../App";
@@ -12,6 +12,7 @@ import { HotelPackageBookingForm } from "@/components/hotels/HotelPackageBooking
 const Hotels = () => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
+  const [selectedPackage, setSelectedPackage] = useState<{ title: string; price: string } | null>(null);
 
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = hotelsContent[currentLang];
@@ -20,6 +21,18 @@ const Hotels = () => {
     if (title.includes("London") || title.includes("لندن")) {
       navigate('/london-tour');
     }
+  };
+
+  const handleBookNow = (deal: { title: string; price: string }) => {
+    setSelectedPackage(deal);
+    
+    // Scroll to booking form
+    setTimeout(() => {
+      const bookingForm = document.getElementById('booking-form');
+      if (bookingForm) {
+        bookingForm.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 100);
   };
 
   return (
@@ -52,13 +65,13 @@ const Hotels = () => {
           </motion.div>
 
           <DestinationsChart title={text.chartTitle} />
-          <DealsGrid deals={text.deals} onDealClick={handleDealClick} />
+          <DealsGrid deals={text.deals} onDealClick={handleDealClick} onBookNow={handleBookNow} />
           
           <div className="max-w-3xl mx-auto mt-16">
             <h2 className="text-3xl font-bold text-center mb-8 font-tajawal text-white">
               {isEnglish ? "Book Your Package" : "احجز باكج السفر الخاص بك"}
             </h2>
-            <HotelPackageBookingForm />
+            <HotelPackageBookingForm selectedPackage={selectedPackage} />
           </div>
         </main>
       </div>

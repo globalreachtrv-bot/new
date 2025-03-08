@@ -1,74 +1,136 @@
 
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { motion } from "framer-motion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { PackageDescription } from "./PackageDescription";
-import { getPackageType } from "./utils/getPackageType";
-import { useState } from "react";
+import { MapPin, Star, Gift, Calendar } from "lucide-react";
+import { useContext } from "react";
+import { LanguageContext } from "../../App";
 
 interface DealCardProps {
   title: string;
   description: string;
   price: string;
+  bookNowText: string;
   image: string;
   index: number;
   onClick: () => void;
+  onBookNow?: (deal: { title: string; price: string }) => void;
 }
 
-export const DealCard = ({ 
-  title, 
-  description, 
-  price, 
-  image, 
-  index, 
-  onClick 
+export const DealCard = ({
+  title,
+  description,
+  price,
+  bookNowText,
+  image,
+  index,
+  onClick,
+  onBookNow
 }: DealCardProps) => {
-  const [imageError, setImageError] = useState(false);
-  
-  // تحويل الوصف إلى مصفوفة من الأسطر
-  const descriptionLines = description.split('\n');
-  
-  // تحديد نوع الباقة
-  const packageType = getPackageType(title);
+  const { isEnglish } = useContext(LanguageContext);
 
-  // التحقق إذا كان السعر يحتوي على "Starting from" أو "ابتداء من"
-  const formattedPrice = price.includes("Starting from") || price.includes("ابتداء من") 
-    ? price 
-    : `ابتداء من ${price}`;
+  const handleBookNow = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    
+    if (onBookNow) {
+      const cleanPrice = price
+        .replace('Starting from ', '')
+        .replace('ابتداء من ', '')
+        .replace('SAR', '')
+        .replace('ريال', '')
+        .trim();
+        
+      onBookNow({ title, price: cleanPrice });
+    }
 
-  const handleImageError = () => {
-    console.error("Failed to load image:", image);
-    setImageError(true);
+    // Scroll to booking form
+    const bookingForm = document.getElementById('booking-form');
+    if (bookingForm) {
+      bookingForm.scrollIntoView({ behavior: 'smooth' });
+    }
   };
+
+  // Extract days from description if possible
+  const extractDays = () => {
+    const daysRegex = /(\d+)\s+(days|day|أيام|يوم)/i;
+    const match = description.match(daysRegex);
+    return match ? match[1] : null;
+  };
+
+  const days = extractDays();
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.1 }}
-      onClick={onClick}
-      className="cursor-pointer"
+      transition={{ duration: 0.4, delay: index * 0.1 }}
+      className="h-full"
+      whileHover={{ y: -5, transition: { duration: 0.2 } }}
     >
-      <Card className="bg-white/80 backdrop-blur-sm overflow-hidden hover:shadow-lg transition-shadow duration-300 h-full">
-        <div className="h-48 overflow-hidden">
-          <img 
-            src={imageError ? "/placeholder.svg" : image} 
+      <Card 
+        className="overflow-hidden h-full flex flex-col bg-white/90 backdrop-blur-sm cursor-pointer hover:shadow-xl transition-shadow duration-300 border border-gray-100"
+        onClick={onClick}
+      >
+        <div className="h-[200px] overflow-hidden relative">
+          <img
+            src={image}
             alt={title}
-            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-            onError={handleImageError}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
+          <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full py-1 px-3 flex items-center gap-1">
+            <Star className="h-3 w-3 text-yellow-500 fill-yellow-500" />
+            <span className="text-xs font-semibold text-gray-800 font-tajawal">{isEnglish ? "Featured" : "مميز"}</span>
+          </div>
+          
+          <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-full py-1 px-3 flex items-center gap-1">
+            <MapPin className="h-3 w-3 text-accent" />
+            <span className="text-xs font-medium text-gray-800 font-tajawal">
+              {isEnglish ? title.split(' ')[0] : title.split(' ')[0]}
+            </span>
+          </div>
+          
+          {days && (
+            <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm rounded-full py-1 px-3 flex items-center gap-1">
+              <Calendar className="h-3 w-3 text-primary" />
+              <span className="text-xs font-medium text-gray-800 font-tajawal">
+                {isEnglish ? `${days} Days` : `${days} أيام`}
+              </span>
+            </div>
+          )}
         </div>
-        <CardHeader className="p-4">
-          <CardTitle className="font-tajawal text-xl font-bold text-primary">{title}</CardTitle>
+        
+        <CardHeader className="p-4 pb-2">
+          <CardTitle className="text-lg tracking-tight font-tajawal line-clamp-1">{title}</CardTitle>
         </CardHeader>
-        <CardContent className="p-4 pt-0">
-          <PackageDescription 
-            descriptionLines={descriptionLines} 
-            type={packageType} 
+        
+        <CardContent className="p-4 pt-0 pb-2 flex-grow">
+          <p 
+            className="text-sm text-gray-600 font-tajawal line-clamp-3"
+            dangerouslySetInnerHTML={{ __html: description }}
           />
-          <p className="text-accent font-tajawal font-bold text-base bg-accent/5 p-2 rounded-lg inline-block">
-            {formattedPrice}
-          </p>
         </CardContent>
+        
+        <CardFooter className="p-4 pt-2 flex items-center justify-between mt-auto">
+          <div className="flex items-center gap-1">
+            <Gift className="h-4 w-4 text-accent" />
+            <p className="font-tajawal font-bold text-accent">
+              {price}
+            </p>
+          </div>
+          
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={handleBookNow}
+          >
+            <Button 
+              size="sm" 
+              className="font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 text-white border-transparent hover:from-purple-600 hover:to-pink-600 hover:text-white"
+            >
+              {bookNowText}
+            </Button>
+          </motion.div>
+        </CardFooter>
       </Card>
     </motion.div>
   );
