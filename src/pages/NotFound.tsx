@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
+import { toast as sonnerToast } from "sonner";
 
 const NotFound = () => {
   const location = useLocation();
@@ -15,6 +16,10 @@ const NotFound = () => {
       "404 Error: User attempted to access non-existent route:",
       location.pathname
     );
+    
+    // Attempt to clean and reconstruct a valid URL
+    const path = location.pathname.replace(/\/+/g, '/').replace(/^\/|\/$/g, '');
+    console.log("Cleaned path:", path);
     
     // Auto-redirect to homepage after 5 seconds
     const timer = setInterval(() => {
@@ -34,9 +39,15 @@ const NotFound = () => {
       description: "سيتم توجيهك إلى الصفحة الرئيسية",
       variant: "destructive",
     });
+    
+    // Also show a more prominent Sonner toast
+    sonnerToast.error("الصفحة غير موجودة", {
+      description: `سيتم توجيهك إلى الصفحة الرئيسية خلال ${countdown} ثواني`,
+      duration: 5000,
+    });
 
     return () => clearInterval(timer);
-  }, [location.pathname, navigate, toast]);
+  }, [location.pathname, navigate, toast, countdown]);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-black/70 via-black/50 to-black/70" 

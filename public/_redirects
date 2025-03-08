@@ -1,4 +1,3 @@
 
-# Redirect all routes to index.html for SPA routing
+# These rules will redirect all paths to index.html, which allows the React router to handle routing
 /*    /index.html   200
-
