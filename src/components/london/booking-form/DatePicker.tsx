@@ -14,23 +14,35 @@ import { useEffect } from "react";
 interface DatePickerProps {
   form: UseFormReturn<FormValues>;
   isEnglish: boolean;
+  days?: number;
 }
 
-export const DatePicker = ({ form, isEnglish }: DatePickerProps) => {
-  // Set checkout date to 7 days after check-in date whenever check-in date changes
+export const DatePicker = ({ form, isEnglish, days = 7 }: DatePickerProps) => {
+  // Set checkout date to days after check-in date whenever check-in date changes
   useEffect(() => {
-    const checkInDate = form.watch("checkIn");
+    const checkInDate = form.watch("date");
     if (checkInDate) {
-      const checkOutDate = addDays(new Date(checkInDate), 7);
+      const checkOutDate = addDays(new Date(checkInDate), days);
       form.setValue("checkOut", checkOutDate);
     }
-  }, [form.watch("checkIn")]);
+  }, [form.watch("date"), days, form]);
+
+  // Get message for checkout date based on days
+  const getCheckoutLabel = () => {
+    if (isEnglish) {
+      return `Check-out Date (${days} Days Per Offer)`;
+    } else {
+      // Convert number to Arabic representation
+      const arabicDays = days === 5 ? "٥" : days === 7 ? "٧" : days === 8 ? "٨" : days.toString();
+      return `تاريخ المغادرة في ${arabicDays} أيام حسب العرض`;
+    }
+  };
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <FormField
         control={form.control}
-        name="checkIn"
+        name="date"
         render={({ field }) => (
           <FormItem className="flex flex-col">
             <FormLabel className="font-tajawal">
@@ -77,7 +89,7 @@ export const DatePicker = ({ form, isEnglish }: DatePickerProps) => {
         render={({ field }) => (
           <FormItem className="flex flex-col">
             <FormLabel className="font-tajawal">
-              {isEnglish ? "Check-out Date (7 Days Per Offer)" : "تاريخ المغادرة في 7 أيام حسب العرض"}
+              {getCheckoutLabel()}
             </FormLabel>
             <Popover>
               <PopoverTrigger asChild>
@@ -88,7 +100,7 @@ export const DatePicker = ({ form, isEnglish }: DatePickerProps) => {
                       "w-full pl-3 text-left font-normal bg-white font-tajawal hover:bg-gray-100 transition-colors",
                       !field.value && "text-muted-foreground"
                     )}
-                    disabled={true} // Disabled to enforce 7-day stay
+                    disabled={true} // Disabled to enforce fixed stay duration
                   >
                     {field.value ? (
                       format(field.value, "PPP", { locale: isEnglish ? undefined : ar })

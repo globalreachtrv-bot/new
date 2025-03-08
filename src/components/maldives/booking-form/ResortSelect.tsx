@@ -3,19 +3,42 @@ import { FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/comp
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { UseFormReturn } from "react-hook-form";
-import { FormValues, resorts, resortsAr } from "./types";
+import { FormValues } from "./types";
+import { useEffect } from "react";
 
 interface ResortSelectProps {
   form: UseFormReturn<FormValues>;
   isEnglish: boolean;
+  selectedResort?: { title: string; price: string } | null;
 }
 
-export const ResortSelect = ({ form, isEnglish }: ResortSelectProps) => {
-  const resortList = isEnglish ? resorts : resortsAr;
+export const ResortSelect = ({ form, isEnglish, selectedResort }: ResortSelectProps) => {
+  const resorts = isEnglish 
+    ? [
+        { name: "Hideaway Beach Resort & Spa", price: "17300" },
+        { name: "Hard Rock Hotel Maldives", price: "23380" },
+        { name: "Velassaru Maldives Resort", price: "19400" },
+        { name: "Dusit Thani Maldives Resort", price: "16760" },
+        { name: "Nooe Maldives Resort", price: "18322" },
+        { name: "Joy Island Resort", price: "20000" },
+        { name: "Kandima Maldives Resort", price: "20375" },
+        { name: "Madifushi Resort", price: "20525" }
+      ]
+    : [
+        { name: "منتجع وسبا هيداوي بيتش", price: "17300" },
+        { name: "منتجع هارد روك المالديف", price: "23380" },
+        { name: "منتجع فيلاسارو المالديف", price: "19400" },
+        { name: "منتجع دوسيت ثاني المالديف", price: "16760" },
+        { name: "منتجع Nooe Maldives", price: "18322" },
+        { name: "منتجع Joy Island", price: "20000" },
+        { name: "منتجع Kandima Maldives", price: "20375" },
+        { name: "منتجع Madifushi Resort", price: "20525" }
+      ];
 
+  // Handle resort selection changes
   const handleResortChange = (value: string) => {
-    const selectedResort = resortList.find(r => r.name === value);
-    form.setValue("resort", value);
+    const selectedResort = resorts.find(r => r.name === value);
+    form.setValue("hotel", value);
     if (selectedResort) {
       form.setValue("price", selectedResort.price);
     }
@@ -25,20 +48,20 @@ export const ResortSelect = ({ form, isEnglish }: ResortSelectProps) => {
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <FormField
         control={form.control}
-        name="resort"
+        name="hotel"
         render={({ field }) => (
           <FormItem>
             <FormLabel className="font-tajawal">
               {isEnglish ? "Select Resort" : "اختر المنتجع"}
             </FormLabel>
-            <Select onValueChange={handleResortChange} defaultValue={field.value}>
+            <Select onValueChange={handleResortChange} value={field.value}>
               <FormControl>
                 <SelectTrigger className="bg-white font-tajawal">
                   <SelectValue placeholder={isEnglish ? "Select Resort" : "اختر المنتجع"} />
                 </SelectTrigger>
               </FormControl>
-              <SelectContent className="bg-white">
-                {resortList.map((resort) => (
+              <SelectContent className="bg-white max-h-[300px]">
+                {resorts.map((resort) => (
                   <SelectItem key={resort.name} value={resort.name} className="font-tajawal">
                     {resort.name}
                   </SelectItem>

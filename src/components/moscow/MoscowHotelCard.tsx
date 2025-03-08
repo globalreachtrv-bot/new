@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { Star, Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
 import { useContext, useState } from "react";
@@ -75,6 +76,31 @@ export const MoscowHotelCard = ({
       case "Intermark Residence Hotel & Resort":
       case "فندق ومنتجع إنترمارك ريزيدنس":
         return "6359";
+      // Maldives resorts
+      case "Hideaway Beach Resort & Spa":
+      case "منتجع وسبا هيداوي بيتش":
+        return "17300";
+      case "Hard Rock Hotel Maldives":
+      case "منتجع هارد روك المالديف":
+        return "23380";
+      case "Velassaru Maldives Resort":
+      case "منتجع فيلاسارو المالديف":
+        return "19400";
+      case "Dusit Thani Maldives Resort":
+      case "منتجع دوسيت ثاني المالديف":
+        return "16760";
+      case "Nooe Maldives Resort":
+      case "منتجع Nooe Maldives":
+        return "18322";
+      case "Joy Island Resort":
+      case "منتجع Joy Island":
+        return "20000";
+      case "Kandima Maldives Resort":
+      case "منتجع Kandima Maldives":
+        return "20375";
+      case "Madifushi Resort":
+      case "منتجع Madifushi Resort":
+        return "20525";
       default:
         return "3200";
     }
@@ -131,7 +157,7 @@ export const MoscowHotelCard = ({
           <div className="flex items-center gap-2 text-gray-600">
             <Calendar className="w-3 h-3" />
             <span className="text-xs font-tajawal">
-              {isEnglish ? "7 Nights" : "٧ ليالي"}
+              {isEnglish ? "5 Nights" : "٥ ليالي"}
             </span>
           </div>
           <div className="flex items-center gap-2 text-gray-600">
