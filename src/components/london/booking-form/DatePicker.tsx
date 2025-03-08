@@ -15,9 +15,10 @@ interface DatePickerProps {
   form: UseFormReturn<FormValues>;
   isEnglish: boolean;
   days?: number;
+  checkoutLabel?: string;
 }
 
-export const DatePicker = ({ form, isEnglish, days = 7 }: DatePickerProps) => {
+export const DatePicker = ({ form, isEnglish, days = 7, checkoutLabel }: DatePickerProps) => {
   // Set checkout date to days after check-in date whenever check-in date changes
   useEffect(() => {
     const checkInDate = form.watch("date");
@@ -29,6 +30,10 @@ export const DatePicker = ({ form, isEnglish, days = 7 }: DatePickerProps) => {
 
   // Get message for checkout date based on days
   const getCheckoutLabel = () => {
+    if (checkoutLabel) {
+      return checkoutLabel;
+    }
+    
     if (isEnglish) {
       return `Check-out Date (${days} Days Per Offer)`;
     } else {

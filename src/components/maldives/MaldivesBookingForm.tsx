@@ -115,8 +115,8 @@ export function MaldivesBookingForm({ selectedResort }: MaldivesBookingFormProps
           <motion.div variants={itemVariants}>
             <DatePicker 
               form={form} 
-              isEnglish={isEnglish} 
-              checkoutLabel={isEnglish ? "Checkout Date (5 days package)" : "تاريخ المغادرة (باقة 5 أيام)"}
+              isEnglish={isEnglish}
+              days={5}
             />
           </motion.div>
           
