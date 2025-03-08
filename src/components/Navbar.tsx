@@ -35,8 +35,14 @@ const content = {
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const { isEnglish, toggleLanguage } = useContext(LanguageContext);
+  const { isEnglish, setIsEnglish } = useContext(LanguageContext);
   const whatsappNumber = "966535199242";
+
+  const toggleLanguage = () => {
+    setIsEnglish(!isEnglish);
+    document.documentElement.dir = isEnglish ? 'rtl' : 'ltr';
+    document.documentElement.lang = isEnglish ? 'ar' : 'en';
+  };
 
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = content[currentLang];
