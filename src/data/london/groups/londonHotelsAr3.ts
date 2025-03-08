@@ -26,7 +26,7 @@ export const londonHotelsAr3: LondonHotel[] = [
   {
     title: "فندق لانكستر غيت",
     description: "إقامة أنيقة بالقرب من هايد بارك",
-    image: "/lovable-uploads/114ccd3c-9609-465a-81da-62bc830b0b67.png",
+    image: "/lovable-uploads/b3f4c94b-fe94-4f4d-98d8-d14c2d477cd2.png",
     price: "4249",
     stars: 5
   },
