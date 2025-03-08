@@ -1,6 +1,6 @@
 
 import { useLocation, useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
 import { toast as sonnerToast } from "sonner";
@@ -10,6 +10,7 @@ const NotFound = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [countdown, setCountdown] = useState(5);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     console.error(
@@ -22,10 +23,12 @@ const NotFound = () => {
     console.log("Cleaned path:", path);
     
     // Auto-redirect to homepage after 5 seconds
-    const timer = setInterval(() => {
+    timerRef.current = setInterval(() => {
       setCountdown((prev) => {
         if (prev <= 1) {
-          clearInterval(timer);
+          if (timerRef.current) {
+            clearInterval(timerRef.current);
+          }
           navigate("/");
           return 0;
         }
@@ -46,7 +49,11 @@ const NotFound = () => {
       duration: 5000,
     });
 
-    return () => clearInterval(timer);
+    return () => {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+      }
+    };
   }, [location.pathname, navigate, toast, countdown]);
 
   return (
