@@ -9,6 +9,7 @@ export const formSchema = z.object({
   date: z.date({
     required_error: "Please select a date",
   }),
+  checkOut: z.date().optional(),
   fullName: z.string().min(2, {
     message: "Name must be at least 2 characters",
   }),
@@ -26,11 +27,11 @@ export type FormValues = z.infer<typeof formSchema>;
 export const hotels = [
   {
     name: "Marriott Royal Aurora Moscow",
-    price: "3200"
+    price: "8252"
   },
   {
     name: "Hyatt Regency Moscow Petrovsky Park",
-    price: "3500"
+    price: "7159"
   },
   {
     name: "Four Seasons Hotel Moscow",
@@ -54,7 +55,7 @@ export const hotels = [
   },
   {
     name: "Penta Hotel Moscow, Arbat",
-    price: "3200"
+    price: "3210"
   },
   {
     name: "Boutique Hotel Arbat",
@@ -77,11 +78,11 @@ export const hotels = [
 export const hotelsAr = [
   {
     name: "فندق ماريوت رويال أورورا موسكو",
-    price: "3200"
+    price: "8252"
   },
   {
     name: "حياة ريجنسي موسكو بتروفسكي بارك",
-    price: "3500"
+    price: "7159"
   },
   {
     name: "فندق فور سيزونز موسكو",
@@ -105,7 +106,7 @@ export const hotelsAr = [
   },
   {
     name: "فندق بنتا موسكو، أربات",
-    price: "3200"
+    price: "3210"
   },
   {
     name: "فندق بوتيك أربات",

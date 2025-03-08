@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Star, Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
 import { useContext, useState } from "react";
 import { LanguageContext } from "../../App";
+import { Button } from "@/components/ui/button";
 
 interface MoscowHotelCardProps {
   title: string;
@@ -10,6 +11,7 @@ interface MoscowHotelCardProps {
   image: string;
   index: number;
   price?: string;
+  onBookNow?: (hotel: { title: string; price: string }) => void;
 }
 
 export const MoscowHotelCard = ({
@@ -19,6 +21,7 @@ export const MoscowHotelCard = ({
   image,
   index,
   price,
+  onBookNow
 }: MoscowHotelCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
   const [imageError, setImageError] = useState(false);
@@ -36,9 +39,12 @@ export const MoscowHotelCard = ({
     
     // Otherwise use the mapping for existing hotels
     switch (hotelTitle) {
-      case "Ritz-Carlton Moscow":
-      case "ريتز كارلتون موسكو":
-        return "10200";
+      case "Marriott Royal Aurora Moscow":
+      case "فندق ماريوت رويال أورورا موسكو":
+        return "8252";
+      case "Hyatt Regency Moscow Petrovsky Park":
+      case "حياة ريجنسي موسكو بتروفسكي بارك":
+        return "7159";
       case "Four Seasons Hotel Moscow":
       case "فندق فور سيزونز موسكو":
         return "12300";
@@ -54,8 +60,38 @@ export const MoscowHotelCard = ({
       case "Novotel Moscow Centre":
       case "نوفوتيل موسكو سنتر":
         return "2562";
+      case "Penta Hotel Moscow, Arbat":
+      case "فندق بنتا موسكو، أربات":
+        return "3210";
+      case "Boutique Hotel Arbat":
+      case "فندق بوتيك أربات":
+        return "3511";
+      case "Hotel Prosko Moscow":
+      case "فندق بروسكو موسكو":
+        return "3264";
+      case "Hotel Mercure Arbat Moskva":
+      case "فندق ميركيور أربات موسكفا":
+        return "4737";
+      case "Intermark Residence Hotel & Resort":
+      case "فندق ومنتجع إنترمارك ريزيدنس":
+        return "6359";
       default:
         return "3200";
+    }
+  };
+
+  const handleBookNow = () => {
+    if (onBookNow) {
+      onBookNow({ 
+        title, 
+        price: getPrice(title) 
+      });
+    }
+    
+    // Scroll to booking form
+    const bookingForm = document.getElementById('booking-form');
+    if (bookingForm) {
+      bookingForm.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -64,13 +100,14 @@ export const MoscowHotelCard = ({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col"
+      className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col hover:shadow-xl transition-all duration-300"
+      whileHover={{ y: -5 }}
     >
       <div className="h-[200px] overflow-hidden">
         <img
           src={imageError ? "/placeholder.svg" : image}
           alt={title}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
           onError={handleImageError}
         />
       </div>
@@ -117,10 +154,23 @@ export const MoscowHotelCard = ({
           </div>
         </div>
 
-        <div className="mt-auto text-right">
+        <div className="mt-auto flex items-center justify-between">
           <p className="text-[#ea384c] font-bold font-tajawal text-lg">
-            {price || getPrice(title)} {isEnglish ? "SAR" : "ريال"}
+            {getPrice(title)} {isEnglish ? "SAR" : "ريال"}
           </p>
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <Button 
+              onClick={handleBookNow}
+              variant="outline" 
+              size="sm" 
+              className="font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 text-white border-transparent hover:from-purple-600 hover:to-pink-600 hover:text-white"
+            >
+              {isEnglish ? "Book Now" : "احجز الآن"}
+            </Button>
+          </motion.div>
         </div>
       </div>
     </motion.div>

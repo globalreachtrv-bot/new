@@ -4,13 +4,15 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { UseFormReturn } from "react-hook-form";
 import { FormValues, hotels, hotelsAr } from "./types";
+import { useEffect } from "react";
 
 interface HotelSelectProps {
   form: UseFormReturn<FormValues>;
   isEnglish: boolean;
+  selectedHotel?: { title: string; price: string } | null;
 }
 
-export const HotelSelect = ({ form, isEnglish }: HotelSelectProps) => {
+export const HotelSelect = ({ form, isEnglish, selectedHotel }: HotelSelectProps) => {
   const hotelList = isEnglish ? hotels : hotelsAr;
 
   const handleHotelChange = (value: string) => {
@@ -20,6 +22,18 @@ export const HotelSelect = ({ form, isEnglish }: HotelSelectProps) => {
       form.setValue("price", selectedHotel.price);
     }
   };
+
+  // Update form when selectedHotel changes
+  useEffect(() => {
+    if (selectedHotel) {
+      // Find matching hotel from the list or add it if not found
+      const hotelName = selectedHotel.title;
+      const price = selectedHotel.price;
+      
+      form.setValue("hotel", hotelName);
+      form.setValue("price", price);
+    }
+  }, [selectedHotel, form]);
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -31,7 +45,7 @@ export const HotelSelect = ({ form, isEnglish }: HotelSelectProps) => {
             <FormLabel className="font-tajawal">
               {isEnglish ? "Select Hotel" : "اختر الفندق"}
             </FormLabel>
-            <Select onValueChange={handleHotelChange} defaultValue={field.value}>
+            <Select onValueChange={handleHotelChange} value={field.value}>
               <FormControl>
                 <SelectTrigger className="bg-white font-tajawal">
                   <SelectValue placeholder={isEnglish ? "Select Hotel" : "اختر الفندق"} />

@@ -3,11 +3,13 @@ import { Navbar } from "@/components/Navbar";
 import { MoscowHeader } from "@/components/moscow/MoscowHeader";
 import { MoscowHotelsGrid } from "@/components/moscow/MoscowHotelsGrid";
 import { MoscowHotelBookingForm } from "@/components/moscow/MoscowHotelBookingForm";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
+import { motion } from "framer-motion";
 
 const MoscowOffers = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const [selectedHotel, setSelectedHotel] = useState<{ title: string; price: string } | null>(null);
 
   const hotels = [
     {
@@ -114,25 +116,55 @@ const MoscowOffers = () => {
     }
   ];
 
+  const handleHotelSelect = (hotel: { title: string; price: string }) => {
+    setSelectedHotel(hotel);
+  };
+
+  const pageVariants = {
+    initial: { opacity: 0 },
+    animate: { 
+      opacity: 1,
+      transition: { 
+        duration: 0.5,
+        staggerChildren: 0.2
+      } 
+    }
+  };
+
+  const sectionVariants = {
+    initial: { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0, transition: { duration: 0.7 } }
+  };
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <motion.div 
+      className="min-h-screen bg-gray-50"
+      initial="initial"
+      animate="animate"
+      variants={pageVariants}
+    >
       <Navbar />
       <MoscowHeader 
         title={isEnglish ? "Luxury Hotels in Moscow" : "فنادق فاخرة في موسكو"}
         description={isEnglish ? "Experience the magic of Moscow" : "عش سحر موسكو"}
       />
       <main className="container mx-auto px-4 py-12">
-        <MoscowHotelsGrid hotels={hotels} />
-        <div className="max-w-3xl mx-auto mt-16">
+        <motion.div variants={sectionVariants}>
+          <MoscowHotelsGrid hotels={hotels} onHotelSelect={handleHotelSelect} />
+        </motion.div>
+        
+        <motion.div 
+          className="max-w-3xl mx-auto mt-16"
+          variants={sectionVariants}
+        >
           <h2 className="text-3xl font-bold text-center mb-8 font-tajawal">
             {isEnglish ? "Book Your Stay" : "احجز إقامتك"}
           </h2>
-          <MoscowHotelBookingForm />
-        </div>
+          <MoscowHotelBookingForm selectedHotel={selectedHotel} />
+        </motion.div>
       </main>
-    </div>
+    </motion.div>
   );
 };
 
 export default MoscowOffers;
-
