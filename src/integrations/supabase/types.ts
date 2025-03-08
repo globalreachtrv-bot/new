@@ -138,6 +138,45 @@ export type Database = {
         }
         Relationships: []
       }
+      services: {
+        Row: {
+          created_at: string | null
+          description_ar: string
+          description_en: string
+          form_type: string
+          id: string
+          image_url: string | null
+          price: string
+          title_ar: string
+          title_en: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          description_ar: string
+          description_en: string
+          form_type: string
+          id?: string
+          image_url?: string | null
+          price: string
+          title_ar: string
+          title_en: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          description_ar?: string
+          description_en?: string
+          form_type?: string
+          id?: string
+          image_url?: string | null
+          price?: string
+          title_ar?: string
+          title_en?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       visitors: {
         Row: {
           id: number

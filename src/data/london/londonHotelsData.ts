@@ -83,6 +83,34 @@ export const londonHotelsEn = [
     image: "/lovable-uploads/aabe53c7-e1f2-42b0-9d3f-94bed114829d.png",
     price: "8507",
     stars: 5
+  },
+  {
+    title: "The Montcalm Marble Arch",
+    description: "Luxury experience in the heart of London",
+    image: "/lovable-uploads/5541304b-644f-4803-9f63-05d3a01fc49a.png",
+    price: "5255",
+    stars: 5
+  },
+  {
+    title: "Lancaster Gate Hotel",
+    description: "Elegant accommodation near Hyde Park",
+    image: "/lovable-uploads/114ccd3c-9609-465a-81da-62bc830b0b67.png",
+    price: "4249",
+    stars: 5
+  },
+  {
+    title: "Hilton London Metropole",
+    description: "Modern luxury with panoramic city views",
+    image: "/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png",
+    price: "6121",
+    stars: 5
+  },
+  {
+    title: "Thistle Marble Arch",
+    description: "Premium hotel in an iconic London location",
+    image: "/lovable-uploads/ed18b203-10e9-4036-986d-75a5ec883a5a.png",
+    price: "11748",
+    stars: 5
   }
 ];
 
@@ -169,6 +197,34 @@ export const londonHotelsAr = [
     description: "فخامة عصرية في منطقة التسوق بلندن",
     image: "/lovable-uploads/aabe53c7-e1f2-42b0-9d3f-94bed114829d.png",
     price: "8507",
+    stars: 5
+  },
+  {
+    title: "فندق ذا مونتكالم ماربل آرتش",
+    description: "تجربة فاخرة في قلب لندن",
+    image: "/lovable-uploads/5541304b-644f-4803-9f63-05d3a01fc49a.png",
+    price: "5255",
+    stars: 5
+  },
+  {
+    title: "فندق لانكستر غيت",
+    description: "إقامة أنيقة بالقرب من هايد بارك",
+    image: "/lovable-uploads/114ccd3c-9609-465a-81da-62bc830b0b67.png",
+    price: "4249",
+    stars: 5
+  },
+  {
+    title: "هيلتون لندن متروبول",
+    description: "فخامة عصرية مع إطلالات بانورامية على المدينة",
+    image: "/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png",
+    price: "6121",
+    stars: 5
+  },
+  {
+    title: "فندق ثيستل ماربل آرتش",
+    description: "فندق متميز في موقع لندن الأيقوني",
+    image: "/lovable-uploads/ed18b203-10e9-4036-986d-75a5ec883a5a.png",
+    price: "11748",
     stars: 5
   }
 ];

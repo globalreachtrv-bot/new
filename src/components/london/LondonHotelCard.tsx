@@ -1,98 +1,96 @@
 
+import React from "react";
 import { motion } from "framer-motion";
-import { Star, Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
-import { useContext, useState } from "react";
-import { LanguageContext } from "../../App";
+import { Star, Clock, Bed, Coffee, CheckCircle } from "lucide-react";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { LondonHotel } from "@/data/london/londonHotelsData";
 
-interface LondonHotelCardProps {
-  title: string;
-  stars: number;
-  description: string;
-  image: string;
-  price: string;
+interface LondonHotelCardProps extends LondonHotel {
   index: number;
 }
 
 export const LondonHotelCard = ({
   title,
-  stars,
   description,
   image,
   price,
+  stars,
   index,
 }: LondonHotelCardProps) => {
-  const { isEnglish } = useContext(LanguageContext);
-  const [imageError, setImageError] = useState(false);
-
-  const handleImageError = () => {
-    console.error("Failed to load hotel image:", title, image);
-    setImageError(true);
+  const variants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        delay: i * 0.1,
+        duration: 0.5,
+      },
+    }),
   };
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col"
+      custom={index}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      variants={variants}
     >
-      <div className="h-[200px] overflow-hidden">
-        <img
-          src={imageError ? "/placeholder.svg" : image}
-          alt={title}
-          className="w-full h-full object-cover"
-          onError={handleImageError}
-        />
-      </div>
-      <div className="p-4 flex-1 flex flex-col">
-        <div className="flex flex-wrap items-center gap-1 mb-2">
-          <h2 className="text-base font-tajawal font-bold text-primary">
-            {title}
-          </h2>
-          <div className="flex items-center gap-0.5">
-            {[...Array(stars)].map((_, i) => (
+      <Card className="h-full overflow-hidden flex flex-col">
+        <div className="relative h-48 overflow-hidden">
+          <img
+            src={image}
+            alt={title}
+            className="w-full h-full object-cover transition-transform hover:scale-105 duration-500"
+          />
+          <div className="absolute top-2 left-2 bg-white/80 backdrop-blur-sm rounded-full px-2 py-1 flex items-center">
+            {Array.from({ length: stars }).map((_, i) => (
               <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
             ))}
           </div>
         </div>
 
-        <p className="text-gray-600 font-tajawal text-xs mb-3 line-clamp-3">
-          {description}
-        </p>
+        <CardHeader className="pb-2">
+          <CardTitle className="text-lg font-tajawal">{title}</CardTitle>
+          <CardDescription className="text-sm font-tajawal line-clamp-2">
+            {description}
+          </CardDescription>
+        </CardHeader>
 
-        <div className="space-y-1.5 mb-3">
-          <div className="flex items-center gap-2 text-gray-600">
-            <Calendar className="w-3 h-3" />
-            <span className="text-xs font-tajawal">
-              {isEnglish ? "7 Days" : "٧ أيام"}
-            </span>
+        <CardContent className="flex-grow pb-2">
+          <div className="flex flex-col gap-2">
+            <div className="flex items-center text-sm text-gray-600">
+              <Clock className="w-4 h-4 mr-2" />
+              <span className="font-tajawal">٧ أيام</span>
+            </div>
+            <div className="flex items-center text-sm text-gray-600">
+              <Bed className="w-4 h-4 mr-2" />
+              <span className="font-tajawal">غرفة فاخرة</span>
+            </div>
+            <div className="flex items-center text-sm text-gray-600">
+              <Coffee className="w-4 h-4 mr-2" />
+              <span className="font-tajawal">إفطار مجاني</span>
+            </div>
+            <div className="flex items-center text-sm text-gray-600">
+              <CheckCircle className="w-4 h-4 mr-2" />
+              <span className="font-tajawal">شامل الضريبة</span>
+            </div>
           </div>
-          <div className="flex items-center gap-2 text-gray-600">
-            <BedDouble className="w-3 h-3" />
-            <span className="text-xs font-tajawal">
-              {isEnglish ? "Luxury Room" : "غرفة فاخرة"}
-            </span>
-          </div>
-          <div className="flex items-center gap-2 text-gray-600">
-            <Coffee className="w-3 h-3" />
-            <span className="text-xs font-tajawal">
-              {isEnglish ? "Breakfast Included" : "إفطار مجاني"}
-            </span>
-          </div>
-          <div className="flex items-center gap-2 text-gray-600">
-            <Receipt className="w-3 h-3" />
-            <span className="text-xs font-tajawal">
-              {isEnglish ? "Tax Included" : "شامل الضريبة"}
-            </span>
-          </div>
-        </div>
+        </CardContent>
 
-        <div className="mt-auto text-right">
-          <p className="text-[#ea384c] font-bold font-tajawal text-lg">
-            {price} {isEnglish ? "SAR" : "ريال"}
-          </p>
-        </div>
-      </div>
+        <CardFooter className="pt-2 border-t mt-auto">
+          <div className="w-full flex justify-between items-center">
+            <div className="text-xl font-bold text-primary font-tajawal">
+              {price} <span className="text-sm font-normal">ريال</span>
+            </div>
+            <Button variant="outline" size="sm" className="font-tajawal">
+              احجز الآن
+            </Button>
+          </div>
+        </CardFooter>
+      </Card>
     </motion.div>
   );
 };
