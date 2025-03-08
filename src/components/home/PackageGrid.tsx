@@ -32,12 +32,13 @@ export const PackageGrid = ({ title, packages, buttonText, className, onPackageC
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {packages.map((pkg, index) => (
-              <PackageCard
-                key={index}
-                package={pkg}
-                buttonText={buttonText}
-                onClick={() => onPackageClick?.(pkg.title)}
-              />
+              <div key={index} className="h-full flex">
+                <PackageCard
+                  package={pkg}
+                  buttonText={buttonText}
+                  onClick={() => onPackageClick?.(pkg.title)}
+                />
+              </div>
             ))}
           </div>
         </motion.div>

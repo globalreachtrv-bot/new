@@ -45,28 +45,36 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
   // Function to format description with HTML content including icons
   const renderDescription = () => {
     const descLines = pkg.description.split('\n');
+    
     return descLines.map((line, index) => {
-      // Check if the line includes icon placeholders
-      if (line.includes("<Calendar") || line.includes("<Plane") || 
-          line.includes("<Star") || line.includes("<Coffee") || 
-          line.includes("<Car") || line.includes("<Hotel")) {
-        // Return the raw HTML to be rendered
-        return (
-          <p 
-            key={index} 
-            className="text-gray-600 font-tajawal mb-1"
-            dangerouslySetInnerHTML={{ __html: line }}
-          />
-        );
-      }
-      
-      // Regular line without icon
+      // Process the line for icon components by using dangerouslySetInnerHTML
+      const processedLine = line
+        .replace(/<Hotel/g, "&lt;Hotel")
+        .replace(/<Star/g, "&lt;Star")
+        .replace(/<Coffee/g, "&lt;Coffee")
+        .replace(/<Car/g, "&lt;Car")
+        .replace(/<Calendar/g, "&lt;Calendar")
+        .replace(/<Plane/g, "&lt;Plane");
+        
       return (
-        <p 
-          key={index} 
-          className="text-gray-600 font-tajawal mb-1"
-          dangerouslySetInnerHTML={{ __html: line }}
-        />
+        <p key={index} className="text-gray-600 font-tajawal mb-1 flex items-center">
+          {line.includes("<Hotel") ? <Hotel className="w-4 h-4 mr-2 text-primary" /> : null}
+          {line.includes("<Star") ? <Star className="w-4 h-4 mr-2 text-primary" /> : null}
+          {line.includes("<Coffee") ? <Coffee className="w-4 h-4 mr-2 text-primary" /> : null}
+          {line.includes("<Car") ? <Car className="w-4 h-4 mr-2 text-primary" /> : null}
+          {line.includes("<Calendar") ? <Calendar className="w-4 h-4 mr-2 text-primary" /> : null}
+          {line.includes("<Plane") ? <Plane className="w-4 h-4 mr-2 text-primary" /> : null}
+          
+          <span dangerouslySetInnerHTML={{ 
+            __html: line
+              .replace(/<Hotel.*?\/>/g, "")
+              .replace(/<Star.*?\/>/g, "")
+              .replace(/<Coffee.*?\/>/g, "")
+              .replace(/<Car.*?\/>/g, "")
+              .replace(/<Calendar.*?\/>/g, "")
+              .replace(/<Plane.*?\/>/g, "")
+          }} />
+        </p>
       );
     });
   };
@@ -93,7 +101,7 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
           {renderDescription()}
         </div>
         <div className="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
-          {pkg.price && <p className="text-accent font-tajawal font-bold">{pkg.price}</p>}
+          {pkg.price && <p className="text-accent font-tajawal font-bold text-lg">{pkg.price}</p>}
           <Button 
             onClick={handleClick}
             className="font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white"
