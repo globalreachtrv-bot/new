@@ -4,14 +4,24 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { UseFormReturn } from "react-hook-form";
 import { FormValues, resorts, resortsAr } from "./types";
+import { useEffect } from "react";
 
 interface ResortSelectProps {
   form: UseFormReturn<FormValues>;
   isEnglish: boolean;
+  selectedResort?: { title: string; price: string } | null;
 }
 
-export const ResortSelect = ({ form, isEnglish }: ResortSelectProps) => {
+export const ResortSelect = ({ form, isEnglish, selectedResort }: ResortSelectProps) => {
   const resortList = isEnglish ? resorts : resortsAr;
+
+  // Update form when selectedResort changes
+  useEffect(() => {
+    if (selectedResort) {
+      form.setValue("resort", selectedResort.title);
+      form.setValue("price", selectedResort.price);
+    }
+  }, [selectedResort, form]);
 
   const handleResortChange = (value: string) => {
     const selectedResort = resortList.find(r => r.name === value);
@@ -31,7 +41,7 @@ export const ResortSelect = ({ form, isEnglish }: ResortSelectProps) => {
             <FormLabel className="font-tajawal">
               {isEnglish ? "Select Resort" : "اختر المنتجع"}
             </FormLabel>
-            <Select onValueChange={handleResortChange} defaultValue={field.value}>
+            <Select onValueChange={handleResortChange} value={field.value}>
               <FormControl>
                 <SelectTrigger className="bg-white font-tajawal">
                   <SelectValue placeholder={isEnglish ? "Select Resort" : "اختر المنتجع"} />

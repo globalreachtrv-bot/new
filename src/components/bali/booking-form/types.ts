@@ -9,6 +9,9 @@ export const formSchema = z.object({
   date: z.date({
     required_error: "Please select a date",
   }),
+  checkOut: z.date({
+    required_error: "Please select a checkout date",
+  }),
   fullName: z.string().min(2, {
     message: "Name must be at least 2 characters",
   }),
@@ -16,76 +19,29 @@ export const formSchema = z.object({
     message: "Phone number must be at least 10 digits",
   }),
   email: z.string().email({ message: "Please enter a valid email" }).optional().or(z.literal("")),
+  guests: z.string().default("2"),
 });
 
 export type FormValues = z.infer<typeof formSchema>;
 
 export const resorts = [
-  {
-    name: "Hilton Bali Resort",
-    price: "5614"
-  },
-  {
-    name: "Inaya Putri Bali Resort",
-    price: "7560"
-  },
-  {
-    name: "The Westin Nusa Dua Bali Resort",
-    price: "7293"
-  },
-  {
-    name: "The Seminyak Beach Resort & Spa",
-    price: "10257"
-  },
-  {
-    name: "Kayumanis Ubud Resort",
-    price: "9385"
-  },
-  {
-    name: "Kajane Mua",
-    price: "8500"
-  },
-  {
-    name: "Pita Maha Resort & Spa",
-    price: "6677"
-  },
-  {
-    name: "Maya Ubud Resort & Spa",
-    price: "9500"
-  }
+  { name: "Hilton Bali Resort", price: "5614" },
+  { name: "Inaya Putri Bali Resort", price: "7560" },
+  { name: "The Westin Nusa Dua Bali Resort", price: "7293" },
+  { name: "The Seminyak Beach Resort & Spa", price: "10257" },
+  { name: "Kayumanis Ubud Resort", price: "9385" },
+  { name: "Kajane Mua", price: "8500" },
+  { name: "Pita Maha Resort & Spa", price: "6677" },
+  { name: "Maya Ubud Resort & Spa", price: "9500" },
 ];
 
 export const resortsAr = [
-  {
-    name: "منتجع هيلتون بالي",
-    price: "5614"
-  },
-  {
-    name: "منتجع إنايا بوتري بالي",
-    price: "7560"
-  },
-  {
-    name: "منتجع ذا ويستن نوسا دوا بالي",
-    price: "7293"
-  },
-  {
-    name: "منتجع وسبا ذا سيمينياك بيتش",
-    price: "10257"
-  },
-  {
-    name: "منتجع كايون أوبود",
-    price: "9385"
-  },
-  {
-    name: "كاجاني موا",
-    price: "8500"
-  },
-  {
-    name: "منتجع وسبا بيتا مها",
-    price: "6677"
-  },
-  {
-    name: "منتجع وسبا مايا أوبود",
-    price: "9500"
-  }
+  { name: "منتجع هيلتون بالي", price: "5614" },
+  { name: "منتجع إنايا بوتري بالي", price: "7560" },
+  { name: "منتجع ذا ويستن نوسا دوا بالي", price: "7293" },
+  { name: "منتجع وسبا ذا سيمينياك بيتش", price: "10257" },
+  { name: "منتجع كايون أوبود", price: "9385" },
+  { name: "كاجاني موا", price: "8500" },
+  { name: "منتجع وسبا بيتا مها", price: "6677" },
+  { name: "منتجع وسبا مايا أوبود", price: "9500" },
 ];

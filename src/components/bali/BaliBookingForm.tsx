@@ -2,16 +2,21 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Form } from "@/components/ui/form";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { LanguageContext } from "../../App";
 import { toast } from "sonner";
-import { FormValues, formSchema } from "../london/booking-form/types";
+import { FormValues, formSchema } from "./booking-form/types";
 import { ResortSelect } from "./booking-form/ResortSelect";
-import { DatePicker } from "../london/booking-form/DatePicker";
+import { DatePicker } from "./booking-form/DatePicker";
 import { PersonalInfoFields } from "../london/booking-form/PersonalInfoFields";
 import { supabase } from "@/integrations/supabase/client";
+import { motion } from "framer-motion";
 
-export function BaliBookingForm() {
+interface BaliBookingFormProps {
+  selectedResort?: { title: string; price: string } | null;
+}
+
+export function BaliBookingForm({ selectedResort }: BaliBookingFormProps = {}) {
   const { isEnglish } = useContext(LanguageContext);
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -19,12 +24,21 @@ export function BaliBookingForm() {
       resort: "",
       price: "",
       date: new Date(),
+      checkOut: new Date(new Date().setDate(new Date().getDate() + 10)),
       fullName: "",
       email: "",
       phone: "",
       guests: "2",
     },
   });
+
+  // Update form when selectedResort changes
+  useEffect(() => {
+    if (selectedResort) {
+      form.setValue("resort", selectedResort.title);
+      form.setValue("price", selectedResort.price);
+    }
+  }, [selectedResort, form]);
 
   async function onSubmit(values: FormValues) {
     try {
@@ -37,7 +51,10 @@ export function BaliBookingForm() {
       if (error) throw error;
 
       toast.success(isEnglish ? "Booking request sent successfully!" : "تم إرسال طلب الحجز بنجاح!");
-      form.reset();
+      form.reset({
+        date: new Date(),
+        checkOut: new Date(new Date().setDate(new Date().getDate() + 10)),
+      });
     } catch (error) {
       console.error('Error submitting booking:', error);
       toast.error(isEnglish ? "Error sending booking request. Please try again." : "خطأ في إرسال طلب الحجز. يرجى المحاولة مرة أخرى.");
@@ -45,18 +62,43 @@ export function BaliBookingForm() {
   }
 
   return (
-    <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 bg-white/95 p-6 rounded-xl shadow-lg">
-        <ResortSelect form={form} isEnglish={isEnglish} />
-        <DatePicker form={form} isEnglish={isEnglish} />
-        <PersonalInfoFields form={form} isEnglish={isEnglish} />
-        <button 
-          type="submit" 
-          className="w-full bg-[#ea384c] hover:bg-[#ea384c]/90 text-white rounded-md py-3 font-tajawal text-lg transition-colors"
-        >
-          {isEnglish ? "Send Request" : "إرسال الطلب"}
-        </button>
-      </form>
-    </Form>
+    <div id="booking-form">
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 bg-white/95 p-6 rounded-xl shadow-lg backdrop-blur-sm">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <ResortSelect form={form} isEnglish={isEnglish} selectedResort={selectedResort} />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: 0.1 }}
+          >
+            <DatePicker form={form} isEnglish={isEnglish} />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: 0.2 }}
+          >
+            <PersonalInfoFields form={form} isEnglish={isEnglish} />
+          </motion.div>
+
+          <motion.button 
+            type="submit" 
+            className="w-full bg-[#ea384c] hover:bg-[#ea384c]/90 text-white rounded-md py-3 font-tajawal text-lg transition-colors"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            {isEnglish ? "Send Request" : "إرسال الطلب"}
+          </motion.button>
+        </form>
+      </Form>
+    </div>
   );
 }

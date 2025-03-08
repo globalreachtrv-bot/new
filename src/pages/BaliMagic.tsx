@@ -1,14 +1,15 @@
 
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
-import { HotelCard } from "@/components/hotels/HotelCard";
 import { motion } from "framer-motion";
 import { BaliBookingForm } from "@/components/bali/BaliBookingForm";
-import { Star } from "lucide-react";
+import { Star, Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const BaliMagic = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const [selectedResort, setSelectedResort] = useState<{ title: string; price: string } | null>(null);
 
   const hotels = [
     {
@@ -85,6 +86,16 @@ const BaliMagic = () => {
     },
   ];
 
+  const handleBookNow = (hotel: { title: string; price: string }) => {
+    setSelectedResort(hotel);
+    
+    // Scroll to booking form
+    const bookingForm = document.getElementById('booking-form');
+    if (bookingForm) {
+      bookingForm.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
@@ -114,7 +125,7 @@ const BaliMagic = () => {
       </div>
 
       <main className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-7xl mx-auto mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto mb-12">
           {hotels.map((hotel, index) => (
             <motion.div
               key={index}
@@ -122,6 +133,7 @@ const BaliMagic = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
               className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col"
+              whileHover={{ y: -5 }}
             >
               <div className="h-[200px] relative">
                 <img 
@@ -139,12 +151,56 @@ const BaliMagic = () => {
                 <h3 className="text-lg font-bold font-tajawal text-gray-900 mb-2 line-clamp-1">
                   {hotel.title}
                 </h3>
-                <p className="text-sm text-gray-600 font-tajawal whitespace-pre-line leading-relaxed flex-grow">
+                
+                <div className="space-y-1.5 mb-3">
+                  <div className="flex items-center gap-2 text-gray-600">
+                    <Calendar className="w-3 h-3" />
+                    <span className="text-xs font-tajawal">
+                      {isEnglish ? "9 Nights" : "٩ ليالي"}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 text-gray-600">
+                    <BedDouble className="w-3 h-3" />
+                    <span className="text-xs font-tajawal">
+                      {isEnglish ? "Luxury Room" : "غرفة فاخرة"}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 text-gray-600">
+                    <Coffee className="w-3 h-3" />
+                    <span className="text-xs font-tajawal">
+                      {isEnglish ? "Breakfast Included" : "إفطار مجاني"}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 text-gray-600">
+                    <Receipt className="w-3 h-3" />
+                    <span className="text-xs font-tajawal">
+                      {isEnglish ? "Tax Included" : "شامل الضريبة"}
+                    </span>
+                  </div>
+                </div>
+                
+                <p className="text-sm text-gray-600 font-tajawal whitespace-pre-line leading-relaxed flex-grow mt-1">
                   {hotel.description}
                 </p>
-                <p className="text-[#ea384c] font-bold font-tajawal text-xl mt-4">
-                  {hotel.price} {isEnglish ? "SAR" : "ريال"}
-                </p>
+                
+                <div className="mt-auto pt-4 flex items-center justify-between">
+                  <p className="text-[#ea384c] font-bold font-tajawal text-xl">
+                    {hotel.price} {isEnglish ? "SAR" : "ريال"}
+                  </p>
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <Button 
+                      onClick={() => handleBookNow({ title: hotel.title, price: hotel.price })}
+                      variant="outline" 
+                      size="sm" 
+                      className="font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 text-white border-transparent hover:from-purple-600 hover:to-pink-600 hover:text-white"
+                    >
+                      {isEnglish ? "Book Now" : "احجز الآن"}
+                    </Button>
+                  </motion.div>
+                </div>
               </div>
             </motion.div>
           ))}
@@ -156,7 +212,10 @@ const BaliMagic = () => {
             animate={{ opacity: 1, y: 0 }}
             className="bg-white rounded-xl shadow-lg p-8"
           >
-            <BaliBookingForm />
+            <h2 className="text-2xl font-bold font-tajawal text-center mb-6 text-gray-800">
+              {isEnglish ? "Book Your Bali Experience" : "احجز تجربتك في بالي"}
+            </h2>
+            <BaliBookingForm selectedResort={selectedResort} />
           </motion.div>
         </div>
       </main>
