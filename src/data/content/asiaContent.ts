@@ -20,8 +20,8 @@ export const getAsiaPackagesContent = (isEnglish: boolean) => ({
     },
     {
       title: isEnglish ? "Malaysia Experience" : "ماليزيا",
-      price: isEnglish ? "7,800 SAR" : "7,800 ريال",
-      description: isEnglish ? "5 days in the jewel of Asia with luxury stays and attractions" : "5 أيام في جوهرة آسيا مع إقامة فاخرة ومعالم سياحية",
+      price: isEnglish ? "9,487 SAR" : "9,487 ريال",
+      description: isEnglish ? "11 days in the jewel of Asia with luxury stays and attractions" : "11 أيام في جوهرة آسيا مع إقامة فاخرة ومعالم سياحية",
       image: "/lovable-uploads/e52fd395-0a47-46cb-bf81-9c2d1234512c.png",
       link: "/malaysia-packages"
     },

@@ -4,15 +4,18 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { UseFormReturn } from "react-hook-form";
 import { FormValues, packages, packagesAr } from "./types";
+import { useEffect } from "react";
 
 interface PackageSelectProps {
   form: UseFormReturn<FormValues>;
   isEnglish: boolean;
+  selectedPackage?: { title: string; price: string } | null;
 }
 
-export const PackageSelect = ({ form, isEnglish }: PackageSelectProps) => {
+export const PackageSelect = ({ form, isEnglish, selectedPackage }: PackageSelectProps) => {
   const packageList = isEnglish ? packages : packagesAr;
 
+  // Handle package selection changes
   const handlePackageChange = (value: string) => {
     const selectedPackage = packageList.find(p => p.name === value);
     form.setValue("packageType", value);
@@ -20,6 +23,14 @@ export const PackageSelect = ({ form, isEnglish }: PackageSelectProps) => {
       form.setValue("price", selectedPackage.price);
     }
   };
+
+  // Update form when selectedPackage changes
+  useEffect(() => {
+    if (selectedPackage) {
+      form.setValue("packageType", selectedPackage.title);
+      form.setValue("price", selectedPackage.price);
+    }
+  }, [selectedPackage, form]);
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -31,7 +42,7 @@ export const PackageSelect = ({ form, isEnglish }: PackageSelectProps) => {
             <FormLabel className="font-tajawal">
               {isEnglish ? "Select Package" : "اختر الباكج"}
             </FormLabel>
-            <Select onValueChange={handlePackageChange} defaultValue={field.value}>
+            <Select onValueChange={handlePackageChange} value={field.value}>
               <FormControl>
                 <SelectTrigger className="bg-white font-tajawal">
                   <SelectValue placeholder={isEnglish ? "Select Package" : "اختر الباكج"} />

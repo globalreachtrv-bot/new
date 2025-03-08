@@ -9,6 +9,9 @@ export const formSchema = z.object({
   date: z.date({
     required_error: "Please select a date",
   }),
+  checkOut: z.date({
+    required_error: "Please select a checkout date",
+  }),
   fullName: z.string().min(2, {
     message: "Name must be at least 2 characters",
   }),
@@ -26,29 +29,35 @@ export type FormValues = z.infer<typeof formSchema>;
 export const packages = [
   {
     name: "Kuala Lumpur City Break",
-    price: "9487"
+    price: "9487",
+    days: 11
   },
   {
     name: "Langkawi Paradise",
-    price: "9478"
+    price: "9478",
+    days: 11
   },
   {
     name: "Penang Heritage",
-    price: "13618"
+    price: "13618",
+    days: 13
   }
 ];
 
 export const packagesAr = [
   {
     name: "بكج شهر عسل 1",
-    price: "9487"
+    price: "9487",
+    days: 11
   },
   {
     name: "باكج شهر عسل 2",
-    price: "9478"
+    price: "9478",
+    days: 11
   },
   {
     name: "باكج VIP",
-    price: "13618"
+    price: "13618",
+    days: 13
   }
 ];
