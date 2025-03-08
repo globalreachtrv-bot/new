@@ -29,17 +29,17 @@ export type FormValues = z.infer<typeof formSchema>;
 export const packages = [
   {
     name: "Kuala Lumpur City Break",
-    price: "9487",
+    price: "10580",
     days: 11
   },
   {
     name: "Langkawi Paradise",
-    price: "9478",
+    price: "10580",
     days: 11
   },
   {
     name: "Penang Heritage",
-    price: "13618",
+    price: "14860",
     days: 13
   }
 ];
@@ -47,17 +47,17 @@ export const packages = [
 export const packagesAr = [
   {
     name: "بكج شهر عسل 1",
-    price: "9487",
+    price: "10580",
     days: 11
   },
   {
     name: "باكج شهر عسل 2",
-    price: "9478",
+    price: "10580",
     days: 11
   },
   {
     name: "باكج VIP",
-    price: "13618",
+    price: "14860",
     days: 13
   }
 ];

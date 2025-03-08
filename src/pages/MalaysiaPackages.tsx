@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -39,7 +38,7 @@ const MalaysiaPackages = () => {
         "منتجع برجايا لانكاوي",
         "فندق ومنتجع بولمان كوالالمبور سيتي سنتر"
       ],
-      price: isEnglish ? "From $700" : "9,487 ريال",
+      price: isEnglish ? "From $700" : "10580 ريال",
       image: "/lovable-uploads/8f931583-df4d-445b-bac8-dedf79e663a4.png",
       days: 11
     },
@@ -66,7 +65,7 @@ const MalaysiaPackages = () => {
         "منتجع باركرويال بينانغ",
         "فندق W كوالالمبور"
       ],
-      price: isEnglish ? "From $900" : "9,478 ريال",
+      price: isEnglish ? "From $900" : "10580 ريال",
       image: "/lovable-uploads/2d174590-40b9-49b9-82a7-89d198dfa5f8.png",
       days: 11
     },
@@ -95,7 +94,7 @@ const MalaysiaPackages = () => {
         "شانغريلا جولدن ساندس، بينانغ",
         "فندق ومنتجع بولمان كوالالمبور سيتي سنتر"
       ],
-      price: isEnglish ? "From $750" : "13,618 ريال",
+      price: isEnglish ? "From $750" : "14860 ريال",
       image: "/lovable-uploads/47327ce4-6759-423a-beea-7c7fb5347357.png",
       days: 13
     }
