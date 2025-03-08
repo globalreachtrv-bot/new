@@ -108,7 +108,7 @@ export const londonHotelsEn = [
   {
     title: "Thistle Marble Arch",
     description: "Premium hotel in an iconic London location",
-    image: "/lovable-uploads/ed18b203-10e9-4036-986d-75a5ec883a5a.png",
+    image: "/lovable-uploads/e9eaefbf-c7be-43b2-ab64-99ade5b1a0af.png",
     price: "11748",
     stars: 5
   }
@@ -223,7 +223,7 @@ export const londonHotelsAr = [
   {
     title: "فندق ثيستل ماربل آرتش",
     description: "فندق متميز في موقع لندن الأيقوني",
-    image: "/lovable-uploads/ed18b203-10e9-4036-986d-75a5ec883a5a.png",
+    image: "/lovable-uploads/e9eaefbf-c7be-43b2-ab64-99ade5b1a0af.png",
     price: "11748",
     stars: 5
   }
