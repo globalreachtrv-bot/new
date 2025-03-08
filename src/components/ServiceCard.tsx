@@ -34,13 +34,13 @@ export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardPr
       whileHover={{ scale: 1.05 }}
       transition={{ duration: 0.3 }}
       onClick={handleClick}
-      className="bg-white/80 backdrop-blur-sm p-8 rounded-xl shadow-xl hover:shadow-2xl transition-all border border-white/20 cursor-pointer flex flex-col"
+      className="bg-white/80 backdrop-blur-sm p-8 rounded-xl shadow-xl hover:shadow-2xl transition-all border border-white/20 cursor-pointer flex flex-col h-full"
     >
       <div className="flex items-center justify-center w-16 h-16 bg-accent/10 rounded-full mb-6 mx-auto transform transition-transform hover:rotate-12">
         {icon}
       </div>
       <h3 className="text-2xl font-tajawal font-bold text-primary mb-4 text-center">{title}</h3>
-      <p className="text-gray-600 font-tajawal text-center leading-relaxed mb-6">{description}</p>
+      <p className="text-gray-600 font-tajawal text-center leading-relaxed mb-6 flex-grow">{description}</p>
       <div className="mt-auto text-center">
         <span className="inline-block px-4 py-2 border-2 border-accent/20 rounded-lg text-accent font-tajawal text-sm hover:bg-accent/10 transition-colors">
           {title === "Car Rental" || title === "تأجير السيارات" 

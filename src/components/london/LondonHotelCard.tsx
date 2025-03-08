@@ -81,8 +81,8 @@ export const LondonHotelCard = ({
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="flex-grow pb-2">
-          <div className="flex flex-col gap-2">
+        <CardContent className="flex-grow pb-2 flex flex-col">
+          <div className="flex flex-col gap-2 flex-grow">
             <div className="flex items-center text-sm text-gray-600">
               <Clock className="w-4 h-4 mr-2 text-accent/80" />
               <span className="font-tajawal">{isEnglish ? "7 Days" : "٧ أيام"}</span>

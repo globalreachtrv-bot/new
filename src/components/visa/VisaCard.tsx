@@ -30,7 +30,7 @@ export const VisaCard = ({
       onClick={onClick}
       className="cursor-pointer transform transition-transform hover:scale-105"
     >
-      <Card className="hover:shadow-lg transition-shadow aspect-[4/5] max-w-[300px] mx-auto flex flex-col">
+      <Card className="hover:shadow-lg transition-shadow max-w-[300px] mx-auto flex flex-col h-full">
         <div className="h-[40%] overflow-hidden">
           <img 
             src={image} 
@@ -44,12 +44,14 @@ export const VisaCard = ({
           </div>
           <CardTitle className="font-tajawal text-lg line-clamp-1">{title}</CardTitle>
         </CardHeader>
-        <CardContent className="p-4 pt-0 flex-grow flex flex-col justify-between">
-          <div>
+        <CardContent className="p-4 pt-0 flex-grow flex flex-col">
+          <div className="flex-grow">
             <p className="text-gray-600 font-tajawal text-sm mb-2 line-clamp-2">{description}</p>
-            <p className="text-gray-600 font-tajawal text-sm mb-3">{duration}</p>
+            <p className="text-gray-600 font-tajawal text-sm">{duration}</p>
           </div>
-          <p className="text-accent font-tajawal font-bold text-sm">{price}</p>
+          <div className="mt-auto pt-3 border-t border-gray-100">
+            <p className="text-accent font-tajawal font-bold text-sm">{price}</p>
+          </div>
         </CardContent>
       </Card>
     </motion.div>

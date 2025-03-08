@@ -31,7 +31,7 @@ export const CarCard: React.FC<CarCardProps> = ({ deal, index }) => {
         boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)"
       }}
     >
-      <Card className="overflow-hidden border-0 shadow-lg transition-all duration-300 h-full">
+      <Card className="overflow-hidden border-0 shadow-lg transition-all duration-300 h-full flex flex-col">
         <div className="relative">
           <div 
             className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300"
@@ -54,30 +54,28 @@ export const CarCard: React.FC<CarCardProps> = ({ deal, index }) => {
           <CardTitle className="font-tajawal text-xl">{deal.title}</CardTitle>
           <p className="text-gray-600 font-tajawal text-sm">{deal.description}</p>
         </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            <div className="space-y-2">
-              {featuresList.map((feature, i) => (
-                <div key={i} className="flex items-center text-sm">
-                  <Check className="w-4 h-4 text-accent mr-2 flex-shrink-0" />
-                  <span className="text-gray-700 font-tajawal">{feature}</span>
-                </div>
-              ))}
-            </div>
-            
-            <div className="flex justify-between items-center pt-4 border-t border-gray-100">
-              <p className="text-accent font-tajawal font-bold text-lg">{deal.price}</p>
-              <motion.button 
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className={cn(
-                  "px-3 py-1.5 rounded-lg text-sm font-medium text-white",
-                  "bg-accent hover:bg-accent/90 transition-colors duration-200"
-                )}
-              >
-                Book Now
-              </motion.button>
-            </div>
+        <CardContent className="p-4 flex-grow flex flex-col">
+          <div className="space-y-2 mb-4">
+            {featuresList.map((feature, i) => (
+              <div key={i} className="flex items-center text-sm">
+                <Check className="w-4 h-4 text-accent mr-2 flex-shrink-0" />
+                <span className="text-gray-700 font-tajawal">{feature}</span>
+              </div>
+            ))}
+          </div>
+          
+          <div className="flex justify-between items-center mt-auto pt-4 border-t border-gray-100">
+            <p className="text-accent font-tajawal font-bold text-lg">{deal.price}</p>
+            <motion.button 
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className={cn(
+                "px-3 py-1.5 rounded-lg text-sm font-medium text-white",
+                "bg-accent hover:bg-accent/90 transition-colors duration-200"
+              )}
+            >
+              Book Now
+            </motion.button>
           </div>
         </CardContent>
       </Card>

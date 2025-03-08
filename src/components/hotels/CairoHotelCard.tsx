@@ -46,7 +46,7 @@ export const CairoHotelCard = ({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="bg-white rounded-xl shadow-lg overflow-hidden h-[400px] flex flex-col hover:shadow-2xl transition-all duration-300"
+      className="bg-white rounded-xl shadow-lg overflow-hidden flex flex-col hover:shadow-2xl transition-all duration-300 h-[400px]"
       whileHover={{ y: -5 }}
     >
       <div className="h-[150px] overflow-hidden flex-shrink-0 relative group">
@@ -61,7 +61,7 @@ export const CairoHotelCard = ({
           ))}
         </div>
       </div>
-      <div className="p-4 flex flex-col h-[250px]"> 
+      <div className="p-4 flex flex-col flex-grow"> 
         <div className="flex flex-wrap items-center gap-1 mb-2">
           <h2 className="text-base font-tajawal font-bold text-primary">
             {title}
@@ -99,7 +99,7 @@ export const CairoHotelCard = ({
           </div>
         </div>
 
-        <div className="flex items-center justify-between mt-2">
+        <div className="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
           <p className="text-accent font-bold font-tajawal text-lg">
             {price} {isEnglish ? "SAR" : "ريال"}
           </p>
@@ -121,4 +121,3 @@ export const CairoHotelCard = ({
     </motion.div>
   );
 };
-

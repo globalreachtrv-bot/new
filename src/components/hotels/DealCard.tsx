@@ -110,26 +110,28 @@ export const DealCard = ({
           />
         </CardContent>
         
-        <CardFooter className="p-4 pt-2 flex items-center justify-between mt-auto">
-          <div className="flex items-center gap-1">
-            <Gift className="h-4 w-4 text-accent" />
-            <p className="font-tajawal font-bold text-accent">
-              {price}
-            </p>
-          </div>
-          
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={handleBookNow}
-          >
-            <Button 
-              size="sm" 
-              className="font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 text-white border-transparent hover:from-purple-600 hover:to-pink-600 hover:text-white"
+        <CardFooter className="p-4 pt-2 mt-auto border-t border-gray-100">
+          <div className="w-full flex items-center justify-between">
+            <div className="flex items-center gap-1">
+              <Gift className="h-4 w-4 text-accent" />
+              <p className="font-tajawal font-bold text-accent">
+                {price}
+              </p>
+            </div>
+            
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={handleBookNow}
             >
-              {bookNowText}
-            </Button>
-          </motion.div>
+              <Button 
+                size="sm" 
+                className="font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 text-white border-transparent hover:from-purple-600 hover:to-pink-600 hover:text-white"
+              >
+                {bookNowText}
+              </Button>
+            </motion.div>
+          </div>
         </CardFooter>
       </Card>
     </motion.div>
