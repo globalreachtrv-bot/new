@@ -1,4 +1,3 @@
-
 import { FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -9,6 +8,7 @@ import { ar } from 'date-fns/locale';
 import { cn } from "@/lib/utils";
 import { UseFormReturn } from "react-hook-form";
 import { FormValues } from "./types";
+import { useEffect } from "react";
 
 interface DatePickerProps {
   form: UseFormReturn<FormValues>;
@@ -16,6 +16,20 @@ interface DatePickerProps {
 }
 
 export const DatePicker = ({ form, isEnglish }: DatePickerProps) => {
+  // When check-in date changes, automatically update check-out date to be 7 days later
+  useEffect(() => {
+    const subscription = form.watch((value, { name }) => {
+      if (name === 'checkIn' && value.checkIn) {
+        const checkInDate = new Date(value.checkIn);
+        const checkOutDate = new Date(checkInDate);
+        checkOutDate.setDate(checkInDate.getDate() + 7);
+        form.setValue('checkOut', checkOutDate);
+      }
+    });
+    
+    return () => subscription.unsubscribe();
+  }, [form]);
+
   // Determine which date field to use - default to 'date' but check for the London-specific 'checkIn'/'checkOut' fields
   const dateFieldName = form.getValues("checkIn") !== undefined ? "checkIn" : "date";
   const checkOutFieldName = "checkOut";
@@ -117,7 +131,9 @@ export const DatePicker = ({ form, isEnglish }: DatePickerProps) => {
           render={({ field }) => (
             <FormItem className="flex flex-col">
               <FormLabel className="font-tajawal">
-                {isEnglish ? "Check-out Date" : "تاريخ المغادرة"}
+                {isEnglish 
+                  ? "Check-out Date (7 Days Per Offer)" 
+                  : "تاريخ المغادرة في 7 أيام حسب العرض"}
               </FormLabel>
               <Popover>
                 <PopoverTrigger asChild>
