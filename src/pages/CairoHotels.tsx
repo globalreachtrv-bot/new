@@ -1,7 +1,7 @@
 
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { CairoHotelCard } from "@/components/hotels/CairoHotelCard";
 import { cairoHotelsContent } from "@/data/cairoHotelsContent";
@@ -9,6 +9,7 @@ import { CairoHotelBookingForm } from "@/components/cairo/CairoHotelBookingForm"
 
 const CairoHotels = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const [selectedHotel, setSelectedHotel] = useState<{ title: string; price: string } | null>(null);
 
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = cairoHotelsContent[currentLang];
@@ -53,6 +54,10 @@ const CairoHotels = () => {
     }
   ];
 
+  const handleBookNow = (hotel: { title: string; price: string }) => {
+    setSelectedHotel(hotel);
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
@@ -80,20 +85,31 @@ const CairoHotels = () => {
       </div>
 
       <main className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-7xl mx-auto mb-12">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-7xl mx-auto mb-12"
+        >
           {text.hotels.map((hotel, index) => (
             <CairoHotelCard
               key={index}
               {...hotel}
-              onBookNow={() => {}}
+              onBookNow={handleBookNow}
               bookNowText={text.bookNow}
               index={index}
             />
           ))}
-        </div>
+        </motion.div>
         
         {/* Sharm El Sheikh Resorts Section */}
-        <div className="mt-16 mb-12">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+          className="mt-16 mb-12"
+        >
           <h2 className="text-3xl font-bold text-center mb-8 font-tajawal">
             {isEnglish ? "Sharm El Sheikh Resorts" : "منتجعات شرم الشيخ"}
           </h2>
@@ -105,20 +121,27 @@ const CairoHotels = () => {
                 images={resort.images}
                 stars={resort.stars}
                 description={resort.description}
-                onBookNow={() => {}}
+                onBookNow={handleBookNow}
                 bookNowText={text.bookNow}
                 index={index + text.hotels.length}
               />
             ))}
           </div>
-        </div>
+        </motion.div>
 
-        <div className="max-w-3xl mx-auto">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          viewport={{ once: true }}
+          className="max-w-3xl mx-auto"
+          id="booking-form"
+        >
           <h2 className="text-3xl font-bold text-center mb-8 font-tajawal">
             {isEnglish ? "Book Your 5 Days Stay" : "احجز إقامتك ٥ أيام"}
           </h2>
-          <CairoHotelBookingForm />
-        </div>
+          <CairoHotelBookingForm selectedHotel={selectedHotel} />
+        </motion.div>
       </main>
     </div>
   );

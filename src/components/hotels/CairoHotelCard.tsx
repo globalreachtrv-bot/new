@@ -7,7 +7,7 @@ import { LanguageContext } from "../../App";
 import { Button } from "@/components/ui/button";
 
 interface CairoHotelCardProps extends Hotel {
-  onBookNow: () => void;
+  onBookNow: (hotel: { title: string; price: string }) => void;
   bookNowText: string;
   index: number;
 }
@@ -31,30 +31,41 @@ export const CairoHotelCard = ({
 
   const price = extractPriceFromDescription(description);
 
+  const handleBookNow = () => {
+    onBookNow({ title, price });
+    
+    // Scroll to booking form
+    const bookingForm = document.getElementById('booking-form');
+    if (bookingForm) {
+      bookingForm.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: index * 0.1 }}
-      className="bg-white rounded-xl shadow-lg overflow-hidden h-[400px] flex flex-col"
+      className="bg-white rounded-xl shadow-lg overflow-hidden h-[400px] flex flex-col hover:shadow-2xl transition-all duration-300"
+      whileHover={{ y: -5 }}
     >
-      <div className="h-[150px] overflow-hidden flex-shrink-0">
+      <div className="h-[150px] overflow-hidden flex-shrink-0 relative group">
         <img 
           src={images[0]}
           alt={title}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
+        <div className="absolute top-2 left-2 bg-white/80 backdrop-blur-sm rounded-full py-1 px-2 flex items-center">
+          {[...Array(stars)].map((_, i) => (
+            <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+          ))}
+        </div>
       </div>
       <div className="p-4 flex flex-col h-[250px]"> 
         <div className="flex flex-wrap items-center gap-1 mb-2">
           <h2 className="text-base font-tajawal font-bold text-primary">
             {title}
           </h2>
-          <div className="flex items-center gap-0.5">
-            {[...Array(stars)].map((_, i) => (
-              <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-            ))}
-          </div>
         </div>
 
         <p className="text-gray-600 font-tajawal text-xs mb-3 line-clamp-3">
@@ -88,12 +99,26 @@ export const CairoHotelCard = ({
           </div>
         </div>
 
-        <div className="flex items-center justify-center h-[40px]">
-          <p className="text-[#ea384c] font-bold font-tajawal text-lg">
+        <div className="flex items-center justify-between mt-2">
+          <p className="text-accent font-bold font-tajawal text-lg">
             {price} {isEnglish ? "SAR" : "ريال"}
           </p>
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <Button 
+              onClick={handleBookNow}
+              variant="outline" 
+              size="sm" 
+              className="font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 text-white border-transparent hover:from-purple-600 hover:to-pink-600 hover:text-white"
+            >
+              {bookNowText}
+            </Button>
+          </motion.div>
         </div>
       </div>
     </motion.div>
   );
 };
+
