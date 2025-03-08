@@ -1,24 +1,72 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+
+import { useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/ui/use-toast";
 
 const NotFound = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { toast } = useToast();
+  const [countdown, setCountdown] = useState(5);
 
   useEffect(() => {
     console.error(
       "404 Error: User attempted to access non-existent route:",
       location.pathname
     );
-  }, [location.pathname]);
+    
+    // Auto-redirect to homepage after 5 seconds
+    const timer = setInterval(() => {
+      setCountdown((prev) => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          navigate("/");
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    // Show toast notification
+    toast({
+      title: "الصفحة غير موجودة",
+      description: "سيتم توجيهك إلى الصفحة الرئيسية",
+      variant: "destructive",
+    });
+
+    return () => clearInterval(timer);
+  }, [location.pathname, navigate, toast]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-black/70 via-black/50 to-black/70" 
+         style={{
+           backgroundImage: "url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05')",
+           backgroundSize: 'cover',
+           backgroundPosition: 'center',
+           backgroundAttachment: 'fixed'
+         }}>
+      <div className="text-center bg-white/10 backdrop-blur-md p-8 rounded-lg shadow-lg max-w-md w-full">
+        <h1 className="text-6xl font-bold mb-4 text-white">404</h1>
+        <p className="text-xl text-gray-200 mb-6 font-tajawal">عذراً، الصفحة التي تبحث عنها غير موجودة</p>
+        <p className="text-gray-300 mb-6 font-tajawal">
+          سيتم توجيهك إلى الصفحة الرئيسية خلال {countdown} ثواني
+        </p>
+        <div className="space-y-3">
+          <Button
+            onClick={() => navigate("/")}
+            className="w-full bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 transition-all"
+          >
+            العودة إلى الصفحة الرئيسية
+          </Button>
+          <Button
+            onClick={() => navigate(-1)}
+            variant="outline"
+            className="w-full bg-white/10 text-white hover:bg-white/20 border-white/30"
+          >
+            الرجوع للصفحة السابقة
+          </Button>
+        </div>
       </div>
     </div>
   );
