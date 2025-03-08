@@ -36,9 +36,9 @@ import BarcelonaCruise from "./pages/BarcelonaCruise";
 import ItalyCruise from "./pages/ItalyCruise";
 import LondonTour from "./pages/LondonTour";
 import SpecialRequests from "./pages/SpecialRequests";
-import Admin from "./pages/Admin";
-import AdminHome from "./pages/AdminHome";
 import AboutUs from "./pages/AboutUs";
+import ServiceControl from "./pages/ServiceControl";
+import AdminLogin from "./pages/AdminLogin";
 
 const queryClient = new QueryClient();
 
@@ -108,11 +108,13 @@ const App = () => {
               <Route path="/special-requests" element={<SpecialRequests />} />
 
               {/* Admin Routes */}
-              <Route path="/admin" element={<Admin />} />
-              <Route path="/admin/home" element={<AdminHome />} />
+              <Route path="/service-control" element={<ServiceControl />} />
+              <Route path="/admin-login" element={<AdminLogin />} />
 
-              {/* Redirect old /london route to /contact */}
+              {/* Redirect old routes */}
               <Route path="/london" element={<Navigate to="/contact" replace />} />
+              <Route path="/admin" element={<Navigate to="/admin-login" replace />} />
+              <Route path="/admin/home" element={<Navigate to="/admin-login" replace />} />
 
               {/* 404 Route */}
               <Route path="*" element={<NotFound />} />
