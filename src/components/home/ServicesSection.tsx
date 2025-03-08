@@ -14,7 +14,7 @@ interface Service {
   description_en: string;
   description_ar: string;
   price: string;
-  image_url: string;
+  image_url: string | null;
   form_type: string;
 }
 
@@ -37,7 +37,7 @@ export const ServicesSection = ({ text }: { text: any }) => {
           return;
         }
         
-        setServices(data || []);
+        setServices(data as Service[] || []);
       } catch (err) {
         console.error("Error fetching services:", err);
       } finally {
@@ -157,7 +157,7 @@ export const ServicesSection = ({ text }: { text: any }) => {
               description={isEnglish ? service.description_en : service.description_ar}
               icon={getServiceIcon(service.form_type)}
               price={service.price}
-              imageUrl={service.image_url}
+              imageUrl={service.image_url || ''}
               onClick={() => handleServiceClick(service)}
             />
           ))}

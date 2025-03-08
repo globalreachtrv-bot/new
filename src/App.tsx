@@ -1,128 +1,76 @@
-
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { createContext, useState } from "react";
-import Index from "./pages/Index";
-import Hotels from "./pages/Hotels";
-import Flights from "./pages/Flights";
-import Visas from "./pages/Visas";
-import Cars from "./pages/Cars";
-import Contact from "./pages/Contact";
-import NotFound from "./pages/NotFound";
-import VisaApplication from "./pages/VisaApplication";
-import PolandTour from "./pages/PolandTour";
-import AustriaTour from "./pages/AustriaTour";
-import ItalyTour from "./pages/ItalyTour";
-import RussiaTour from "./pages/RussiaTour";
-import SpainTour from "./pages/SpainTour";
-import SwitzerlandTour from "./pages/SwitzerlandTour";
-import CzechTour from "./pages/CzechTour";
-import NetherlandsTour from "./pages/NetherlandsTour";
-import CairoHotels from "./pages/CairoHotels";
-import ParisOffer from "./pages/ParisOffer";
-import MaldivesOffer from "./pages/MaldivesOffer";
-import MoscowOffers from "./pages/MoscowOffers";
-import BaliMagic from "./pages/BaliMagic";
-import MauritiusMagic from "./pages/MauritiusMagic";
-import SeychellesMagic from "./pages/SeychellesMagic";
-import IndonesiaPackages from "./pages/IndonesiaPackages";
-import ThailandPackages from "./pages/ThailandPackages";
-import MalaysiaPackages from "./pages/MalaysiaPackages";
-import SingaporePackages from "./pages/SingaporePackages";
-import BarcelonaCruise from "./pages/BarcelonaCruise";
-import ItalyCruise from "./pages/ItalyCruise";
-import LondonTour from "./pages/LondonTour";
-import SpecialRequests from "./pages/SpecialRequests";
-import AboutUs from "./pages/AboutUs";
-import ServiceControl from "./pages/ServiceControl";
+import React, { useState, useEffect, createContext } from 'react';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import i18next from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import LanguageDetector from 'i18next-browser-languagedetector';
+import HttpApi from 'i18next-http-backend';
+import { Header } from './components/Header';
+import { Home } from './pages/Home';
+import { Footer } from './components/Footer';
+import './index.css';
+import { SpecialRequests } from './pages/SpecialRequests';
+import { BarcelonaCruise } from './pages/BarcelonaCruise';
+import { Visas } from './pages/Visas';
+import { Cars } from './pages/Cars';
+import { IndonesiaPackages } from './pages/IndonesiaPackages';
+import { Contact } from './pages/Contact';
 import AdminLogin from "./pages/AdminLogin";
+import ServiceControl from "./pages/ServiceControl";
 
-const queryClient = new QueryClient();
+i18next
+  .use(initReactI18next)
+  .use(LanguageDetector)
+  .use(HttpApi)
+  .init({
+    fallbackLng: 'en',
+    detection: {
+      order: ['cookie', 'localStorage', 'htmlTag', 'path', 'subdomain'],
+      caches: ['cookie', 'localStorage']
+    },
+    backend: {
+      loadPath: '/locales/{{lng}}/translation.json',
+    },
+    react: {
+      useSuspense: false
+    }
+  });
 
 export const LanguageContext = createContext({
-  isEnglish: false,
-  setIsEnglish: (value: boolean) => {}
+  isEnglish: true,
+  toggleLanguage: () => {}
 });
 
 const App = () => {
-  const [isEnglish, setIsEnglish] = useState(false);
+  const [isEnglish, setIsEnglish] = useState(true);
+
+  useEffect(() => {
+    const currentLanguage = i18next.language;
+    setIsEnglish(currentLanguage === 'en');
+  }, []);
+
+  const toggleLanguage = () => {
+    setIsEnglish(!isEnglish);
+    i18next.changeLanguage(isEnglish ? 'ar' : 'en');
+  };
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
-        <BrowserRouter>
-          <TooltipProvider>
-            <Toaster />
-            <Sonner />
-            <Routes>
-              {/* Main Routes */}
-              <Route path="/" element={<Index />} />
-              <Route path="/hotels" element={<Hotels />} />
-              <Route path="/flights" element={<Flights />} />
-              <Route path="/visas" element={<Visas />} />
-              <Route path="/cars" element={<Cars />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/about" element={<AboutUs />} />
-
-              {/* European Tour Routes */}
-              <Route path="/poland-tour" element={<PolandTour />} />
-              <Route path="/austria-tour" element={<AustriaTour />} />
-              <Route path="/italy-tour" element={<ItalyTour />} />
-              <Route path="/russia-tour" element={<RussiaTour />} />
-              <Route path="/spain-tour" element={<SpainTour />} />
-              <Route path="/switzerland-tour" element={<SwitzerlandTour />} />
-              <Route path="/czech-tour" element={<CzechTour />} />
-              <Route path="/netherlands-tour" element={<NetherlandsTour />} />
-              <Route path="/london-tour" element={<LondonTour />} />
-
-              {/* Hotel Routes */}
-              <Route path="/cairo-hotels" element={<CairoHotels />} />
-
-              {/* Special Offers */}
-              <Route path="/paris-offer" element={<ParisOffer />} />
-              <Route path="/maldives-offer" element={<MaldivesOffer />} />
-              <Route path="/moscow-offers" element={<MoscowOffers />} />
-
-              {/* Magical Destinations */}
-              <Route path="/bali-magic" element={<BaliMagic />} />
-              <Route path="/mauritius-magic" element={<MauritiusMagic />} />
-              <Route path="/seychelles-magic" element={<SeychellesMagic />} />
-
-              {/* Asian Packages */}
-              <Route path="/indonesia-packages" element={<IndonesiaPackages />} />
-              <Route path="/thailand-packages" element={<ThailandPackages />} />
-              <Route path="/malaysia-packages" element={<MalaysiaPackages />} />
-              <Route path="/singapore-packages" element={<SingaporePackages />} />
-
-              {/* Cruise Routes */}
-              <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
-              <Route path="/italy-cruise" element={<ItalyCruise />} />
-
-              {/* Visa Applications */}
-              <Route path="/visas/:visaType" element={<VisaApplication />} />
-
-              {/* Special Services */}
-              <Route path="/special-requests" element={<SpecialRequests />} />
-
-              {/* Admin Routes */}
-              <Route path="/service-control" element={<ServiceControl />} />
-              <Route path="/admin-login" element={<AdminLogin />} />
-
-              {/* Redirect old routes */}
-              <Route path="/london" element={<Navigate to="/contact" replace />} />
-              <Route path="/admin" element={<Navigate to="/admin-login" replace />} />
-              <Route path="/admin/home" element={<Navigate to="/admin-login" replace />} />
-
-              {/* 404 Route */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </TooltipProvider>
-        </BrowserRouter>
-      </LanguageContext.Provider>
-    </QueryClientProvider>
+    <LanguageContext.Provider value={{ isEnglish, toggleLanguage }}>
+      <Router>
+        <Header />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/special-requests" element={<SpecialRequests />} />
+          <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
+          <Route path="/visas" element={<Visas />} />
+          <Route path="/cars" element={<Cars />} />
+          <Route path="/indonesia-packages" element={<IndonesiaPackages />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/admin-login" element={<AdminLogin />} />
+          <Route path="/service-control" element={<ServiceControl />} />
+        </Routes>
+        <Footer />
+      </Router>
+    </LanguageContext.Provider>
   );
 };
 

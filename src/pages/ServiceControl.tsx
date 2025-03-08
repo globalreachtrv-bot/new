@@ -39,9 +39,9 @@ interface Service {
   description_en: string;
   description_ar: string;
   price: string;
-  image_url: string;
+  image_url: string | null;
   form_type: string;
-  created_at: string;
+  created_at?: string;
 }
 
 // List of available form types
@@ -54,16 +54,15 @@ const formTypes = [
 ];
 
 // Default service template
-const defaultService = {
+const defaultService: Service = {
   id: "",
   title_en: "",
   title_ar: "",
   description_en: "",
   description_ar: "",
   price: "",
-  image_url: "",
+  image_url: null,
   form_type: "special-requests",
-  created_at: new Date().toISOString(),
 };
 
 const ServiceControl = () => {
@@ -91,7 +90,7 @@ const ServiceControl = () => {
         throw error;
       }
 
-      setServices(data || []);
+      setServices(data as Service[] || []);
     } catch (error) {
       console.error("Error loading services:", error);
       toast({
@@ -126,9 +125,23 @@ const ServiceControl = () => {
       // Handle image upload if there is a new image
       let imageUrl = editingService.image_url;
       if (imageFile) {
+        // Create the storage bucket if it doesn't exist
+        try {
+          const { error: bucketError } = await supabase.storage.createBucket('services', {
+            public: true,
+            fileSizeLimit: 10485760, // 10MB
+          });
+          
+          if (bucketError && bucketError.message !== 'Bucket already exists') {
+            console.error('Error creating bucket:', bucketError);
+          }
+        } catch (bucketCreateError) {
+          console.error('Error creating bucket:', bucketCreateError);
+        }
+        
         const fileExt = imageFile.name.split('.').pop();
         const fileName = `${Date.now()}.${fileExt}`;
-        const filePath = `services/${fileName}`;
+        const filePath = `${fileName}`;
 
         const { error: uploadError } = await supabase.storage
           .from('services')
@@ -151,18 +164,23 @@ const ServiceControl = () => {
         updated_at: new Date().toISOString(),
       };
 
-      let operation;
       if (isAddingNew) {
         // Create new service
-        operation = supabase.from("services").insert([serviceData]);
+        const { error } = await supabase
+          .from("services")
+          .insert([{ ...serviceData, id: undefined }]);
+          
+        if (error) throw error;
       } else {
         // Update existing service
         const { id, created_at, ...updateData } = serviceData;
-        operation = supabase.from("services").update(updateData).eq("id", id);
+        const { error } = await supabase
+          .from("services")
+          .update(updateData)
+          .eq("id", id);
+          
+        if (error) throw error;
       }
-
-      const { error } = await operation;
-      if (error) throw error;
 
       toast({
         title: isEnglish 
@@ -194,7 +212,11 @@ const ServiceControl = () => {
   // Function to delete a service
   const handleDelete = async (id: string) => {
     try {
-      const { error } = await supabase.from("services").delete().eq("id", id);
+      const { error } = await supabase
+        .from("services")
+        .delete()
+        .eq("id", id);
+        
       if (error) throw error;
 
       toast({
@@ -227,20 +249,6 @@ const ServiceControl = () => {
   // Effect to load services on component mount
   useEffect(() => {
     loadServices();
-    
-    // Create storage bucket if it doesn't exist
-    const createBucket = async () => {
-      const { error } = await supabase.storage.createBucket('services', {
-        public: true,
-        fileSizeLimit: 10485760, // 10MB
-      });
-      
-      if (error && error.message !== 'Bucket already exists') {
-        console.error('Error creating bucket:', error);
-      }
-    };
-    
-    createBucket();
   }, []);
 
   // Redirect to home if not authenticated
@@ -255,7 +263,7 @@ const ServiceControl = () => {
             ? "You must be logged in to access the admin area."
             : "يجب أن تكون مسجلاً لدخول منطقة الإدارة.",
         });
-        navigate("/");
+        navigate("/admin-login");
       }
     };
     
@@ -394,7 +402,7 @@ const ServiceControl = () => {
                     {(editingService.image_url || imageFile) && (
                       <div className="w-16 h-16 rounded-md overflow-hidden">
                         <img
-                          src={imageFile ? URL.createObjectURL(imageFile) : editingService.image_url}
+                          src={imageFile ? URL.createObjectURL(imageFile) : editingService.image_url || ''}
                           alt={editingService.title_en}
                           className="w-full h-full object-cover"
                         />
@@ -576,7 +584,7 @@ const ServiceControl = () => {
                             {(editingService.image_url || imageFile) && (
                               <div className="w-16 h-16 rounded-md overflow-hidden">
                                 <img
-                                  src={imageFile ? URL.createObjectURL(imageFile) : editingService.image_url}
+                                  src={imageFile ? URL.createObjectURL(imageFile) : editingService.image_url || ''}
                                   alt={editingService.title_en}
                                   className="w-full h-full object-cover"
                                 />

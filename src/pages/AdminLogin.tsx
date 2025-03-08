@@ -1,162 +1,125 @@
 
-import { useContext, useState } from "react";
-import { LanguageContext } from "../App";
+import { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import { LanguageContext } from "../App";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
-import { Loader2 } from "lucide-react";
-import { useForm } from "react-hook-form";
-
-interface LoginFormData {
-  email: string;
-  password: string;
-}
 
 const AdminLogin = () => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
   const { toast } = useToast();
+  
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-
-  const { register, handleSubmit, formState: { errors } } = useForm<LoginFormData>();
-
-  const onSubmit = async (data: LoginFormData) => {
+  
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
     setLoading(true);
+    
     try {
-      // Try direct login first
-      const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
-        email: data.email,
-        password: data.password,
+      // Call the edge function for authentication
+      const response = await fetch(`${supabase.supabaseUrl}/functions/v1/auth`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${supabase.supabaseKey}`
+        },
+        body: JSON.stringify({
+          action: 'login',
+          email,
+          password
+        })
       });
-
-      if (authError) {
-        // If direct login fails, try with the auth edge function
-        const response = await supabase.functions.invoke('auth', {
-          body: {
-            action: 'login',
-            email: data.email,
-            password: data.password,
-          },
-        });
-
-        if (response.error) {
-          throw new Error(response.error);
-        }
-
-        // Login successful via edge function
-        toast({
-          title: isEnglish ? "Login Successful" : "تم تسجيل الدخول بنجاح",
-          description: isEnglish 
-            ? "Welcome to the admin panel." 
-            : "مرحبًا بك في لوحة التحكم.",
-        });
-        
-        navigate("/service-control");
-        return;
+      
+      const data = await response.json();
+      
+      if (!response.ok) {
+        throw new Error(data.error || 'Authentication failed');
       }
-
-      // Direct login successful
+      
+      // Set the session in Supabase client
+      await supabase.auth.setSession({
+        access_token: data.session.access_token,
+        refresh_token: data.session.refresh_token
+      });
+      
       toast({
         title: isEnglish ? "Login Successful" : "تم تسجيل الدخول بنجاح",
-        description: isEnglish 
-          ? "Welcome to the admin panel." 
-          : "مرحبًا بك في لوحة التحكم.",
+        description: isEnglish ? "Welcome back" : "مرحبًا بعودتك",
       });
       
       navigate("/service-control");
-
-    } catch (error) {
+    } catch (error: any) {
       console.error("Login error:", error);
       toast({
         variant: "destructive",
         title: isEnglish ? "Login Failed" : "فشل تسجيل الدخول",
-        description: isEnglish 
-          ? "Invalid email or password. Please try again." 
-          : "البريد الإلكتروني أو كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى.",
+        description: error.message || (isEnglish ? "Please check your credentials and try again" : "يرجى التحقق من بيانات الاعتماد الخاصة بك والمحاولة مرة أخرى"),
       });
     } finally {
       setLoading(false);
     }
   };
-
+  
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 py-12 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-[#010C11] to-[#0b1f2c] p-4">
       <Card className="w-full max-w-md">
-        <CardHeader className="space-y-1">
-          <CardTitle className="text-2xl font-bold text-center font-tajawal">
+        <CardHeader>
+          <CardTitle className="text-2xl font-bold font-tajawal text-center">
             {isEnglish ? "Admin Login" : "تسجيل دخول المسؤول"}
           </CardTitle>
-          <CardDescription className="text-center font-tajawal">
+          <CardDescription className="text-center">
             {isEnglish 
-              ? "Enter your credentials to access the admin panel." 
-              : "أدخل بيانات الاعتماد الخاصة بك للوصول إلى لوحة التحكم."}
+              ? "Please enter your credentials to access the admin area" 
+              : "يرجى إدخال بيانات الاعتماد الخاصة بك للوصول إلى منطقة الإدارة"}
           </CardDescription>
         </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={handleLogin}>
+          <CardContent className="space-y-4">
             <div className="space-y-2">
-              <label className="text-sm font-medium leading-none">
+              <label htmlFor="email" className="text-sm font-medium">
                 {isEnglish ? "Email" : "البريد الإلكتروني"}
               </label>
               <Input
+                id="email"
                 type="email"
-                placeholder={isEnglish ? "Enter your email" : "أدخل بريدك الإلكتروني"}
-                {...register("email", { 
-                  required: true,
-                  pattern: /^\S+@\S+$/i
-                })}
-                className={errors.email ? "border-red-500" : ""}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={isEnglish ? "admin@example.com" : "admin@example.com"}
+                required
               />
-              {errors.email && (
-                <p className="text-red-500 text-xs mt-1 font-tajawal">
-                  {isEnglish
-                    ? "Please enter a valid email address"
-                    : "يرجى إدخال عنوان بريد إلكتروني صالح"}
-                </p>
-              )}
             </div>
             <div className="space-y-2">
-              <label className="text-sm font-medium leading-none">
+              <label htmlFor="password" className="text-sm font-medium">
                 {isEnglish ? "Password" : "كلمة المرور"}
               </label>
               <Input
+                id="password"
                 type="password"
-                placeholder={isEnglish ? "Enter your password" : "أدخل كلمة المرور"}
-                {...register("password", { required: true })}
-                className={errors.password ? "border-red-500" : ""}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder={isEnglish ? "••••••" : "••••••"}
+                required
               />
-              {errors.password && (
-                <p className="text-red-500 text-xs mt-1 font-tajawal">
-                  {isEnglish
-                    ? "Password is required"
-                    : "كلمة المرور مطلوبة"}
-                </p>
-              )}
             </div>
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  {isEnglish ? "Logging in..." : "جاري تسجيل الدخول..."}
-                </>
-              ) : (
-                isEnglish ? "Login" : "تسجيل الدخول"
-              )}
+          </CardContent>
+          <CardFooter>
+            <Button 
+              type="submit" 
+              className="w-full" 
+              disabled={loading}
+            >
+              {loading 
+                ? (isEnglish ? "Logging in..." : "جاري تسجيل الدخول...") 
+                : (isEnglish ? "Login" : "تسجيل الدخول")}
             </Button>
-          </form>
-        </CardContent>
-        <CardFooter>
-          <Button 
-            variant="outline" 
-            className="w-full" 
-            onClick={() => navigate("/")}
-          >
-            {isEnglish ? "Back to Home" : "العودة للرئيسية"}
-          </Button>
-        </CardFooter>
+          </CardFooter>
+        </form>
       </Card>
     </div>
   );
