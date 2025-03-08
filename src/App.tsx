@@ -6,7 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { createContext, useState } from "react";
 import Index from "./pages/Index";
-import Hotels from "./pages/Hotels";
+import Packages from "./pages/Hotels"; // Renamed import but same file
 import Flights from "./pages/Flights";
 import Visas from "./pages/Visas";
 import Cars from "./pages/Cars";
@@ -60,7 +60,9 @@ const App = () => {
             <Routes>
               {/* Main Routes */}
               <Route path="/" element={<Index />} />
-              <Route path="/hotels" element={<Hotels />} />
+              <Route path="/package" element={<Packages />} />
+              {/* Redirect old hotels route to new package route */}
+              <Route path="/hotels" element={<Navigate to="/package" replace />} />
               <Route path="/flights" element={<Flights />} />
               <Route path="/visas" element={<Visas />} />
               <Route path="/cars" element={<Cars />} />

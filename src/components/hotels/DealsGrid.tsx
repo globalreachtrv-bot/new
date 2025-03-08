@@ -7,7 +7,7 @@ interface Deal {
   description: string;
   price: string;
   image: string;
-  link: string;
+  link?: string; // Make link optional
 }
 
 interface DealsGridProps {
