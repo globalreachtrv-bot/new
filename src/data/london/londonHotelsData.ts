@@ -1,4 +1,3 @@
-
 export const londonHotelsEn = [
   {
     title: "The Royal Garden Hotel",
@@ -101,7 +100,7 @@ export const londonHotelsEn = [
   {
     title: "Hilton London Metropole",
     description: "Modern luxury with panoramic city views",
-    image: "/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png",
+    image: "/lovable-uploads/a33f3c3d-e14e-4db5-930c-d47eecb276ff.png",
     price: "6121",
     stars: 5
   },
@@ -216,7 +215,7 @@ export const londonHotelsAr = [
   {
     title: "هيلتون لندن متروبول",
     description: "فخامة عصرية مع إطلالات بانورامية على المدينة",
-    image: "/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png",
+    image: "/lovable-uploads/a33f3c3d-e14e-4db5-930c-d47eecb276ff.png",
     price: "6121",
     stars: 5
   },
