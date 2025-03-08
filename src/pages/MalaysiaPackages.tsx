@@ -2,12 +2,12 @@
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
-import { PackageCard } from "@/components/home/PackageCard";
 import { motion } from "framer-motion";
 import { Hotel, Star, Plane, Coffee, Car, Calendar } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { MalaysiaBookingForm } from "@/components/malaysia/MalaysiaBookingForm";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 
 const MalaysiaPackages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -17,89 +17,89 @@ const MalaysiaPackages = () => {
     {
       title: isEnglish ? "Kuala Lumpur City Break" : "بكج شهر عسل 1",
       description: isEnglish 
-        ? `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">Duration: 10 Nights & 11 Days</span></span>
-<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"Selangor - Penang - Langkawi - Kuala Lumpur"</span></span>
-<span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> 5-Star Hotels</span>
-<span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> Breakfast for Two</span>
-<span class="flex items-center gap-1"><Car className="w-4 h-4 text-green-500" /> Airport Transfers</span>
-<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> Domestic Flight Tickets</span>
-<span class="font-bold mt-2">Package Hotels:</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Sunway Resort Hotel</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> DoubleTree Resort by Hilton Penang</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Berjaya Langkawi Resort</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Pullman Kuala Lumpur City Centre Hotel & Residences</span>`
-      : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 10 ليالٍ و11 يومًا</span></span>
-<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"سلانغور - بينانغ - لانكاوي - كوالالمبور"</span></span>
-<span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> فنادق 5 نجوم</span>
-<span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> الإفطار لشخصين</span>
-<span class="flex items-center gap-1"><Car className="w-4 h-4 text-green-500" /> خدمة الاستقبال والتوصيل</span>
-<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> تذاكر طيران داخلية</span>
-<span class="font-bold mt-2">فنادق الباقة:</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع صنواي</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق دبل تري ريزورت باي هيلتون بينانغ</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> منتجع برجايا لانكاوي</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع بولمان كوالالمبور سيتي سنتر</span>`,
-    price: isEnglish ? "From $700" : "9,487 ريال",
-    image: "/lovable-uploads/8f931583-df4d-445b-bac8-dedf79e663a4.png",
-    days: 11
-  },
-  {
-    title: isEnglish ? "Langkawi Paradise" : "باكج شهر عسل 2",
-    description: isEnglish 
-      ? `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">Duration: 10 Nights & 11 Days</span></span>
-<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"Selangor - Penang - Kuala Lumpur"</span></span>
-<span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> 5-Star Hotels</span>
-<span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> Breakfast for Two</span>
-<span class="flex items-center gap-1"><Car className="w-4 h-4 text-green-500" /> Airport Transfers</span>
-<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> Domestic Flight Tickets</span>
-<span class="font-bold mt-2">Package Hotels:</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Sunway Resort Hotel</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> PARKROYAL Penang Resort</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> W Kuala Lumpur</span>`
-      : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 10 ليالٍ و11 يومًا</span></span>
-<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"سلانغور - بينانغ - كوالالمبور"</span></span>
-<span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> فنادق 5 نجوم</span>
-<span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> الإفطار لشخصين</span>
-<span class="flex items-center gap-1"><Car className="w-4 h-4 text-green-500" /> خدمة الاستقبال والتوصيل</span>
-<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> تذاكر طيران داخلية</span>
-<span class="font-bold mt-2">فنادق الباقة:</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع صنواي</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> منتجع باركرويال بينانغ</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق W كوالالمبور</span>`,
-    price: isEnglish ? "From $900" : "9,478 ريال",
-    image: "/lovable-uploads/2d174590-40b9-49b9-82a7-89d198dfa5f8.png",
-    days: 11
-  },
-  {
-    title: isEnglish ? "Penang Heritage" : "باكج VIP",
-    description: isEnglish 
-      ? `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">Duration: 12 Nights & 13 Days</span></span>
-<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"Selangor - Singapore - Penang - Kuala Lumpur"</span></span>
-<span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> 5-Star Hotels</span>
-<span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> Breakfast for Two</span>
-<span class="flex items-center gap-1"><Car className="w-4 h-4 text-green-500" /> Airport Transfers</span>
-<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> Domestic & Singapore Flight Tickets</span>
-<span class="font-bold mt-2">Package Hotels:</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Sunway Resort Hotel</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Ascott Raffles Place Singapore</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Shangri-La Golden Sands, Penang</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> Pullman Kuala Lumpur City Centre Hotel & Residences</span>`
-      : `<span class="flex items-center gap-1"><Calendar className="w-4 h-4 text-blue-500" /> <span class="text-red-500 font-bold underline">المدة: 12 ليالٍ و13 يومًا</span></span>
-<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> <span class="text-blue-500 font-bold">"سلانغور - سنغافورة - بينانغ - كوالالمبور"</span></span>
-<span class="flex items-center gap-1"><Star className="w-4 h-4 text-yellow-500" /> فنادق 5 نجوم</span>
-<span class="flex items-center gap-1"><Coffee className="w-4 h-4 text-brown-500" /> الإفطار لشخصين</span>
-<span class="flex items-center gap-1"><Car className="w-4 h-4 text-green-500" /> خدمة الاستقبال والتوصيل</span>
-<span class="flex items-center gap-1"><Plane className="w-4 h-4 text-blue-500" /> تذاكر طيران داخلية و سنغفورا</span>
-<span class="font-bold mt-2">فنادق الباقة:</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع صنواي</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق أسكوت رافلز بليس سنغافورة</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> شانغريلا جولدن ساندس، بينانغ</span>
-<span class="flex items-center gap-1"><Hotel className="w-4 h-4 text-purple-500" /> فندق ومنتجع بولمان كوالالمبور سيتي سنتر</span>`,
-    price: isEnglish ? "From $750" : "13,618 ريال",
-    image: "/lovable-uploads/47327ce4-6759-423a-beea-7c7fb5347357.png",
-    days: 13
-  }
-];
+        ? "Experience the vibrant city of Kuala Lumpur with our premium package"
+        : "استمتع بمدينة كوالالمبور النابضة بالحياة مع باقتنا المميزة",
+      features: [
+        { icon: <Calendar className="h-4 w-4 text-blue-500" />, text: isEnglish ? "10 Nights & 11 Days" : "10 ليالٍ و11 يومًا", highlight: true },
+        { icon: <Plane className="h-4 w-4 text-blue-500" />, text: isEnglish ? "Selangor - Penang - Langkawi - Kuala Lumpur" : "سلانغور - بينانغ - لانكاوي - كوالالمبور", highlight: true },
+        { icon: <Hotel className="h-4 w-4 text-purple-500" />, text: isEnglish ? "5-Star Hotels" : "فنادق 5 نجوم", stars: 5 },
+        { icon: <Coffee className="h-4 w-4 text-amber-700" />, text: isEnglish ? "Breakfast for Two" : "الإفطار لشخصين" },
+        { icon: <Car className="h-4 w-4 text-green-500" />, text: isEnglish ? "Airport Transfers" : "خدمة الاستقبال والتوصيل" },
+        { icon: <Plane className="h-4 w-4 text-blue-500" />, text: isEnglish ? "Domestic Flight Tickets" : "تذاكر طيران داخلية" }
+      ],
+      hotels: [
+        "Sunway Resort Hotel",
+        "DoubleTree Resort by Hilton Penang",
+        "Berjaya Langkawi Resort",
+        "Pullman Kuala Lumpur City Centre Hotel & Residences"
+      ],
+      hotelsAr: [
+        "فندق ومنتجع صنواي",
+        "فندق دبل تري ريزورت باي هيلتون بينانغ",
+        "منتجع برجايا لانكاوي",
+        "فندق ومنتجع بولمان كوالالمبور سيتي سنتر"
+      ],
+      price: isEnglish ? "From $700" : "9,487 ريال",
+      image: "/lovable-uploads/8f931583-df4d-445b-bac8-dedf79e663a4.png",
+      days: 11
+    },
+    {
+      title: isEnglish ? "Langkawi Paradise" : "باكج شهر عسل 2",
+      description: isEnglish 
+        ? "Discover the paradise islands of Langkawi with our luxury package"
+        : "اكتشف جزر لانكاوي الفردوسية مع باقتنا الفاخرة",
+      features: [
+        { icon: <Calendar className="h-4 w-4 text-blue-500" />, text: isEnglish ? "10 Nights & 11 Days" : "10 ليالٍ و11 يومًا", highlight: true },
+        { icon: <Plane className="h-4 w-4 text-blue-500" />, text: isEnglish ? "Selangor - Penang - Kuala Lumpur" : "سلانغور - بينانغ - كوالالمبور", highlight: true },
+        { icon: <Hotel className="h-4 w-4 text-purple-500" />, text: isEnglish ? "5-Star Hotels" : "فنادق 5 نجوم", stars: 5 },
+        { icon: <Coffee className="h-4 w-4 text-amber-700" />, text: isEnglish ? "Breakfast for Two" : "الإفطار لشخصين" },
+        { icon: <Car className="h-4 w-4 text-green-500" />, text: isEnglish ? "Airport Transfers" : "خدمة الاستقبال والتوصيل" },
+        { icon: <Plane className="h-4 w-4 text-blue-500" />, text: isEnglish ? "Domestic Flight Tickets" : "تذاكر طيران داخلية" }
+      ],
+      hotels: [
+        "Sunway Resort Hotel",
+        "PARKROYAL Penang Resort",
+        "W Kuala Lumpur"
+      ],
+      hotelsAr: [
+        "فندق ومنتجع صنواي",
+        "منتجع باركرويال بينانغ",
+        "فندق W كوالالمبور"
+      ],
+      price: isEnglish ? "From $900" : "9,478 ريال",
+      image: "/lovable-uploads/2d174590-40b9-49b9-82a7-89d198dfa5f8.png",
+      days: 11
+    },
+    {
+      title: isEnglish ? "Penang Heritage" : "باكج VIP",
+      description: isEnglish 
+        ? "Experience the rich cultural heritage of Penang with our VIP package"
+        : "استمتع بالتراث الثقافي الغني لبينانغ مع باقة VIP",
+      features: [
+        { icon: <Calendar className="h-4 w-4 text-blue-500" />, text: isEnglish ? "12 Nights & 13 Days" : "12 ليالٍ و13 يومًا", highlight: true },
+        { icon: <Plane className="h-4 w-4 text-blue-500" />, text: isEnglish ? "Selangor - Singapore - Penang - Kuala Lumpur" : "سلانغور - سنغافورة - بينانغ - كوالالمبور", highlight: true },
+        { icon: <Hotel className="h-4 w-4 text-purple-500" />, text: isEnglish ? "5-Star Hotels" : "فنادق 5 نجوم", stars: 5 },
+        { icon: <Coffee className="h-4 w-4 text-amber-700" />, text: isEnglish ? "Breakfast for Two" : "الإفطار لشخصين" },
+        { icon: <Car className="h-4 w-4 text-green-500" />, text: isEnglish ? "Airport Transfers" : "خدمة الاستقبال والتوصيل" },
+        { icon: <Plane className="h-4 w-4 text-blue-500" />, text: isEnglish ? "Domestic & Singapore Flight Tickets" : "تذاكر طيران داخلية و سنغفورا" }
+      ],
+      hotels: [
+        "Sunway Resort Hotel",
+        "Ascott Raffles Place Singapore",
+        "Shangri-La Golden Sands, Penang",
+        "Pullman Kuala Lumpur City Centre Hotel & Residences"
+      ],
+      hotelsAr: [
+        "فندق ومنتجع صنواي",
+        "فندق أسكوت رافلز بليس سنغافورة",
+        "شانغريلا جولدن ساندس، بينانغ",
+        "فندق ومنتجع بولمان كوالالمبور سيتي سنتر"
+      ],
+      price: isEnglish ? "From $750" : "13,618 ريال",
+      image: "/lovable-uploads/47327ce4-6759-423a-beea-7c7fb5347357.png",
+      days: 13
+    }
+  ];
 
   // Handle booking button click
   const handleBookNow = (pkg: any) => {
@@ -173,8 +173,9 @@ const MalaysiaPackages = () => {
                   whileInView="visible"
                   viewport={{ once: true, margin: "-100px" }}
                   variants={cardVariants}
+                  className="h-full"
                 >
-                  <div className="bg-white/90 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+                  <Card className="bg-white/90 shadow-lg hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
                     <div className="h-48 overflow-hidden">
                       <img 
                         src={pkg.image} 
@@ -182,13 +183,51 @@ const MalaysiaPackages = () => {
                         className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
                       />
                     </div>
-                    <div className="p-5">
-                      <h3 className="text-xl font-bold mb-2 font-tajawal">{pkg.title}</h3>
-                      <div 
-                        className="text-sm text-gray-700 mb-4 space-y-1 font-tajawal"
-                        dangerouslySetInnerHTML={{ __html: pkg.description }}
-                      />
-                      <div className="flex justify-between items-center">
+                    <CardHeader className="pb-2">
+                      <h3 className="text-xl font-bold font-tajawal flex items-center gap-2">
+                        {pkg.title}
+                        <div className="flex">
+                          {Array.from({ length: 5 }).map((_, i) => (
+                            <Star key={i} className="h-3 w-3 text-yellow-500 fill-yellow-500" />
+                          ))}
+                        </div>
+                      </h3>
+                      <p className="text-sm text-gray-600 font-tajawal">{pkg.description}</p>
+                    </CardHeader>
+                    <CardContent className="space-y-3 flex-grow">
+                      {pkg.features.map((feature, fIndex) => (
+                        <div 
+                          key={fIndex} 
+                          className={`flex items-center gap-2 ${feature.highlight ? 'font-semibold' : ''}`}
+                        >
+                          {feature.icon}
+                          <span className={`text-sm ${feature.highlight ? (fIndex === 0 ? 'text-red-500 underline' : 'text-blue-500') : 'text-gray-700'} font-tajawal`}>
+                            {feature.text}
+                            {feature.stars && (
+                              <span className="ml-1 flex items-center">
+                                {Array.from({ length: feature.stars }).map((_, i) => (
+                                  <Star key={i} className="h-3 w-3 text-yellow-500 fill-yellow-500" />
+                                ))}
+                              </span>
+                            )}
+                          </span>
+                        </div>
+                      ))}
+                      
+                      <div className="mt-3 pt-2 border-t border-gray-200">
+                        <p className="text-sm font-bold text-gray-800 font-tajawal mb-2">
+                          {isEnglish ? "Package Hotels:" : "فنادق الباقة:"}
+                        </p>
+                        {(isEnglish ? pkg.hotels : pkg.hotelsAr).map((hotel, hIndex) => (
+                          <div key={hIndex} className="flex items-center gap-2 text-sm text-gray-700 font-tajawal mb-1">
+                            <Hotel className="h-4 w-4 text-purple-500" />
+                            <span>{hotel}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                    <CardFooter className="pt-2 mt-auto border-t border-gray-200">
+                      <div className="flex justify-between items-center w-full">
                         <p className="text-lg font-bold text-[#ea384c] font-tajawal">{pkg.price}</p>
                         <Button 
                           onClick={() => handleBookNow(pkg)}
@@ -197,8 +236,8 @@ const MalaysiaPackages = () => {
                           {isEnglish ? "Book Now" : "احجز الآن"}
                         </Button>
                       </div>
-                    </div>
-                  </div>
+                    </CardFooter>
+                  </Card>
                 </motion.div>
               ))}
             </div>
