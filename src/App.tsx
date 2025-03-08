@@ -1,19 +1,20 @@
+
 import React, { useState, useEffect, createContext } from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import HttpApi from 'i18next-http-backend';
-import { Header } from './components/Header';
-import { Home } from './pages/Home';
-import { Footer } from './components/Footer';
+import Header from './components/Header';
+import Home from './pages/Home';
+import Footer from './components/Footer';
 import './index.css';
-import { SpecialRequests } from './pages/SpecialRequests';
-import { BarcelonaCruise } from './pages/BarcelonaCruise';
-import { Visas } from './pages/Visas';
-import { Cars } from './pages/Cars';
-import { IndonesiaPackages } from './pages/IndonesiaPackages';
-import { Contact } from './pages/Contact';
+import SpecialRequests from './pages/SpecialRequests';
+import BarcelonaCruise from './pages/BarcelonaCruise';
+import Visas from './pages/Visas';
+import Cars from './pages/Cars';
+import IndonesiaPackages from './pages/IndonesiaPackages';
+import Contact from './pages/Contact';
 import AdminLogin from "./pages/AdminLogin";
 import ServiceControl from "./pages/ServiceControl";
 

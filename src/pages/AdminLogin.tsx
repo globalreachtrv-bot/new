@@ -23,11 +23,11 @@ const AdminLogin = () => {
     
     try {
       // Call the edge function for authentication
-      const response = await fetch(`${supabase.supabaseUrl}/functions/v1/auth`, {
+      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/auth`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${supabase.supabaseKey}`
+          'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`
         },
         body: JSON.stringify({
           action: 'login',
