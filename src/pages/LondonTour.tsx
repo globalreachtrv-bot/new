@@ -1,11 +1,10 @@
-
 import { Navbar } from "@/components/Navbar";
 import { useContext } from "react";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../App";
 import { LondonHotelBookingForm } from "@/components/london/LondonHotelBookingForm";
 import { LondonHotelCard } from "@/components/london/LondonHotelCard";
-import { londonHotelsEn, londonHotelsAr, LondonHotel } from "@/data/london/londonHotelsData";
+import { londonHotelsEn, londonHotelsAr, LondonHotel } from "@/data/london";
 
 const LondonTour = () => {
   const { isEnglish } = useContext(LanguageContext);

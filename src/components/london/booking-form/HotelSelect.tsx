@@ -4,7 +4,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { UseFormReturn } from "react-hook-form";
 import { FormValues } from "./types";
-import { londonHotelsEn, londonHotelsAr, LondonHotel } from "@/data/london/londonHotelsData";
+import { londonHotelsEn, londonHotelsAr, LondonHotel } from "@/data/london";
 import { Check } from "lucide-react";
 
 interface HotelSelectProps {

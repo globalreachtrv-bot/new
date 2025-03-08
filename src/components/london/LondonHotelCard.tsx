@@ -1,10 +1,9 @@
-
 import React from "react";
 import { motion } from "framer-motion";
 import { Star, Clock, Bed, Coffee, CheckCircle } from "lucide-react";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { LondonHotel } from "@/data/london/londonHotelsData";
+import { LondonHotel } from "@/data/london";
 
 interface LondonHotelCardProps extends LondonHotel {
   index: number;
