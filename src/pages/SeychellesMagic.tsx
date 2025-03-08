@@ -1,13 +1,16 @@
 
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
-import { Star } from "lucide-react";
+import { Star, Calendar, BedDouble, Coffee, CheckCircle, MapPin } from "lucide-react";
 import { SeychellesBookingForm } from "@/components/seychelles/SeychellesBookingForm";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 const SeychellesMagic = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const [selectedResort, setSelectedResort] = useState<{ title: string; price: string } | null>(null);
 
   const hotels = [
     {
@@ -39,20 +42,34 @@ const SeychellesMagic = () => {
     }
   ];
 
+  const handleBookNow = (resort: { title: string; price: string }) => {
+    setSelectedResort(resort);
+    
+    // Scroll to booking form
+    const bookingForm = document.getElementById('booking-form');
+    if (bookingForm) {
+      bookingForm.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
       
       <div className="w-full h-[300px] relative overflow-hidden">
-        <img 
-          src={hotels[0].images[0]}
+        <motion.img 
+          src="/lovable-uploads/a0493999-c3b3-4fc3-b8cd-f90ee0acd10c.png"
           alt="Seychelles Hotels Banner"
           className="w-full h-full object-cover"
+          initial={{ scale: 1.1 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.5 }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 flex items-center justify-center">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
             className="text-center"
           >
             <h1 className="text-4xl md:text-5xl font-bold text-white font-tajawal mb-4">
@@ -68,38 +85,80 @@ const SeychellesMagic = () => {
       </div>
 
       <main className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-7xl mx-auto mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto mb-12">
           {hotels.map((hotel, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
-              className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col"
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="h-full"
             >
-              <div className="h-[200px] relative">
-                <img 
-                  src={hotel.images[0]}
-                  alt={hotel.title}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute top-2 right-2 flex items-center gap-0.5 bg-black/50 backdrop-blur-sm rounded-full px-3 py-1">
-                  {[...Array(hotel.stars)].map((_, i) => (
-                    <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                  ))}
+              <Card className="h-full overflow-hidden flex flex-col hover:shadow-xl transition-shadow duration-300 bg-white/95 backdrop-blur-sm border-opacity-50">
+                <div className="relative h-52 overflow-hidden group">
+                  <img
+                    src={hotel.images[0]}
+                    alt={hotel.title}
+                    className="w-full h-full object-cover transition-transform group-hover:scale-110 duration-700"
+                  />
+                  <div className="absolute top-2 left-2 bg-white/90 backdrop-blur-sm rounded-full px-2 py-1 flex items-center shadow-md">
+                    {Array.from({ length: hotel.stars }).map((_, i) => (
+                      <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                    ))}
+                  </div>
+                  <div className="absolute bottom-2 right-2 bg-white/90 backdrop-blur-sm rounded-full py-1 px-2 flex items-center text-xs text-gray-700 shadow-md">
+                    <MapPin className="w-3 h-3 mr-1 text-accent" />
+                    <span className="font-tajawal">{isEnglish ? "Seychelles" : "سيشيل"}</span>
+                  </div>
                 </div>
-              </div>
-              <div className="p-4 flex flex-col flex-grow">
-                <h3 className="text-lg font-bold font-tajawal text-gray-900 mb-2 line-clamp-1">
-                  {hotel.title}
-                </h3>
-                <p className="text-sm text-gray-600 font-tajawal whitespace-pre-line leading-relaxed flex-grow">
-                  {hotel.description}
-                </p>
-                <p className="text-[#ea384c] font-bold font-tajawal text-xl mt-4">
-                  {hotel.price} {isEnglish ? "SAR" : "ريال"}
-                </p>
-              </div>
+
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-lg font-tajawal">{hotel.title}</CardTitle>
+                  <CardDescription className="text-sm font-tajawal line-clamp-2">
+                    {hotel.description.split('\n')[0]}
+                  </CardDescription>
+                </CardHeader>
+
+                <CardContent className="flex-grow pb-2">
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center text-sm text-gray-600">
+                      <Calendar className="w-4 h-4 mr-2 text-accent/80" />
+                      <span className="font-tajawal">{isEnglish ? "7 Days" : "٧ أيام"}</span>
+                    </div>
+                    <div className="flex items-center text-sm text-gray-600">
+                      <BedDouble className="w-4 h-4 mr-2 text-accent/80" />
+                      <span className="font-tajawal">{isEnglish ? "Luxury Villa" : "فيلا فاخرة"}</span>
+                    </div>
+                    <div className="flex items-center text-sm text-gray-600">
+                      <Coffee className="w-4 h-4 mr-2 text-accent/80" />
+                      <span className="font-tajawal">{isEnglish ? "All Inclusive" : "إقامة شاملة"}</span>
+                    </div>
+                    <div className="flex items-center text-sm text-gray-600">
+                      <CheckCircle className="w-4 h-4 mr-2 text-accent/80" />
+                      <span className="font-tajawal">{isEnglish ? "Transfers Included" : "شامل التنقلات"}</span>
+                    </div>
+                  </div>
+                </CardContent>
+
+                <CardFooter className="pt-2 border-t mt-auto">
+                  <div className="w-full flex justify-between items-center">
+                    <div className="text-xl font-bold text-primary font-tajawal">
+                      {hotel.price} <span className="text-sm font-normal">{isEnglish ? "SAR" : "ريال"}</span>
+                    </div>
+                    <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                      <Button 
+                        onClick={() => handleBookNow(hotel)}
+                        variant="outline" 
+                        size="sm" 
+                        className="font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 text-white border-transparent hover:from-purple-600 hover:to-pink-600 hover:text-white"
+                      >
+                        {isEnglish ? "Book Now" : "احجز الآن"}
+                      </Button>
+                    </motion.div>
+                  </div>
+                </CardFooter>
+              </Card>
             </motion.div>
           ))}
         </div>
@@ -107,10 +166,12 @@ const SeychellesMagic = () => {
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.3 }}
             className="bg-white rounded-xl shadow-lg p-8"
           >
-            <SeychellesBookingForm />
+            <SeychellesBookingForm selectedResort={selectedResort} />
           </motion.div>
         </div>
       </main>
