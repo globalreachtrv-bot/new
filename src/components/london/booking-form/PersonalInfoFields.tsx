@@ -10,11 +10,16 @@ interface PersonalInfoFieldsProps {
 }
 
 export const PersonalInfoFields = ({ form, isEnglish }: PersonalInfoFieldsProps) => {
+  // Determine if we should use London-specific field names or general ones
+  const useLondonFields = form.getValues("name") !== undefined;
+  const nameField = useLondonFields ? "name" : "fullName";
+  const guestsField = useLondonFields ? "adults" : "guests";
+
   return (
     <>
       <FormField
         control={form.control}
-        name="fullName"
+        name={nameField as "name" | "fullName"}
         render={({ field }) => (
           <FormItem>
             <FormLabel className="font-tajawal">{isEnglish ? "Full Name" : "الاسم الكامل"}</FormLabel>
@@ -62,7 +67,7 @@ export const PersonalInfoFields = ({ form, isEnglish }: PersonalInfoFieldsProps)
 
       <FormField
         control={form.control}
-        name="guests"
+        name={guestsField as "adults" | "guests"}
         render={({ field }) => (
           <FormItem>
             <FormLabel className="font-tajawal">{isEnglish ? "Number of Guests" : "عدد الضيوف"}</FormLabel>
@@ -78,6 +83,27 @@ export const PersonalInfoFields = ({ form, isEnglish }: PersonalInfoFieldsProps)
           </FormItem>
         )}
       />
+
+      {useLondonFields && (
+        <FormField
+          control={form.control}
+          name="children"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className="font-tajawal">{isEnglish ? "Number of Children" : "عدد الأطفال"}</FormLabel>
+              <FormControl>
+                <Input 
+                  type="number" 
+                  min="0"
+                  className="font-tajawal" 
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage className="font-tajawal" />
+            </FormItem>
+          )}
+        />
+      )}
     </>
   );
 };

@@ -5,7 +5,7 @@ import { Form } from "@/components/ui/form";
 import { useContext } from "react";
 import { LanguageContext } from "../../App";
 import { toast } from "sonner";
-import { FormValues, formSchema } from "./booking-form/types";
+import { FormValues, formSchema } from "../../components/london/booking-form/types";
 import { HotelSelect } from "./booking-form/HotelSelect";
 import { DatePicker } from "../../components/london/booking-form/DatePicker";
 import { PersonalInfoFields } from "../../components/london/booking-form/PersonalInfoFields";
@@ -17,8 +17,13 @@ export function ParisHotelBookingForm() {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      email: "",
+      hotel: "",
       price: "",
+      date: new Date(),
+      fullName: "",
+      email: "",
+      phone: "",
+      guests: "2",
     },
   });
 
@@ -51,4 +56,3 @@ export function ParisHotelBookingForm() {
     </Form>
   );
 }
-
