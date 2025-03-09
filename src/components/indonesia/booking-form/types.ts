@@ -40,7 +40,7 @@ export const packagesAr = [
     price: "9915"
   },
   {
-    name: " بونشاك - باندونغ - جاكرتا",
+    name: "بونشاك - باندونغ - جاكرتا",
     price: "5950"
   }
 ];

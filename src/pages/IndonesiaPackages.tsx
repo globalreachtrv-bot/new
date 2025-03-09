@@ -19,10 +19,10 @@ const IndonesiaPackages = () => {
       image: "/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"
     },
     {
-      title: isEnglish ? "Java & Bali Adventure" : "باكج ارض الاحلام",
+      title: isEnglish ? "Java & Bali Adventure" : "باكج 2",
       description: isEnglish 
         ? "10 Days\nCultural Tours\nBeach Resort\nFull Board Package" 
-        : `10 ليالي 11 يوم في <span class="text-[#ea384c] font-bold">بونشاك - باندونغ - جاكرتا</span>\nاستمتع بجمال الطبيعة الخلابة\nرحلة لا تُنسى\nتمنحك الراحة والمتعة في آن واحد`,
+        : `10 ليالي 11 يوم في بونشاك - باندونغ - جاكرتا\nاستمتع بجمال الطبيعة الخلابة\nرحلة لا تُنسى\nتمنحك الراحة والمتعة في آن واحد`,
       price: isEnglish ? "From $1,500" : "ابتداء من 5,950 ريال",
       image: "/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png"
     }
