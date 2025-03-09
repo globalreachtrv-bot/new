@@ -1,11 +1,10 @@
 
-
 export const getIslandPackagesContent = (isEnglish: boolean) => ({
   title: isEnglish ? "Island Paradise" : "جنة الجزر",
   packages: [
     {
       title: isEnglish ? "Maldives Dream" : "حلم المالديف",
-      description: isEnglish ? "7 days in water villas" : "7 أيام في فلل مائية",
+      description: isEnglish ? "5 days in water villas" : "5 أيام في فلل مائية",
       price: isEnglish ? "17,300 SAR" : "17,300 ريال",
       image: "/lovable-uploads/c32f7916-1d6e-4ce7-bc0c-8970a76a0f2d.png",
       link: "/maldives-offer"
@@ -19,7 +18,7 @@ export const getIslandPackagesContent = (isEnglish: boolean) => ({
     },
     {
       title: isEnglish ? "Mauritius Archipelago" : "ارخبيل موريشيوس",
-      description: isEnglish ? "5 days in paradise" : "5 أيام في الجنة",
+      description: isEnglish ? "7 days in paradise" : "7 ايام فى جنة الجزر",
       price: isEnglish ? "5,835 SAR" : "5,835 ريال",
       image: "/lovable-uploads/9a3444c2-f6c4-4322-af4c-88f18f9c836d.png",
       link: "/mauritius-magic"
