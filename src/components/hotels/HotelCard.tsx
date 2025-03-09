@@ -1,5 +1,8 @@
 
 import { Star, Car, Hotel, Coffee, Train, DollarSign } from "lucide-react";
+import { BookNowButton } from "@/components/moscow/BookNowButton";
+import { useContext } from "react";
+import { LanguageContext } from "../../App";
 
 interface HotelCardProps {
   title: string;
@@ -16,6 +19,7 @@ export const HotelCard = ({
   images,
   index
 }: HotelCardProps) => {
+  const { isEnglish } = useContext(LanguageContext);
   const paragraphs = description.split('\n');
   
   // Function to get the appropriate icon for each line
@@ -29,13 +33,21 @@ export const HotelCard = ({
     } else if (line.includes("قطار") || line.includes("train")) {
       return <Train className="w-4 h-4 text-blue-500" />;
     } else if (line.includes("ريال") || line.includes("SAR")) {
-      return <DollarSign className="w-4 h-4 text-green-500" />;
+      return <DollarSign className="w-4 h-4 text-red-500" />;
     }
     return null;
   };
   
+  const handleBookNow = () => {
+    // Scroll to booking form
+    const bookingForm = document.querySelector("#booking-form");
+    if (bookingForm) {
+      bookingForm.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+  
   return (
-    <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+    <div className="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col">
       <div className="relative h-48">
         <img 
           src={images[0]} 
@@ -44,7 +56,7 @@ export const HotelCard = ({
         />
       </div>
       
-      <div className="p-4">
+      <div className="p-4 flex-grow">
         <div className="flex items-center mb-3">
           <h3 className="text-lg font-semibold font-tajawal">{title}</h3>
           <div className="flex ml-2">
@@ -59,14 +71,21 @@ export const HotelCard = ({
             const icon = getIconForLine(paragraph);
             if (paragraph.trim() === "") return null;
             
+            // Check if this is the price line (containing "ريال" or "SAR")
+            const isPriceLine = paragraph.includes("ريال") || paragraph.includes("SAR");
+            
             return (
               <div key={i} className="flex items-center gap-2">
                 {icon && <span className="flex-shrink-0">{icon}</span>}
-                <p>{paragraph}</p>
+                <p className={isPriceLine ? "text-red-600 font-bold text-lg" : ""}>{paragraph}</p>
               </div>
             );
           })}
         </div>
+      </div>
+      
+      <div className="px-4 pb-4 mt-2">
+        <BookNowButton onClick={handleBookNow} />
       </div>
     </div>
   );
