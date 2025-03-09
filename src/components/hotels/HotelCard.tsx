@@ -1,7 +1,5 @@
 
-import { motion } from "framer-motion";
 import { Star } from "lucide-react";
-import { useState } from "react";
 
 interface HotelCardProps {
   title: string;
@@ -12,43 +10,40 @@ interface HotelCardProps {
 }
 
 export const HotelCard = ({ 
-  title, 
-  stars, 
-  description, 
-  images, 
-  index 
+  title,
+  stars,
+  description,
+  images,
+  index
 }: HotelCardProps) => {
-  const [imageError, setImageError] = useState(false);
-
-  const handleImageError = () => {
-    console.error("Failed to load hotel image:", title, images[0]);
-    setImageError(true);
-  };
-
+  const paragraphs = description.split('\n');
+  
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.1 }}
-      className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300"
-    >
-      <div className="h-[200px] relative">
+    <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+      <div className="relative h-48">
         <img 
-          src={imageError ? "/placeholder.svg" : images[0]}
+          src={images[0]} 
           alt={title}
-          className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-          onError={handleImageError}
+          className="w-full h-full object-cover"
         />
-        <div className="absolute top-2 right-2 flex items-center gap-0.5 bg-black/50 backdrop-blur-sm rounded-full px-3 py-1">
-          {[...Array(stars)].map((_, i) => (
-            <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+      </div>
+      
+      <div className="p-4">
+        <div className="flex items-center mb-2">
+          <h3 className="text-lg font-semibold font-tajawal">{title}</h3>
+          <div className="flex ml-2">
+            {[...Array(stars)].map((_, i) => (
+              <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+            ))}
+          </div>
+        </div>
+        
+        <div className="space-y-2 text-sm text-gray-700 font-tajawal">
+          {paragraphs.map((paragraph, i) => (
+            <p key={i}>{paragraph}</p>
           ))}
         </div>
       </div>
-      <div className="p-4">
-        <h3 className="text-lg font-bold font-tajawal text-gray-900 mb-2 line-clamp-1">{title}</h3>
-        <p className="text-sm text-gray-600 font-tajawal whitespace-pre-line leading-relaxed">{description}</p>
-      </div>
-    </motion.div>
+    </div>
   );
 };
