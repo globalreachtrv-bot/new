@@ -2,7 +2,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Form } from "@/components/ui/form";
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { LanguageContext } from "../../../App";
 import { toast } from "sonner";
 import { FormValues, formSchema } from "./types";
@@ -12,7 +12,11 @@ import { PersonalInfoFields } from "../../cairo/booking-form/PersonalInfoFields"
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
-export function IndonesiaBookingForm() {
+interface IndonesiaBookingFormProps {
+  selectedPackage?: { title: string; price: string } | null;
+}
+
+export function IndonesiaBookingForm({ selectedPackage }: IndonesiaBookingFormProps) {
   const { isEnglish } = useContext(LanguageContext);
   
   const form = useForm<FormValues>({
@@ -22,6 +26,14 @@ export function IndonesiaBookingForm() {
       price: ""
     }
   });
+
+  // Update form when a package is selected
+  useEffect(() => {
+    if (selectedPackage) {
+      form.setValue("packageType", selectedPackage.title);
+      form.setValue("price", selectedPackage.price);
+    }
+  }, [selectedPackage, form]);
 
   async function onSubmit(values: FormValues) {
     try {
