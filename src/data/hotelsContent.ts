@@ -1,3 +1,4 @@
+
 interface Deal {
   title: string;
   description: string;
@@ -75,49 +76,49 @@ export const hotelsContent: Record<string, HotelsContent> = {
     deals: [
       {
         title: "باكج البوسنة والهرسك",
-        description: "فندق ملك رجنسي سراييفو - <Hotel className='inline w-4 h-4 mx-1 text-primary' /> 5 نجوم\n8 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار لشخصين - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nسيارة استلام وتسليم من المطار - <Car className='inline w-4 h-4 mx-1 text-primary' />",
+        description: "🏨 فندق ملك رجنسي سراييفو ⭐️⭐️⭐️⭐️⭐️\n📅 مدة الإقامة: 8 أيام\n🍳 شامل الإفطار لشخصين\n💼 شامل الضريبة\n🚗 سيارة استلام وتسليم من المطار",
         price: "6500 ريال",
         image: "/lovable-uploads/331982b4-c45f-4e62-8a68-48351f1377f7.png"
       },
       {
         title: "باكج اسطنبول 10 ايام",
-        description: "فندق إسطنبول - <Hotel className='inline w-4 h-4 mx-1 text-primary' /> 5 نجوم\nفندق هيلتون بورصة - <Hotel className='inline w-4 h-4 mx-1 text-primary' /> 5 نجوم\n10 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nشامل الاستقبال والتوصيل - <Car className='inline w-4 h-4 mx-1 text-primary' />\nشامل جولات سياحية - <MapPin className='inline w-4 h-4 mx-1 text-primary' />",
+        description: "🏨 فندق إسطنبول ⭐️⭐️⭐️⭐️⭐️\n🏨 فندق هيلتون بورصة ⭐️⭐️⭐️⭐️⭐️\n📅 مدة الإقامة: 10 أيام\n🍳 شامل الإفطار\n💼 شامل الضريبة\n🚗 شامل الاستقبال والتوصيل\n🗺 شامل جولات سياحية",
         price: "8600 ريال",
         image: "/lovable-uploads/ce73e4c2-60c9-4521-81a6-a40bf33f59e1.png"
       },
       {
         title: "باكج اذربيجان 7 ايام",
-        description: "باكو - قبالا\n7 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nفنادق 5 نجوم - <Hotel className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nشامل الاستقبال والتوصيل - <Car className='inline w-4 h-4 mx-1 text-primary' />\nشامل جولات سياحية - <MapPin className='inline w-4 h-4 mx-1 text-primary' />",
+        description: "📍 باكو - قبالا\n📅 مدة الإقامة: 7 أيام\n🏨 فنادق ⭐️⭐️⭐️⭐️⭐️\n🍳 شامل الإفطار\n💼 شامل الضريبة\n🚗 شامل الاستقبال والتوصيل\n🗺 شامل جولات سياحية",
         price: "5300 ريال",
         image: "/lovable-uploads/c4110423-e10f-4a24-bef0-d158eb12a725.png"
       },
       {
         title: "شمال تركيا",
-        description: "طرابزون - ريزا\n10 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nفنادق 5 نجوم - <Hotel className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار لشخصين - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nسيارة استلام وتسليم من المطار - <Car className='inline w-4 h-4 mx-1 text-primary' />",
+        description: "📍 طرابزون - ازنقول\n📅 مدة الإقامة: 10 أيام\n🏨 فنادق ⭐️⭐️⭐️⭐️⭐️\n🍳 شامل الإفطار لشخصين\n💼 شامل الضريبة\n🚗 سيارة استلام وتسليم من المطار",
         price: "7300 ريال",
         image: "/lovable-uploads/bc9486a9-42c2-4435-b658-42f6e4c28225.png"
       },
       {
         title: "باكج جورجيا",
-        description: "تبليسي - برجومي - باتومي\n10 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nفنادق 5 نجوم - <Hotel className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nشامل الاستقبال والتوصيل - <Car className='inline w-4 h-4 mx-1 text-primary' />\nشامل جولات سياحية - <MapPin className='inline w-4 h-4 mx-1 text-primary' />",
+        description: "📍 تبليسي - برجومي - باتومي\n📅 مدة الإقامة: 10 أيام\n🏨 فنادق ⭐️⭐️⭐️⭐️⭐️\n🍳 شامل الإفطار\n💼 شامل الضريبة\n🚗 شامل الاستقبال والتوصيل\n🗺 شامل جولات سياحية",
         price: "5600 ريال",
         image: "/lovable-uploads/22ccb1fe-56e7-4207-8638-bfb0a6d7aff1.png"
       },
       {
         title: "باكج ارمينيا",
-        description: "يريفان وبحيرة سيفان\n7 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nفنادق 5 نجوم - <Hotel className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nشامل الاستقبال والتوصيل - <Car className='inline w-4 h-4 mx-1 text-primary' />\nشامل جولات سياحية - <MapPin className='inline w-4 h-4 mx-1 text-primary' />",
+        description: "📍 يريفان وبحيرة سيفان\n📅 مدة الإقامة: 7 أيام\n🏨 فنادق ⭐️⭐️⭐️⭐️⭐️\n🍳 شامل الإفطار\n💼 شامل الضريبة\n🚗 شامل الاستقبال والتوصيل\n🗺 شامل جولات سياحية",
         price: "6000 ريال",
         image: "/lovable-uploads/c38e7230-873f-4dbf-8262-0edfecc49f10.png"
       },
       {
         title: "باكج البانيا",
-        description: "تيرانا والريفيرا الألبانية\n10 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nفنادق 5 نجوم - <Hotel className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nشامل الاستقبال والتوصيل - <Car className='inline w-4 h-4 mx-1 text-primary' />\nشامل جولات سياحية - <MapPin className='inline w-4 h-4 mx-1 text-primary' />",
+        description: "📍 تيرانا والريفيرا الألبانية\n📅 مدة الإقامة: 10 أيام\n🏨 فنادق ⭐️⭐️⭐️⭐️⭐️\n🍳 شامل الإفطار\n💼 شامل الضريبة\n🚗 شامل الاستقبال والتوصيل\n🗺 شامل جولات سياحية",
         price: "5250 ريال",
         image: "/lovable-uploads/4d70bc9f-eb6c-4d82-b6eb-87794e378042.png"
       },
       {
         title: "باكج صربيا",
-        description: "بلغراد ونوفي ساد\n8 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار لشخصين - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nسيارة استلام وتسليم من المطار - <Car className='inline w-4 h-4 mx-1 text-primary' />",
+        description: "📍 بلغراد ونوفي ساد\n📅 مدة الإقامة: 8 أيام\n🍳 شامل الإفطار لشخصين\n💼 شامل الضريبة\n🚗 سيارة استلام وتسليم من المطار",
         price: "5050 ريال",
         image: "/lovable-uploads/a28f8088-1869-4337-bfc4-245b9c3c9e03.png"
       }

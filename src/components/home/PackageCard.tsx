@@ -42,51 +42,22 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
     setImageError(true);
   };
 
-  // Function to format description with HTML content including icons
+  // Function to render description lines
   const renderDescription = () => {
     const descLines = pkg.description.split('\n');
     
-    return descLines.map((line, index) => {
-      let iconElement = null;
-      
-      // Check for icon markers and render the appropriate icon
-      if (line.includes("<Hotel")) {
-        iconElement = <Hotel className="w-4 h-4 mr-2 text-primary" />;
-      } else if (line.includes("<Star")) {
-        iconElement = <Star className="w-4 h-4 mr-2 text-primary" />;
-      } else if (line.includes("<Coffee")) {
-        iconElement = <Coffee className="w-4 h-4 mr-2 text-primary" />;
-      } else if (line.includes("<Car")) {
-        iconElement = <Car className="w-4 h-4 mr-2 text-primary" />;
-      } else if (line.includes("<Calendar")) {
-        iconElement = <Calendar className="w-4 h-4 mr-2 text-primary" />;
-      } else if (line.includes("<MapPin")) {
-        iconElement = <MapPin className="w-4 h-4 mr-2 text-primary" />;
-      }
-      
-      // Clean up the line text by removing the icon tags
-      const cleanedText = line
-        .replace(/<Hotel.*?\/>/g, "")
-        .replace(/<Star.*?\/>/g, "")
-        .replace(/<Coffee.*?\/>/g, "")
-        .replace(/<Car.*?\/>/g, "")
-        .replace(/<Calendar.*?\/>/g, "")
-        .replace(/<MapPin.*?\/>/g, "");
-      
-      return (
-        <p key={index} className="text-gray-600 font-tajawal mb-1 flex items-center">
-          {iconElement}
-          <span>{cleanedText}</span>
-        </p>
-      );
-    });
+    return descLines.map((line, index) => (
+      <p key={index} className="text-gray-600 font-tajawal mb-2 flex items-start">
+        <span>{line}</span>
+      </p>
+    ));
   };
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{ scale: 1.05 }}
+      whileHover={{ scale: 1.02 }}
       transition={{ duration: 0.3 }}
       className="bg-white/80 backdrop-blur-sm rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition-all border border-white/20 h-full flex flex-col"
     >
@@ -99,12 +70,16 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
         />
       </div>
       <div className="p-6 flex flex-col flex-grow">
-        <h3 className="text-2xl font-tajawal font-bold text-primary mb-2">{pkg.title}</h3>
+        <h3 className="text-2xl font-tajawal font-bold text-primary mb-4">{pkg.title}</h3>
         <div className="mb-4 flex-grow">
           {renderDescription()}
         </div>
         <div className="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
-          {pkg.price && <p className="text-accent font-tajawal font-bold text-lg">{pkg.price}</p>}
+          {pkg.price && (
+            <p className="text-accent font-tajawal font-bold text-lg">
+              {pkg.price}
+            </p>
+          )}
           <Button 
             onClick={handleClick}
             className="font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white"
