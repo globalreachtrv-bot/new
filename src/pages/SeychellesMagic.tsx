@@ -35,10 +35,10 @@ const SeychellesMagic = () => {
       title: isEnglish ? "Hilton Seychelles Northolme" : "هيلتون سيشيل نورثولم",
       stars: 5,
       description: isEnglish 
-        ? "7 Nights\nArrival and departure included\nColonial villa\nAll meals included\nComplete honeymoon program" 
-        : "7 ليالي\nشامل الاستقبال والتوديع\nفيلا على الطراز الاستعماري\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+        ? "6 Nights\nArrival and departure included\nColonial villa\nAll meals included\nComplete honeymoon program" 
+        : "6 ليالي\nشامل الاستقبال والتوديع\nفيلا على الطراز الاستعماري\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/dae99244-1288-46d1-bb02-d081fd963cc9.png"],
-      price: "18000"
+      price: "22173"
     }
   ];
 
