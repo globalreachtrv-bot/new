@@ -4,7 +4,7 @@ import { Button } from "../ui/button";
 import { LanguageContext } from "../../App";
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Hotel, Star, MapPin, Coffee, Car, Calendar } from "lucide-react";
+import { Hotel, Star, Plane, Coffee, Car, Calendar } from "lucide-react";
 
 interface Package {
   title: string;
@@ -42,22 +42,40 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
     setImageError(true);
   };
 
-  // Function to render description lines
+  // Function to format description with HTML content including icons
   const renderDescription = () => {
     const descLines = pkg.description.split('\n');
-    
-    return descLines.map((line, index) => (
-      <p key={index} className="text-gray-600 font-tajawal mb-2 flex items-start">
-        <span>{line}</span>
-      </p>
-    ));
+    return descLines.map((line, index) => {
+      // Check if the line includes icon placeholders
+      if (line.includes("<Calendar") || line.includes("<Plane") || 
+          line.includes("<Star") || line.includes("<Coffee") || 
+          line.includes("<Car") || line.includes("<Hotel")) {
+        // Return the raw HTML to be rendered
+        return (
+          <p 
+            key={index} 
+            className="text-gray-600 font-tajawal mb-1"
+            dangerouslySetInnerHTML={{ __html: line }}
+          />
+        );
+      }
+      
+      // Regular line without icon
+      return (
+        <p 
+          key={index} 
+          className="text-gray-600 font-tajawal mb-1"
+          dangerouslySetInnerHTML={{ __html: line }}
+        />
+      );
+    });
   };
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{ scale: 1.02 }}
+      whileHover={{ scale: 1.05 }}
       transition={{ duration: 0.3 }}
       className="bg-white/80 backdrop-blur-sm rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition-all border border-white/20 h-full flex flex-col"
     >
@@ -70,16 +88,12 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
         />
       </div>
       <div className="p-6 flex flex-col flex-grow">
-        <h3 className="text-2xl font-tajawal font-bold text-primary mb-4">{pkg.title}</h3>
+        <h3 className="text-2xl font-tajawal font-bold text-primary mb-2">{pkg.title}</h3>
         <div className="mb-4 flex-grow">
           {renderDescription()}
         </div>
         <div className="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
-          {pkg.price && (
-            <p className="text-accent font-tajawal font-bold text-lg">
-              {pkg.price}
-            </p>
-          )}
+          {pkg.price && <p className="text-accent font-tajawal font-bold">{pkg.price}</p>}
           <Button 
             onClick={handleClick}
             className="font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white"
