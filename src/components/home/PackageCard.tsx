@@ -70,17 +70,17 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
       return (
         <motion.div 
           key={index} 
-          className="flex items-center gap-2 mb-1.5 rtl:text-right ltr:text-left"
+          className="flex items-center gap-2 mb-2 rtl:text-right ltr:text-left"
           initial={{ opacity: 0, x: -5 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.3, delay: index * 0.1 }}
         >
           {icon && (
-            <span className="flex-shrink-0 inline-flex items-center justify-center w-5">
+            <span className="flex-shrink-0 inline-flex items-center justify-center w-5 h-5 rounded-full bg-gray-100">
               {icon}
             </span>
           )}
-          <span className="text-gray-600 font-tajawal text-sm whitespace-normal">
+          <span className="text-gray-600 font-tajawal text-sm font-medium whitespace-normal">
             {line.replace(/- أيقونة [^:]*/g, '').trim()}
           </span>
         </motion.div>
@@ -141,7 +141,7 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
       </div>
       <div className="p-5 flex flex-col flex-grow">
         <motion.h3 
-          className="text-xl font-tajawal font-bold text-primary mb-2"
+          className="text-xl font-tajawal font-bold text-primary mb-3"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
