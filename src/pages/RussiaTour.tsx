@@ -30,16 +30,16 @@ const RussiaTour = () => {
           images: ["/lovable-uploads/a987e292-c472-4109-a5ea-4817d46d2f28.png"]
         },
         {
-          title: "St. Petersburg Imperial",
+          title: "Package 2",
           stars: 5,
-          description: "Elegant hotel with views of the Winter Palace",
+          description: "Airport pickup and drop-off\nNational Hotel Moscow Red Square\nCrown Hotel St. Petersburg\nBreakfast for two\nRound-trip train tickets\n\n7500 SAR",
           price: "$210/night",
           images: ["/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"]
         },
         {
-          title: "Kremlin View Hotel",
+          title: "Package 3",
           stars: 5,
-          description: "Luxury accommodations with historic views",
+          description: "Airport pickup and drop-off\nNational Hotel Moscow Red Square\nCrown Hotel St. Petersburg\nBreakfast for two\nRound-trip train tickets\n\n7500 SAR",
           price: "$230/night",
           images: ["/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png"]
         }
@@ -71,16 +71,16 @@ const RussiaTour = () => {
           images: ["/lovable-uploads/a987e292-c472-4109-a5ea-4817d46d2f28.png"]
         },
         {
-          title: "سانت بطرسبرغ الإمبراطوري",
+          title: "باكج 2",
           stars: 5,
-          description: "فندق أنيق مع إطلالات على قصر الشتاء",
+          description: "استقبال و توصيل \nفندق ناشيونال موسكو الساحة الحمرا\nفندق كراون سانت بطرسبرغ \nافطار لشخصين\nتذاكر قطار ذهاب وعودة \n\n7500 ريال",
           price: "$210/ليلة",
           images: ["/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"]
         },
         {
-          title: "فندق إطلالة الكرملين",
+          title: "باكج 3",
           stars: 5,
-          description: "إقامة فاخرة مع مناظر تاريخية",
+          description: "استقبال و توصيل \nفندق ناشيونال موسكو الساحة الحمرا\nفندق كراون سانت بطرسبرغ \nافطار لشخصين\nتذاكر قطار ذهاب وعودة \n\n7500 ريال",
           price: "$230/ليلة",
           images: ["/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png"]
         }
