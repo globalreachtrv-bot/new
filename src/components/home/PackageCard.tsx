@@ -90,8 +90,8 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
 
   const cardVariants = {
     hover: {
-      y: -10,
-      boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+      y: -5,
+      boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
       transition: {
         type: "spring",
         stiffness: 300,
@@ -127,7 +127,7 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
       variants={cardVariants}
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
-      className="bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden border border-white/30 h-full flex flex-col transition-all"
+      className="bg-white rounded-xl overflow-hidden border border-gray-100 h-full flex flex-col shadow-sm hover:shadow-xl transition-all duration-300"
     >
       <div className="relative h-48 overflow-hidden">
         <motion.img 
@@ -139,23 +139,15 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300" />
       </div>
-      <div className="p-5 flex flex-col flex-grow">
-        <motion.h3 
-          className="text-xl font-tajawal font-bold text-primary mb-3"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-        >
+      <div className="p-4 flex flex-col flex-grow">
+        <h3 className="text-base font-tajawal font-bold text-primary mb-3">
           {pkg.title}
-        </motion.h3>
-        <div className="mb-4 flex-grow">
+        </h3>
+        <div className="mb-4 space-y-1.5 flex-grow">
           {renderDescription()}
         </div>
-        <motion.div 
+        <div 
           className="flex items-center justify-between mt-auto pt-3 border-t border-gray-100"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
         >
           {pkg.price && (
             <p className="text-accent font-tajawal font-bold text-lg">
@@ -164,11 +156,13 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
           )}
           <Button 
             onClick={handleClick}
-            className="font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white transition-all duration-300 transform hover:scale-105"
+            variant="outline" 
+            size="sm" 
+            className="font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 text-white border-transparent hover:from-purple-600 hover:to-pink-600 hover:text-white"
           >
             {buttonText}
           </Button>
-        </motion.div>
+        </div>
       </div>
     </motion.div>
   );

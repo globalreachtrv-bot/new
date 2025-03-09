@@ -56,7 +56,7 @@ export const PackageGrid = ({ title, packages, buttonText, className, onPackageC
           viewport={{ once: true, amount: 0.2 }}
           variants={titleVariants}
         >
-          <h2 className="text-4xl font-tajawal font-bold text-white text-center mb-12 relative overflow-hidden inline-block mx-auto w-auto">
+          <h2 className="text-3xl font-tajawal font-bold text-white text-center mb-12 relative overflow-hidden inline-block mx-auto w-auto">
             <span className="relative z-10">{title}</span>
             <motion.span 
               className="absolute inset-x-0 bottom-2 h-1 bg-gradient-to-r from-purple-500 to-pink-500" 
@@ -68,7 +68,7 @@ export const PackageGrid = ({ title, packages, buttonText, className, onPackageC
           </h2>
           
           <motion.div 
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
             variants={container}
             initial="hidden"
             whileInView="show"
