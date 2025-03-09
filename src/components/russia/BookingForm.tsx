@@ -54,18 +54,18 @@ export function RussiaBookingForm({
       // Add booking to Supabase
       const { error } = await supabase
         .from('bookings')
-        .insert({
+        .insert([{
           hotel: values.hotel,
           price: values.price,
-          check_in_date: values.date,
-          check_out_date: values.checkOut,
+          check_in_date: values.date.toISOString(),
+          check_out_date: values.checkOut.toISOString(),
           full_name: values.fullName,
           email: values.email,
           phone: values.phone,
           guests: values.guests,
           destination: 'Russia',
           form_type: 'russia-tour'
-        });
+        }]);
 
       if (error) throw error;
 
