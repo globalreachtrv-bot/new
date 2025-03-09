@@ -9,6 +9,51 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      bookings: {
+        Row: {
+          check_in_date: string
+          check_out_date: string
+          created_at: string | null
+          destination: string
+          email: string
+          form_type: string
+          full_name: string
+          guests: string
+          hotel: string
+          id: string
+          phone: string
+          price: string
+        }
+        Insert: {
+          check_in_date: string
+          check_out_date: string
+          created_at?: string | null
+          destination: string
+          email: string
+          form_type: string
+          full_name: string
+          guests: string
+          hotel: string
+          id?: string
+          phone: string
+          price: string
+        }
+        Update: {
+          check_in_date?: string
+          check_out_date?: string
+          created_at?: string | null
+          destination?: string
+          email?: string
+          form_type?: string
+          full_name?: string
+          guests?: string
+          hotel?: string
+          id?: string
+          phone?: string
+          price?: string
+        }
+        Relationships: []
+      }
       content_updates: {
         Row: {
           changes: Json

@@ -1,3 +1,4 @@
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Form } from "@/components/ui/form";
@@ -10,6 +11,7 @@ import { PersonalInfoFields } from "@/components/moscow/booking-form/PersonalInf
 import { HotelSelect } from "./booking-form/HotelSelect";
 import { SubmitButton } from "@/components/moscow/booking-form/SubmitButton";
 import { supabase } from "@/integrations/supabase/client";
+
 interface RussiaBookingFormProps {
   formLabels: any;
   onSubmit: (formData: any) => void;
@@ -21,6 +23,7 @@ interface RussiaBookingFormProps {
     price: string;
   } | null;
 }
+
 export function RussiaBookingForm({
   formLabels,
   onSubmit,
@@ -43,25 +46,27 @@ export function RussiaBookingForm({
       guests: "2"
     }
   });
+
   async function handleSubmit(values: FormValues) {
     try {
       setSubmitting(true);
 
       // Add booking to Supabase
-      const {
-        error
-      } = await supabase.from('bookings').insert({
-        hotel: values.hotel,
-        price: values.price,
-        check_in_date: values.date,
-        check_out_date: values.checkOut,
-        full_name: values.fullName,
-        email: values.email,
-        phone: values.phone,
-        guests: values.guests,
-        destination: 'Russia',
-        form_type: 'russia-tour'
-      });
+      const { error } = await supabase
+        .from('bookings')
+        .insert({
+          hotel: values.hotel,
+          price: values.price,
+          check_in_date: values.date,
+          check_out_date: values.checkOut,
+          full_name: values.fullName,
+          email: values.email,
+          phone: values.phone,
+          guests: values.guests,
+          destination: 'Russia',
+          form_type: 'russia-tour'
+        });
+
       if (error) throw error;
 
       // Call the parent onSubmit function
@@ -88,6 +93,7 @@ export function RussiaBookingForm({
       setSubmitting(false);
     }
   }
+
   return <div id="booking-form" className="bg-white rounded-lg shadow-lg p-6 mb-10 my-[32px] px-[86px]">
       <h2 className="text-2xl font-bold mb-6 text-center font-tajawal">
         {isEnglish ? "Book Your Russia Tour" : "احجز جولتك في روسيا"}
