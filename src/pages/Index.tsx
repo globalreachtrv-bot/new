@@ -24,7 +24,7 @@ const Index = () => {
 
   return (
     <div 
-      className="min-h-screen relative"
+      className="min-h-screen relative overflow-hidden"
       style={{
         backgroundImage: "url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05')",
         backgroundSize: 'cover',
@@ -32,7 +32,7 @@ const Index = () => {
         backgroundAttachment: 'fixed'
       }}
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black/80" />
       
       <div className="relative">
         <Navbar />
@@ -43,7 +43,7 @@ const Index = () => {
           title={content.hotDeals.title}
           packages={content.hotDeals.packages}
           buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
-          className="bg-white/10"
+          className="bg-gradient-to-br from-black/40 to-[#33C3F0]/10"
           onPackageClick={handlePackageClick}
         />
 
@@ -51,7 +51,7 @@ const Index = () => {
           title={islandPackages.title}
           packages={islandPackages.packages}
           buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
-          className="bg-white/10"
+          className="bg-gradient-to-br from-[#33C3F0]/10 to-black/40"
           onPackageClick={handlePackageClick}
         />
 
@@ -59,7 +59,7 @@ const Index = () => {
           title={content.asiaPackages.title}
           packages={content.asiaPackages.packages}
           buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
-          className="bg-white/10"
+          className="bg-gradient-to-br from-black/40 to-[#33C3F0]/10"
           onPackageClick={handlePackageClick}
         />
 

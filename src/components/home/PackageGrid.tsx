@@ -15,7 +15,7 @@ interface PackageGridProps {
   packages: Package[];
   buttonText: string;
   className?: string;
-  onPackageClick?: (packageTitle: string) => void;
+  onPackageClick?: (packageTitle: any) => void;
 }
 
 export const PackageGrid = ({ title, packages, buttonText, className, onPackageClick }: PackageGridProps) => {
@@ -48,42 +48,43 @@ export const PackageGrid = ({ title, packages, buttonText, className, onPackageC
   };
   
   return (
-    <section className={`py-16 px-4 ${className || ''}`}>
+    <section className={`py-20 px-4 ${className || ''}`}>
       <div className="container mx-auto">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={titleVariants}
+          className="mb-16 text-center"
         >
-          <h2 className="text-3xl font-tajawal font-bold text-white text-center mb-12 relative overflow-hidden inline-block mx-auto w-auto">
+          <h2 className="text-4xl font-tajawal font-bold text-white inline-block mx-auto relative">
             <span className="relative z-10">{title}</span>
             <motion.span 
-              className="absolute inset-x-0 bottom-2 h-1 bg-gradient-to-r from-purple-500 to-pink-500" 
+              className="absolute inset-x-0 bottom-0 h-2 bg-gradient-to-r from-[#33C3F0] to-purple-500 rounded-full" 
               initial={{ scaleX: 0, originX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.5, duration: 0.8 }}
             />
           </h2>
+        </motion.div>
           
-          <motion.div 
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
-            variants={container}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.1 }}
-          >
-            {packages.map((pkg, index) => (
-              <motion.div key={index} className="h-full" variants={item}>
-                <PackageCard
-                  package={pkg}
-                  buttonText={buttonText}
-                  onClick={() => onPackageClick?.(pkg.title)}
-                />
-              </motion.div>
-            ))}
-          </motion.div>
+        <motion.div 
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.1 }}
+        >
+          {packages.map((pkg, index) => (
+            <motion.div key={index} className="h-full" variants={item}>
+              <PackageCard
+                package={pkg}
+                buttonText={buttonText}
+                onClick={() => onPackageClick?.(pkg)}
+              />
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </section>

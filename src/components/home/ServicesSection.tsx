@@ -32,44 +32,103 @@ export const ServicesSection = ({ text }: { text: any }) => {
     }
   };
 
+  // Animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { y: 50, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        type: "spring",
+        stiffness: 100,
+        damping: 12
+      }
+    }
+  };
+
   return (
-    <section className="py-24 px-4 bg-white/5 backdrop-blur-md">
+    <section className="py-24 px-4 bg-gradient-to-b from-black/40 to-black/20 backdrop-blur-sm">
       <div className="container mx-auto">
-        <h2 className="text-4xl font-tajawal font-bold text-white text-center mb-16">
+        <motion.h2 
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-4xl font-tajawal font-bold text-white text-center mb-6"
+        >
           {text.services.title}
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-          <ServiceCard
-            title={text.services.hotel.title}
-            description={text.services.hotel.desc}
-            icon={<Hotel className="w-8 h-8 text-accent" />}
-            onClick={() => handleServiceClick('special-requests')}
-          />
-          <ServiceCard
-            title={text.services.flight.title}
-            description={text.services.flight.desc}
-            icon={<Ship className="w-8 h-8 text-accent" />}
-            onClick={() => handleServiceClick('cruises')}
-          />
-          <ServiceCard
-            title={text.services.visa.title}
-            description={text.services.visa.desc}
-            icon={<FileText className="w-8 h-8 text-accent" />}
-            onClick={() => handleServiceClick('visas')}
-          />
-          <ServiceCard
-            title={text.services.car.title}
-            description={text.services.car.desc}
-            icon={<Car className="w-8 h-8 text-accent" />}
-            onClick={() => handleServiceClick('cars')}
-          />
-          <ServiceCard
-            title={text.services.package.title}
-            description={text.services.package.desc}
-            icon={<Package className="w-8 h-8 text-accent" />}
-            onClick={() => handleServiceClick('packages')}
-          />
-        </div>
+        </motion.h2>
+        
+        <motion.div 
+          className="w-24 h-1 bg-gradient-to-r from-[#33C3F0] to-white mx-auto mb-16 rounded-full"
+          initial={{ width: 0 }}
+          whileInView={{ width: 96 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+        />
+        
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10"
+        >
+          <motion.div variants={itemVariants}>
+            <ServiceCard
+              title={text.services.hotel.title}
+              description={text.services.hotel.desc}
+              icon={<Hotel className="w-8 h-8 text-[#33C3F0]" />}
+              onClick={() => handleServiceClick('special-requests')}
+            />
+          </motion.div>
+          
+          <motion.div variants={itemVariants}>
+            <ServiceCard
+              title={text.services.flight.title}
+              description={text.services.flight.desc}
+              icon={<Ship className="w-8 h-8 text-[#33C3F0]" />}
+              onClick={() => handleServiceClick('cruises')}
+            />
+          </motion.div>
+          
+          <motion.div variants={itemVariants}>
+            <ServiceCard
+              title={text.services.visa.title}
+              description={text.services.visa.desc}
+              icon={<FileText className="w-8 h-8 text-[#33C3F0]" />}
+              onClick={() => handleServiceClick('visas')}
+            />
+          </motion.div>
+          
+          <motion.div variants={itemVariants}>
+            <ServiceCard
+              title={text.services.car.title}
+              description={text.services.car.desc}
+              icon={<Car className="w-8 h-8 text-[#33C3F0]" />}
+              onClick={() => handleServiceClick('cars')}
+            />
+          </motion.div>
+          
+          <motion.div variants={itemVariants}>
+            <ServiceCard
+              title={text.services.package.title}
+              description={text.services.package.desc}
+              icon={<Package className="w-8 h-8 text-[#33C3F0]" />}
+              onClick={() => handleServiceClick('packages')}
+            />
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

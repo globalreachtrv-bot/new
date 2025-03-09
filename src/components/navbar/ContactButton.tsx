@@ -11,10 +11,13 @@ export const ContactButton = ({ whatsappNumber }: ContactButtonProps) => {
   const whatsappLink = `https://wa.me/${whatsappNumber}`;
 
   return (
-    <motion.div whileHover={{ scale: 1.05 }}>
+    <motion.div 
+      whileHover={{ scale: 1.05 }} 
+      whileTap={{ scale: 0.95 }}
+    >
       <Button
         variant="default"
-        className="font-tajawal bg-[#33C3F0] hover:bg-[#33C3F0]/90 text-white px-6 rounded-full flex items-center gap-2"
+        className="font-tajawal bg-gradient-to-r from-[#33C3F0] to-blue-500 hover:from-[#33C3F0] hover:to-blue-600 text-white px-6 rounded-full flex items-center gap-2 shadow-lg"
         asChild
       >
         <a href={whatsappLink} target="_blank" rel="noopener noreferrer">

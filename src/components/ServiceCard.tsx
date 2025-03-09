@@ -29,33 +29,34 @@ export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardPr
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{ scale: 1.05 }}
-      transition={{ duration: 0.3 }}
+      whileHover={{ scale: 1.05, boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)" }}
       onClick={handleClick}
-      className="bg-white/80 backdrop-blur-sm p-8 rounded-xl shadow-xl hover:shadow-2xl transition-all border border-white/20 cursor-pointer flex flex-col h-full"
+      className="bg-white/90 backdrop-blur-sm p-6 rounded-2xl shadow-xl border border-white/30 cursor-pointer flex flex-col h-full transition-all duration-300"
     >
-      <div className="flex items-center justify-center w-16 h-16 bg-accent/10 rounded-full mb-6 mx-auto transform transition-transform hover:rotate-12">
+      <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#33C3F0]/20 to-[#33C3F0]/10 rounded-full mb-6 mx-auto transform transition-transform group-hover:rotate-12">
         {icon}
       </div>
-      <h3 className="text-2xl font-tajawal font-bold text-primary mb-4 text-center">{title}</h3>
+      <h3 className="text-xl font-tajawal font-bold text-primary mb-4 text-center">{title}</h3>
       <p className="text-gray-600 font-tajawal text-center leading-relaxed mb-6 flex-grow">{description}</p>
-      <div className="mt-auto text-center">
-        <span className="inline-block px-4 py-2 border-2 border-accent/20 rounded-lg text-accent font-tajawal text-sm hover:bg-accent/10 transition-colors">
+      <motion.div 
+        className="mt-auto text-center"
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.98 }}
+      >
+        <span className="inline-block px-4 py-2 bg-gradient-to-r from-[#33C3F0]/20 to-[#33C3F0]/10 rounded-lg text-[#33C3F0] font-tajawal font-medium text-sm hover:from-[#33C3F0]/30 hover:to-[#33C3F0]/20 transition-colors">
           {title === "Car Rental" || title === "تأجير السيارات" 
-            ? (title === "Car Rental" ? "Click here" : "اضغط هنا")
+            ? (title === "Car Rental" ? "Book Now" : "احجز الآن")
             : title === "Special Requests" || title === "طلبات خاصة"
-            ? (title === "Special Requests" ? "Click here" : "اضغط هنا")
+            ? (title === "Special Requests" ? "Request Now" : "اطلب الآن")
             : title === "Cruise Trips" || title === "رحلات كروز"
-            ? (title === "Cruise Trips" ? "Click here" : "اضغط هنا")
+            ? (title === "Cruise Trips" ? "Explore Cruises" : "استكشف الرحلات")
             : title === "Visas" || title === "التأشيرات"
-            ? (title === "Visas" ? "Click here" : "اضغط هنا")
+            ? (title === "Visas" ? "Apply Now" : "تقدم الآن")
             : title === "Travel Packages" || title === "الباقات السياحية"
-            ? (title === "Travel Packages" ? "Click here" : "اضغط هنا")
+            ? (title === "Travel Packages" ? "Explore Packages" : "استكشف الباقات")
             : ""}
         </span>
-      </div>
+      </motion.div>
     </motion.div>
   );
 };
