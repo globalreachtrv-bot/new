@@ -52,36 +52,36 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
       let icon = null;
       
       if (line.toLowerCase().includes("أيام") || line.toLowerCase().includes("مدة") || line.toLowerCase().includes("days")) {
-        icon = <Calendar className="h-4 w-4 text-primary" />;
+        icon = <Calendar className="h-4 w-4 text-accent" />;
       } else if (line.toLowerCase().includes("نجوم") || line.toLowerCase().includes("star")) {
         icon = <Star className="h-4 w-4 text-yellow-400" />;
       } else if (line.toLowerCase().includes("إفطار") || line.toLowerCase().includes("breakfast")) {
-        icon = <Coffee className="h-4 w-4 text-primary" />;
+        icon = <Coffee className="h-4 w-4 text-accent" />;
       } else if (line.toLowerCase().includes("سيارة") || line.toLowerCase().includes("استقبال") || line.toLowerCase().includes("airport") || line.toLowerCase().includes("transfer")) {
-        icon = <Car className="h-4 w-4 text-primary" />;
+        icon = <Car className="h-4 w-4 text-accent" />;
       } else if (line.toLowerCase().includes("فندق") || line.toLowerCase().includes("hotel")) {
-        icon = <Hotel className="h-4 w-4 text-primary" />;
+        icon = <Hotel className="h-4 w-4 text-accent" />;
       } else if (line.toLowerCase().includes("سياحية") || line.toLowerCase().includes("جولات") || line.toLowerCase().includes("tour")) {
-        icon = <MapPin className="h-4 w-4 text-primary" />;
+        icon = <MapPin className="h-4 w-4 text-accent" />;
       } else if (line.toLowerCase().includes("ضريبة") || line.toLowerCase().includes("tax")) {
-        icon = <DollarSign className="h-4 w-4 text-primary" />;
+        icon = <DollarSign className="h-4 w-4 text-accent" />;
       }
       
       return (
         <motion.div 
           key={index} 
-          className="flex items-start mb-2"
+          className="flex items-center gap-2 mb-1.5 rtl:text-right ltr:text-left"
           initial={{ opacity: 0, x: -5 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.3, delay: index * 0.1 }}
         >
           {icon && (
-            <span className="flex-shrink-0 mt-1 mr-2 rtl:mr-0 rtl:ml-2">
+            <span className="flex-shrink-0 inline-flex items-center justify-center w-5">
               {icon}
             </span>
           )}
-          <span className="text-gray-600 font-tajawal text-sm">
-            {line.replace(/- أيقونة [^]*/g, '').trim()}
+          <span className="text-gray-600 font-tajawal text-sm whitespace-normal">
+            {line.replace(/- أيقونة [^:]*/g, '').trim()}
           </span>
         </motion.div>
       );
@@ -139,9 +139,9 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300" />
       </div>
-      <div className="p-6 flex flex-col flex-grow">
+      <div className="p-5 flex flex-col flex-grow">
         <motion.h3 
-          className="text-2xl font-tajawal font-bold text-primary mb-3"
+          className="text-xl font-tajawal font-bold text-primary mb-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
