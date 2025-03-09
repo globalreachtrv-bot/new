@@ -1,5 +1,5 @@
 
-import { Star } from "lucide-react";
+import { Star, Car, Hotel, Coffee, Train, DollarSign } from "lucide-react";
 
 interface HotelCardProps {
   title: string;
@@ -18,6 +18,22 @@ export const HotelCard = ({
 }: HotelCardProps) => {
   const paragraphs = description.split('\n');
   
+  // Function to get the appropriate icon for each line
+  const getIconForLine = (line: string) => {
+    if (line.includes("استقبال") || line.includes("توصيل") || line.includes("Airport pickup")) {
+      return <Car className="w-4 h-4 text-blue-500" />;
+    } else if (line.includes("فندق") || line.includes("Hotel")) {
+      return <Hotel className="w-4 h-4 text-blue-500" />;
+    } else if (line.includes("افطار") || line.includes("Breakfast")) {
+      return <Coffee className="w-4 h-4 text-blue-500" />;
+    } else if (line.includes("قطار") || line.includes("train")) {
+      return <Train className="w-4 h-4 text-blue-500" />;
+    } else if (line.includes("ريال") || line.includes("SAR")) {
+      return <DollarSign className="w-4 h-4 text-green-500" />;
+    }
+    return null;
+  };
+  
   return (
     <div className="bg-white rounded-lg shadow-lg overflow-hidden">
       <div className="relative h-48">
@@ -29,7 +45,7 @@ export const HotelCard = ({
       </div>
       
       <div className="p-4">
-        <div className="flex items-center mb-2">
+        <div className="flex items-center mb-3">
           <h3 className="text-lg font-semibold font-tajawal">{title}</h3>
           <div className="flex ml-2">
             {[...Array(stars)].map((_, i) => (
@@ -38,10 +54,18 @@ export const HotelCard = ({
           </div>
         </div>
         
-        <div className="space-y-2 text-sm text-gray-700 font-tajawal">
-          {paragraphs.map((paragraph, i) => (
-            <p key={i}>{paragraph}</p>
-          ))}
+        <div className="space-y-3 text-sm text-gray-700 font-tajawal">
+          {paragraphs.map((paragraph, i) => {
+            const icon = getIconForLine(paragraph);
+            if (paragraph.trim() === "") return null;
+            
+            return (
+              <div key={i} className="flex items-center gap-2">
+                {icon && <span className="flex-shrink-0">{icon}</span>}
+                <p>{paragraph}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
