@@ -1,0 +1,37 @@
+
+import { Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
+import { useContext } from "react";
+import { LanguageContext } from "../../App";
+
+export const HotelFeatures = () => {
+  const { isEnglish } = useContext(LanguageContext);
+  
+  return (
+    <div className="space-y-1.5 mb-3">
+      <div className="flex items-center gap-2 text-gray-600">
+        <Calendar className="w-3 h-3" />
+        <span className="text-xs font-tajawal">
+          {isEnglish ? "5 Nights" : "٥ ليالي"}
+        </span>
+      </div>
+      <div className="flex items-center gap-2 text-gray-600">
+        <BedDouble className="w-3 h-3" />
+        <span className="text-xs font-tajawal">
+          {isEnglish ? "Deluxe Room" : "غرفة ديلوكس"}
+        </span>
+      </div>
+      <div className="flex items-center gap-2 text-gray-600">
+        <Coffee className="w-3 h-3" />
+        <span className="text-xs font-tajawal">
+          {isEnglish ? "Breakfast Included" : "إفطار مجاني"}
+        </span>
+      </div>
+      <div className="flex items-center gap-2 text-gray-600">
+        <Receipt className="w-3 h-3" />
+        <span className="text-xs font-tajawal">
+          {isEnglish ? "Tax Included" : "شامل الضريبة"}
+        </span>
+      </div>
+    </div>
+  );
+};
