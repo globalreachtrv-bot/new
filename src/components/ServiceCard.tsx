@@ -22,6 +22,8 @@ export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardPr
       navigate('/cruise');
     } else if (title === "Travel Packages" || title === "الباقات السياحية") {
       navigate('/package');
+    } else if (title === "Car Rental" || title === "تأجير السيارات") {
+      navigate('/cars');
     } else {
       onClick?.();
     }
