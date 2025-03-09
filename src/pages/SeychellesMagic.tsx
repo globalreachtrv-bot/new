@@ -26,10 +26,10 @@ const SeychellesMagic = () => {
       title: isEnglish ? "Kempinski Seychelles" : "كيمبينسكي سيشيل",
       stars: 5,
       description: isEnglish 
-        ? "7 Nights\nArrival and departure included\nOcean view villa\nAll meals included\nComplete honeymoon program" 
-        : "7 ليالي\nشامل الاستقبال والتوديع\nفيلا تطل على المحيط\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+        ? "6 Nights\nArrival and departure included\nOcean view villa\nAll meals included\nComplete honeymoon program" 
+        : "6 ليالي\nشامل الاستقبال والتوديع\nفيلا تطل على المحيط\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
       images: ["/lovable-uploads/55355d79-c137-42be-aebd-1a16e0982f28.png"],
-      price: "17500"
+      price: "18708"
     },
     {
       title: isEnglish ? "Hilton Seychelles Northolme" : "هيلتون سيشيل نورثولم",
