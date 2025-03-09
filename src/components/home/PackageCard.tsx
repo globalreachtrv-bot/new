@@ -24,6 +24,7 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
   const [imageError, setImageError] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   const handleClick = () => {
     console.log("Package clicked:", pkg.title);
@@ -50,53 +51,112 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
       // Determine which icon to use based on content
       let icon = null;
       
-      if (line.includes("أيام") || line.includes("مدة") || line.includes("days")) {
-        icon = <Calendar className="h-4 w-4 inline-block ml-1 rtl:ml-0 rtl:mr-1 text-accent" />;
-      } else if (line.includes("نجوم") || line.includes("star")) {
-        icon = <Star className="h-4 w-4 inline-block ml-1 rtl:ml-0 rtl:mr-1 text-yellow-400" />;
-      } else if (line.includes("إفطار") || line.includes("breakfast")) {
-        icon = <Coffee className="h-4 w-4 inline-block ml-1 rtl:ml-0 rtl:mr-1 text-accent" />;
-      } else if (line.includes("سيارة") || line.includes("استقبال") || line.includes("airport") || line.includes("transfer")) {
-        icon = <Car className="h-4 w-4 inline-block ml-1 rtl:ml-0 rtl:mr-1 text-accent" />;
-      } else if (line.includes("فندق") || line.includes("hotel")) {
-        icon = <Hotel className="h-4 w-4 inline-block ml-1 rtl:ml-0 rtl:mr-1 text-accent" />;
-      } else if (line.includes("سياحية") || line.includes("tour")) {
-        icon = <MapPin className="h-4 w-4 inline-block ml-1 rtl:ml-0 rtl:mr-1 text-accent" />;
-      } else if (line.includes("ضريبة") || line.includes("tax")) {
-        icon = <DollarSign className="h-4 w-4 inline-block ml-1 rtl:ml-0 rtl:mr-1 text-accent" />;
+      if (line.toLowerCase().includes("أيام") || line.toLowerCase().includes("مدة") || line.toLowerCase().includes("days")) {
+        icon = <Calendar className="h-4 w-4 text-primary" />;
+      } else if (line.toLowerCase().includes("نجوم") || line.toLowerCase().includes("star")) {
+        icon = <Star className="h-4 w-4 text-yellow-400" />;
+      } else if (line.toLowerCase().includes("إفطار") || line.toLowerCase().includes("breakfast")) {
+        icon = <Coffee className="h-4 w-4 text-primary" />;
+      } else if (line.toLowerCase().includes("سيارة") || line.toLowerCase().includes("استقبال") || line.toLowerCase().includes("airport") || line.toLowerCase().includes("transfer")) {
+        icon = <Car className="h-4 w-4 text-primary" />;
+      } else if (line.toLowerCase().includes("فندق") || line.toLowerCase().includes("hotel")) {
+        icon = <Hotel className="h-4 w-4 text-primary" />;
+      } else if (line.toLowerCase().includes("سياحية") || line.toLowerCase().includes("جولات") || line.toLowerCase().includes("tour")) {
+        icon = <MapPin className="h-4 w-4 text-primary" />;
+      } else if (line.toLowerCase().includes("ضريبة") || line.toLowerCase().includes("tax")) {
+        icon = <DollarSign className="h-4 w-4 text-primary" />;
       }
       
       return (
-        <div key={index} className="flex items-start mb-2">
-          {icon && <span className="flex-shrink-0 mt-1">{icon}</span>}
-          <span className="text-gray-600 font-tajawal ml-2 text-sm">{line}</span>
-        </div>
+        <motion.div 
+          key={index} 
+          className="flex items-start mb-2"
+          initial={{ opacity: 0, x: -5 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.3, delay: index * 0.1 }}
+        >
+          {icon && (
+            <span className="flex-shrink-0 mt-1 mr-2 rtl:mr-0 rtl:ml-2">
+              {icon}
+            </span>
+          )}
+          <span className="text-gray-600 font-tajawal text-sm">
+            {line.replace(/- أيقونة [^]*/g, '').trim()}
+          </span>
+        </motion.div>
       );
     });
   };
 
+  const cardVariants = {
+    hover: {
+      y: -10,
+      boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+      transition: {
+        type: "spring",
+        stiffness: 300,
+        damping: 20
+      }
+    },
+    initial: {
+      y: 0,
+      boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
+      transition: {
+        type: "spring",
+        stiffness: 300,
+        damping: 20
+      }
+    }
+  };
+
+  const imageVariants = {
+    hover: {
+      scale: 1.05,
+      transition: { duration: 0.3 }
+    },
+    initial: {
+      scale: 1,
+      transition: { duration: 0.3 }
+    }
+  };
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{ scale: 1.05 }}
-      transition={{ duration: 0.3 }}
-      className="bg-white/80 backdrop-blur-sm rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition-all border border-white/20 h-full flex flex-col"
+      initial="initial"
+      whileHover="hover"
+      variants={cardVariants}
+      onHoverStart={() => setIsHovered(true)}
+      onHoverEnd={() => setIsHovered(false)}
+      className="bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden border border-white/30 h-full flex flex-col transition-all"
     >
-      <div className="relative h-48">
-        <img 
+      <div className="relative h-48 overflow-hidden">
+        <motion.img 
+          variants={imageVariants}
           src={imageError ? "/placeholder.svg" : pkg.image} 
           alt={pkg.title}
           className="w-full h-full object-cover"
           onError={handleImageError}
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300" />
       </div>
       <div className="p-6 flex flex-col flex-grow">
-        <h3 className="text-2xl font-tajawal font-bold text-primary mb-3">{pkg.title}</h3>
+        <motion.h3 
+          className="text-2xl font-tajawal font-bold text-primary mb-3"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5 }}
+        >
+          {pkg.title}
+        </motion.h3>
         <div className="mb-4 flex-grow">
           {renderDescription()}
         </div>
-        <div className="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
+        <motion.div 
+          className="flex items-center justify-between mt-auto pt-3 border-t border-gray-100"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
           {pkg.price && (
             <p className="text-accent font-tajawal font-bold text-lg">
               {pkg.price}
@@ -104,11 +164,11 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
           )}
           <Button 
             onClick={handleClick}
-            className="font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white"
+            className="font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white transition-all duration-300 transform hover:scale-105"
           >
             {buttonText}
           </Button>
-        </div>
+        </motion.div>
       </div>
     </motion.div>
   );
