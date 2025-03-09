@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { FormValues, formSchema } from "@/components/moscow/booking-form/types";
 import { DatePicker } from "./booking-form/DatePicker";
 import { PersonalInfoFields } from "@/components/moscow/booking-form/PersonalInfoFields";
-import { HotelSelect } from "@/components/moscow/booking-form/HotelSelect";
+import { HotelSelect } from "./booking-form/HotelSelect";
 import { SubmitButton } from "@/components/moscow/booking-form/SubmitButton";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -18,6 +18,7 @@ interface RussiaBookingFormProps {
   bookings: any[];
   isEnglish: boolean;
   hotels: any[];
+  selectedHotel?: { title: string; price: string } | null;
 }
 
 export function RussiaBookingForm({ 
@@ -25,7 +26,8 @@ export function RussiaBookingForm({
   onSubmit, 
   bookings, 
   isEnglish,
-  hotels
+  hotels,
+  selectedHotel
 }: RussiaBookingFormProps) {
   const [submitting, setSubmitting] = useState(false);
   
@@ -33,6 +35,7 @@ export function RussiaBookingForm({
     resolver: zodResolver(formSchema),
     defaultValues: {
       hotel: "",
+      price: "",
       date: new Date(),
       checkOut: new Date(new Date().setDate(new Date().getDate() + 10)),
       fullName: "",
@@ -47,13 +50,20 @@ export function RussiaBookingForm({
       setSubmitting(true);
       
       // Add booking to Supabase
-      const { error } = await supabase.from('bookings').insert([
-        { 
-          ...values, 
+      const { error } = await supabase
+        .from('bookings')
+        .insert({
+          hotel: values.hotel,
+          price: values.price,
+          check_in_date: values.date,
+          check_out_date: values.checkOut,
+          full_name: values.fullName,
+          email: values.email,
+          phone: values.phone,
+          guests: values.guests,
           destination: 'Russia',
           form_type: 'russia-tour'
-        },
-      ]);
+        });
 
       if (error) throw error;
       
@@ -65,8 +75,14 @@ export function RussiaBookingForm({
       
       // Reset form
       form.reset({
+        hotel: "",
+        price: "",
         date: new Date(),
         checkOut: new Date(new Date().setDate(new Date().getDate() + 10)),
+        fullName: "",
+        email: "",
+        phone: "",
+        guests: "2",
       });
     } catch (error) {
       console.error("Error submitting booking:", error);
@@ -87,15 +103,17 @@ export function RussiaBookingForm({
           <HotelSelect 
             form={form} 
             isEnglish={isEnglish} 
-            hotels={hotels.map(h => ({ 
-              title: h.title, 
-              price: h.description.split('\n').find((line: string) => line.includes('SAR') || line.includes('ريال')) || ""
+            selectedHotel={selectedHotel}
+            packages={hotels.map(h => ({ 
+              name: h.title, 
+              price: h.description.split('\n').find((line: string) => 
+                (line.includes('SAR') || line.includes('ريال'))) || ""
             }))} 
           />
 
           <DatePicker form={form} isEnglish={isEnglish} />
           
-          <PersonalInfoFields form={form} isEnglish={isEnglish} formLabels={formLabels} />
+          <PersonalInfoFields form={form} isEnglish={isEnglish} />
           
           <SubmitButton isEnglish={isEnglish} isLoading={submitting} />
         </form>

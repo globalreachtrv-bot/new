@@ -10,6 +10,7 @@ interface HotelCardProps {
   description: string;
   images: string[];
   index: number;
+  onBookNow?: () => void;
 }
 
 export const HotelCard = ({ 
@@ -17,7 +18,8 @@ export const HotelCard = ({
   stars,
   description,
   images,
-  index
+  index,
+  onBookNow
 }: HotelCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
   const paragraphs = description.split('\n');
@@ -38,10 +40,15 @@ export const HotelCard = ({
   };
   
   const handleBookNow = () => {
-    // Scroll to booking form
-    const bookingForm = document.querySelector("#booking-form");
-    if (bookingForm) {
-      bookingForm.scrollIntoView({ behavior: "smooth" });
+    // If there's an onBookNow prop, use it
+    if (onBookNow) {
+      onBookNow();
+    } else {
+      // Default behavior to scroll to booking form
+      const bookingForm = document.querySelector("#booking-form");
+      if (bookingForm) {
+        bookingForm.scrollIntoView({ behavior: "smooth" });
+      }
     }
   };
   

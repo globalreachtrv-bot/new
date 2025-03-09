@@ -10,6 +10,7 @@ import { RussiaBookingForm } from "@/components/russia/BookingForm";
 const RussiaTour = () => {
   const { isEnglish } = useContext(LanguageContext);
   const [bookings, setBookings] = useState<any[]>([]);
+  const [selectedHotel, setSelectedHotel] = useState<{ title: string; price: string } | null>(null);
 
   const content = {
     en: {
@@ -100,6 +101,20 @@ const RussiaTour = () => {
     setBookings([...bookings, formData]);
   };
 
+  const handleBookNow = (hotel: any) => {
+    setSelectedHotel({
+      title: hotel.title,
+      price: hotel.description.split('\n').find((line: string) => 
+        (line.includes('SAR') || line.includes('ريال'))) || ""
+    });
+    
+    // Scroll to booking form
+    const bookingForm = document.querySelector("#booking-form");
+    if (bookingForm) {
+      bookingForm.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   const text = isEnglish ? content.en : content.ar;
 
   return (
@@ -116,6 +131,7 @@ const RussiaTour = () => {
             title={isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
             hotels={text.hotels}
             isEnglish={isEnglish}
+            onBookNow={handleBookNow}
           />
 
           <RussiaBookingForm 
@@ -124,6 +140,7 @@ const RussiaTour = () => {
             isEnglish={isEnglish}
             onSubmit={handleSubmit}
             hotels={text.hotels}
+            selectedHotel={selectedHotel}
           />
         </div>
       </div>
