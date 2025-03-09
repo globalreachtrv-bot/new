@@ -7,7 +7,7 @@ import { LanguageContext } from "../../../App";
 import { toast } from "sonner";
 import { FormValues, formSchema } from "./types";
 import { PackageSelect } from "./PackageSelect";
-import { DatePicker } from "../../cairo/booking-form/DatePicker";
+import { DatePicker } from "./DatePicker";
 import { PersonalInfoFields } from "../../cairo/booking-form/PersonalInfoFields";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
