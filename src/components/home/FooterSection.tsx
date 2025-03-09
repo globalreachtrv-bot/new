@@ -78,7 +78,7 @@ export const FooterSection = () => {
             </div>
             
             <img
-              src="/lovable-uploads/1e98a8a8-3851-4340-9187-ccb13bdb4688.png"
+              src="/lovable-uploads/99a947d5-fd81-44c1-b178-23f22d8c971e.png"
               alt={text.altText}
               className="h-14 w-auto"
             />
