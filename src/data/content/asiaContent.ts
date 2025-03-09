@@ -4,7 +4,7 @@ export const getAsiaPackagesContent = (isEnglish: boolean) => ({
   packages: [
     {
       title: isEnglish ? "Indonesia Paradise" : "إندونيسيا",
-      price: isEnglish ? "12,000 SAR" : "12,000 ريال",
+      price: isEnglish ? "9,915 SAR" : "9,915 ريال",
       description: isEnglish 
         ? "11 Nights and 12 Days in Jakarta - Bali - Punchak with internal flights included" 
         : `11 ليلة و12 يومًا في <span class="text-[#ea384c] font-bold">جاكرتا - بالي - بونشاك</span> شامل الطيران الداخلي`,

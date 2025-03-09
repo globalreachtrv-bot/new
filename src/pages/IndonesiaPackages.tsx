@@ -15,7 +15,7 @@ const IndonesiaPackages = () => {
       description: isEnglish 
         ? "11 Nights and 12 Days\nJakarta - Bali - Punchak\nInternal Flights Included\nLuxury Resort\nPrivate Tours & Activities\nAll Transfers Included" 
         : `11 ليلة و12 يومًا\nفي <span class="text-[#ea384c] font-bold">جاكرتا - بالي - بونشاك</span>\nشامل الطيران الداخلي\nمنتجع فاخر\nجولات ونشاطات خاصة\nجميع التنقلات مشمولة`,
-      price: isEnglish ? "From $1,200" : "ابتداء من 7,915 ريال",
+      price: isEnglish ? "From $1,200" : "ابتداء من 9,915 ريال",
       image: "/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png"
     },
     {
