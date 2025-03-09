@@ -48,8 +48,12 @@ export const PackageGrid = ({ title, packages, buttonText, className, onPackageC
   };
   
   return (
-    <section className={`py-20 px-4 ${className || ''}`}>
-      <div className="container mx-auto">
+    <section className={`py-20 px-4 relative ${className || ''}`}>
+      {/* Background Image for Travel Section */}
+      <div className="absolute inset-0 z-0 opacity-10 bg-center bg-cover bg-no-repeat pointer-events-none" 
+           style={{ backgroundImage: "url('/lovable-uploads/e0c222fd-bcf4-46d9-b433-c3c8732c8a5d.png')" }}></div>
+      
+      <div className="container mx-auto relative z-10">
         <motion.div
           initial="hidden"
           whileInView="visible"

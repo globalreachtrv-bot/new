@@ -4,7 +4,7 @@ import { Button } from "../ui/button";
 import { LanguageContext } from "../../App";
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Hotel, Star, Plane, Coffee, Car, Calendar, MapPin, DollarSign } from "lucide-react";
+import { Hotel, Star, Plane, Coffee, Car, Calendar, MapPin, DollarSign, Compass } from "lucide-react";
 
 interface Package {
   title: string;
@@ -65,6 +65,8 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
         icon = <MapPin className="h-4 w-4 text-[#33C3F0]" />;
       } else if (line.toLowerCase().includes("ضريبة") || line.toLowerCase().includes("tax")) {
         icon = <DollarSign className="h-4 w-4 text-[#33C3F0]" />;
+      } else {
+        icon = <Compass className="h-4 w-4 text-[#33C3F0]" />;
       }
       
       return (
@@ -127,7 +129,7 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
       variants={cardVariants}
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
-      className="bg-white rounded-xl overflow-hidden border border-gray-100 h-full flex flex-col shadow-md hover:shadow-2xl transition-all duration-300"
+      className="bg-white/90 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-100 h-full flex flex-col shadow-md hover:shadow-2xl transition-all duration-300"
     >
       <div className="relative h-48 overflow-hidden">
         <motion.img 
@@ -139,11 +141,17 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent hover:opacity-100 transition-opacity duration-300" />
         {pkg.price && (
-          <div className="absolute bottom-2 right-2 bg-[#33C3F0] text-white px-3 py-1 rounded-full text-sm font-bold">
+          <div className="absolute bottom-2 right-2 bg-[#33C3F0] text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
             {pkg.price}
           </div>
         )}
+        
+        <div className="absolute top-2 left-2 bg-white/80 backdrop-blur-sm text-[#33C3F0] px-2 py-1 rounded-full text-xs font-medium shadow-sm flex items-center gap-1">
+          <Plane className="h-3 w-3" />
+          <span>{isEnglish ? "Travel Package" : "باقة سفر"}</span>
+        </div>
       </div>
+      
       <div className="p-5 flex flex-col flex-grow">
         <h3 className="text-lg font-tajawal font-bold text-primary mb-3">
           {pkg.title}
