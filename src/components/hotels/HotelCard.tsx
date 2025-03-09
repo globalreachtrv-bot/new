@@ -32,9 +32,8 @@ export const HotelCard = ({
       return <Coffee className="w-4 h-4 text-blue-500" />;
     } else if (line.includes("قطار") || line.includes("train")) {
       return <Train className="w-4 h-4 text-blue-500" />;
-    } else if (line.includes("ريال") || line.includes("SAR")) {
-      return <DollarSign className="w-4 h-4 text-red-500" />;
     }
+    // Removed the DollarSign icon for price lines
     return null;
   };
   
