@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -41,7 +40,7 @@ const RussiaTour = () => {
           stars: 5,
           description: "Airport pickup and drop-off\nProsko Moscow Hotel\nOnyx Hotel St. Petersburg\nBreakfast for two\nRound-trip train tickets\n\n9500 SAR",
           price: "$230/night",
-          images: ["/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png"]
+          images: ["/lovable-uploads/366d198f-9af6-40eb-bf53-d77b8c0787af.png"]
         }
       ],
       formLabels: {
@@ -82,7 +81,7 @@ const RussiaTour = () => {
           stars: 5,
           description: "استقبال و توصيل \nفندق بروسكو موسكو \nفندق أونيكس سانت بطرسبرغ\nافطار لشخصين\nتذاكر قطار ذهاب وعودة \n\n9500 ريال",
           price: "$230/ليلة",
-          images: ["/lovable-uploads/4e7942ac-5065-4881-b956-5efbc6888516.png"]
+          images: ["/lovable-uploads/366d198f-9af6-40eb-bf53-d77b8c0787af.png"]
         }
       ],
       formLabels: {
