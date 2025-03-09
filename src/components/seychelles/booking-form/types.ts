@@ -25,13 +25,13 @@ export const formSchema = z.object({
 export type FormValues = z.infer<typeof formSchema>;
 
 export const resorts = [
-  { name: "Constance Ephelia Mahe", price: "15000" },
+  { name: "منتجع وسبا سافوي سيشيل في بو فالون", price: "29749" },
   { name: "Kempinski Seychelles", price: "17500" },
   { name: "Hilton Seychelles Northolme", price: "18000" }
 ];
 
 export const resortsAr = [
-  { name: "كونستانس إيفليا ماهي", price: "15000" },
+  { name: "منتجع وسبا سافوي سيشيل في بو فالون", price: "29749" },
   { name: "كيمبينسكي سيشيل", price: "17500" },
   { name: "هيلتون سيشيل نورثولم", price: "18000" }
 ];

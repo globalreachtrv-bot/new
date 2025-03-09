@@ -14,13 +14,13 @@ const SeychellesMagic = () => {
 
   const hotels = [
     {
-      title: isEnglish ? "Constance Ephelia Mahe" : "كونستانس إيفليا ماهي",
+      title: isEnglish ? "Savoy Seychelles Resort & Spa Beau Vallon" : "منتجع وسبا سافوي سيشيل في بو فالون",
       stars: 5,
       description: isEnglish 
-        ? "7 Nights\nArrival and departure included\nPrivate villa with pool\nAll meals included\nComplete honeymoon program" 
-        : "7 ليالي\nشامل الاستقبال والتوديع\nفيلا خاصة مع مسبح\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
-      images: ["/lovable-uploads/a0493999-c3b3-4fc3-b8cd-f90ee0acd10c.png"],
-      price: "15000"
+        ? "6 Nights\nArrival and departure included\nPrivate villa with pool\nAll meals included\nComplete honeymoon program" 
+        : "6 ليالي\nشامل الاستقبال والتوديع\nفيلا خاصة مع مسبح\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
+      images: ["/lovable-uploads/f67881a0-746e-4d9b-bd93-bb91c20df775.png"],
+      price: "29749"
     },
     {
       title: isEnglish ? "Kempinski Seychelles" : "كيمبينسكي سيشيل",
@@ -58,7 +58,7 @@ const SeychellesMagic = () => {
       
       <div className="w-full h-[300px] relative overflow-hidden">
         <motion.img 
-          src="/lovable-uploads/a0493999-c3b3-4fc3-b8cd-f90ee0acd10c.png"
+          src="/lovable-uploads/f67881a0-746e-4d9b-bd93-bb91c20df775.png"
           alt="Seychelles Hotels Banner"
           className="w-full h-full object-cover"
           initial={{ scale: 1.1 }}
@@ -124,7 +124,7 @@ const SeychellesMagic = () => {
                   <div className="flex flex-col gap-2">
                     <div className="flex items-center text-sm text-gray-600">
                       <Calendar className="w-4 h-4 mr-2 text-accent/80" />
-                      <span className="font-tajawal">{isEnglish ? "7 Days" : "٧ أيام"}</span>
+                      <span className="font-tajawal">{isEnglish ? "6 Days" : "٦ أيام"}</span>
                     </div>
                     <div className="flex items-center text-sm text-gray-600">
                       <BedDouble className="w-4 h-4 mr-2 text-accent/80" />
