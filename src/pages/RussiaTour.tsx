@@ -1,10 +1,11 @@
+
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/poland-tour/HeroSection";
 import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
 import { HotelSection } from "@/components/thailand/HotelSection";
-import { BookingSection } from "@/components/thailand/BookingSection";
+import { RussiaBookingForm } from "@/components/russia/BookingForm";
 
 const RussiaTour = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -117,11 +118,12 @@ const RussiaTour = () => {
             isEnglish={isEnglish}
           />
 
-          <BookingSection 
+          <RussiaBookingForm 
             formLabels={text.formLabels}
             bookings={bookings}
             isEnglish={isEnglish}
             onSubmit={handleSubmit}
+            hotels={text.hotels}
           />
         </div>
       </div>
