@@ -34,7 +34,7 @@ const RussiaTour = () => {
           stars: 5,
           description: "Airport pickup and drop-off\nMercure Arbat Moscow Hotel\nHotel Liga St. Petersburg\nBreakfast for two\nRound-trip train tickets\n\n8600 SAR",
           price: "$210/night",
-          images: ["/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"]
+          images: ["/lovable-uploads/f34412be-acb1-4d2e-ad82-778a8459d0f5.png"]
         },
         {
           title: "Package 3",
@@ -75,7 +75,7 @@ const RussiaTour = () => {
           stars: 5,
           description: "استقبال و توصيل \nفندق ميركيور أربات موسكفا موسكو \nHotel Liga St. Petersburg\nافطار لشخصين\nتذاكر قطار ذهاب وعودة \n\n8600 ريال",
           price: "$210/ليلة",
-          images: ["/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"]
+          images: ["/lovable-uploads/f34412be-acb1-4d2e-ad82-778a8459d0f5.png"]
         },
         {
           title: "باكج 3",
