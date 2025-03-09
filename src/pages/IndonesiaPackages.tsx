@@ -11,7 +11,7 @@ const IndonesiaPackages = () => {
 
   const packages = [
     {
-      title: isEnglish ? "Mona More Package" : "باكج مونا مور",
+      title: isEnglish ? "Package 1" : "باكج 1",
       description: isEnglish 
         ? "11 Nights and 12 Days\nJakarta - Bali - Punchak\nInternal Flights Included\nLuxury Resort\nPrivate Tours & Activities\nAll Transfers Included" 
         : `11 ليلة و12 يومًا\nفي جاكرتا - بالي - بونشاك\nشامل الطيران الداخلي\nمنتجع فاخر\nجولات ونشاطات خاصة\nجميع التنقلات مشمولة`,
