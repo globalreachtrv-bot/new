@@ -4,7 +4,7 @@ import { Button } from "../ui/button";
 import { LanguageContext } from "../../App";
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Hotel, Star, Plane, Coffee, Car, Calendar } from "lucide-react";
+import { Hotel, Star, MapPin, Coffee, Car, Calendar } from "lucide-react";
 
 interface Package {
   title: string;
@@ -47,33 +47,36 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
     const descLines = pkg.description.split('\n');
     
     return descLines.map((line, index) => {
-      // Process the line for icon components by using dangerouslySetInnerHTML
-      const processedLine = line
-        .replace(/<Hotel/g, "&lt;Hotel")
-        .replace(/<Star/g, "&lt;Star")
-        .replace(/<Coffee/g, "&lt;Coffee")
-        .replace(/<Car/g, "&lt;Car")
-        .replace(/<Calendar/g, "&lt;Calendar")
-        .replace(/<Plane/g, "&lt;Plane");
-        
+      let iconElement = null;
+      
+      // Check for icon markers and render the appropriate icon
+      if (line.includes("<Hotel")) {
+        iconElement = <Hotel className="w-4 h-4 mr-2 text-primary" />;
+      } else if (line.includes("<Star")) {
+        iconElement = <Star className="w-4 h-4 mr-2 text-primary" />;
+      } else if (line.includes("<Coffee")) {
+        iconElement = <Coffee className="w-4 h-4 mr-2 text-primary" />;
+      } else if (line.includes("<Car")) {
+        iconElement = <Car className="w-4 h-4 mr-2 text-primary" />;
+      } else if (line.includes("<Calendar")) {
+        iconElement = <Calendar className="w-4 h-4 mr-2 text-primary" />;
+      } else if (line.includes("<MapPin")) {
+        iconElement = <MapPin className="w-4 h-4 mr-2 text-primary" />;
+      }
+      
+      // Clean up the line text by removing the icon tags
+      const cleanedText = line
+        .replace(/<Hotel.*?\/>/g, "")
+        .replace(/<Star.*?\/>/g, "")
+        .replace(/<Coffee.*?\/>/g, "")
+        .replace(/<Car.*?\/>/g, "")
+        .replace(/<Calendar.*?\/>/g, "")
+        .replace(/<MapPin.*?\/>/g, "");
+      
       return (
         <p key={index} className="text-gray-600 font-tajawal mb-1 flex items-center">
-          {line.includes("<Hotel") ? <Hotel className="w-4 h-4 mr-2 text-primary" /> : null}
-          {line.includes("<Star") ? <Star className="w-4 h-4 mr-2 text-primary" /> : null}
-          {line.includes("<Coffee") ? <Coffee className="w-4 h-4 mr-2 text-primary" /> : null}
-          {line.includes("<Car") ? <Car className="w-4 h-4 mr-2 text-primary" /> : null}
-          {line.includes("<Calendar") ? <Calendar className="w-4 h-4 mr-2 text-primary" /> : null}
-          {line.includes("<Plane") ? <Plane className="w-4 h-4 mr-2 text-primary" /> : null}
-          
-          <span dangerouslySetInnerHTML={{ 
-            __html: line
-              .replace(/<Hotel.*?\/>/g, "")
-              .replace(/<Star.*?\/>/g, "")
-              .replace(/<Coffee.*?\/>/g, "")
-              .replace(/<Car.*?\/>/g, "")
-              .replace(/<Calendar.*?\/>/g, "")
-              .replace(/<Plane.*?\/>/g, "")
-          }} />
+          {iconElement}
+          <span>{cleanedText}</span>
         </p>
       );
     });

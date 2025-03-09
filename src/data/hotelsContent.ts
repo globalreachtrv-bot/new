@@ -81,13 +81,13 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "باكج اسطنبول 10 ايام",
-        description: "فندق إسطنبول - <Hotel className='inline w-4 h-4 mx-1 text-primary' /> 5 نجوم\nفندق هيلتون بورصة - <Hotel className='inline w-4 h-4 mx-1 text-primary' /> 5 نجوم\n10 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nشامل الاستقبال والتوصيل - <Car className='inline w-4 h-4 mx-1 text-primary' />\nشامل جولات سياحية - <Plane className='inline w-4 h-4 mx-1 text-primary' />",
+        description: "فندق إسطنبول - <Hotel className='inline w-4 h-4 mx-1 text-primary' /> 5 نجوم\nفندق هيلتون بورصة - <Hotel className='inline w-4 h-4 mx-1 text-primary' /> 5 نجوم\n10 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nشامل الاستقبال والتوصيل - <Car className='inline w-4 h-4 mx-1 text-primary' />\nشامل جولات سياحية - <MapPin className='inline w-4 h-4 mx-1 text-primary' />",
         price: "8600 ريال",
         image: "/lovable-uploads/ce73e4c2-60c9-4521-81a6-a40bf33f59e1.png"
       },
       {
         title: "باكج اذربيجان 7 ايام",
-        description: "باكو - قبالا\n7 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nفنادق 5 نجوم - <Hotel className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nشامل الاستقبال والتوصيل - <Car className='inline w-4 h-4 mx-1 text-primary' />\nشامل جولات سياحية - <Plane className='inline w-4 h-4 mx-1 text-primary' />",
+        description: "باكو - قبالا\n7 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nفنادق 5 نجوم - <Hotel className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nشامل الاستقبال والتوصيل - <Car className='inline w-4 h-4 mx-1 text-primary' />\nشامل جولات سياحية - <MapPin className='inline w-4 h-4 mx-1 text-primary' />",
         price: "5300 ريال",
         image: "/lovable-uploads/c4110423-e10f-4a24-bef0-d158eb12a725.png"
       },
@@ -99,19 +99,19 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "باكج جورجيا",
-        description: "تبليسي - برجومي - باتومي\n10 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nفنادق 5 نجوم - <Hotel className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nشامل الاستقبال والتوصيل - <Car className='inline w-4 h-4 mx-1 text-primary' />\nشامل جولات سياحية - <Plane className='inline w-4 h-4 mx-1 text-primary' />",
+        description: "تبليسي - برجومي - باتومي\n10 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nفنادق 5 نجوم - <Hotel className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nشامل الاستقبال والتوصيل - <Car className='inline w-4 h-4 mx-1 text-primary' />\nشامل جولات سياحية - <MapPin className='inline w-4 h-4 mx-1 text-primary' />",
         price: "5600 ريال",
         image: "/lovable-uploads/22ccb1fe-56e7-4207-8638-bfb0a6d7aff1.png"
       },
       {
         title: "باكج ارمينيا",
-        description: "يريفان وبحيرة سيفان\n7 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nفنادق 5 نجوم - <Hotel className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nشامل الاستقبال والتوصيل - <Car className='inline w-4 h-4 mx-1 text-primary' />\nشامل جولات سياحية - <Plane className='inline w-4 h-4 mx-1 text-primary' />",
+        description: "يريفان وبحيرة سيفان\n7 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nفنادق 5 نجوم - <Hotel className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nشامل الاستقبال والتوصيل - <Car className='inline w-4 h-4 mx-1 text-primary' />\nشامل جولات سياحية - <MapPin className='inline w-4 h-4 mx-1 text-primary' />",
         price: "6000 ريال",
         image: "/lovable-uploads/c38e7230-873f-4dbf-8262-0edfecc49f10.png"
       },
       {
         title: "باكج البانيا",
-        description: "تيرانا والريفيرا الألبانية\n10 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nفنادق 5 نجوم - <Hotel className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nشامل الاستقبال والتوصيل - <Car className='inline w-4 h-4 mx-1 text-primary' />\nشامل جولات سياحية - <Plane className='inline w-4 h-4 mx-1 text-primary' />",
+        description: "تيرانا والريفيرا الألبانية\n10 أيام - <Calendar className='inline w-4 h-4 mx-1 text-primary' />\nفنادق 5 نجوم - <Hotel className='inline w-4 h-4 mx-1 text-primary' />\nشامل الإفطار - <Coffee className='inline w-4 h-4 mx-1 text-primary' />\nشامل الضريبة - <Star className='inline w-4 h-4 mx-1 text-primary' />\nشامل الاستقبال والتوصيل - <Car className='inline w-4 h-4 mx-1 text-primary' />\nشامل جولات سياحية - <MapPin className='inline w-4 h-4 mx-1 text-primary' />",
         price: "5250 ريال",
         image: "/lovable-uploads/4d70bc9f-eb6c-4d82-b6eb-87794e378042.png"
       },
