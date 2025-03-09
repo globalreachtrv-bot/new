@@ -25,8 +25,8 @@ export type FormValues = z.infer<typeof formSchema>;
 
 export const packages = [
   {
-    name: "Bangkok - Phuket",
-    price: "7216"
+    name: "Jakarta - Bali - Punchak (Internal Flights Included)",
+    price: "7915"
   },
   {
     name: "Phuket - Krabi - Bangkok",
@@ -36,7 +36,7 @@ export const packages = [
 
 export const packagesAr = [
   {
-    name: "جاكرتا - بالي - بونشاك",
+    name: "جاكرتا - بالي - بونشاك (شامل الطيران الداخلي)",
     price: "7915"
   },
   {
