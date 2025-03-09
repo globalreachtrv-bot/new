@@ -23,9 +23,9 @@ const RussiaTour = () => {
       ],
       hotels: [
         {
-          title: "Moscow Grand Palace",
+          title: "Package 1",
           stars: 5,
-          description: "Luxury hotel near Red Square",
+          description: "Airport pickup and drop-off\nNational Hotel Moscow Red Square\nCrown Hotel St. Petersburg\nBreakfast for two\nRound-trip train tickets\n\n7500 SAR",
           price: "$220/night",
           images: ["/lovable-uploads/a987e292-c472-4109-a5ea-4817d46d2f28.png"]
         },
@@ -64,9 +64,9 @@ const RussiaTour = () => {
       ],
       hotels: [
         {
-          title: "القصر الكبير موسكو",
+          title: "باكج 1",
           stars: 5,
-          description: "فندق فاخر بالقرب من الساحة الحمراء",
+          description: "استقبال و توصيل \nفندق ناشيونال موسكو  الساحة الحمرا\nفندق كراون سانت بطرسبرغ \nافطار لشخصين\nتذاكر قطار ذهاب وعودة \n\n7500 ريال",
           price: "$220/ليلة",
           images: ["/lovable-uploads/a987e292-c472-4109-a5ea-4817d46d2f28.png"]
         },
