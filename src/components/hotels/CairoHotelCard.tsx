@@ -1,10 +1,14 @@
 
 import { Hotel } from "@/types/hotel";
 import { motion } from "framer-motion";
-import { Star, Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
 import { useContext } from "react";
 import { LanguageContext } from "../../App";
 import { Button } from "@/components/ui/button";
+import { HotelImage } from "../moscow/HotelImage";
+import { HotelRating } from "../moscow/HotelRating";
+import { HotelFeatures } from "../moscow/HotelFeatures";
+import { HotelPriceDisplay } from "../moscow/HotelPriceDisplay";
+import { BookNowButton } from "../moscow/BookNowButton";
 
 interface CairoHotelCardProps extends Hotel {
   onBookNow: (hotel: { title: string; price: string }) => void;
@@ -50,15 +54,9 @@ export const CairoHotelCard = ({
       whileHover={{ y: -5 }}
     >
       <div className="h-[150px] overflow-hidden flex-shrink-0 relative group">
-        <img 
-          src={images[0]}
-          alt={title}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-        />
+        <HotelImage image={images[0]} title={title} />
         <div className="absolute top-2 left-2 bg-white/80 backdrop-blur-sm rounded-full py-1 px-2 flex items-center">
-          {[...Array(stars)].map((_, i) => (
-            <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-          ))}
+          <HotelRating stars={stars} />
         </div>
       </div>
       <div className="p-4 flex flex-col flex-grow"> 
@@ -72,50 +70,13 @@ export const CairoHotelCard = ({
           {description}
         </p>
 
-        <div className="space-y-1.5 flex-grow">
-          <div className="flex items-center gap-2 text-gray-600">
-            <Calendar className="w-3 h-3" />
-            <span className="text-xs font-tajawal">
-              {isEnglish ? "5 Days" : "٥ أيام"}
-            </span>
-          </div>
-          <div className="flex items-center gap-2 text-gray-600">
-            <BedDouble className="w-3 h-3" />
-            <span className="text-xs font-tajawal">
-              {isEnglish ? "Deluxe Room" : "غرفة ديلوكس"}
-            </span>
-          </div>
-          <div className="flex items-center gap-2 text-gray-600">
-            <Coffee className="w-3 h-3" />
-            <span className="text-xs font-tajawal">
-              {isEnglish ? "All meals included" : "شامل جميع الوجبات"}
-            </span>
-          </div>
-          <div className="flex items-center gap-2 text-gray-600">
-            <Receipt className="w-3 h-3" />
-            <span className="text-xs font-tajawal">
-              {isEnglish ? "Tax Included" : "شامل الضريبة"}
-            </span>
-          </div>
-        </div>
+        <HotelFeatures />
 
         <div className="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
-          <p className="text-accent font-bold font-tajawal text-lg">
-            {price} {isEnglish ? "SAR" : "ريال"}
-          </p>
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Button 
-              onClick={handleBookNow}
-              variant="outline" 
-              size="sm" 
-              className="font-tajawal bg-gradient-to-r from-purple-500 to-pink-500 text-white border-transparent hover:from-purple-600 hover:to-pink-600 hover:text-white"
-            >
-              {bookNowText}
-            </Button>
-          </motion.div>
+          <HotelPriceDisplay price={price} />
+          <div onClick={handleBookNow}>
+            <BookNowButton onClick={() => {}} />
+          </div>
         </div>
       </div>
     </motion.div>
