@@ -32,7 +32,7 @@ const RussiaTour = () => {
         {
           title: "Package 2",
           stars: 5,
-          description: "Airport pickup and drop-off\nNational Hotel Moscow Red Square\nCrown Hotel St. Petersburg\nBreakfast for two\nRound-trip train tickets\n\n7500 SAR",
+          description: "Airport pickup and drop-off\nMercure Arbat Moscow Hotel\nHotel Liga St. Petersburg\nBreakfast for two\nRound-trip train tickets\n\n8600 SAR",
           price: "$210/night",
           images: ["/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"]
         },
@@ -73,7 +73,7 @@ const RussiaTour = () => {
         {
           title: "باكج 2",
           stars: 5,
-          description: "استقبال و توصيل \nفندق ناشيونال موسكو الساحة الحمرا\nفندق كراون سانت بطرسبرغ \nافطار لشخصين\nتذاكر قطار ذهاب وعودة \n\n7500 ريال",
+          description: "استقبال و توصيل \nفندق ميركيور أربات موسكفا موسكو \nHotel Liga St. Petersburg\nافطار لشخصين\nتذاكر قطار ذهاب وعودة \n\n8600 ريال",
           price: "$210/ليلة",
           images: ["/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png"]
         },
