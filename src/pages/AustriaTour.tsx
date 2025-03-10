@@ -78,9 +78,9 @@ const AustriaTour = () => {
           images: ["/lovable-uploads/2896b4ba-5737-4a5d-9776-d876f92e528a.png"]
         },
         {
-          title: "شاليه إنسبروك الألبي",
+          title: "باكج 3",
           stars: 5,
-          description: "ملاذ جبلي مع إطلالات بانورامية",
+          description: "النمسا و المانيا\nسالزبورغ- هلشتاد- زلمسى- ميونخ\nسياره من المطار\nفندق سالزبوغ\nفندق هلشتاد\nفندق زلمسي\nفندق ميونخ\nافطار لشخصين",
           price: "$250/ليلة",
           images: ["/lovable-uploads/016c73b4-c99f-467e-95e7-effc8ba8e8fd.png"]
         }
