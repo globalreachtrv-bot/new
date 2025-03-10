@@ -128,20 +128,21 @@ const SwitzerlandTour = () => {
           <HeroSection title={text.title} description={text.description} />
           <FeaturesGrid features={text.features} />
 
-          <div className="max-w-6xl mx-auto">
+          <div className="max-w-7xl mx-auto">
             <h2 className="text-3xl font-bold text-white mb-8 text-center font-tajawal">
               {isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {text.hotels.map((hotel, index) => (
-                <HotelCard
-                  key={index}
-                  title={hotel.title}
-                  stars={hotel.stars}
-                  description={hotel.description}
-                  images={hotel.images}
-                  index={index}
-                />
+                <div key={index} className="h-full">
+                  <HotelCard
+                    title={hotel.title}
+                    stars={hotel.stars}
+                    description={hotel.description}
+                    images={hotel.images}
+                    index={index}
+                  />
+                </div>
               ))}
             </div>
           </div>
