@@ -1,11 +1,10 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/poland-tour/HeroSection";
 import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
-import { HotelSection } from "@/components/thailand/HotelSection";
 import { RussiaBookingForm } from "@/components/russia/BookingForm";
+import { Car, Hotel, Coffee, Train } from "lucide-react";
 
 const RussiaTour = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -117,6 +116,20 @@ const RussiaTour = () => {
 
   const text = isEnglish ? content.en : content.ar;
 
+  // Helper function to determine which icon to show for each line
+  const getIconForLine = (line: string) => {
+    if (line.includes("استقبال") || line.includes("توصيل") || line.includes("Airport pickup")) {
+      return <Car className="w-4 h-4 text-blue-500" />;
+    } else if (line.includes("فندق") || line.includes("Hotel")) {
+      return <Hotel className="w-4 h-4 text-blue-500" />;
+    } else if (line.includes("افطار") || line.includes("Breakfast")) {
+      return <Coffee className="w-4 h-4 text-blue-500" />;
+    } else if (line.includes("قطار") || line.includes("train")) {
+      return <Train className="w-4 h-4 text-blue-500" />;
+    }
+    return null;
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-900 via-red-900 to-gray-900">
       <Navbar />
@@ -153,9 +166,12 @@ const RussiaTour = () => {
                         
                         // Check if this is the price line
                         const isPrice = paragraph.includes('ريال') || paragraph.includes('SAR');
+                        // Get the appropriate icon for this line
+                        const icon = getIconForLine(paragraph);
                         
                         return (
                           <div key={i} className="flex items-start gap-2">
+                            {icon && <span className="flex-shrink-0 mt-0.5">{icon}</span>}
                             {isPrice ? (
                               <p className="text-red-600 font-bold text-lg">{paragraph}</p>
                             ) : (
