@@ -25,23 +25,23 @@ const CzechTour = () => {
       ],
       hotels: [
         {
-          title: "Prague Old Town Palace",
+          title: "Package 1",
           stars: 5,
-          description: "Luxury hotel in Prague's historic center",
+          description: "Prague - Karlovy Vary - Pilsen\n\nAirport car pickup\nPrague Hotel\nKarlovy Vary Hotel\nPilsen Hotel\nBreakfast for two",
           price: "$200/night",
           images: ["/lovable-uploads/62f9c641-8d83-4e44-8f9f-03d25c8643bd.png"]
         },
         {
-          title: "Český Krumlov Castle View",
+          title: "Package 2",
           stars: 5,
-          description: "Elegant hotel with castle views",
+          description: "Czech Republic - Poland\n\nPrague - Krakow - Zakopane - Prague\n\nAirport car pickup\nPrague Hotel\nKrakow Hotel\nZakopane Hotel\nPrague Hotel\nBreakfast for two",
           price: "$190/night",
           images: ["/lovable-uploads/5a729eac-7f63-4e3d-8fa5-85adf53721f2.png"]
         },
         {
-          title: "Karlovy Vary Spa Resort",
+          title: "Package 3",
           stars: 5,
-          description: "Luxury spa resort in the famous spa town",
+          description: "Prague - Karlovy Vary - Pilsen - Český Krumlov - Prague\n\nAirport car pickup\nPrague Hotel\nKarlovy Vary Hotel\nPilsen Hotel\nČeský Krumlov Hotel\nPrague Hotel\nBreakfast for two",
           price: "$210/night",
           images: ["/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"]
         }
@@ -66,23 +66,23 @@ const CzechTour = () => {
       ],
       hotels: [
         {
-          title: "قصر البلدة القديمة في براغ",
+          title: "باكج 1",
           stars: 5,
-          description: "فندق فاخر في وسط براغ التاريخي",
+          description: "ابراغ - كارلوفي فاري - بلزن\n\nسياره من المطار\nفندق ابراغ\nفندق كارلوفي فاري\nفندق بلزن\nافطار لشخصين",
           price: "$200/ليلة",
           images: ["/lovable-uploads/62f9c641-8d83-4e44-8f9f-03d25c8643bd.png"]
         },
         {
-          title: "تشيسكي كروملوف المطل على القلعة",
+          title: "باكج 2",
           stars: 5,
-          description: "فندق أنيق مع إطلالات على القلعة",
+          description: "التشيك - بولندا\n\nابراغ - كراكوف - زكوباني - ابرغ\n\nسياره من المطار\nفندق ابراغ\nفندق كراكوف\nفندق زكوباني\nفندق ابرغ\nافطار لشخصين",
           price: "$190/ليلة",
           images: ["/lovable-uploads/5a729eac-7f63-4e3d-8fa5-85adf53721f2.png"]
         },
         {
-          title: "منتجع كارلوفي فاري السبا",
+          title: "باكج 3",
           stars: 5,
-          description: "منتجع سبا فاخر في مدينة المنتجعات الشهيرة",
+          description: "ابراغ - كارلوفي فاري - بلزن - تشيسكي كروملوف - ابراغ\n\nسياره من المطار\nفندق ابراغ\nفندق كارلوفي فاري\nفندق بلزن\nفندق شيسكي كروملوف\nفندق ابرغ\nافطار لشخصين",
           price: "$210/ليلة",
           images: ["/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"]
         }
@@ -114,20 +114,21 @@ const CzechTour = () => {
           <HeroSection title={text.title} description={text.description} />
           <FeaturesGrid features={text.features} />
 
-          <div className="max-w-6xl mx-auto">
+          <div className="max-w-7xl mx-auto">
             <h2 className="text-3xl font-bold text-white mb-8 text-center font-tajawal">
               {isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {text.hotels.map((hotel, index) => (
-                <HotelCard
-                  key={index}
-                  title={hotel.title}
-                  stars={hotel.stars}
-                  description={hotel.description}
-                  images={hotel.images}
-                  index={index}
-                />
+                <div key={index} className="h-full">
+                  <HotelCard
+                    title={hotel.title}
+                    stars={hotel.stars}
+                    description={hotel.description}
+                    images={hotel.images}
+                    index={index}
+                  />
+                </div>
               ))}
             </div>
           </div>
