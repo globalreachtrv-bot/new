@@ -88,7 +88,7 @@ export function RussiaBookingForm({
       setSubmitting(false);
     }
   }
-  return <div id="booking-form" className="bg-white rounded-lg shadow-lg p-6 mb-10 my-[32px] mx-[97px] px-[98px]">
+  return <div id="booking-form" className="bg-white rounded-lg shadow-lg p-6 mb-10 my-[32px] px-[48px] mx-[165px] py-[16px]">
       <h2 className="text-2xl font-bold mb-6 text-center font-tajawal">
         {isEnglish ? "Book Your Russia Tour" : "احجز جولتك في روسيا"}
       </h2>
