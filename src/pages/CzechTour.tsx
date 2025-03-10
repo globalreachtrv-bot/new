@@ -2,11 +2,11 @@ import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { HotelCard } from "@/components/hotels/HotelCard";
-import { Card } from "@/components/ui/card";
 import { HeroSection } from "@/components/poland-tour/HeroSection";
 import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
 import { BookingForm } from "@/components/poland-tour/BookingForm";
 import { BookingsTable } from "@/components/poland-tour/BookingsTable";
+import { Toaster } from "@/components/ui/sonner";
 
 const CzechTour = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -106,6 +106,7 @@ const CzechTour = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-900 via-blue-900 to-gray-900">
       <Navbar />
+      <Toaster />
       
       <div className="relative pt-24 pb-16">
         <div className="absolute inset-0 z-0 opacity-20 bg-[url('/lovable-uploads/62f9c641-8d83-4e44-8f9f-03d25c8643bd.png')] bg-cover bg-center"></div>
@@ -118,34 +119,26 @@ const CzechTour = () => {
               {isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
             </h2>
             
-            {/* Updated grid for consistent card sizing */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {text.hotels.map((hotel, index) => (
                 <div key={index} className="h-full">
-                  <div className="h-full">
-                    <HotelCard
-                      title={hotel.title}
-                      stars={hotel.stars}
-                      description={hotel.description}
-                      images={hotel.images}
-                      index={index}
-                    />
-                  </div>
+                  <HotelCard
+                    title={hotel.title}
+                    stars={hotel.stars}
+                    description={hotel.description}
+                    images={hotel.images}
+                    index={index}
+                  />
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="max-w-lg mx-auto mt-12" id="booking-form">
-            <Card className="p-8 bg-white/5 backdrop-blur-lg border border-white/10">
-              <h3 className="text-2xl font-bold text-white mb-6 text-center font-tajawal">
-                {isEnglish ? "Book Your Trip" : "احجز رحلتك"}
-              </h3>
-              <BookingForm
-                formLabels={text.formLabels}
-                onSubmit={handleSubmit}
-              />
-            </Card>
+          <div className="max-w-lg mx-auto mt-16" id="booking-form">
+            <BookingForm
+              formLabels={text.formLabels}
+              onSubmit={handleSubmit}
+            />
           </div>
 
           <BookingsTable

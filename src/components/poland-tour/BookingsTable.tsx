@@ -1,16 +1,10 @@
 
-import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell
-} from "@/components/ui/table";
-import { motion } from "framer-motion";
-import { Card } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { useContext } from "react";
+import { LanguageContext } from "../../App";
 
-interface Booking {
+interface FormLabels {
   name: string;
   people: string;
   date: string;
@@ -19,51 +13,52 @@ interface Booking {
 }
 
 interface BookingsTableProps {
-  bookings: Booking[];
-  formLabels: {
-    name: string;
-    people: string;
-    date: string;
-    mobile: string;
-    email: string;
-  };
+  bookings: any[];
+  formLabels: FormLabels;
 }
 
 export const BookingsTable = ({ bookings, formLabels }: BookingsTableProps) => {
-  if (bookings.length === 0) return null;
+  const { isEnglish } = useContext(LanguageContext);
+  
+  if (bookings.length === 0) {
+    return null;
+  }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="mt-16"
-    >
-      <Card className="p-8 bg-white/5 backdrop-blur-lg border border-white/10">
-        <div className="overflow-x-auto">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="text-white font-semibold font-tajawal">{formLabels.name}</TableHead>
-                <TableHead className="text-white font-semibold font-tajawal">{formLabels.people}</TableHead>
-                <TableHead className="text-white font-semibold font-tajawal">{formLabels.date}</TableHead>
-                <TableHead className="text-white font-semibold font-tajawal">{formLabels.mobile}</TableHead>
-                <TableHead className="text-white font-semibold font-tajawal">{formLabels.email}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {bookings.map((booking, index) => (
-                <TableRow key={index} className="hover:bg-white/5 transition-colors">
-                  <TableCell className="text-gray-300 font-tajawal">{booking.name}</TableCell>
-                  <TableCell className="text-gray-300 font-tajawal">{booking.people}</TableCell>
-                  <TableCell className="text-gray-300 font-tajawal">{booking.date}</TableCell>
-                  <TableCell className="text-gray-300 font-tajawal">{booking.mobile}</TableCell>
-                  <TableCell className="text-gray-300 font-tajawal">{booking.email}</TableCell>
+    <div className="mt-12">
+      <Card className="bg-white/10 backdrop-blur-lg border border-white/10 shadow-lg">
+        <CardHeader>
+          <CardTitle className="text-xl text-white font-tajawal">
+            {isEnglish ? "Your Bookings" : "حجوزاتك"}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="rounded-md overflow-hidden">
+            <Table>
+              <TableHeader className="bg-black/20">
+                <TableRow>
+                  {Object.values(formLabels).map((label, index) => (
+                    <TableHead key={index} className="text-white font-medium font-tajawal h-10">
+                      {label}
+                    </TableHead>
+                  ))}
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+              </TableHeader>
+              <TableBody>
+                {bookings.map((booking, bookingIndex) => (
+                  <TableRow key={bookingIndex} className="border-b border-white/10">
+                    {Object.keys(formLabels).map((key, cellIndex) => (
+                      <TableCell key={cellIndex} className="text-white/90 font-tajawal py-3">
+                        {booking[key]}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
       </Card>
-    </motion.div>
+    </div>
   );
 };
