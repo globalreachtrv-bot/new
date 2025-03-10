@@ -1,3 +1,4 @@
+
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -82,6 +83,13 @@ const AustriaTour = () => {
           description: "النمسا و المانيا\nسالزبورغ- هلشتاد- زلمسى- ميونخ\nسياره من المطار\nفندق سالزبوغ\nفندق هلشتاد\nفندق زلمسي\nفندق ميونخ\nافطار لشخصين",
           price: "$250/ليلة",
           images: ["/lovable-uploads/016c73b4-c99f-467e-95e7-effc8ba8e8fd.png"]
+        },
+        {
+          title: "باكج 4",
+          stars: 5,
+          description: "النمسا\nفينا - سالزبورغ - كابرون- هلشتاد\nسياره من المطار\nفندق فينا\nفندق سالزبورغ\nفندق كابرون\nفندق هلشتاد\nافطار لشخصين",
+          price: "$270/ليلة",
+          images: ["/lovable-uploads/0e7cd1a8-a9e7-49f0-a748-55dcb53bcb16.png"]
         }
       ],
       formLabels: {
