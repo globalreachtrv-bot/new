@@ -53,6 +53,18 @@ export const HotelCard = ({
     );
   };
   
+  // Function to check if the text is a destination/location line
+  const isDestinationLine = (text: string): boolean => {
+    // Check if the text matches patterns like "city1 - city2 - city3"
+    return (
+      /[\u0600-\u06FF\s]+-[\u0600-\u06FF\s]+-[\u0600-\u06FF\s]+/.test(text) || // Arabic cities with dashes
+      text.includes("شمال ايطاليا") ||
+      text.includes("ايطاليا و سويسرا") ||
+      /كومو -.*/.test(text) ||
+      /Como -.*/.test(text)
+    );
+  };
+  
   const handleBookNow = () => {
     // If there's an onBookNow prop, use it
     if (onBookNow) {
@@ -93,12 +105,16 @@ export const HotelCard = ({
             
             // Check if this is the price line
             const isPrice = isPriceLine(paragraph);
+            // Check if this is a destination line
+            const isDestination = isDestinationLine(paragraph);
             
             return (
               <div key={i} className="flex items-center gap-2">
                 {icon && <span className="flex-shrink-0">{icon}</span>}
                 {isPrice ? (
                   <p className="text-red-600 font-bold text-lg">{paragraph}</p>
+                ) : isDestination ? (
+                  <p className="text-red-600 font-bold text-xl">{paragraph}</p>
                 ) : (
                   <p>{paragraph}</p>
                 )}
