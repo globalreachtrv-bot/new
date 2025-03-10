@@ -82,7 +82,7 @@ export const HotelCard = ({
   };
   
   return (
-    <div className="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col">
+    <div className="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col h-full">
       <div className="relative h-48">
         <img 
           src={images[0]} 
@@ -101,7 +101,7 @@ export const HotelCard = ({
           </div>
         </div>
         
-        <div className="space-y-3 text-sm text-gray-700 font-tajawal">
+        <div className="space-y-2 text-sm text-gray-700 font-tajawal">
           {paragraphs.map((paragraph, i) => {
             const icon = getIconForLine(paragraph);
             if (paragraph.trim() === "") return null;
@@ -127,9 +127,10 @@ export const HotelCard = ({
         </div>
       </div>
       
-      <div className="px-4 pb-4 mt-2">
+      <div className="px-4 pb-4 mt-auto">
         <BookNowButton onClick={handleBookNow} />
       </div>
     </div>
   );
 };
+
