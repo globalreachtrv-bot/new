@@ -35,8 +35,15 @@ export const HotelCard = ({
     } else if (line.includes("قطار") || line.includes("train")) {
       return <Train className="w-4 h-4 text-blue-500" />;
     }
-    // Removed the DollarSign icon for price lines
     return null;
+  };
+  
+  // Function to check if a text contains price information
+  const isPriceLine = (text: string): boolean => {
+    return text.includes("ريال") || 
+           text.includes("SAR") || 
+           text.includes("$") || 
+           /\d+[.,]?\d*\s*(ريال|SAR|\$)/.test(text);
   };
   
   const handleBookNow = () => {
@@ -77,13 +84,15 @@ export const HotelCard = ({
             const icon = getIconForLine(paragraph);
             if (paragraph.trim() === "") return null;
             
-            // Check if this is the price line (containing "ريال" or "SAR")
-            const isPriceLine = paragraph.includes("ريال") || paragraph.includes("SAR");
+            // Check if this is the price line
+            const isPrice = isPriceLine(paragraph);
             
             return (
               <div key={i} className="flex items-center gap-2">
                 {icon && <span className="flex-shrink-0">{icon}</span>}
-                <p className={isPriceLine ? "text-red-600 font-bold text-lg" : ""}>{paragraph}</p>
+                <p className={isPrice ? "text-red-600 font-bold text-lg" : ""}>
+                  {paragraph}
+                </p>
               </div>
             );
           })}
