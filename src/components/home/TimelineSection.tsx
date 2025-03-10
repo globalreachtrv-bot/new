@@ -12,11 +12,11 @@ export const TimelineSection = () => {
 
   const timelineItems = [
     { 
-      country: isEnglish ? "Poland" : "بولندا", 
-      color: "from-blue-500/20 to-purple-500/20",
-      description: isEnglish ? "Experience the rich history and culture" : "اكتشف التاريخ والثقافة الغنية",
-      image: "/lovable-uploads/d28a8c3d-c037-41c3-b769-ea082e23a1b9.png",
-      price: "3,375 SAR"
+      country: isEnglish ? "Switzerland" : "سويسرا", 
+      color: "from-indigo-500/20 to-sky-500/20",
+      description: isEnglish ? "Adventure in the Swiss Alps" : "مغامرة في جبال الألب السويسرية",
+      image: "/lovable-uploads/016c73b4-c99f-467e-95e7-effc8ba8e8fd.png",
+      price: "4,875 SAR"
     },
     { 
       country: isEnglish ? "Austria" : "النمسا", 
@@ -33,13 +33,6 @@ export const TimelineSection = () => {
       price: "3,750 SAR"
     },
     { 
-      country: isEnglish ? "Russia" : "روسيا",
-      color: "from-red-500/20 to-orange-500/20",
-      description: isEnglish ? "Discover the rich history and architecture" : "اكتشف التاريخ والعمارة الغنية",
-      image: "/lovable-uploads/a987e292-c472-4109-a5ea-4817d46d2f28.png",
-      price: "4,125 SAR"
-    },
-    { 
       country: isEnglish ? "Spain" : "إسبانيا", 
       color: "from-amber-500/20 to-yellow-500/20",
       description: isEnglish ? "Immerse in vibrant culture" : "انغمس في الثقافة النابضة بالحياة",
@@ -47,11 +40,18 @@ export const TimelineSection = () => {
       price: "3,560 SAR"
     },
     { 
-      country: isEnglish ? "Switzerland" : "سويسرا", 
-      color: "from-indigo-500/20 to-sky-500/20",
-      description: isEnglish ? "Adventure in the Swiss Alps" : "مغامرة في جبال الألب السويسرية",
-      image: "/lovable-uploads/016c73b4-c99f-467e-95e7-effc8ba8e8fd.png",
-      price: "4,875 SAR"
+      country: isEnglish ? "Poland" : "بولندا", 
+      color: "from-blue-500/20 to-purple-500/20",
+      description: isEnglish ? "Experience the rich history and culture" : "اكتشف التاريخ والثقافة الغنية",
+      image: "/lovable-uploads/d28a8c3d-c037-41c3-b769-ea082e23a1b9.png",
+      price: "3,375 SAR"
+    },
+    { 
+      country: isEnglish ? "Russia" : "روسيا",
+      color: "from-red-500/20 to-orange-500/20",
+      description: isEnglish ? "Discover the rich history and architecture" : "اكتشف التاريخ والعمارة الغنية",
+      image: "/lovable-uploads/a987e292-c472-4109-a5ea-4817d46d2f28.png",
+      price: "4,125 SAR"
     },
     { 
       country: isEnglish ? "Czech Republic" : "جمهورية التشيك",
