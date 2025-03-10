@@ -1,3 +1,4 @@
+
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -21,15 +22,15 @@ const SpainTour = () => {
       features: ["Private airport transfers", "5-star luxury hotels", "Daily gourmet breakfast", "Flamenco shows included"],
       additionalFeatures: ["Car pickup and drop-off at airport", "5-star luxury hotels", "Daily gourmet breakfast", "Prime hotel locations"],
       fourStarHotels: [{
-        title: "Barcelona Urban Hotel",
+        title: "Package 1",
         stars: 4,
-        description: "Contemporary hotel located near La Rambla with easy access to main attractions",
+        description: "Madrid and Barcelona\n\nBarcelona Hotel\nMadrid Hotel\nBreakfast for two\nTrain tickets for two",
         price: "$180/night",
         images: ["/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"]
       }, {
-        title: "Madrid Central Suites",
+        title: "Package 2",
         stars: 4,
-        description: "Comfortable suites in the heart of Madrid, walking distance to major sites",
+        description: "Madrid - Valencia - Barcelona\n\nMadrid Hotel\nValencia Hotel\nBarcelona Hotel\nBreakfast for two\nCar",
         price: "$165/night",
         images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"]
       }, {
@@ -74,15 +75,15 @@ const SpainTour = () => {
       features: ["نقل خاص من المطار", "فنادق فاخرة 5 نجوم", "إفطار فاخر يومياً", "عروض فلامنكو مشمولة"],
       additionalFeatures: ["سياره من المطار استلام وتسليم", "فنادق فاخرة 5 نجوم", "إفطار فاخر يومياً", "موقع مميزه للفنادق"],
       fourStarHotels: [{
-        title: "فندق برشلونة الحضري",
+        title: "باكج 1",
         stars: 4,
-        description: "فندق عصري يقع بالقرب من لا رامبلا مع سهولة الوصول إلى المعالم الرئيسية",
+        description: "مدريد و برشلونا\n\nفندق برشلونا\nفندق مدريد\nافطار لشخصين\nتذاكر قطار لشخصين",
         price: "$180/ليلة",
         images: ["/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"]
       }, {
-        title: "أجنحة مدريد سنترال",
+        title: "باكج 2",
         stars: 4,
-        description: "أجنحة مريحة في قلب مدريد، على مسافة قريبة من المواقع الرئيسية",
+        description: "مدريد - بالنسيا- برشلونا\n\nفندق مدريد\nفندق بالنسيا\nفندق برشلونا\nافطار لشخصين\nسياره",
         price: "$165/ليلة",
         images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"]
       }, {
