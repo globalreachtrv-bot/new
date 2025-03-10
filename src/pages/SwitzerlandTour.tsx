@@ -25,23 +25,23 @@ const SwitzerlandTour = () => {
       ],
       hotels: [
         {
-          title: "Zurich Lake View Hotel",
+          title: "Package 1",
           stars: 5,
-          description: "Luxury hotel with panoramic lake views",
+          description: "Geneva - Lucerne - Interlaken\n\nAirport car pickup\nGeneva Hotel\nLucerne Hotel\nInterlaken Hotel\nBreakfast for two",
           price: "$270/night",
           images: ["/lovable-uploads/016c73b4-c99f-467e-95e7-effc8ba8e8fd.png"]
         },
         {
-          title: "Geneva Luxury Suites",
+          title: "Package 2",
           stars: 5,
-          description: "Elegant suites with views of Mont Blanc",
+          description: "Chamonix - Annecy - Lucerne - Interlaken - Geneva\n\nAirport car pickup\nChamonix Hotel\nAnnecy Hotel\nLucerne Hotel\nInterlaken Hotel\nGeneva Hotel\nBreakfast for two",
           price: "$260/night",
           images: ["/lovable-uploads/dd3ad63f-0207-4ade-a04e-9a3ea414a2b2.jpeg"]
         },
         {
-          title: "Alpine Grand Chalet",
+          title: "Package 3",
           stars: 5,
-          description: "Private luxury chalets in the Swiss Alps",
+          description: "Lucerne - Interlaken - Zermatt - Geneva\n\nAirport car pickup\nLucerne Hotel\nInterlaken Hotel\nZermatt Hotel\nGeneva Hotel\nBreakfast for two",
           price: "$290/night",
           images: ["/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png"]
         }
@@ -68,21 +68,21 @@ const SwitzerlandTour = () => {
         {
           title: "باكج 1",
           stars: 5,
-          description: "فندق فاخر مع إطلالات بانورامية على البحيرة",
+          description: "جنيف - لوزيرن - انترلكن\n\nسياره من المطار\nفندق جنيف\nفندق لوزيرن\nفندق انترلكن\nافطار لشخصين",
           price: "$270/ليلة",
           images: ["/lovable-uploads/016c73b4-c99f-467e-95e7-effc8ba8e8fd.png"]
         },
         {
-          title: "أجنحة جنيف الفاخرة",
+          title: "باكج 2",
           stars: 5,
-          description: "أجنحة أنيقة مع إطلالات على مون بلان",
+          description: "شامونية - انسي - لوزيرن - انترلكن - جنيف\n\nسياره من المطار\nفندق شمونية\nفندق انسي\nفندق لوزيرن\nفندق انترلكن\nفندق جنيف\nافطار لشخصين",
           price: "$260/ليلة",
           images: ["/lovable-uploads/dd3ad63f-0207-4ade-a04e-9a3ea414a2b2.jpeg"]
         },
         {
-          title: "شاليه ألباين جراند",
+          title: "باكج 3",
           stars: 5,
-          description: "شاليهات فاخرة خاصة في جبال الألب السويسرية",
+          description: "لوزيرن - انترلكن - زيرمات - جنيف\n\nسياره من المطار\nفندق لوزيرن\nفندق انترلكن\nفندق زيرمات\nفندق جنيف\nافطار لشخصين",
           price: "$290/ليلة",
           images: ["/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png"]
         }
