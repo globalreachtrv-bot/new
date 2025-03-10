@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -9,6 +8,7 @@ import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
 import { BookingForm } from "@/components/poland-tour/BookingForm";
 import { BookingsTable } from "@/components/poland-tour/BookingsTable";
 import { Car, Hotel, Coffee, MapPin, PlaneTakeoff, Waves, Users, CalendarDays } from "lucide-react";
+
 const SpainTour = () => {
   const {
     isEnglish
@@ -34,9 +34,9 @@ const SpainTour = () => {
         price: "$165/night",
         images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"]
       }, {
-        title: "Valencia Beachfront Resort",
+        title: "Package 3",
         stars: 4,
-        description: "Beautiful resort with sea views and modern amenities",
+        description: "Andalusia\nMadrid - Seville - Marbella - Granada\nAirport car pickup\nMadrid Hotel\nSeville Hotel\nMarbella Hotel\nGranada Hotel\nBreakfast for two",
         price: "$175/night",
         images: ["/lovable-uploads/b2fc7451-0f46-4450-a39e-9043f7477bec.png"]
       }],
@@ -87,9 +87,9 @@ const SpainTour = () => {
         price: "$165/ليلة",
         images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"]
       }, {
-        title: "منتجع فالنسيا على الشاطئ",
+        title: "باكج 3",
         stars: 4,
-        description: "منتجع جميل مع إطلالات على البحر ومرافق حديثة",
+        description: "الاندلس\nمدريد - اشبيليه - ماربيا - غرناطه\nسياره من المطار\nفندق مدريد\nفندق اشبيليه\nفندق ماربيا\nفندق غرناطه\nافطار لشخصين",
         price: "$175/ليلة",
         images: ["/lovable-uploads/b2fc7451-0f46-4450-a39e-9043f7477bec.png"]
       }],
