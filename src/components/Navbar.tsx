@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useScrollPosition } from "../hooks/use-scroll";
 import { DesktopNavigation } from "./navbar/DesktopNavigation";
 import { MobileMenuButton } from "./navbar/MobileMenuButton";
-import { ContactButton } from "./navbar/ContactButton";
 import { NavbarLogo } from "./navbar/NavbarLogo";
 import { MobileMenu } from "./navbar/MobileMenu";
 import { navbarContent } from "./navbar/navbarContent";
@@ -13,7 +12,6 @@ import { navbarContent } from "./navbar/navbarContent";
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { isEnglish, setIsEnglish } = useContext(LanguageContext);
-  const whatsappNumber = "966535199242";
   const scrollPosition = useScrollPosition();
   const isScrolled = scrollPosition > 20;
 
@@ -61,11 +59,6 @@ export const Navbar = () => {
 
           {/* Mobile menu button */}
           <MobileMenuButton isOpen={isOpen} setIsOpen={setIsOpen} />
-
-          {/* Center section with phone number */}
-          <div className="flex items-center gap-4 flex-1 justify-center">
-            <ContactButton whatsappNumber={whatsappNumber} />
-          </div>
 
           {/* Right section with logo */}
           <NavbarLogo text={text.logo} />
