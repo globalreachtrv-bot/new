@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -57,10 +56,10 @@ const AustriaTour = () => {
       title: "باقة النمسا - 10 أيام",
       description: "تجربة سفر فاخرة تشمل جبال الألب العظيمة، الموسيقى الكلاسيكية والقصور الإمبراطورية",
       features: [
-        "نقل خاص من المطار",
+        "استلام سياره من المطار",
         "فنادق 5 نجوم في جبال الألب",
         "إفطار فاخر مشمول",
-        "أكواخ جبلية فاخرة"
+        "برنامج واحدثيات سياحية"
       ],
       hotels: [
         {
