@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -68,23 +67,23 @@ const PolandTour = () => {
       ],
       hotels: [
         {
-          title: "ميركيور وارسزاوا غراند",
+          title: "باكج 1",
           stars: 5,
-          description: "فندق 5 نجوم في قلب وارسو",
+          description: "وارسو - كاركوف - زوكوباني\n\nسياره من المطار\nفندق وارسو\nفندق كاركوف\nفندق زوكوباني\nافطار لشخصين",
           price: "$200/ليلة",
           images: ["/lovable-uploads/887094b9-7912-41df-b08d-59e7c348b1f2.png"]
         },
         {
-          title: "فندق متروبوليتان البوتيكي كراكوف",
+          title: "باكج 2",
           stars: 5,
-          description: "فندق بوتيكي أنيق في الحي التاريخي",
+          description: "كاركوف - زوكوباني - بوبوفا دراها\n\nسياره من المطار\nفندق كاركوف\nفندق زكوباني\nفندق بوبوفا دراها\nافطار لشخصين",
           price: "$180/ليلة",
           images: ["/lovable-uploads/99d20b17-a61a-45d7-b56b-cbc73cf2302e.png"]
         },
         {
-          title: "اكواخ بامبي",
+          title: "باكج 3",
           stars: 5,
-          description: "أكواخ خشبية أصيلة مع إطلالات رائعة على الجبال",
+          description: "كاركوف - زوكوباني - بوبروفيك\n\nسياره من المطار\nفندق كاركوف\nفندق زوكوباني\nفندق بوبروفيك\nافطار لشخصين",
           price: "$220/ليلة",
           images: ["/lovable-uploads/a82f1e91-cfe9-4f02-a93d-1cae8fa75df4.png"]
         }
