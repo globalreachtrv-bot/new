@@ -117,7 +117,7 @@ export const HotelCard = ({
                 {isPrice ? (
                   <p className="text-red-600 font-bold text-lg">{paragraph}</p>
                 ) : isDestination ? (
-                  <p className="text-red-600 font-bold text-xl">{paragraph}</p>
+                  <p className="text-red-600 font-bold text-base">{paragraph}</p>
                 ) : (
                   <p>{paragraph}</p>
                 )}
