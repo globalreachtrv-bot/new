@@ -2,7 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ChevronDown, Package, MapPin, Palmtree, Plane } from "lucide-react";
+import { ChevronDown, Package, MapPin, Palmtree, Plane, Building, Compass } from "lucide-react";
 import { 
   DropdownMenu, 
   DropdownMenuContent, 
@@ -47,104 +47,91 @@ export const NavigationMenu = ({ menuItems, onItemClick }: NavigationMenuProps) 
     }
   };
 
-  const offersDropdownContent = {
+  // Tourism packages dropdown content organized by regions
+  const toursDropdownContent = {
     en: {
-      label: "Offers",
+      label: "Tourism Packages",
       sections: {
-        egypt: "Egypt Offers",
-        europe: "Europe Offers",
-        asia: "Asia Offers",
-        islands: "Island Offers"
+        middleEast: "Middle East",
+        europe: "Europe",
+        islands: "Islands",
+        asia: "Asia"
       },
       items: {
-        egypt: [
-          { name: "Cairo Hotels", path: "/cairo-hotels" }
+        middleEast: [
+          { name: "Egypt Offers", path: "/cairo-hotels", icon: <MapPin className="w-4 h-4 text-[#33C3F0]" /> }
         ],
         europe: [
-          { name: "Paris Offers", path: "/paris-offer" },
-          { name: "Moscow Offers", path: "/moscow-offers" },
-          { name: "London Offers", path: "/london-tour" }
-        ],
-        asia: [
-          { name: "Indonesia Offers", path: "/indonesia-packages" },
-          { name: "Thailand Offers", path: "/thailand-packages" },
-          { name: "Malaysia Offers", path: "/malaysia-packages" },
-          { name: "Singapore Offers", path: "/singapore-packages" }
+          { name: "Paris Offers", path: "/paris-offer", icon: <Building className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "Moscow Offers", path: "/moscow-offers", icon: <Building className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "London Offers", path: "/london-tour", icon: <Building className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "Switzerland Package", path: "/switzerland-tour", icon: <Compass className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "Austria Package", path: "/austria-tour", icon: <Compass className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "Italy Package", path: "/italy-tour", icon: <Compass className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "Russia Package", path: "/russia-tour", icon: <Compass className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "Spain Package", path: "/spain-tour", icon: <Compass className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "Poland Package", path: "/poland-tour", icon: <Compass className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "Czech Republic Package", path: "/czech-tour", icon: <Compass className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "Netherlands Package", path: "/netherlands-tour", icon: <Compass className="w-4 h-4 text-[#33C3F0]" /> }
         ],
         islands: [
-          { name: "Maldives Offers", path: "/maldives-offer" },
-          { name: "Bali Offers", path: "/bali-magic" },
-          { name: "Mauritius Offers", path: "/mauritius-magic" },
-          { name: "Seychelles Offers", path: "/seychelles-magic" }
+          { name: "Maldives Offers", path: "/maldives-offer", icon: <Palmtree className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "Bali Offers", path: "/bali-magic", icon: <Palmtree className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "Mauritius Offers", path: "/mauritius-magic", icon: <Palmtree className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "Seychelles Offers", path: "/seychelles-magic", icon: <Palmtree className="w-4 h-4 text-[#33C3F0]" /> }
+        ],
+        asia: [
+          { name: "Indonesia Offers", path: "/indonesia-packages", icon: <Plane className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "Thailand Offers", path: "/thailand-packages", icon: <Plane className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "Malaysia Offers", path: "/malaysia-packages", icon: <Plane className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "Singapore Offers", path: "/singapore-packages", icon: <Plane className="w-4 h-4 text-[#33C3F0]" /> }
         ]
       }
     },
     ar: {
-      label: "العروض",
+      label: "الباقات السياحية",
       sections: {
-        egypt: "عروض مصر",
-        europe: "عروض أوروبا",
-        asia: "عروض آسيا",
-        islands: "عروض الجزر"
+        middleEast: "الشرق الأوسط",
+        europe: "أوروبا",
+        islands: "الجزر",
+        asia: "آسيا"
       },
       items: {
-        egypt: [
-          { name: "فنادق القاهرة", path: "/cairo-hotels" }
+        middleEast: [
+          { name: "عروض مصر", path: "/cairo-hotels", icon: <MapPin className="w-4 h-4 text-[#33C3F0]" /> }
         ],
         europe: [
-          { name: "عروض باريس", path: "/paris-offer" },
-          { name: "عروض موسكو", path: "/moscow-offers" },
-          { name: "عروض لندن", path: "/london-tour" }
-        ],
-        asia: [
-          { name: "عروض إندونيسيا", path: "/indonesia-packages" },
-          { name: "عروض تايلاند", path: "/thailand-packages" },
-          { name: "عروض ماليزيا", path: "/malaysia-packages" },
-          { name: "عروض سنغافورة", path: "/singapore-packages" }
+          { name: "عروض باريس", path: "/paris-offer", icon: <Building className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "عروض موسكو", path: "/moscow-offers", icon: <Building className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "عروض لندن", path: "/london-tour", icon: <Building className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "باقة سويسرا", path: "/switzerland-tour", icon: <Compass className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "باقة النمسا", path: "/austria-tour", icon: <Compass className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "باقة إيطاليا", path: "/italy-tour", icon: <Compass className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "باقة روسيا", path: "/russia-tour", icon: <Compass className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "باقة إسبانيا", path: "/spain-tour", icon: <Compass className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "باقة بولندا", path: "/poland-tour", icon: <Compass className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "باقة جمهورية التشيك", path: "/czech-tour", icon: <Compass className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "باقة هولندا", path: "/netherlands-tour", icon: <Compass className="w-4 h-4 text-[#33C3F0]" /> }
         ],
         islands: [
-          { name: "عروض المالديف", path: "/maldives-offer" },
-          { name: "عروض بالي", path: "/bali-magic" },
-          { name: "عروض موريشيوس", path: "/mauritius-magic" },
-          { name: "عروض سيشل", path: "/seychelles-magic" }
+          { name: "عروض المالديف", path: "/maldives-offer", icon: <Palmtree className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "عروض بالي", path: "/bali-magic", icon: <Palmtree className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "عروض موريشيوس", path: "/mauritius-magic", icon: <Palmtree className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "عروض سيشل", path: "/seychelles-magic", icon: <Palmtree className="w-4 h-4 text-[#33C3F0]" /> }
+        ],
+        asia: [
+          { name: "عروض إندونيسيا", path: "/indonesia-packages", icon: <Plane className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "عروض تايلاند", path: "/thailand-packages", icon: <Plane className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "عروض ماليزيا", path: "/malaysia-packages", icon: <Plane className="w-4 h-4 text-[#33C3F0]" /> },
+          { name: "عروض سنغافورة", path: "/singapore-packages", icon: <Plane className="w-4 h-4 text-[#33C3F0]" /> }
         ]
       }
     }
   };
 
-  const packagesDropdownContent = {
-    en: {
-      label: "Europe Packages",
-      items: [
-        { name: "Switzerland Package", path: "/switzerland-tour" },
-        { name: "Austria Package", path: "/austria-tour" },
-        { name: "Italy Package", path: "/italy-tour" },
-        { name: "Russia Package", path: "/russia-tour" },
-        { name: "Spain Package", path: "/spain-tour" },
-        { name: "Poland Package", path: "/poland-tour" },
-        { name: "Czech Republic Package", path: "/czech-tour" },
-        { name: "Netherlands Package", path: "/netherlands-tour" }
-      ]
-    },
-    ar: {
-      label: "باقات أوروبا",
-      items: [
-        { name: "باقة سويسرا", path: "/switzerland-tour" },
-        { name: "باقة النمسا", path: "/austria-tour" },
-        { name: "باقة إيطاليا", path: "/italy-tour" },
-        { name: "باقة روسيا", path: "/russia-tour" },
-        { name: "باقة إسبانيا", path: "/spain-tour" },
-        { name: "باقة بولندا", path: "/poland-tour" },
-        { name: "باقة جمهورية التشيك", path: "/czech-tour" },
-        { name: "باقة هولندا", path: "/netherlands-tour" }
-      ]
-    }
-  };
+  const dropdownTextContent = isEnglish ? toursDropdownContent.en : toursDropdownContent.ar;
 
-  const dropdownTextContent = isEnglish ? 
-    { offers: offersDropdownContent.en, packages: packagesDropdownContent.en } : 
-    { offers: offersDropdownContent.ar, packages: packagesDropdownContent.ar };
-
+  // Replace the existing offers and packages dropdowns with a single comprehensive tourism packages dropdown
   return (
     <div className="flex flex-col md:flex-row md:items-center gap-4">
       <motion.div
@@ -165,34 +152,37 @@ export const NavigationMenu = ({ menuItems, onItemClick }: NavigationMenuProps) 
         whileHover="hover"
       >
         <DropdownMenu
-          open={openDropdown === 'offers'}
-          onOpenChange={(open) => setOpenDropdown(open ? 'offers' : null)}
+          open={openDropdown === 'tourism'}
+          onOpenChange={(open) => setOpenDropdown(open ? 'tourism' : null)}
         >
           <DropdownMenuTrigger asChild>
             <Button
               variant="ghost"
               className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg"
             >
-              {dropdownTextContent.offers.label} <ChevronDown className="w-4 h-4 ms-2" />
+              {dropdownTextContent.label} <ChevronDown className="w-4 h-4 ms-2" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent 
-            className="w-64 bg-white/95 backdrop-blur-sm border border-gray-200 shadow-lg rounded-xl p-2 z-50"
-            align={isEnglish ? "end" : "start"}
+            className="w-64 bg-white/95 backdrop-blur-sm border border-gray-200 shadow-lg rounded-xl p-2 z-50 max-h-[80vh] overflow-auto"
+            align={isEnglish ? "start" : "end"}
             side="bottom"
           >
             <DropdownMenuLabel className="font-tajawal font-bold flex items-center gap-2">
               <Palmtree className="w-4 h-4 text-[#33C3F0]" /> 
-              {dropdownTextContent.offers.sections.islands}
+              {dropdownTextContent.sections.islands}
             </DropdownMenuLabel>
             <DropdownMenuGroup>
-              {dropdownTextContent.offers.items.islands.map((item) => (
+              {dropdownTextContent.items.islands.map((item) => (
                 <DropdownMenuItem 
                   key={item.path}
                   className="font-tajawal cursor-pointer hover:bg-gray-100 hover:text-[#33C3F0] transition-colors rounded-lg"
                   onClick={() => handleNavigation(item.path)}
                 >
-                  {item.name}
+                  <span className="flex items-center gap-2">
+                    {item.icon}
+                    {item.name}
+                  </span>
                 </DropdownMenuItem>
               ))}
             </DropdownMenuGroup>
@@ -200,17 +190,20 @@ export const NavigationMenu = ({ menuItems, onItemClick }: NavigationMenuProps) 
             <DropdownMenuSeparator className="my-1" />
             
             <DropdownMenuLabel className="font-tajawal font-bold flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-[#33C3F0]" /> 
-              {dropdownTextContent.offers.sections.europe}
+              <Building className="w-4 h-4 text-[#33C3F0]" /> 
+              {dropdownTextContent.sections.europe}
             </DropdownMenuLabel>
             <DropdownMenuGroup>
-              {dropdownTextContent.offers.items.europe.map((item) => (
+              {dropdownTextContent.items.europe.map((item) => (
                 <DropdownMenuItem 
                   key={item.path}
                   className="font-tajawal cursor-pointer hover:bg-gray-100 hover:text-[#33C3F0] transition-colors rounded-lg"
                   onClick={() => handleNavigation(item.path)}
                 >
-                  {item.name}
+                  <span className="flex items-center gap-2">
+                    {item.icon}
+                    {item.name}
+                  </span>
                 </DropdownMenuItem>
               ))}
             </DropdownMenuGroup>
@@ -219,16 +212,19 @@ export const NavigationMenu = ({ menuItems, onItemClick }: NavigationMenuProps) 
             
             <DropdownMenuLabel className="font-tajawal font-bold flex items-center gap-2">
               <Plane className="w-4 h-4 text-[#33C3F0]" /> 
-              {dropdownTextContent.offers.sections.asia}
+              {dropdownTextContent.sections.asia}
             </DropdownMenuLabel>
             <DropdownMenuGroup>
-              {dropdownTextContent.offers.items.asia.map((item) => (
+              {dropdownTextContent.items.asia.map((item) => (
                 <DropdownMenuItem 
                   key={item.path}
                   className="font-tajawal cursor-pointer hover:bg-gray-100 hover:text-[#33C3F0] transition-colors rounded-lg"
                   onClick={() => handleNavigation(item.path)}
                 >
-                  {item.name}
+                  <span className="flex items-center gap-2">
+                    {item.icon}
+                    {item.name}
+                  </span>
                 </DropdownMenuItem>
               ))}
             </DropdownMenuGroup>
@@ -237,56 +233,19 @@ export const NavigationMenu = ({ menuItems, onItemClick }: NavigationMenuProps) 
             
             <DropdownMenuLabel className="font-tajawal font-bold flex items-center gap-2">
               <MapPin className="w-4 h-4 text-[#33C3F0]" /> 
-              {dropdownTextContent.offers.sections.egypt}
+              {dropdownTextContent.sections.middleEast}
             </DropdownMenuLabel>
             <DropdownMenuGroup>
-              {dropdownTextContent.offers.items.egypt.map((item) => (
+              {dropdownTextContent.items.middleEast.map((item) => (
                 <DropdownMenuItem 
                   key={item.path}
                   className="font-tajawal cursor-pointer hover:bg-gray-100 hover:text-[#33C3F0] transition-colors rounded-lg"
                   onClick={() => handleNavigation(item.path)}
                 >
-                  {item.name}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </motion.div>
-
-      <motion.div
-        variants={menuItemVariants}
-        whileHover="hover"
-      >
-        <DropdownMenu
-          open={openDropdown === 'packages'}
-          onOpenChange={(open) => setOpenDropdown(open ? 'packages' : null)}
-        >
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg"
-            >
-              {dropdownTextContent.packages.label} <ChevronDown className="w-4 h-4 ms-2" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent 
-            className="w-60 bg-white/95 backdrop-blur-sm border border-gray-200 shadow-lg rounded-xl p-2 z-50"
-            align={isEnglish ? "end" : "start"}
-            side="bottom"
-          >
-            <DropdownMenuLabel className="font-tajawal font-bold flex items-center gap-2">
-              <Package className="w-4 h-4 text-[#33C3F0]" /> 
-              {dropdownTextContent.packages.label}
-            </DropdownMenuLabel>
-            <DropdownMenuGroup>
-              {dropdownTextContent.packages.items.map((item) => (
-                <DropdownMenuItem 
-                  key={item.path}
-                  className="font-tajawal cursor-pointer hover:bg-gray-100 hover:text-[#33C3F0] transition-colors rounded-lg"
-                  onClick={() => handleNavigation(item.path)}
-                >
-                  {item.name}
+                  <span className="flex items-center gap-2">
+                    {item.icon}
+                    {item.name}
+                  </span>
                 </DropdownMenuItem>
               ))}
             </DropdownMenuGroup>
