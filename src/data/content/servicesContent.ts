@@ -29,6 +29,6 @@ export const getServicesContent = (isEnglish: boolean) => ({
     title: isEnglish ? "Travel Packages" : "الباقات السياحية",
     desc: isEnglish 
       ? "Complete travel packages including flights, hotels, and activities"
-      : "باقات سفر متكاملة تشمل الطيران والفنادق والأنشطة"
+      : "باقات سفر تركيا - البوسنة والهرسك - اذربيجان - البانيا - صربيا - جورجيا - ارمينيا"
   }
 });
