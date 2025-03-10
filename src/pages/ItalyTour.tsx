@@ -42,6 +42,13 @@ const ItalyTour = () => {
           description: "Luxury suites with canal views",
           price: "$260/night",
           images: ["/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"]
+        },
+        {
+          title: "Swiss-Italian Getaway",
+          stars: 5,
+          description: "Experience the best of both Switzerland and Italy",
+          price: "$320/night",
+          images: ["/lovable-uploads/c357a4aa-a8bf-4f89-8acd-85fb50675b29.png"]
         }
       ],
       formLabels: {
@@ -83,6 +90,13 @@ const ItalyTour = () => {
           description: "شمال ايطاليا - النمسا 13 يوم\nكومو - اورتساي - زلمسى- فيرونا - ميلانو\nسياره من المطار\nفندق كومو\nفندق اورتساي\nفندق زلمسى\nفندق فيرونا\nفندق ميلان\nافطار لشخصين",
           price: "10100 ريال",
           images: ["/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"]
+        },
+        {
+          title: "باكج 4",
+          stars: 5,
+          description: "ايطاليا و سويسرا 13 يوم\nسياره من المطار\nفندق كومو\nفندق وينجن\nفندق انترلاكن\nفندق ميلانو\nافطار لشخصين",
+          price: "15600 ريال",
+          images: ["/lovable-uploads/c357a4aa-a8bf-4f89-8acd-85fb50675b29.png"]
         }
       ],
       formLabels: {
