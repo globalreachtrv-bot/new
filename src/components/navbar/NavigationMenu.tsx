@@ -2,19 +2,27 @@
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { MonthlyOffersMenu } from "./MonthlyOffersMenu";
 
 interface NavigationMenuProps {
   menuItems: {
     home: string;
+    monthlyOffers: string;
     hotels: string;
     flights: string;
     visas: string;
     cars: string;
   };
+  monthlyOffersDropdown: {
+    egyptOffer: string;
+    parisOffer: string;
+    londonOffer: string;
+    moscowOffer: string;
+  };
   onItemClick?: () => void;
 }
 
-export const NavigationMenu = ({ menuItems, onItemClick }: NavigationMenuProps) => {
+export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, onItemClick }: NavigationMenuProps) => {
   const navigate = useNavigate();
 
   const handleNavigation = (path: string) => {
@@ -46,6 +54,12 @@ export const NavigationMenu = ({ menuItems, onItemClick }: NavigationMenuProps) 
           {menuItems.home}
         </Button>
       </motion.div>
+
+      <MonthlyOffersMenu 
+        title={menuItems.monthlyOffers}
+        items={monthlyOffersDropdown}
+        onItemClick={onItemClick}
+      />
 
       <motion.div
         variants={menuItemVariants}

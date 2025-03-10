@@ -1,4 +1,5 @@
-import { Menu, Globe } from "lucide-react";
+
+import { Menu, Globe, ChevronDown } from "lucide-react";
 import { useState, useContext } from "react";
 import { Link } from "react-router-dom";
 import { LanguageContext } from "../App";
@@ -6,28 +7,43 @@ import { motion } from "framer-motion";
 import { Button } from "./ui/button";
 import { NavigationMenu } from "./navbar/NavigationMenu";
 import { ContactButton } from "./navbar/ContactButton";
+import { MonthlyOffersMenu } from "./navbar/MonthlyOffersMenu";
 
 const content = {
   en: {
     logo: "Fursan Najd Travel & Tourism",
     menu: {
       home: "Home",
+      monthlyOffers: "Monthly Offers",
       hotels: "Tourism Packages",
       flights: "Cruise",
       visas: "Visas",
       cars: "Cars",
       call: "Call Us"
+    },
+    offersDropdown: {
+      egyptOffer: "Egypt Offer",
+      parisOffer: "Paris Offer",
+      londonOffer: "London Offer",
+      moscowOffer: "Moscow Offer"
     }
   },
   ar: {
     logo: "فرسان نجد للسياحة والسفر",
     menu: {
       home: "الرئيسية",
+      monthlyOffers: "عروض الشهر",
       hotels: "باقات سياحية",
       flights: "كروز",
       visas: "التأشيرات",
       cars: "السيارات",
       call: "اتصل بنا"
+    },
+    offersDropdown: {
+      egyptOffer: "عرض مصر",
+      parisOffer: "عرض باريس",
+      londonOffer: "عرض لندن",
+      moscowOffer: "عرض موسكو"
     }
   }
 };
@@ -52,7 +68,10 @@ export const Navbar = () => {
         <div className="flex items-center h-20 justify-between">
           {/* Left section with navigation menu and language toggle */}
           <div className="hidden md:flex items-center gap-6">
-            <NavigationMenu menuItems={text.menu} />
+            <NavigationMenu 
+              menuItems={text.menu} 
+              monthlyOffersDropdown={text.offersDropdown}
+            />
             <motion.div whileHover={{ scale: 1.05 }}>
               <Button 
                 onClick={toggleLanguage}
@@ -108,6 +127,7 @@ export const Navbar = () => {
             <div className="flex flex-col space-y-4 p-6">
               <NavigationMenu 
                 menuItems={text.menu} 
+                monthlyOffersDropdown={text.offersDropdown}
                 onItemClick={() => setIsOpen(false)} 
               />
               <Button 
