@@ -146,19 +146,7 @@ const SpainTour = () => {
             </div>
           </div>
           
-          <div className="max-w-6xl mx-auto mt-12">
-            <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
-              {isEnglish ? "Package 2: Barcelona Valencia Madrid" : "باكج 2 برشلونا فالنسيا مدريد"}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {text.additionalFeatures.map((feature, index) => <div key={index} className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300">
-                  <div className="flex flex-col items-center gap-4 text-center">
-                    {index === 0 ? <Car className="w-8 h-8 text-amber-400" /> : index === 1 ? <Hotel className="w-8 h-8 text-amber-400" /> : index === 2 ? <Coffee className="w-8 h-8 text-amber-400" /> : <MapPin className="w-8 h-8 text-amber-400" />}
-                    <p className="text-white font-tajawal">{feature}</p>
-                  </div>
-                </div>)}
-            </div>
-          </div>
+          
 
           {/* 4-Star Hotels Section (Replacing Trip Highlights) */}
           <div className="max-w-6xl mx-auto mt-12">
