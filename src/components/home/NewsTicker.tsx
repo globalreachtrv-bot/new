@@ -63,7 +63,7 @@ export const NewsTicker = () => {
       transition={{ duration: 0.8, delay: 0.4 }}
       className="relative w-full max-w-5xl mx-auto bg-white/10 backdrop-blur-md rounded-xl p-4 overflow-hidden"
     >
-      <div className="flex items-center gap-2 animate-[slide_60s_linear_infinite]">
+      <div className="flex items-center gap-2 animate-[slide-rtl_60s_linear_infinite]">
         {newsItems.map((offer, index) => (
           <div 
             key={index}
