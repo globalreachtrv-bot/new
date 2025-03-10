@@ -34,7 +34,7 @@ const ItalyTour = () => {
           stars: 5,
           description: "Elegant hotel in the artistic heart of Florence",
           price: "$220/night",
-          images: ["/lovable-uploads/57b6e0b9-c9ee-4ad5-ad8c-25f3f3b14369.png"]
+          images: ["/lovable-uploads/2353ab10-9cbb-4b45-b5d6-442a0ed283f3.png"]
         },
         {
           title: "Venice Canal Suites",
@@ -82,7 +82,7 @@ const ItalyTour = () => {
           stars: 5,
           description: "شمال ايطاليا\nكومو - اورتساي - قردا - ميلانو\nسياره من المطار\nفندق كومو\nفندق اورتساي\nفندق قاردا\nفندق ميلان\nافطار لشخصين",
           price: "10100 ريال",
-          images: ["/lovable-uploads/57b6e0b9-c9ee-4ad5-ad8c-25f3f3b14369.png"]
+          images: ["/lovable-uploads/2353ab10-9cbb-4b45-b5d6-442a0ed283f3.png"]
         },
         {
           title: "برنامج 3",
