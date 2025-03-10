@@ -13,17 +13,31 @@ export const InvoicesOverview = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const { recentBookings, isLoading } = useRecentBookings();
 
-  // Transform bookings to invoices
-  const invoices = recentBookings ? recentBookings.map((booking, index) => ({
-    id: `INV-${2023000 + index}`,
-    customerId: index.toString(),
-    customerName: booking.full_name,
-    date: new Date(booking.created_at || new Date()).toISOString(),
-    amount: booking.price,
-    status: Math.random() > 0.3 ? 'paid' : (Math.random() > 0.5 ? 'pending' : 'overdue'),
-    service: booking.form_type,
-    description: `${booking.destination} - ${booking.hotel}`,
-  })) : [];
+  // Transform bookings to invoices with correct typing for status
+  const invoices = recentBookings ? recentBookings.map((booking, index) => {
+    // Fix: make sure status is one of the allowed values
+    const randomValue = Math.random();
+    let status: 'paid' | 'pending' | 'overdue';
+    
+    if (randomValue > 0.6) {
+      status = 'paid';
+    } else if (randomValue > 0.3) {
+      status = 'pending';
+    } else {
+      status = 'overdue';
+    }
+    
+    return {
+      id: `INV-${2023000 + index}`,
+      customerId: index.toString(),
+      customerName: booking.full_name,
+      date: new Date(booking.created_at || new Date()).toISOString(),
+      amount: booking.price,
+      status: status, // Now correctly typed
+      service: booking.form_type,
+      description: `${booking.destination} - ${booking.hotel}`,
+    };
+  }) : [];
 
   // Filter invoices based on search term
   const filteredInvoices = invoices.filter(invoice => 

@@ -62,7 +62,10 @@ export const Sidebar = () => {
   return (
     <aside className="w-64 bg-primary text-white border-r overflow-y-auto flex-shrink-0">
       <div className="p-4 border-b border-primary-foreground/20 flex justify-center items-center h-16">
-        <NavbarLogo text={{ logo: isEnglish ? "CRM Dashboard" : "لوحة إدارة العملاء" }} />
+        {/* Fixed: NavbarLogo expects a string text prop, not an object */}
+        <span className="text-white font-bold text-xl">
+          {isEnglish ? "CRM Dashboard" : "لوحة إدارة العملاء"}
+        </span>
       </div>
       
       <nav className="p-4">
