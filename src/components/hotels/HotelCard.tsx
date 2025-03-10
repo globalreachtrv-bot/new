@@ -38,12 +38,19 @@ export const HotelCard = ({
     return null;
   };
   
-  // Function to check if a text contains price information
+  // Improved function to check if a text contains price information
   const isPriceLine = (text: string): boolean => {
-    return text.includes("ريال") || 
-           text.includes("SAR") || 
-           text.includes("$") || 
-           /\d+[.,]?\d*\s*(ريال|SAR|\$)/.test(text);
+    // Check for common patterns in price lines
+    return (
+      text.includes("ريال") || 
+      text.includes("SAR") || 
+      text.includes("$") ||
+      text.includes("السعر") ||
+      text.includes("price") ||
+      /\d+[.,]?\d*\s*(ريال|SAR|\$)/.test(text) ||
+      // Match numbers followed by price indicators with optional spaces
+      /\d+[.,]?\d*\s*(ريال|SAR|\$|riyal)/.test(text.toLowerCase())
+    );
   };
   
   const handleBookNow = () => {
@@ -90,9 +97,11 @@ export const HotelCard = ({
             return (
               <div key={i} className="flex items-center gap-2">
                 {icon && <span className="flex-shrink-0">{icon}</span>}
-                <p className={isPrice ? "text-red-600 font-bold text-lg" : ""}>
-                  {paragraph}
-                </p>
+                {isPrice ? (
+                  <p className="text-red-600 font-bold text-lg">{paragraph}</p>
+                ) : (
+                  <p>{paragraph}</p>
+                )}
               </div>
             );
           })}
