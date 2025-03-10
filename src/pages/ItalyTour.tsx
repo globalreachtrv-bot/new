@@ -47,7 +47,7 @@ const ItalyTour = () => {
           stars: 5,
           description: "Experience the best of both Switzerland and Italy",
           price: "$320/night",
-          images: ["/lovable-uploads/c357a4aa-a8bf-4f89-8acd-85fb50675b29.png"]
+          images: ["/lovable-uploads/cd47224a-4bf4-42ff-9308-b0c215a6e784.png"]
         }
       ],
       formLabels: {
@@ -95,7 +95,7 @@ const ItalyTour = () => {
           stars: 5,
           description: "ايطاليا و سويسرا 13 يوم\nكومو - وينجن - انترلاكن - ميلانو\nسياره من المطار\nفندق كومو\nفندق وينجن\nفندق انترلاكن\nفندق ميلانو\nافطار لشخصين",
           price: "15600 ريال",
-          images: ["/lovable-uploads/c357a4aa-a8bf-4f89-8acd-85fb50675b29.png"]
+          images: ["/lovable-uploads/cd47224a-4bf4-42ff-9308-b0c215a6e784.png"]
         }
       ],
       formLabels: {
