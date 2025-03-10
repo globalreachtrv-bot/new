@@ -62,7 +62,7 @@ export const HotelCard = ({
       text.includes("ايطاليا و سويسرا") ||
       /كومو -.*/.test(text) ||
       /Como -.*/.test(text) ||
-      text.includes("ابطاليا") ||
+      text.includes("ايطاليا") ||
       // Check for patterns with cities connected by dashes
       /كومو - وينجن - انترلاكن - ميلانو/.test(text)
     );
