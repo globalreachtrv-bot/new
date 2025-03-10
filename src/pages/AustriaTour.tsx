@@ -71,9 +71,9 @@ const AustriaTour = () => {
           images: ["/lovable-uploads/0e7cd1a8-a9e7-49f0-a748-55dcb53bcb16.png"]
         },
         {
-          title: "نزل سالزبورغ الموسيقي",
+          title: "باكج 2",
           stars: 5,
-          description: "فندق أنيق في مسقط رأس موتسارت",
+          description: "النمسا و المانيا\nسالزبورغ- زلمسى- قارميش- ميونخ\nسياره من المطار\nفندق سالزبوغ\nفندق زلمسي\nفندق قارمش\nفندق ميونخ\nافطار لشخصين",
           price: "$210/ليلة",
           images: ["/lovable-uploads/2896b4ba-5737-4a5d-9776-d876f92e528a.png"]
         },
