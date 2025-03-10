@@ -1,4 +1,3 @@
-
 import { Menu, Globe } from "lucide-react";
 import { useState, useContext } from "react";
 import { Link } from "react-router-dom";
@@ -13,7 +12,7 @@ const content = {
     logo: "Fursan Najd Travel & Tourism",
     menu: {
       home: "Home",
-      hotels: "Packages",
+      hotels: "Tourism Packages",
       flights: "Cruise",
       visas: "Visas",
       cars: "Cars",
@@ -24,7 +23,7 @@ const content = {
     logo: "فرسان نجد للسياحة والسفر",
     menu: {
       home: "الرئيسية",
-      hotels: "الباقات",
+      hotels: "باقات سياحية",
       flights: "كروز",
       visas: "التأشيرات",
       cars: "السيارات",
