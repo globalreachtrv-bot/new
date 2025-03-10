@@ -1,10 +1,11 @@
+
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { HotelGrid } from "@/components/hotels/HotelGrid";
 import { HotelCard } from "@/components/hotels/HotelCard";
 import { Card } from "@/components/ui/card";
-import { toast } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
 import { HeroSection } from "@/components/poland-tour/HeroSection";
 import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
 import { BookingForm } from "@/components/poland-tour/BookingForm";
@@ -108,6 +109,7 @@ const PolandTour = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-900 via-purple-900 to-gray-900">
       <Navbar />
+      <Toaster />
       
       <div className="relative pt-24 pb-16">
         <div className="absolute inset-0 z-0 opacity-20 bg-[url('/lovable-uploads/f345564f-9d8c-40e0-96c3-a5795e6e6e67.png')] bg-cover bg-center"></div>
@@ -134,7 +136,7 @@ const PolandTour = () => {
           </div>
 
           <div className="max-w-lg mx-auto mt-12">
-            <Card className="p-8 bg-white/5 backdrop-blur-lg border border-white/10">
+            <Card className="bg-white/5 backdrop-blur-lg border border-white/10 p-6">
               <h3 className="text-2xl font-bold text-white mb-6 text-center font-tajawal">
                 {isEnglish ? "Book Your Trip" : "احجز رحلتك"}
               </h3>

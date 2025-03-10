@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useContext } from "react";
 import { LanguageContext } from "../../App";
+import { motion } from "framer-motion";
 
 interface FormLabels {
   name: string;
@@ -24,8 +25,25 @@ export const BookingsTable = ({ bookings, formLabels }: BookingsTableProps) => {
     return null;
   }
 
+  // Animation variants
+  const tableVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: {
+        duration: 0.5
+      }
+    }
+  };
+
   return (
-    <div className="mt-12">
+    <motion.div 
+      className="mt-12"
+      initial="hidden"
+      animate="visible"
+      variants={tableVariants}
+    >
       <Card className="bg-white/10 backdrop-blur-lg border border-white/10 shadow-lg">
         <CardHeader>
           <CardTitle className="text-xl text-white font-tajawal">
@@ -59,6 +77,6 @@ export const BookingsTable = ({ bookings, formLabels }: BookingsTableProps) => {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </motion.div>
   );
 };
