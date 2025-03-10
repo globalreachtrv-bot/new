@@ -50,7 +50,7 @@ const SwitzerlandTour = () => {
           stars: 5,
           description: "Lugano - Interlaken - Heidiland - Como\n\nAirport car pickup\nLugano Hotel\nInterlaken Hotel\nHeidiland Hotel\nComo Hotel\nBreakfast for two",
           price: "$280/night",
-          images: ["/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"]
+          images: ["/lovable-uploads/7a3b8859-b2c3-4473-927d-59bf23311771.png"]
         }
       ],
       formLabels: {
@@ -98,7 +98,7 @@ const SwitzerlandTour = () => {
           stars: 5,
           description: "لوقانو- انتر لكن- هايدي لاند- كومو\n\nسياره من المطار\nفندق لوقانو\nفندق انتر لاكن\nفندق هيدي لاند\nفندق كومو\nافطار لشخصين",
           price: "$280/ليلة",
-          images: ["/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"]
+          images: ["/lovable-uploads/7a3b8859-b2c3-4473-927d-59bf23311771.png"]
         }
       ],
       formLabels: {
