@@ -120,7 +120,7 @@ const CzechTour = () => {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {text.hotels.map((hotel, index) => (
-                <div key={index} className="h-full">
+                <div key={index} className="h-full flex">
                   <HotelCard
                     title={hotel.title}
                     stars={hotel.stars}
@@ -133,7 +133,7 @@ const CzechTour = () => {
             </div>
           </div>
 
-          <div className="max-w-lg mx-auto mt-12">
+          <div className="max-w-lg mx-auto mt-12" id="booking-form">
             <Card className="p-8 bg-white/5 backdrop-blur-lg border border-white/10">
               <h3 className="text-2xl font-bold text-white mb-6 text-center font-tajawal">
                 {isEnglish ? "Book Your Trip" : "احجز رحلتك"}
