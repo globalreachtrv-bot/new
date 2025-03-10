@@ -43,6 +43,7 @@ export const MonthlyOffersMenu = ({ title, items, onItemClick }: MonthlyOffersMe
   const menuItemVariants = {
     hover: {
       scale: 1.05,
+      color: "#33C3F0",
       transition: {
         duration: 0.2,
         ease: "easeInOut"
@@ -53,7 +54,8 @@ export const MonthlyOffersMenu = ({ title, items, onItemClick }: MonthlyOffersMe
   const dropdownVariants = {
     hidden: { 
       opacity: 0,
-      y: -5,
+      y: -10,
+      scale: 0.95,
       transition: {
         duration: 0.2
       }
@@ -61,10 +63,23 @@ export const MonthlyOffersMenu = ({ title, items, onItemClick }: MonthlyOffersMe
     visible: { 
       opacity: 1,
       y: 0,
+      scale: 1,
       transition: {
         duration: 0.2
       }
     }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: -5 },
+    visible: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        delay: i * 0.05,
+        duration: 0.2
+      }
+    })
   };
 
   return (
@@ -76,15 +91,15 @@ export const MonthlyOffersMenu = ({ title, items, onItemClick }: MonthlyOffersMe
     >
       <Button
         variant="ghost"
-        className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg"
+        className={`font-tajawal text-lg font-medium w-full md:w-auto justify-start md:justify-center ${isOpen ? 'text-[#33C3F0]' : 'text-black'} hover:text-[#33C3F0] hover:bg-white/10`}
         onClick={() => setIsOpen(!isOpen)}
       >
-        <span className="flex items-center gap-1">
+        <span className="flex items-center gap-1.5">
           {title}
           {isOpen ? (
-            <ChevronUp className="h-4 w-4 ml-1" />
+            <ChevronUp className="h-4 w-4 transition-transform duration-200" />
           ) : (
-            <ChevronDown className="h-4 w-4 ml-1" />
+            <ChevronDown className="h-4 w-4 transition-transform duration-200" />
           )}
         </span>
       </Button>
@@ -96,33 +111,49 @@ export const MonthlyOffersMenu = ({ title, items, onItemClick }: MonthlyOffersMe
             animate="visible"
             exit="hidden"
             variants={dropdownVariants}
-            className="absolute top-full z-50 mt-1 w-48 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none md:w-56"
+            className="absolute top-full z-50 mt-1 w-56 rounded-md bg-white shadow-xl ring-1 ring-black/5 backdrop-blur-sm focus:outline-none"
           >
-            <div className="py-1">
-              <button
+            <div className="py-1.5 overflow-hidden">
+              <motion.button
+                custom={0}
+                variants={itemVariants}
+                initial="hidden"
+                animate="visible"
                 onClick={() => handleNavigation("/cairo-hotels")}
-                className="block w-full text-left px-4 py-2 text-sm font-tajawal text-gray-700 hover:bg-gray-100 hover:text-[#33C3F0]"
+                className="flex w-full items-center px-4 py-2.5 text-sm font-tajawal text-gray-700 hover:bg-blue-50 hover:text-[#33C3F0] transition-colors"
               >
                 {items.egyptOffer}
-              </button>
-              <button
+              </motion.button>
+              <motion.button
+                custom={1}
+                variants={itemVariants}
+                initial="hidden"
+                animate="visible"
                 onClick={() => handleNavigation("/paris-offer")}
-                className="block w-full text-left px-4 py-2 text-sm font-tajawal text-gray-700 hover:bg-gray-100 hover:text-[#33C3F0]"
+                className="flex w-full items-center px-4 py-2.5 text-sm font-tajawal text-gray-700 hover:bg-blue-50 hover:text-[#33C3F0] transition-colors"
               >
                 {items.parisOffer}
-              </button>
-              <button
+              </motion.button>
+              <motion.button
+                custom={2}
+                variants={itemVariants}
+                initial="hidden"
+                animate="visible"
                 onClick={() => handleNavigation("/london-tour")}
-                className="block w-full text-left px-4 py-2 text-sm font-tajawal text-gray-700 hover:bg-gray-100 hover:text-[#33C3F0]"
+                className="flex w-full items-center px-4 py-2.5 text-sm font-tajawal text-gray-700 hover:bg-blue-50 hover:text-[#33C3F0] transition-colors"
               >
                 {items.londonOffer}
-              </button>
-              <button
+              </motion.button>
+              <motion.button
+                custom={3}
+                variants={itemVariants}
+                initial="hidden"
+                animate="visible"
                 onClick={() => handleNavigation("/moscow-offers")}
-                className="block w-full text-left px-4 py-2 text-sm font-tajawal text-gray-700 hover:bg-gray-100 hover:text-[#33C3F0]"
+                className="flex w-full items-center px-4 py-2.5 text-sm font-tajawal text-gray-700 hover:bg-blue-50 hover:text-[#33C3F0] transition-colors"
               >
                 {items.moscowOffer}
-              </button>
+              </motion.button>
             </div>
           </motion.div>
         )}

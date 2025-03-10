@@ -33,6 +33,7 @@ export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, onItemClick }
   const menuItemVariants = {
     hover: {
       scale: 1.05,
+      color: "#33C3F0",
       transition: {
         duration: 0.2,
         ease: "easeInOut"
@@ -45,10 +46,11 @@ export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, onItemClick }
       <motion.div
         variants={menuItemVariants}
         whileHover="hover"
+        className="relative"
       >
         <Button
           variant="ghost"
-          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg"
+          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg font-medium relative"
           onClick={() => handleNavigation("/")}
         >
           {menuItems.home}
@@ -64,10 +66,11 @@ export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, onItemClick }
       <motion.div
         variants={menuItemVariants}
         whileHover="hover"
+        className="relative"
       >
         <Button
           variant="ghost"
-          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg"
+          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg font-medium relative"
           onClick={() => handleNavigation("/package")}
         >
           {menuItems.hotels}
@@ -77,10 +80,11 @@ export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, onItemClick }
       <motion.div
         variants={menuItemVariants}
         whileHover="hover"
+        className="relative"
       >
         <Button
           variant="ghost"
-          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg"
+          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg font-medium relative"
           onClick={() => handleNavigation("/cruise")}
         >
           {menuItems.flights}
@@ -90,10 +94,11 @@ export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, onItemClick }
       <motion.div
         variants={menuItemVariants}
         whileHover="hover"
+        className="relative"
       >
         <Button
           variant="ghost"
-          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg"
+          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg font-medium relative"
           onClick={() => handleNavigation("/visas")}
         >
           {menuItems.visas}
@@ -103,10 +108,11 @@ export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, onItemClick }
       <motion.div
         variants={menuItemVariants}
         whileHover="hover"
+        className="relative"
       >
         <Button
           variant="ghost"
-          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg"
+          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg font-medium relative"
           onClick={() => handleNavigation("/cars")}
         >
           {menuItems.cars}
