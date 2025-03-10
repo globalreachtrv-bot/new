@@ -1,3 +1,4 @@
+
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -70,17 +71,17 @@ const ItalyTour = () => {
           images: ["/lovable-uploads/a983bfde-fee8-417e-9133-e9397d7f2e1a.png"]
         },
         {
-          title: "فندق فلورنسا الفني",
+          title: "برنامج 2",
           stars: 5,
           description: "فندق أنيق في قلب فلورنسا الفني",
-          price: "$220/ليلة",
+          price: "8500 ريال",
           images: ["/lovable-uploads/57b6e0b9-c9ee-4ad5-ad8c-25f3f3b14369.png"]
         },
         {
-          title: "أجنحة قناة البندقية",
+          title: "برنامج 3",
           stars: 5,
           description: "أجنحة فاخرة مع إطلالات على القناة",
-          price: "$260/ليلة",
+          price: "9500 ريال",
           images: ["/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"]
         }
       ],
