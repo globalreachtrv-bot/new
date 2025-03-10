@@ -66,7 +66,7 @@ const SwitzerlandTour = () => {
       ],
       hotels: [
         {
-          title: "فندق زيورخ المطل على البحيرة",
+          title: "باكج 1",
           stars: 5,
           description: "فندق فاخر مع إطلالات بانورامية على البحيرة",
           price: "$270/ليلة",
@@ -132,7 +132,7 @@ const SwitzerlandTour = () => {
             </div>
           </div>
 
-          <div className="max-w-lg mx-auto mt-12">
+          <div className="max-w-lg mx-auto mt-12" id="booking-form">
             <Card className="p-8 bg-white/5 backdrop-blur-lg border border-white/10">
               <h3 className="text-2xl font-bold text-white mb-6 text-center font-tajawal">
                 {isEnglish ? "Book Your Trip" : "احجز رحلتك"}
