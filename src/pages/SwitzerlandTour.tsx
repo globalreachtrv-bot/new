@@ -44,6 +44,13 @@ const SwitzerlandTour = () => {
           description: "Lucerne - Interlaken - Zermatt - Geneva\n\nAirport car pickup\nLucerne Hotel\nInterlaken Hotel\nZermatt Hotel\nGeneva Hotel\nBreakfast for two",
           price: "$290/night",
           images: ["/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png"]
+        },
+        {
+          title: "Package 4",
+          stars: 5,
+          description: "Lugano - Interlaken - Heidiland - Como\n\nAirport car pickup\nLugano Hotel\nInterlaken Hotel\nHeidiland Hotel\nComo Hotel\nBreakfast for two",
+          price: "$280/night",
+          images: ["/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"]
         }
       ],
       formLabels: {
@@ -85,6 +92,13 @@ const SwitzerlandTour = () => {
           description: "لوزيرن - انترلكن - زيرمات - جنيف\n\nسياره من المطار\nفندق لوزيرن\nفندق انترلكن\nفندق زيرمات\nفندق جنيف\nافطار لشخصين",
           price: "$290/ليلة",
           images: ["/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png"]
+        },
+        {
+          title: "باكج 4",
+          stars: 5,
+          description: "لوقانو- انتر لكن- هايدي لاند- كومو\n\nسياره من المطار\nفندق لوقانو\nفندق انتر لاكن\nفندق هيدي لاند\nفندق كومو\nافطار لشخصين",
+          price: "$280/ليلة",
+          images: ["/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"]
         }
       ],
       formLabels: {
@@ -118,7 +132,7 @@ const SwitzerlandTour = () => {
             <h2 className="text-3xl font-bold text-white mb-8 text-center font-tajawal">
               {isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {text.hotels.map((hotel, index) => (
                 <HotelCard
                   key={index}
