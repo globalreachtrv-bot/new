@@ -127,12 +127,58 @@ const RussiaTour = () => {
           <HeroSection title={text.title} description={text.description} />
           <FeaturesGrid features={text.features} />
 
-          <HotelSection 
-            title={isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
-            hotels={text.hotels}
-            isEnglish={isEnglish}
-            onBookNow={handleBookNow}
-          />
+          <div className="max-w-6xl mx-auto my-12">
+            <h2 className="text-3xl font-bold text-white mb-8 text-center font-tajawal">
+              {isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {text.hotels.map((hotel, index) => (
+                <div key={index} className="bg-white rounded-lg shadow-lg overflow-hidden h-full flex flex-col">
+                  <div className="relative h-48">
+                    <img 
+                      src={hotel.images[0]} 
+                      alt={hotel.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  
+                  <div className="p-4 flex-grow">
+                    <div className="flex items-center mb-3">
+                      <h3 className="text-lg font-semibold font-tajawal">{hotel.title}</h3>
+                    </div>
+                    
+                    <div className="space-y-2 text-sm text-gray-700 font-tajawal">
+                      {hotel.description.split('\n').map((paragraph, i) => {
+                        if (paragraph.trim() === "") return null;
+                        
+                        // Check if this is the price line
+                        const isPrice = paragraph.includes('ريال') || paragraph.includes('SAR');
+                        
+                        return (
+                          <div key={i} className="flex items-start gap-2">
+                            {isPrice ? (
+                              <p className="text-red-600 font-bold text-lg">{paragraph}</p>
+                            ) : (
+                              <p>{paragraph}</p>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  
+                  <div className="px-4 pb-4 mt-auto">
+                    <button 
+                      onClick={() => handleBookNow(hotel)}
+                      className="w-full bg-red-600 text-white py-2 px-4 rounded hover:bg-red-700 transition-colors font-tajawal"
+                    >
+                      {isEnglish ? "Book Now" : "احجز الآن"}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
 
           <RussiaBookingForm 
             formLabels={text.formLabels}
