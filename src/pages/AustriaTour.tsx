@@ -64,9 +64,9 @@ const AustriaTour = () => {
       ],
       hotels: [
         {
-          title: "فندق فيينا الإمبراطوري",
+          title: "باكج 1",
           stars: 5,
-          description: "فندق فاخر في وسط فيينا",
+          description: "فينا - هلشتاد - زلمسى - سالزبورغ\nسياره من المطار\nفندق فينا\nفندق هلشتاد\nفندق زلمسى\nفندق سالزبورغ\nافطار لشخصين",
           price: "$230/ليلة",
           images: ["/lovable-uploads/0e7cd1a8-a9e7-49f0-a748-55dcb53bcb16.png"]
         },
