@@ -38,6 +38,7 @@ import LondonTour from "./pages/LondonTour";
 import SpecialRequests from "./pages/SpecialRequests";
 import Admin from "./pages/Admin";
 import AdminHome from "./pages/AdminHome";
+import AdminCRM from "./pages/AdminCRM";
 import AboutUs from "./pages/AboutUs";
 
 const queryClient = new QueryClient();
@@ -114,6 +115,7 @@ const App = () => {
               {/* Admin Routes */}
               <Route path="/admin" element={<Admin />} />
               <Route path="/admin/home" element={<AdminHome />} />
+              <Route path="/admin/crm" element={<AdminCRM />} />
 
               {/* Redirect old /london route to /contact */}
               <Route path="/london" element={<Navigate to="/contact" replace />} />
