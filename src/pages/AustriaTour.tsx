@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -14,34 +13,41 @@ const AustriaTour = () => {
   const content = {
     en: {
       title: "10-Day Austria Package",
-      description: "Experience the majestic Alps, classical music and imperial palaces in Austria",
+      description: "Experience the charm of Austria's historic cities and alpine landscapes",
       features: [
         "Private airport transfers",
-        "5-star alpine hotels",
-        "Gourmet breakfast included",
-        "Luxury mountain chalets"
+        "5-star historic hotels",
+        "Daily gourmet breakfast",
+        "Exclusive city tours"
       ],
       hotels: [
         {
-          title: "Imperial Vienna Hotel",
+          title: "Package 1",
           stars: 5,
-          description: "Luxury hotel in the center of Vienna",
-          price: "$230/night",
+          description: "Salzburg - Vienna - Hallstatt\n\nAirport car pickup\nSalzburg Hotel\nVienna Hotel\nHallstatt Hotel\nBreakfast for two",
+          price: "$240/night",
           images: ["/lovable-uploads/0e7cd1a8-a9e7-49f0-a748-55dcb53bcb16.png"]
         },
         {
-          title: "Salzburg Music Lodge",
+          title: "Package 2",
           stars: 5,
-          description: "Elegant hotel in Mozart's birthplace",
-          price: "$210/night",
-          images: ["/lovable-uploads/2896b4ba-5737-4a5d-9776-d876f92e528a.png"]
+          description: "Salzburg - Zell am See - Garmisch - Munich\n\nAirport car pickup\nSalzburg Hotel\nZell am See Hotel\nGarmisch Hotel\nMunich Hotel\nBreakfast for two",
+          price: "$220/night",
+          images: ["/lovable-uploads/3685acf1-8633-4c37-b9d3-00d449704cdd.png"]
         },
         {
-          title: "Alpine Chalet Innsbruck",
+          title: "Package 3",
           stars: 5,
-          description: "Mountain retreat with panoramic views",
-          price: "$250/night",
-          images: ["/lovable-uploads/016c73b4-c99f-467e-95e7-effc8ba8e8fd.png"]
+          description: "Vienna - Graz - Klagenfurt\n\nAirport car pickup\nVienna Hotel\nGraz Hotel\nKlagenfurt Hotel\nBreakfast for two",
+          price: "$260/night",
+          images: ["/lovable-uploads/49e31163-989d-4991-854d-149999599e09.png"]
+        },
+        {
+          title: "Package 4",
+          stars: 5,
+          description: "Innsbruck - Salzburg - Hallstatt\n\nAirport car pickup\nInnsbruck Hotel\nSalzburg Hotel\nHallstatt Hotel\nBreakfast for two",
+          price: "$280/night",
+          images: ["/lovable-uploads/db019530-c135-4a9c-893f-9343d999582a.png"]
         }
       ],
       formLabels: {
@@ -55,41 +61,41 @@ const AustriaTour = () => {
     },
     ar: {
       title: "باقة النمسا - 10 أيام",
-      description: "تجربة سفر فاخرة تشمل جبال الألب العظيمة، الموسيقى الكلاسيكية والقصور الإمبراطورية",
+      description: "استمتع بسحر المدن التاريخية والمناظر الطبيعية الألبية في النمسا",
       features: [
         "استلام سياره من المطار",
-        "فنادق 5 نجوم في جبال الألب",
-        "إفطار فاخر مشمول",
-        "برنامج واحدثيات سياحية"
+        "فنادق 5 نجوم",
+        "إفطار فاخر يومياً",
+        "برنامج سياحي"
       ],
       hotels: [
         {
           title: "باكج 1",
           stars: 5,
-          description: "النمسا\nفينا - هلشتاد - زلمسى - سالزبورغ\nسياره من المطار\nفندق فينا\nفندق هلشتاد\nفندق زلمسى\nفندق سالزبورغ\nافطار لشخصين",
-          price: "$230/ليلة",
+          description: "سالزبورغ - فيينا - هالشتات\n\nسياره من المطار\nفندق سالزبورغ\nفندق فيينا\nفندق هالشتات\nافطار لشخصين",
+          price: "7500 ريال",
           images: ["/lovable-uploads/0e7cd1a8-a9e7-49f0-a748-55dcb53bcb16.png"]
         },
         {
           title: "باكج 2",
           stars: 5,
-          description: "النمسا و المانيا\nسالزبورغ- زلمسى- قارميش- ميونخ\nسياره من المطار\nفندق سالزبوغ\nفندق زلمسي\nفندق قارمش\nفندق ميونخ\nافطار لشخصين",
-          price: "$210/ليلة",
-          images: ["/lovable-uploads/2896b4ba-5737-4a5d-9776-d876f92e528a.png"]
+          description: "سالزبورغ- زلمسى- قارميش- ميونخ\n\nسياره من المطار\nفندق سالزبورغ\nفندق زلمسى\nفندق قارميش\nفندق ميونخ\nافطار لشخصين",
+          price: "10100 ريال",
+          images: ["/lovable-uploads/3685acf1-8633-4c37-b9d3-00d449704cdd.png"]
         },
         {
           title: "باكج 3",
           stars: 5,
-          description: "النمسا و المانيا\nسالزبورغ- هلشتاد- زلمسى- ميونخ\nسياره من المطار\nفندق سالزبوغ\nفندق هلشتاد\nفندق زلمسي\nفندق ميونخ\nافطار لشخصين",
-          price: "$250/ليلة",
-          images: ["/lovable-uploads/016c73b4-c99f-467e-95e7-effc8ba8e8fd.png"]
+          description: "فيينا - غراتس - كلاغنفورت\n\nسياره من المطار\nفندق فيينا\nفندق غراتس\nفندق كلاغنفورت\nافطار لشخصين",
+          price: "9400 ريال",
+          images: ["/lovable-uploads/49e31163-989d-4991-854d-149999599e09.png"]
         },
         {
           title: "باكج 4",
           stars: 5,
-          description: "النمسا\nفينا - سالزبورغ - كابرون- هلشتاد\nسياره من المطار\nفندق فينا\nفندق سالزبورغ\nفندق كابرون\nفندق هلشتاد\nافطار لشخصين",
-          price: "$270/ليلة",
-          images: ["/lovable-uploads/0e7cd1a8-a9e7-49f0-a748-55dcb53bcb16.png"]
+          description: "إنسبروك - سالزبورغ - هالشتات\n\nسياره من المطار\nفندق إنسبروك\nفندق سالزبورغ\nفندق هالشتات\nافطار لشخصين",
+          price: "8900 ريال",
+          images: ["/lovable-uploads/db019530-c135-4a9c-893f-9343d999582a.png"]
         }
       ],
       formLabels: {
@@ -110,7 +116,7 @@ const AustriaTour = () => {
   const text = isEnglish ? content.en : content.ar;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-red-800 to-gray-900">
+    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-red-900 to-gray-900">
       <Navbar />
       
       <div className="relative pt-24 pb-16">
