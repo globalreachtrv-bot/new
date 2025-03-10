@@ -18,10 +18,10 @@ const SwitzerlandTour = () => {
       title: "10-Day Switzerland Package",
       description: "Explore the Alpine paradise with breathtaking mountain views and luxury experiences",
       features: [
-        "Private airport transfers",
+        "Airport car pickup",
         "5-star mountain resorts",
         "Gourmet Swiss breakfast",
-        "Alpine luxury chalets"
+        "Tourism program and coordinates"
       ],
       hotels: [
         {
@@ -59,10 +59,10 @@ const SwitzerlandTour = () => {
       title: "باقة سويسرا - 10 أيام",
       description: "استكشف جنة الألب مع إطلالات جبلية خلابة وتجارب فاخرة",
       features: [
-        "نقل خاص من المطار",
+        "استلام سياره من المطار",
         "منتجعات جبلية 5 نجوم",
         "إفطار سويسري فاخر",
-        "شاليهات ألبية فاخرة"
+        "احدثيات و برنامج سياحي"
       ],
       hotels: [
         {
