@@ -118,7 +118,7 @@ const CzechTour = () => {
             <h2 className="text-3xl font-bold text-white mb-8 text-center font-tajawal">
               {isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {text.hotels.map((hotel, index) => (
                 <div key={index} className="h-full flex">
                   <HotelCard
