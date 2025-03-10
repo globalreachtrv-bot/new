@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -41,7 +40,7 @@ const ItalyTour = () => {
           stars: 5,
           description: "Luxury suites with canal views",
           price: "$260/night",
-          images: ["/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"]
+          images: ["/lovable-uploads/fb0d4ce0-e3b2-4e4a-9f4c-3056ddfaf7bc.png"]
         },
         {
           title: "Swiss-Italian Getaway",
@@ -89,7 +88,7 @@ const ItalyTour = () => {
           stars: 5,
           description: "شمال ايطاليا - النمسا 13 يوم\nكومو - اورتساي - زلمسى- فيرونا - ميلانو\nسياره من المطار\nفندق كومو\nفندق اورتساي\nفندق زلمسى\nفندق فيرونا\nفندق ميلان\nافطار لشخصين",
           price: "10100 ريال",
-          images: ["/lovable-uploads/563c1d72-8f87-4042-a75e-222a603dbcfb.png"]
+          images: ["/lovable-uploads/fb0d4ce0-e3b2-4e4a-9f4c-3056ddfaf7bc.png"]
         },
         {
           title: "باكج 4",
