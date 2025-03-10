@@ -63,10 +63,10 @@ const ItalyTour = () => {
       ],
       hotels: [
         {
-          title: "قصر روما الإمبراطوري",
+          title: "برنامج 1",
           stars: 5,
-          description: "فندق فاخر بالقرب من المنتدى الروماني",
-          price: "$240/ليلة",
+          description: "كومو - فيرونا - ميلانو \nسياره من المطار \nفندق كومو \nفندق فيرونا \nفندق ميلانو \nافطار لشخصين",
+          price: "7500 ريال",
           images: ["/lovable-uploads/a983bfde-fee8-417e-9133-e9397d7f2e1a.png"]
         },
         {
