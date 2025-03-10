@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -57,10 +56,10 @@ const ItalyTour = () => {
       title: "باقة إيطاليا - 10 أيام",
       description: "انغمس في الفن والثقافة والمأكولات في قلب إيطاليا",
       features: [
-        "استلام سياره من المطار", // Changed from "نقل خاص من المطار" to "استلام سياره من المطار"
-        "فنادق تاريخية 5 نجوم",
+        "استلام سياره من المطار",
+        "فنادق 4 و 5 نجوم",
         "إفطار فاخر يومياً",
-        "جولات حصرية في المدينة"
+        "بنامج وأحداثيات سياحية"
       ],
       hotels: [
         {
