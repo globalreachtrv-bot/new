@@ -26,7 +26,7 @@ export const HotelCard = ({
   
   // Function to get the appropriate icon for each line
   const getIconForLine = (line: string) => {
-    if (line.includes("استقبال") || line.includes("توصيل") || line.includes("Airport pickup")) {
+    if (line.includes("استقبال") || line.includes("توصيل") || line.includes("Airport pickup") || line.includes("سياره من المطار")) {
       return <Car className="w-4 h-4 text-blue-500" />;
     } else if (line.includes("فندق") || line.includes("Hotel")) {
       return <Hotel className="w-4 h-4 text-blue-500" />;
@@ -61,7 +61,10 @@ export const HotelCard = ({
       text.includes("شمال ايطاليا") ||
       text.includes("ايطاليا و سويسرا") ||
       /كومو -.*/.test(text) ||
-      /Como -.*/.test(text)
+      /Como -.*/.test(text) ||
+      text.includes("ابطاليا") ||
+      // Check for patterns with cities connected by dashes
+      /كومو - وينجن - انترلاكن - ميلانو/.test(text)
     );
   };
   
