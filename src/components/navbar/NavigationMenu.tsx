@@ -1,45 +1,103 @@
 
-import { useState, useContext } from "react";
-import { LanguageContext } from "../../App";
-import { TourismPackagesDropdown } from "./menu/TourismPackagesDropdown";
-import { NavMenuItem } from "./menu/NavMenuItem";
-import { NavigationMenuProps } from "./menu/types";
+import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+
+interface NavigationMenuProps {
+  menuItems: {
+    home: string;
+    hotels: string;
+    flights: string;
+    visas: string;
+    cars: string;
+  };
+  onItemClick?: () => void;
+}
 
 export const NavigationMenu = ({ menuItems, onItemClick }: NavigationMenuProps) => {
-  const { isEnglish } = useContext(LanguageContext);
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const navigate = useNavigate();
+
+  const handleNavigation = (path: string) => {
+    navigate(path);
+    onItemClick?.();
+  };
+
+  const menuItemVariants = {
+    hover: {
+      scale: 1.05,
+      transition: {
+        duration: 0.2,
+        ease: "easeInOut"
+      }
+    }
+  };
 
   return (
     <div className="flex flex-col md:flex-row md:items-center gap-4">
-      <NavMenuItem 
-        label={menuItems.home} 
-        path="/" 
-        onItemClick={onItemClick} 
-      />
-      
-      <TourismPackagesDropdown 
-        onItemClick={onItemClick}
-        open={openDropdown === 'tourism'}
-        onOpenChange={(open) => setOpenDropdown(open ? 'tourism' : null)}
-      />
+      <motion.div
+        variants={menuItemVariants}
+        whileHover="hover"
+      >
+        <Button
+          variant="ghost"
+          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg"
+          onClick={() => handleNavigation("/")}
+        >
+          {menuItems.home}
+        </Button>
+      </motion.div>
 
-      <NavMenuItem 
-        label={menuItems.flights} 
-        path="/cruise" 
-        onItemClick={onItemClick} 
-      />
-      
-      <NavMenuItem 
-        label={menuItems.visas} 
-        path="/visas" 
-        onItemClick={onItemClick} 
-      />
-      
-      <NavMenuItem 
-        label={menuItems.cars} 
-        path="/cars" 
-        onItemClick={onItemClick} 
-      />
+      <motion.div
+        variants={menuItemVariants}
+        whileHover="hover"
+      >
+        <Button
+          variant="ghost"
+          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg"
+          onClick={() => handleNavigation("/package")}
+        >
+          {menuItems.hotels}
+        </Button>
+      </motion.div>
+
+      <motion.div
+        variants={menuItemVariants}
+        whileHover="hover"
+      >
+        <Button
+          variant="ghost"
+          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg"
+          onClick={() => handleNavigation("/cruise")}
+        >
+          {menuItems.flights}
+        </Button>
+      </motion.div>
+
+      <motion.div
+        variants={menuItemVariants}
+        whileHover="hover"
+      >
+        <Button
+          variant="ghost"
+          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg"
+          onClick={() => handleNavigation("/visas")}
+        >
+          {menuItems.visas}
+        </Button>
+      </motion.div>
+
+      <motion.div
+        variants={menuItemVariants}
+        whileHover="hover"
+      >
+        <Button
+          variant="ghost"
+          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg"
+          onClick={() => handleNavigation("/cars")}
+        >
+          {menuItems.cars}
+        </Button>
+      </motion.div>
     </div>
   );
 };

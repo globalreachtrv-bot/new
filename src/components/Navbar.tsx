@@ -13,7 +13,7 @@ const content = {
     logo: "Fursan Najd Travel & Tourism",
     menu: {
       home: "Home",
-      hotels: "Tourism Packages",
+      hotels: "Packages",
       flights: "Cruise",
       visas: "Visas",
       cars: "Cars",
@@ -24,7 +24,7 @@ const content = {
     logo: "فرسان نجد للسياحة والسفر",
     menu: {
       home: "الرئيسية",
-      hotels: "الباقات السياحية",
+      hotels: "الباقات",
       flights: "كروز",
       visas: "التأشيرات",
       cars: "السيارات",
