@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -43,7 +42,7 @@ const CzechTour = () => {
           stars: 5,
           description: "Prague - Karlovy Vary - Pilsen - Český Krumlov - Prague\n\nAirport car pickup\nPrague Hotel\nKarlovy Vary Hotel\nPilsen Hotel\nČeský Krumlov Hotel\nPrague Hotel\nBreakfast for two",
           price: "$210/night",
-          images: ["/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"]
+          images: ["/lovable-uploads/b8109dc8-e138-4d0c-a26b-da014edcaaad.png"]
         }
       ],
       formLabels: {
@@ -84,7 +83,7 @@ const CzechTour = () => {
           stars: 5,
           description: "ابراغ - كارلوفي فاري - بلزن - كروملوف - ابراغ\n\nسياره من المطار\nفندق ابراغ\nفندق كارلوفي فاري\nفندق بلزن\nفندق شيسكي كروملوف\nفندق ابرغ\nافطار لشخصين",
           price: "$210/ليلة",
-          images: ["/lovable-uploads/75d3615f-19af-4a6a-8264-eb7f320a6c56.png"]
+          images: ["/lovable-uploads/b8109dc8-e138-4d0c-a26b-da014edcaaad.png"]
         }
       ],
       formLabels: {
