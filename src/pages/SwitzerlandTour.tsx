@@ -43,7 +43,7 @@ const SwitzerlandTour = () => {
           stars: 5,
           description: "Lucerne - Interlaken - Zermatt - Geneva\n\nAirport car pickup\nLucerne Hotel\nInterlaken Hotel\nZermatt Hotel\nGeneva Hotel\nBreakfast for two",
           price: "$290/night",
-          images: ["/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png"]
+          images: ["/lovable-uploads/9fdb9e1c-0db0-4cdf-be58-2782849578fa.png"]
         },
         {
           title: "Package 4",
@@ -91,7 +91,7 @@ const SwitzerlandTour = () => {
           stars: 5,
           description: "لوزيرن - انترلكن - زيرمات - جنيف\n\nسياره من المطار\nفندق لوزيرن\nفندق انترلكن\nفندق زيرمات\nفندق جنيف\nافطار لشخصين",
           price: "$290/ليلة",
-          images: ["/lovable-uploads/3c3d09f2-8cd4-4803-a792-9e261e537035.png"]
+          images: ["/lovable-uploads/9fdb9e1c-0db0-4cdf-be58-2782849578fa.png"]
         },
         {
           title: "باكج 4",
