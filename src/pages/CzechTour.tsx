@@ -36,7 +36,7 @@ const CzechTour = () => {
           stars: 5,
           description: "Czech Republic - Poland\n\nPrague - Krakow - Zakopane - Prague\n\nAirport car pickup\nPrague Hotel\nKrakow Hotel\nZakopane Hotel\nPrague Hotel\nBreakfast for two",
           price: "$190/night",
-          images: ["/lovable-uploads/5a729eac-7f63-4e3d-8fa5-85adf53721f2.png"]
+          images: ["/lovable-uploads/e7c8472a-a17e-434f-955d-bfb378c40368.png"]
         },
         {
           title: "Package 3",
@@ -77,7 +77,7 @@ const CzechTour = () => {
           stars: 5,
           description: "التشيك - بولندا\n\nابراغ - كراكوف - زكوباني - ابرغ\n\nسياره من المطار\nفندق ابراغ\nفندق كراكوف\nفندق زكوباني\nفندق ابرغ\nافطار لشخصين",
           price: "$190/ليلة",
-          images: ["/lovable-uploads/5a729eac-7f63-4e3d-8fa5-85adf53721f2.png"]
+          images: ["/lovable-uploads/e7c8472a-a17e-434f-955d-bfb378c40368.png"]
         },
         {
           title: "باكج 3",
