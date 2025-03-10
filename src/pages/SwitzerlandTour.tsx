@@ -36,7 +36,7 @@ const SwitzerlandTour = () => {
           stars: 5,
           description: "Chamonix - Annecy - Lucerne - Interlaken - Geneva\n\nAirport car pickup\nChamonix Hotel\nAnnecy Hotel\nLucerne Hotel\nInterlaken Hotel\nGeneva Hotel\nBreakfast for two",
           price: "$260/night",
-          images: ["/lovable-uploads/dd3ad63f-0207-4ade-a04e-9a3ea414a2b2.jpeg"]
+          images: ["/lovable-uploads/68cceae2-f096-4eaa-b75d-1403b9e9ff0d.png"]
         },
         {
           title: "Package 3",
@@ -84,7 +84,7 @@ const SwitzerlandTour = () => {
           stars: 5,
           description: "شامونية - انسي - لوزيرن - انترلكن - جنيف\n\nسياره من المطار\nفندق شمونية\nفندق انسي\nفندق لوزيرن\nفندق انترلكن\nفندق جنيف\nافطار لشخصين",
           price: "$260/ليلة",
-          images: ["/lovable-uploads/dd3ad63f-0207-4ade-a04e-9a3ea414a2b2.jpeg"]
+          images: ["/lovable-uploads/68cceae2-f096-4eaa-b75d-1403b9e9ff0d.png"]
         },
         {
           title: "باكج 3",
