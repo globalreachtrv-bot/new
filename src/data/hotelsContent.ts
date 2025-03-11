@@ -1,4 +1,3 @@
-
 interface Deal {
   title: string;
   description: string;
@@ -27,7 +26,7 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "Istanbul Package - 10 Days",
-        description: "Istanbul Hotel - 5 stars\nHilton Bursa Hotel - 5 stars\n10 days\nBreakfast included\nTaxes included\nAirport transfers included\nDaily touristic tours",
+        description: "Istanbul - Bursa Package\n10 days\nAirport transfers included\n5-star hotels\nBreakfast included\nGuided tours included\nTransportation to Bursa included\nPrivate car with driver",
         price: "Starting from $2,293",
         image: "/lovable-uploads/ce73e4c2-60c9-4521-81a6-a40bf33f59e1.png"
       },
@@ -82,7 +81,7 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "باكج اسطنبول 10 ايام",
-        description: "فندق إسطنبول - 5 نجوم\nفندق هيلتون بورصة - 5 نجوم\n10 أيام\nشامل الإفطار\nشامل الضريبة\nشامل الاستقبال والتوصيل\nشامل جولات سياحية",
+        description: "باكج اسطنبول - بورصة\n10 ايام\nشامل الاستقبال و التوصيل\nفنادق 5 نجوم\nشامل الافطار\nشامل الجولات السياحية\nشامل التنقل الى بورصه\nسياره مع سائق",
         price: "8600 ريال",
         image: "/lovable-uploads/ce73e4c2-60c9-4521-81a6-a40bf33f59e1.png"
       },
