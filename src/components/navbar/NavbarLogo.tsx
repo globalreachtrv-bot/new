@@ -9,16 +9,7 @@ interface NavbarLogoProps {
 
 export const NavbarLogo = ({ text, isEnglish }: NavbarLogoProps) => {
   return (
-    <Link to="/" className={`flex items-center gap-4 ${isEnglish ? "justify-end" : "justify-start"}`}>
-      {!isEnglish && (
-        <motion.h1 
-          className="text-xl md:text-2xl font-tajawal font-bold bg-gradient-to-r from-[#33C3F0] to-[#2B4C7E] bg-clip-text text-transparent hidden md:block"
-          whileHover={{ scale: 1.03 }}
-          transition={{ duration: 0.2 }}
-        >
-          {text}
-        </motion.h1>
-      )}
+    <Link to="/" className="flex items-center gap-4 order-first">
       <motion.img 
         whileHover={{ scale: 1.05 }}
         transition={{ type: "spring", stiffness: 400, damping: 10 }}
@@ -27,6 +18,15 @@ export const NavbarLogo = ({ text, isEnglish }: NavbarLogoProps) => {
         className="h-14 w-auto"
       />
       {isEnglish && (
+        <motion.h1 
+          className="text-xl md:text-2xl font-tajawal font-bold bg-gradient-to-r from-[#33C3F0] to-[#2B4C7E] bg-clip-text text-transparent hidden md:block"
+          whileHover={{ scale: 1.03 }}
+          transition={{ duration: 0.2 }}
+        >
+          {text}
+        </motion.h1>
+      )}
+      {!isEnglish && (
         <motion.h1 
           className="text-xl md:text-2xl font-tajawal font-bold bg-gradient-to-r from-[#33C3F0] to-[#2B4C7E] bg-clip-text text-transparent hidden md:block"
           whileHover={{ scale: 1.03 }}

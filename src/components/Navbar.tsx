@@ -55,7 +55,12 @@ export const Navbar = () => {
       }`}
     >
       <div className="container mx-auto px-4">
-        <div className={`flex items-center h-20 ${!isEnglish ? "flex-row-reverse" : ""} justify-between`}>
+        <div className="flex items-center h-20 justify-between">
+          {/* Logo section - now consistently on the right */}
+          <div className="flex justify-end ml-auto">
+            <NavbarLogo text={text.logo} isEnglish={isEnglish} />
+          </div>
+
           {/* Navigation menu and language toggle */}
           <DesktopNavigation 
             menuItems={text.menu} 
@@ -67,9 +72,6 @@ export const Navbar = () => {
 
           {/* Mobile menu button */}
           <MobileMenuButton isOpen={isOpen} setIsOpen={setIsOpen} />
-
-          {/* Logo section */}
-          <NavbarLogo text={text.logo} isEnglish={isEnglish} />
         </div>
         
         {/* Mobile menu */}
