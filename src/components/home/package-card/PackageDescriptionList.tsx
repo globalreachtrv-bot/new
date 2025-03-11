@@ -16,6 +16,9 @@ export const PackageDescriptionList = ({ description, isRightToLeft }: PackageDe
     <div className="mb-4 flex-grow">
       {descLines.map((line, index) => {
         const icon = getDescriptionIcon(line);
+        const isHighlighted = index === 0 || line.toLowerCase().includes("days") || 
+                              line.toLowerCase().includes("ايام") || line.toLowerCase().includes("nights") || 
+                              line.toLowerCase().includes("لياليٍ");
         
         return (
           <PackageDescriptionItem
@@ -24,6 +27,7 @@ export const PackageDescriptionList = ({ description, isRightToLeft }: PackageDe
             text={line}
             index={index}
             isRightToLeft={isRightToLeft}
+            highlight={isHighlighted}
           />
         );
       })}

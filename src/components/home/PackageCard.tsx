@@ -71,7 +71,7 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
       variants={cardVariants}
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
-      className="bg-white rounded-xl overflow-hidden border border-gray-100 h-full flex flex-col shadow-md hover:shadow-xl transition-all duration-300"
+      className="bg-white/95 rounded-xl overflow-hidden border border-gray-100 h-full flex flex-col shadow-md hover:shadow-xl transition-all duration-300"
       style={{ direction: isEnglish ? 'ltr' : 'rtl' }}
     >
       <PackageImageSection 
@@ -84,7 +84,7 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
       
       <div className="p-4 flex flex-col flex-grow">
         {pkg.price && (
-          <div className="mb-3 -mt-1 bg-[#33C3F0]/10 text-[#33C3F0] px-3 py-1.5 rounded-md text-sm font-bold inline-flex items-center gap-1.5 w-fit">
+          <div className="mb-3 -mt-1 bg-[#ea384c]/10 text-[#ea384c] px-3 py-1.5 rounded-md text-sm font-bold inline-flex items-center gap-1.5 w-fit">
             <Clock className="h-4 w-4" />
             {pkg.price}
           </div>
@@ -95,12 +95,12 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
           isRightToLeft={!isEnglish}
         />
         
-        <div className="pt-3 border-t border-gray-100">
+        <div className="pt-3 border-t border-gray-100 mt-auto">
           <Button 
             onClick={handleClick}
             variant="outline" 
             size="sm" 
-            className="w-full font-tajawal bg-[#33C3F0] hover:bg-[#2BB4DE] text-white border-transparent hover:text-white transition-all"
+            className="w-full font-tajawal bg-[#ea384c] hover:bg-[#ea384c]/90 text-white border-transparent hover:text-white transition-all"
           >
             {buttonText}
           </Button>

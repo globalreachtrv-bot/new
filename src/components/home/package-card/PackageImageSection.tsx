@@ -29,17 +29,17 @@ export const PackageImageSection = ({
   };
 
   return (
-    <div className="relative h-48 overflow-hidden">
+    <div className="relative h-48 overflow-hidden group">
       <motion.img 
         variants={imageVariants}
         src={image} 
         alt={title}
-        className="w-full h-full object-cover"
+        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
         onError={onImageError}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
       
-      <div className="absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[#33C3F0] px-2 py-1 rounded-full text-xs font-medium shadow-sm flex items-center gap-1">
+      <div className="absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[#ea384c] px-2 py-1 rounded-full text-xs font-medium shadow-sm flex items-center gap-1">
         <Plane className="h-3 w-3" />
         <span>{isEnglish ? "Travel Package" : "باقة سفر"}</span>
       </div>
