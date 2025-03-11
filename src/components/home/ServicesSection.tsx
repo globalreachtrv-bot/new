@@ -90,6 +90,7 @@ export const ServicesSection = ({ text }: { text: any }) => {
               description={text.services.hotel.desc}
               icon={<Hotel className="w-8 h-8 text-[#33C3F0]" />}
               onClick={() => handleServiceClick('special-requests')}
+              image={text.services.hotel.image}
             />
           </motion.div>
           

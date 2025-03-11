@@ -5,7 +5,8 @@ export const getServicesContent = (isEnglish: boolean) => ({
     title: isEnglish ? "Special Requests" : "طلبات خاصة",
     desc: isEnglish 
       ? "Marbella Villas - Resorts - Country Houses - Cottages"
-      : "فلل ماربيا - منتجعات - بيوت ريفيه - كوخ"
+      : "فلل ماربيا - منتجعات - بيوت ريفيه - كوخ",
+    image: "/lovable-uploads/0f0d52e7-a892-43ea-9f09-3a9ed97c87e2.png"
   },
   flight: {
     title: isEnglish ? "Cruise Trips" : "رحلات كروز",
