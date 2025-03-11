@@ -49,8 +49,10 @@
     --sidebar-border: 220 13% 91%;
 
     --sidebar-ring: 217.2 91.2% 59.8%;
+    /* إضافة متغير لارتفاع الشاشة لتحسين التجربة على الجوال */
+    --mobile-vh: 1vh;
   }
-
+  
   .dark {
     --background: 222.2 84% 4.9%;
     --foreground: 210 40% 98%;
@@ -96,6 +98,66 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground overflow-x-hidden;
+  }
+  
+  /* تحسينات للجوال */
+  html, body {
+    touch-action: manipulation;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  
+  /* تحسين أحجام النصوص على الأجهزة المحمولة */
+  @media (max-width: 768px) {
+    h1 {
+      @apply text-2xl;
+    }
+    h2 {
+      @apply text-xl;
+    }
+    h3 {
+      @apply text-lg;
+    }
+    p, span, button {
+      @apply text-sm;
+    }
+    
+    /* تحسين المسافات على شاشات الجوال */
+    .container {
+      @apply px-4;
+    }
+  }
+  
+  /* تحسين تفاعل اللمس */
+  button, a {
+    @apply active:scale-95 transition-transform;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  /* تحسين النماذج على الجوال */
+  input, select, textarea {
+    @apply appearance-none;
+  }
+}
+
+/* كلاسات مساعدة لتصميم متجاوب */
+@layer utilities {
+  .mobile-full-height {
+    height: calc(var(--vh, 1vh) * 100);
+  }
+  
+  .mobile-safe-area {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    padding-top: env(safe-area-inset-top, 0);
+  }
+  
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

@@ -1,10 +1,9 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { createContext, useState } from "react";
+import { createContext, useState, useEffect } from "react";
 import Index from "./pages/Index";
 import Packages from "./pages/Hotels"; // Renamed import but same file
 import Flights from "./pages/Flights";
@@ -50,6 +49,30 @@ export const LanguageContext = createContext({
 
 const App = () => {
   const [isEnglish, setIsEnglish] = useState(false);
+  
+  // إضافة تحسينات للجوال
+  useEffect(() => {
+    // تعطيل تكبير المستخدم على الأجهزة المحمولة
+    document.addEventListener('touchmove', function(event) {
+      if (event.scale !== 1) { 
+        event.preventDefault();
+      }
+    }, { passive: false });
+    
+    // تحسين عرض الصفحة على الأجهزة المحمولة
+    const setViewportHeight = () => {
+      document.documentElement.style.setProperty('--vh', `${window.innerHeight * 0.01}px`);
+    };
+    
+    setViewportHeight();
+    window.addEventListener('resize', setViewportHeight);
+    window.addEventListener('orientationchange', setViewportHeight);
+    
+    return () => {
+      window.removeEventListener('resize', setViewportHeight);
+      window.removeEventListener('orientationchange', setViewportHeight);
+    };
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

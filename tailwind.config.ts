@@ -13,8 +13,18 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: {
+        DEFAULT: "1rem",
+        sm: "2rem",
+        lg: "2rem",
+        xl: "2rem",
+        "2xl": "2rem",
+      },
       screens: {
+        sm: "640px",
+        md: "768px",
+        lg: "1024px",
+        xl: "1280px",
         "2xl": "1400px",
       },
     },
@@ -82,6 +92,21 @@ export default {
         "fade-in": "fade-in 0.3s ease-out",
         "slide": "slide 60s linear infinite",
         "slide-rtl": "slide-rtl 60s linear infinite",
+      },
+      /* إضافة تحسينات للجوال */
+      spacing: {
+        'safe-top': 'env(safe-area-inset-top)',
+        'safe-bottom': 'env(safe-area-inset-bottom)',
+        'safe-left': 'env(safe-area-inset-left)',
+        'safe-right': 'env(safe-area-inset-right)',
+      },
+      height: {
+        'screen-dynamic': 'calc(var(--vh, 1vh) * 100)',
+      },
+      screens: {
+        'xs': '375px',
+        'short': { 'raw': '(max-height: 667px)' },
+        'tall': { 'raw': '(min-height: 668px)' },
       },
     },
   },
