@@ -17,7 +17,8 @@ export const getServicesContent = (isEnglish: boolean) => ({
     title: isEnglish ? "Visas" : "التأشيرات",
     desc: isEnglish 
       ? "We help you obtain travel visas easily"
-      : "نساعدك في الحصول على تأشيرات السفر بسهولة"
+      : "نساعدك في الحصول على تأشيرات السفر بسهولة",
+    image: "/lovable-uploads/2c21f613-1c30-43b4-a5a2-01fc856612e1.png"
   },
   car: {
     title: isEnglish ? "Car Rental" : "تأجير السيارات",
