@@ -86,12 +86,21 @@ export default {
             transform: "translateX(100%)",
           },
         },
+        "slide-ltr": {
+          "0%": {
+            transform: "translateX(100%)",
+          },
+          "100%": {
+            transform: "translateX(-100%)",
+          },
+        },
       },
       animation: {
         "fade-up": "fade-up 0.5s ease-out",
         "fade-in": "fade-in 0.3s ease-out",
         "slide": "slide 60s linear infinite",
         "slide-rtl": "slide-rtl 60s linear infinite",
+        "slide-ltr": "slide-ltr 60s linear infinite",
       },
       /* إضافة تحسينات للجوال */
       spacing: {
