@@ -22,6 +22,15 @@ const MoscowOffers = () => {
       price: isEnglish ? "7962 SAR" : "7962 ريال"
     },
     {
+      title: isEnglish ? "Savoy Hotel Moscow" : "فندق سافوي",
+      stars: 5,
+      description: isEnglish 
+        ? "5 Days\nDeluxe Room\nBreakfast for Two\nTax Included" 
+        : "٥ أيام\nغرفة ديلوكس\nشامل الافطار لشخصين\nشامل الضريبة",
+      image: "/lovable-uploads/6c1eb1a7-0e34-446d-9bf7-1730becbab39.png",
+      price: isEnglish ? "4386 SAR" : "4386 ريال"
+    },
+    {
       title: isEnglish ? "Marriott Royal Aurora Moscow" : "فندق ماريوت رويال أورورا موسكو",
       stars: 5,
       description: isEnglish 

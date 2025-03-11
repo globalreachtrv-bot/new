@@ -1,4 +1,3 @@
-
 import { z } from "zod";
 
 export const formSchema = z.object({
@@ -25,6 +24,10 @@ export const formSchema = z.object({
 export type FormValues = z.infer<typeof formSchema>;
 
 export const hotels = [
+  {
+    name: "Savoy Hotel Moscow",
+    price: "4386"
+  },
   {
     name: "Marriott Royal Aurora Moscow",
     price: "8252"
@@ -76,6 +79,10 @@ export const hotels = [
 ];
 
 export const hotelsAr = [
+  {
+    name: "فندق سافوي",
+    price: "4386"
+  },
   {
     name: "فندق ماريوت رويال أورورا موسكو",
     price: "8252"
