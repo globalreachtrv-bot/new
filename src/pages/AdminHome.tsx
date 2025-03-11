@@ -10,6 +10,7 @@ import { CompanySettings } from "@/components/admin/CompanySettings";
 import { NewsSettings } from "@/components/admin/NewsSettings";
 import { ContentSettings } from "@/components/admin/ContentSettings";
 import { ExternalLinksSettings } from "@/components/admin/ExternalLinksSettings";
+import { ServiceEditor } from "@/components/admin/ServiceEditor";
 import { useAdminData } from "@/hooks/useAdminData";
 
 const AdminHome = () => {
@@ -79,6 +80,9 @@ const AdminHome = () => {
             <TabsTrigger value="links">
               {isEnglish ? "External Links" : "الروابط الخارجية"}
             </TabsTrigger>
+            <TabsTrigger value="services">
+              {isEnglish ? "Service Editor" : "محرر الخدمات"}
+            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="menu">
@@ -116,6 +120,10 @@ const AdminHome = () => {
               links={externalLinks}
               setLinks={setExternalLinks}
             />
+          </TabsContent>
+          
+          <TabsContent value="services">
+            <ServiceEditor />
           </TabsContent>
         </Tabs>
       </div>
