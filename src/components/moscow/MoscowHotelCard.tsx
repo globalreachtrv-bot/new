@@ -63,7 +63,7 @@ export const MoscowHotelCard = ({
           <HotelRating stars={stars} />
         </div>
 
-        <p className="text-gray-600 font-tajawal text-xs mb-3 line-clamp-3">
+        <p className="text-gray-600 font-tajawal text-xs mb-3 whitespace-pre-line line-clamp-3">
           {description}
         </p>
 
@@ -76,4 +76,4 @@ export const MoscowHotelCard = ({
       </div>
     </motion.div>
   );
-};
+}

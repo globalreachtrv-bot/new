@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { MoscowHeader } from "@/components/moscow/MoscowHeader";
 import { MoscowHotelsGrid } from "@/components/moscow/MoscowHotelsGrid";
@@ -12,6 +11,15 @@ const MoscowOffers = () => {
   const [selectedHotel, setSelectedHotel] = useState<{ title: string; price: string } | null>(null);
 
   const hotels = [
+    {
+      title: isEnglish ? "St. Regis Moscow Nikolskaya" : "فندق سانت ريجيس موسكو نيكولسكايا",
+      stars: 5,
+      description: isEnglish 
+        ? "5 Days\nDeluxe Room\nAll-Inclusive\nTax Included" 
+        : "٥ أيام\nغرفة ديلوكس\nشامل جميع الوجبات\nشامل الضريبة",
+      image: "/lovable-uploads/93ccb194-adbd-4192-b9b8-21145160620a.png",
+      price: isEnglish ? "7962 SAR" : "7962 ريال"
+    },
     {
       title: isEnglish ? "Marriott Royal Aurora Moscow" : "فندق ماريوت رويال أورورا موسكو",
       stars: 5,
@@ -77,7 +85,6 @@ const MoscowOffers = () => {
       image: "/lovable-uploads/57b6e0b9-c9ee-4ad5-ad8c-25f3f3b14369.png"
     },
     
-    // Adding the 4 new hotels
     {
       title: isEnglish ? "Boutique Hotel Arbat" : "فندق بوتيك أربات",
       stars: 4,

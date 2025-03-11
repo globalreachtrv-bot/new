@@ -19,8 +19,9 @@ export const HotelImage = ({ image, title }: HotelImageProps) => {
       <img
         src={imageError ? "/placeholder.svg" : image}
         alt={title}
-        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+        className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
         onError={handleImageError}
+        loading="lazy"
       />
     </div>
   );
