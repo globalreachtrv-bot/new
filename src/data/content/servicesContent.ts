@@ -28,7 +28,8 @@ export const getServicesContent = (isEnglish: boolean) => ({
   package: {
     title: isEnglish ? "Travel Packages" : "الباقات السياحية",
     desc: isEnglish 
-      ? "Complete travel packages including flights, hotels, and activities"
-      : "باقات سفر تركيا - البوسنة والهرسك - اذربيجان - البانيا - صربيا - جورجيا - ارمينيا"
+      ? "Travel packages to Turkey - Bosnia and Herzegovina - Azerbaijan - Albania - Serbia - Georgia - Armenia"
+      : "باقات سفر تركيا - البوسنة والهرسك - اذربيجان - البانيا - صربيا - جورجيا - ارمينيا",
+    image: "/lovable-uploads/df340693-3e54-4a39-b8e2-b208d98e8565.png"
   }
 });

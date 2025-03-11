@@ -8,9 +8,10 @@ interface ServiceCardProps {
   description: string;
   icon: React.ReactNode;
   onClick?: () => void;
+  image?: string;
 }
 
-export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardProps) => {
+export const ServiceCard = ({ title, description, icon, onClick, image }: ServiceCardProps) => {
   const navigate = useNavigate();
   const [iconError, setIconError] = useState(false);
 
@@ -35,9 +36,19 @@ export const ServiceCard = ({ title, description, icon, onClick }: ServiceCardPr
       onClick={handleClick}
       className="bg-white/90 backdrop-blur-sm p-6 rounded-2xl shadow-xl border border-white/30 cursor-pointer flex flex-col h-full transition-all duration-300"
     >
-      <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#33C3F0]/20 to-[#33C3F0]/10 rounded-full mb-6 mx-auto transform transition-transform group-hover:rotate-12">
-        {icon}
-      </div>
+      {image ? (
+        <div className="flex items-center justify-center mb-6 mx-auto overflow-hidden rounded-lg">
+          <img 
+            src={image} 
+            alt={title} 
+            className="w-full h-40 object-cover rounded-lg transition-transform transform group-hover:scale-110"
+          />
+        </div>
+      ) : (
+        <div className="flex items-center justify-center w-16 h-16 bg-gradient-to-br from-[#33C3F0]/20 to-[#33C3F0]/10 rounded-full mb-6 mx-auto transform transition-transform group-hover:rotate-12">
+          {icon}
+        </div>
+      )}
       <h3 className="text-xl font-tajawal font-bold text-primary mb-4 text-center">{title}</h3>
       <p className="text-gray-600 font-tajawal text-center leading-relaxed mb-6 flex-grow">{description}</p>
       <motion.div 
