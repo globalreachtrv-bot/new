@@ -12,7 +12,7 @@ export const getServicesContent = (isEnglish: boolean) => ({
     desc: isEnglish 
       ? "Enjoy a luxury cruise between worlds of beauty and luxury"
       : "استمتع برحلة بحرية فاخرة بين عوالم الجمال والرفاهية",
-    image: "/lovable-uploads/2b55feb6-6c46-4a69-9cfa-5ea98ace2f73.png"
+    image: "/lovable-uploads/3634e088-af4e-4e16-bb46-d5ccfc3a375a.png"
   },
   visa: {
     title: isEnglish ? "Visas" : "التأشيرات",
