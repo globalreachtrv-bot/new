@@ -4,21 +4,9 @@ import { Button } from "../ui/button";
 import { LanguageContext } from "../../App";
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { 
-  Hotel, 
-  Star, 
-  Plane, 
-  Coffee, 
-  Car, 
-  Calendar, 
-  MapPin, 
-  UserRound, 
-  Compass,
-  Building,
-  Utensils,
-  Clock,
-  Tag
-} from "lucide-react";
+import { Clock } from "lucide-react";
+import { PackageDescriptionList } from "./package-card/PackageDescriptionList";
+import { PackageImageSection } from "./package-card/PackageImageSection";
 
 interface Package {
   title: string;
@@ -55,64 +43,6 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
     setImageError(true);
   };
 
-  // Function to render description lines with appropriate icons
-  const renderDescription = () => {
-    if (!pkg.description) return null;
-    
-    const descLines = pkg.description.split('\n').filter(line => line.trim() !== '');
-    
-    return descLines.map((line, index) => {
-      // Determine which icon to use based on content
-      let icon = null;
-      const iconColor = "#33C3F0";
-      
-      if (line.toLowerCase().includes("days") || line.toLowerCase().includes("ايام")) {
-        icon = <Calendar className="h-4 w-4" style={{ color: iconColor }} />;
-      } else if (line.toLowerCase().includes("hotel") || line.toLowerCase().includes("فنادق") || line.toLowerCase().includes("فندق")) {
-        icon = <Hotel className="h-4 w-4" style={{ color: iconColor }} />;
-      } else if (line.toLowerCase().includes("star") || line.toLowerCase().includes("نجوم")) {
-        icon = <Star className="h-4 w-4 text-yellow-400" />;
-      } else if (line.toLowerCase().includes("breakfast") || line.toLowerCase().includes("إفطار") || line.toLowerCase().includes("افطار")) {
-        icon = <Utensils className="h-4 w-4" style={{ color: iconColor }} />;
-      } else if (line.toLowerCase().includes("airport") || line.toLowerCase().includes("transfer") || line.toLowerCase().includes("car") || 
-                 line.toLowerCase().includes("استقبال") || line.toLowerCase().includes("توصيل") || line.toLowerCase().includes("سيارة") ||
-                 line.toLowerCase().includes("خدمة")) {
-        icon = <Car className="h-4 w-4" style={{ color: iconColor }} />;
-      } else if (line.toLowerCase().includes("tour") || line.toLowerCase().includes("جولات")) {
-        icon = <Compass className="h-4 w-4" style={{ color: iconColor }} />;
-      } else if (line.toLowerCase().includes("guide") || line.toLowerCase().includes("مرشد")) {
-        icon = <UserRound className="h-4 w-4" style={{ color: iconColor }} />;
-      } else if (line.toLowerCase().includes("tax") || line.toLowerCase().includes("ضريبة")) {
-        icon = <Tag className="h-4 w-4" style={{ color: iconColor }} />;
-      } else if (line.toLowerCase().includes("flight") || line.toLowerCase().includes("طيران") || line.toLowerCase().includes("تذاكر")) {
-        icon = <Plane className="h-4 w-4" style={{ color: iconColor }} />;
-      } else if (line.toLowerCase().includes("resort") || line.toLowerCase().includes("منتجع")) {
-        icon = <Building className="h-4 w-4" style={{ color: iconColor }} />;
-      } else {
-        icon = <Compass className="h-4 w-4" style={{ color: iconColor }} />;
-      }
-      
-      return (
-        <motion.div 
-          key={index} 
-          className="flex items-start gap-2 mb-2"
-          initial={{ opacity: 0, y: 5 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.2, delay: index * 0.05 }}
-        >
-          {icon && (
-            <span className="flex-shrink-0 mt-1">
-              {icon}
-            </span>
-          )}
-          <span className={`text-gray-700 font-tajawal text-sm ${isEnglish ? 'text-left' : 'text-right'}`}>
-            {line.replace(/^- /, '')}
-          </span>
-        </motion.div>
-      );
-    });
-  };
-
   const cardVariants = {
     hover: {
       y: -5,
@@ -134,17 +64,6 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
     }
   };
 
-  const imageVariants = {
-    hover: {
-      scale: 1.05,
-      transition: { duration: 0.3 }
-    },
-    initial: {
-      scale: 1,
-      transition: { duration: 0.3 }
-    }
-  };
-
   return (
     <motion.div
       initial="initial"
@@ -155,29 +74,13 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
       className="bg-white rounded-xl overflow-hidden border border-gray-100 h-full flex flex-col shadow-md hover:shadow-xl transition-all duration-300"
       style={{ direction: isEnglish ? 'ltr' : 'rtl' }}
     >
-      <div className="relative h-48 overflow-hidden">
-        <motion.img 
-          variants={imageVariants}
-          src={imageError ? "/placeholder.svg" : pkg.image} 
-          alt={pkg.title}
-          className="w-full h-full object-cover"
-          onError={handleImageError}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-        
-        <div className="absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[#33C3F0] px-2 py-1 rounded-full text-xs font-medium shadow-sm flex items-center gap-1">
-          <Plane className="h-3 w-3" />
-          <span>{isEnglish ? "Travel Package" : "باقة سفر"}</span>
-        </div>
-        
-        {pkg.title && (
-          <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
-            <h3 className="text-lg font-tajawal font-bold text-white mb-0 line-clamp-2">
-              {pkg.title}
-            </h3>
-          </div>
-        )}
-      </div>
+      <PackageImageSection 
+        image={imageError ? "/placeholder.svg" : pkg.image}
+        title={pkg.title}
+        onImageError={handleImageError}
+        isHovered={isHovered}
+        isEnglish={isEnglish}
+      />
       
       <div className="p-4 flex flex-col flex-grow">
         {pkg.price && (
@@ -187,9 +90,10 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
           </div>
         )}
         
-        <div className="mb-4 flex-grow">
-          {renderDescription()}
-        </div>
+        <PackageDescriptionList 
+          description={pkg.description} 
+          isRightToLeft={!isEnglish}
+        />
         
         <div className="pt-3 border-t border-gray-100">
           <Button 

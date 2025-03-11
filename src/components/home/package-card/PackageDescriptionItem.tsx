@@ -1,0 +1,33 @@
+
+import { ReactNode } from "react";
+import { motion } from "framer-motion";
+
+interface PackageDescriptionItemProps {
+  icon: ReactNode;
+  text: string;
+  index: number;
+  isRightToLeft: boolean;
+}
+
+export const PackageDescriptionItem = ({ 
+  icon, 
+  text, 
+  index, 
+  isRightToLeft 
+}: PackageDescriptionItemProps) => {
+  return (
+    <motion.div 
+      className="flex items-start gap-2 mb-2"
+      initial={{ opacity: 0, y: 5 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.2, delay: index * 0.05 }}
+    >
+      <span className="flex-shrink-0 mt-1">
+        {icon}
+      </span>
+      <span className={`text-gray-700 font-tajawal text-sm ${isRightToLeft ? 'text-right' : 'text-left'}`}>
+        {text.replace(/^- /, '')}
+      </span>
+    </motion.div>
+  );
+};
