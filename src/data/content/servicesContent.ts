@@ -1,3 +1,4 @@
+
 export const getServicesContent = (isEnglish: boolean) => ({
   title: isEnglish ? "Our Services" : "خدماتنا",
   hotel: {
@@ -19,7 +20,7 @@ export const getServicesContent = (isEnglish: boolean) => ({
     desc: isEnglish 
       ? "We help you obtain travel visas easily"
       : "نساعدك في الحصول على تأشيرات السفر بسهولة",
-    image: "/lovable-uploads/2c21f613-1c30-43b4-a5a2-01fc856612e1.png"
+    image: "/lovable-uploads/918d55bc-8fbc-4df6-82a4-55cae99eac1c.png"
   },
   car: {
     title: isEnglish ? "Car Rental" : "تأجير السيارات",
