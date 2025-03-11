@@ -48,8 +48,8 @@ export const Navbar = () => {
       }`}
     >
       <div className="container mx-auto px-4">
-        <div className="flex items-center h-20 justify-between">
-          {/* Left section with navigation menu and language toggle */}
+        <div className={`flex items-center h-20 ${!isEnglish ? "flex-row-reverse" : ""} justify-between`}>
+          {/* Navigation menu and language toggle */}
           <DesktopNavigation 
             menuItems={text.menu} 
             offersDropdown={text.offersDropdown} 
@@ -60,8 +60,8 @@ export const Navbar = () => {
           {/* Mobile menu button */}
           <MobileMenuButton isOpen={isOpen} setIsOpen={setIsOpen} />
 
-          {/* Right section with logo */}
-          <NavbarLogo text={text.logo} />
+          {/* Logo section */}
+          <NavbarLogo text={text.logo} isEnglish={isEnglish} />
         </div>
         
         {/* Mobile menu */}

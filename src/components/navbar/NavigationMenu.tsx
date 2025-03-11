@@ -19,10 +19,11 @@ interface NavigationMenuProps {
     londonOffer: string;
     moscowOffer: string;
   };
+  isEnglish?: boolean;
   onItemClick?: () => void;
 }
 
-export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, onItemClick }: NavigationMenuProps) => {
+export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, isEnglish = true, onItemClick }: NavigationMenuProps) => {
   const navigate = useNavigate();
 
   const handleNavigation = (path: string) => {
@@ -42,7 +43,7 @@ export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, onItemClick }
   };
 
   return (
-    <div className="flex flex-col md:flex-row md:items-center gap-4">
+    <div className={`flex flex-col md:flex-row md:items-center gap-4 ${!isEnglish ? "flex-row-reverse" : ""}`}>
       <motion.div
         variants={menuItemVariants}
         whileHover="hover"
@@ -60,6 +61,7 @@ export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, onItemClick }
       <MonthlyOffersMenu 
         title={menuItems.monthlyOffers}
         items={monthlyOffersDropdown}
+        isEnglish={isEnglish}
         onItemClick={onItemClick}
       />
 

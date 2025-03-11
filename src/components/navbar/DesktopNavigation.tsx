@@ -35,6 +35,7 @@ export const DesktopNavigation = ({
       <NavigationMenu 
         menuItems={menuItems} 
         monthlyOffersDropdown={offersDropdown}
+        isEnglish={isEnglish}
       />
       <motion.div whileHover={{ scale: 1.05 }}>
         <Button 

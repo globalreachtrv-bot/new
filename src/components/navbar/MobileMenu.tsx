@@ -63,6 +63,7 @@ export const MobileMenu = ({ text, isEnglish, toggleLanguage, onClose }: MobileM
         <NavigationMenu 
           menuItems={text.menu} 
           monthlyOffersDropdown={text.offersDropdown}
+          isEnglish={isEnglish}
           onItemClick={onClose} 
         />
         <Button 

@@ -13,10 +13,11 @@ interface MonthlyOffersMenuProps {
     londonOffer: string;
     moscowOffer: string;
   };
+  isEnglish?: boolean;
   onItemClick?: () => void;
 }
 
-export const MonthlyOffersMenu = ({ title, items, onItemClick }: MonthlyOffersMenuProps) => {
+export const MonthlyOffersMenu = ({ title, items, isEnglish = true, onItemClick }: MonthlyOffersMenuProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
   const menuRef = useRef<HTMLDivElement>(null);
@@ -111,7 +112,9 @@ export const MonthlyOffersMenu = ({ title, items, onItemClick }: MonthlyOffersMe
             animate="visible"
             exit="hidden"
             variants={dropdownVariants}
-            className="absolute top-full z-50 mt-1 w-56 rounded-md bg-white shadow-xl ring-1 ring-black/5 backdrop-blur-sm focus:outline-none"
+            className={`absolute top-full z-50 mt-1 w-56 rounded-md bg-white shadow-xl ring-1 ring-black/5 backdrop-blur-sm focus:outline-none ${
+              !isEnglish ? "right-0" : "left-0"
+            }`}
           >
             <div className="py-1.5 overflow-hidden">
               <motion.button
