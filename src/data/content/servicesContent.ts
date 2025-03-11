@@ -23,7 +23,8 @@ export const getServicesContent = (isEnglish: boolean) => ({
     title: isEnglish ? "Car Rental" : "تأجير السيارات",
     desc: isEnglish 
       ? "Rent your favorite car anywhere in the world"
-      : "استأجر سيارتك المفضلة في أي مكان حول العالم"
+      : "استأجر سيارتك المفضلة في أي مكان حول العالم",
+    image: "/lovable-uploads/a4311665-4088-4ac0-a7cb-2ac465274733.png"
   },
   package: {
     title: isEnglish ? "Travel Packages" : "الباقات السياحية",
