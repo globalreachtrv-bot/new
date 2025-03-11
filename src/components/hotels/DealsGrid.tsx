@@ -45,7 +45,7 @@ export const DealsGrid = ({ deals, onDealClick, onBookNow }: DealsGridProps) => 
             image={deal.image}
             index={index}
             onClick={() => onDealClick(deal.title)}
-            onBookNow={onBookNow ? () => onBookNow({title: deal.title, price: deal.price.replace(/[^0-9\.]/g, '')}) : undefined}
+            onBookNow={onBookNow ? () => onBookNow(deal) : undefined}
           />
         ))}
       </div>
