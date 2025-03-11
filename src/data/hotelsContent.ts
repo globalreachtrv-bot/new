@@ -33,7 +33,7 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "Azerbaijan Package - 7 Days",
-        description: "Airport transfers included\nHotels: 5 stars\nBreakfast included for 2 persons\nGuided tours included\nTour guide available\nTaxes included",
+        description: "Airport pickup & drop-off\nHilton Baku Hotel\nCaucasus Palace Gabala Hotel\nBreakfast included for 2 persons\nGuided tours included\nPrivate car with driver",
         price: "Starting from $1,413",
         image: "/lovable-uploads/c4110423-e10f-4a24-bef0-d158eb12a725.png"
       },
@@ -88,7 +88,7 @@ export const hotelsContent: Record<string, HotelsContent> = {
       },
       {
         title: "باكج اذربيجان 7 ايام",
-        description: "الاستقبال والتوصيل\nالفنادق: 5 نجوم\nيشمل الإفطار لشخصين\nيشمل جولات سياحية\nمرشد سياحي\nيشمل الضريبة",
+        description: "استقبال و توصيل\nفندق هلتون باكو\nفندق قفقاز بلاس قبالا\nشامل الافطار لشخصين\nشامل الجولات السياحية\nسياره خاصه",
         price: "5300 ريال",
         image: "/lovable-uploads/c4110423-e10f-4a24-bef0-d158eb12a725.png"
       },

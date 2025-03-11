@@ -17,7 +17,7 @@ export const PackageDescriptionItem = ({
 }: PackageDescriptionItemProps) => {
   return (
     <motion.div 
-      className="flex items-start gap-2 mb-2"
+      className="flex items-start gap-2 mb-2.5"
       initial={{ opacity: 0, y: 5 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, delay: index * 0.05 }}
