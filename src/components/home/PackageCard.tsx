@@ -4,7 +4,7 @@ import { Button } from "../ui/button";
 import { LanguageContext } from "../../App";
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Hotel, Star, Plane, Coffee, Car, Calendar, MapPin, DollarSign, Compass } from "lucide-react";
+import { Hotel, Star, Plane, Coffee, Car, Calendar, MapPin, DollarSign, Compass, UserRound } from "lucide-react";
 
 interface Package {
   title: string;
@@ -51,13 +51,13 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
       // Determine which icon to use based on content
       let icon = null;
       
-      if (line.toLowerCase().includes("أيام") || line.toLowerCase().includes("مدة") || line.toLowerCase().includes("days")) {
+      if (line.toLowerCase().includes("أيام") || line.toLowerCase().includes("days")) {
         icon = <Calendar className="h-4 w-4 text-[#33C3F0]" />;
       } else if (line.toLowerCase().includes("نجوم") || line.toLowerCase().includes("star")) {
         icon = <Star className="h-4 w-4 text-yellow-400" />;
-      } else if (line.toLowerCase().includes("إفطار") || line.toLowerCase().includes("breakfast")) {
+      } else if (line.toLowerCase().includes("إفطار") || line.toLowerCase().includes("افطار") || line.toLowerCase().includes("breakfast")) {
         icon = <Coffee className="h-4 w-4 text-[#33C3F0]" />;
-      } else if (line.toLowerCase().includes("سيارة") || line.toLowerCase().includes("استقبال") || line.toLowerCase().includes("airport") || line.toLowerCase().includes("transfer")) {
+      } else if (line.toLowerCase().includes("سيارة") || line.toLowerCase().includes("استقبال") || line.toLowerCase().includes("توصيل") || line.toLowerCase().includes("airport") || line.toLowerCase().includes("transfer")) {
         icon = <Car className="h-4 w-4 text-[#33C3F0]" />;
       } else if (line.toLowerCase().includes("فندق") || line.toLowerCase().includes("hotel")) {
         icon = <Hotel className="h-4 w-4 text-[#33C3F0]" />;
@@ -65,6 +65,8 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
         icon = <MapPin className="h-4 w-4 text-[#33C3F0]" />;
       } else if (line.toLowerCase().includes("ضريبة") || line.toLowerCase().includes("tax")) {
         icon = <DollarSign className="h-4 w-4 text-[#33C3F0]" />;
+      } else if (line.toLowerCase().includes("مرشد") || line.toLowerCase().includes("guide")) {
+        icon = <UserRound className="h-4 w-4 text-[#33C3F0]" />;
       } else {
         icon = <Compass className="h-4 w-4 text-[#33C3F0]" />;
       }
