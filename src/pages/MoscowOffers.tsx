@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { MoscowHeader } from "@/components/moscow/MoscowHeader";
 import { MoscowHotelsGrid } from "@/components/moscow/MoscowHotelsGrid";
@@ -15,8 +16,8 @@ const MoscowOffers = () => {
       title: isEnglish ? "St. Regis Moscow Nikolskaya" : "فندق سانت ريجيس موسكو نيكولسكايا",
       stars: 5,
       description: isEnglish 
-        ? "5 Days\nDeluxe Room\nAll-Inclusive\nTax Included" 
-        : "٥ أيام\nغرفة ديلوكس\nشامل جميع الوجبات\nشامل الضريبة",
+        ? "5 Days\nDeluxe Room\nBreakfast Included\nTax Included" 
+        : "٥ أيام\nغرفة ديلوكس\nشامل الافطار\nشامل الضريبة",
       image: "/lovable-uploads/93ccb194-adbd-4192-b9b8-21145160620a.png",
       price: isEnglish ? "7962 SAR" : "7962 ريال"
     },
