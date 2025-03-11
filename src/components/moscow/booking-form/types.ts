@@ -34,6 +34,10 @@ export const hotels = [
     price: "6035"
   },
   {
+    name: "Continental Hotel Moscow",
+    price: "5818"
+  },
+  {
     name: "Marriott Royal Aurora Moscow",
     price: "8252"
   },
@@ -91,6 +95,10 @@ export const hotelsAr = [
   {
     name: "فندق بالتشوغ كيمبينسكي موسكو",
     price: "6035"
+  },
+  {
+    name: "فندق كونتيننتال",
+    price: "5818"
   },
   {
     name: "فندق ماريوت رويال أورورا موسكو",

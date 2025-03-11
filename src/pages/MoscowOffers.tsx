@@ -40,6 +40,15 @@ const MoscowOffers = () => {
       price: isEnglish ? "6035 SAR" : "6035 ريال"
     },
     {
+      title: isEnglish ? "Continental Hotel Moscow" : "فندق كونتيننتال",
+      stars: 5,
+      description: isEnglish 
+        ? "5 Days\nDeluxe Room\nBreakfast for Two\nTax Included" 
+        : "٥ أيام\nغرفة ديلوكس\nشامل الافطار لشخصين\nشامل الضريبة",
+      image: "/lovable-uploads/85a11f17-b95a-4f32-b58b-b164acb81e02.png",
+      price: isEnglish ? "5818 SAR" : "5818 ريال"
+    },
+    {
       title: isEnglish ? "Marriott Royal Aurora Moscow" : "فندق ماريوت رويال أورورا موسكو",
       stars: 5,
       description: isEnglish 
