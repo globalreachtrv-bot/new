@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -54,7 +55,7 @@ const App = () => {
   useEffect(() => {
     // تعطيل تكبير المستخدم على الأجهزة المحمولة
     document.addEventListener('touchmove', function(event) {
-      if (event.scale !== 1) { 
+      if (event.touches && event.touches.length > 1) { 
         event.preventDefault();
       }
     }, { passive: false });
