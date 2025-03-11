@@ -1,3 +1,4 @@
+
 import { z } from "zod";
 
 export const formSchema = z.object({
@@ -27,6 +28,10 @@ export const hotels = [
   {
     name: "Savoy Hotel Moscow",
     price: "4386"
+  },
+  {
+    name: "Baltschug Kempinski Moscow",
+    price: "6035"
   },
   {
     name: "Marriott Royal Aurora Moscow",
@@ -82,6 +87,10 @@ export const hotelsAr = [
   {
     name: "فندق سافوي",
     price: "4386"
+  },
+  {
+    name: "فندق بالتشوغ كيمبينسكي موسكو",
+    price: "6035"
   },
   {
     name: "فندق ماريوت رويال أورورا موسكو",

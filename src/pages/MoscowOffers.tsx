@@ -31,6 +31,15 @@ const MoscowOffers = () => {
       price: isEnglish ? "4386 SAR" : "4386 ريال"
     },
     {
+      title: isEnglish ? "Baltschug Kempinski Moscow" : "فندق بالتشوغ كيمبينسكي موسكو",
+      stars: 5,
+      description: isEnglish 
+        ? "5 Days\nDeluxe Room\nBreakfast for Two\nTax Included" 
+        : "٥ أيام\nغرفة ديلوكس\nشامل الافطار لشخصين\nشامل الضريبة",
+      image: "/lovable-uploads/5974df04-1f8c-4a8f-84fe-1b2f10a35213.png",
+      price: isEnglish ? "6035 SAR" : "6035 ريال"
+    },
+    {
       title: isEnglish ? "Marriott Royal Aurora Moscow" : "فندق ماريوت رويال أورورا موسكو",
       stars: 5,
       description: isEnglish 

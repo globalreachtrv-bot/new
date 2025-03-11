@@ -1,4 +1,3 @@
-
 /**
  * Utility function to get the price for a hotel based on its title
  */
@@ -13,6 +12,9 @@ export const getHotelPrice = (hotelTitle: string, providedPrice?: string): strin
     case "Savoy Hotel Moscow":
     case "فندق سافوي":
       return "4386";
+    case "Baltschug Kempinski Moscow":
+    case "فندق بالتشوغ كيمبينسكي موسكو":
+      return "6035";
     case "Marriott Royal Aurora Moscow":
     case "فندق ماريوت رويال أورورا موسكو":
       return "8252";
