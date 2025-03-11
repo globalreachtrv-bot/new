@@ -13,7 +13,7 @@ interface ServiceCardProps {
 
 export const ServiceCard = ({ title, description, icon, onClick, image }: ServiceCardProps) => {
   const navigate = useNavigate();
-  const [iconError, setIconError] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
   const handleClick = () => {
     console.log('ServiceCard clicked:', title);
@@ -36,12 +36,13 @@ export const ServiceCard = ({ title, description, icon, onClick, image }: Servic
       onClick={handleClick}
       className="bg-white/90 backdrop-blur-sm p-6 rounded-2xl shadow-xl border border-white/30 cursor-pointer flex flex-col h-full transition-all duration-300"
     >
-      {image ? (
+      {image && !imageError ? (
         <div className="flex items-center justify-center mb-6 mx-auto overflow-hidden rounded-lg">
           <img 
             src={image} 
             alt={title} 
             className="w-full h-40 object-cover rounded-lg transition-transform transform group-hover:scale-110"
+            onError={() => setImageError(true)}
           />
         </div>
       ) : (
