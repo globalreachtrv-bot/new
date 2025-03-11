@@ -99,6 +99,7 @@ export const ServicesSection = ({ text }: { text: any }) => {
               description={text.services.flight.desc}
               icon={<Ship className="w-8 h-8 text-[#33C3F0]" />}
               onClick={() => handleServiceClick('cruises')}
+              image={text.services.flight.image}
             />
           </motion.div>
           
