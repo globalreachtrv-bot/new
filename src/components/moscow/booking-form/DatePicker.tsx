@@ -78,7 +78,7 @@ export const DatePicker = ({ form, isEnglish }: DatePickerProps) => {
         render={({ field }) => (
           <FormItem className="flex flex-col">
             <FormLabel className="font-tajawal">
-              {isEnglish ? "Check-out Date (8 Days Per Offer)" : "تاريخ المغادرة في 8 أيام حسب العرض"}
+              {isEnglish ? "Check-out Date (8 Days Per Offer)" : "تاريخ المغادرة حسب العرض"}
             </FormLabel>
             <Popover>
               <PopoverTrigger asChild>
