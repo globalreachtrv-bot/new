@@ -8,8 +8,8 @@ interface DesktopNavigationProps {
   menuItems: {
     home: string;
     monthlyOffers: string;
-    hotels: string;
-    flights: string;
+    tourismPackages: string;
+    cruise: string;
     visas: string;
     cars: string;
     call: string;
@@ -22,13 +22,15 @@ interface DesktopNavigationProps {
   };
   toggleLanguage: () => void;
   isEnglish: boolean;
+  currentPath: string;
 }
 
 export const DesktopNavigation = ({ 
   menuItems, 
   offersDropdown, 
   toggleLanguage, 
-  isEnglish 
+  isEnglish,
+  currentPath
 }: DesktopNavigationProps) => {
   return (
     <div className="hidden md:flex items-center gap-6">
@@ -36,6 +38,7 @@ export const DesktopNavigation = ({
         menuItems={menuItems} 
         monthlyOffersDropdown={offersDropdown}
         isEnglish={isEnglish}
+        currentPath={currentPath}
       />
       <motion.div whileHover={{ scale: 1.05 }}>
         <Button 

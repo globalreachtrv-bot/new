@@ -15,12 +15,30 @@ interface MonthlyOffersMenuProps {
   };
   isEnglish?: boolean;
   onItemClick?: () => void;
+  currentPath?: string;
 }
 
-export const MonthlyOffersMenu = ({ title, items, isEnglish = true, onItemClick }: MonthlyOffersMenuProps) => {
+export const MonthlyOffersMenu = ({ 
+  title, 
+  items, 
+  isEnglish = true, 
+  onItemClick,
+  currentPath = '/'
+}: MonthlyOffersMenuProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
   const menuRef = useRef<HTMLDivElement>(null);
+
+  const offerPaths = {
+    egyptOffer: "/cairo-hotels",
+    parisOffer: "/paris-offer",
+    londonOffer: "/london-tour",
+    moscowOffer: "/moscow-offers"
+  };
+
+  const isOfferActive = () => {
+    return Object.values(offerPaths).some(path => currentPath === path);
+  };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -83,6 +101,8 @@ export const MonthlyOffersMenu = ({ title, items, isEnglish = true, onItemClick 
     })
   };
 
+  const isActive = isOfferActive();
+
   return (
     <motion.div
       ref={menuRef}
@@ -92,7 +112,7 @@ export const MonthlyOffersMenu = ({ title, items, isEnglish = true, onItemClick 
     >
       <Button
         variant="ghost"
-        className={`font-tajawal text-lg font-medium w-full md:w-auto justify-start md:justify-center ${isOpen ? 'text-[#33C3F0]' : 'text-black'} hover:text-[#33C3F0] hover:bg-white/10`}
+        className={`font-tajawal text-lg font-medium w-full md:w-auto justify-start md:justify-center ${isActive || isOpen ? 'text-[#33C3F0] font-bold' : 'text-black'} hover:text-[#33C3F0] hover:bg-white/10`}
         onClick={() => setIsOpen(!isOpen)}
       >
         <span className="flex items-center gap-1.5">
@@ -122,8 +142,8 @@ export const MonthlyOffersMenu = ({ title, items, isEnglish = true, onItemClick 
                 variants={itemVariants}
                 initial="hidden"
                 animate="visible"
-                onClick={() => handleNavigation("/cairo-hotels")}
-                className="flex w-full items-center px-4 py-2.5 text-sm font-tajawal text-gray-700 hover:bg-blue-50 hover:text-[#33C3F0] transition-colors"
+                onClick={() => handleNavigation(offerPaths.egyptOffer)}
+                className={`flex w-full items-center px-4 py-2.5 text-sm font-tajawal ${currentPath === offerPaths.egyptOffer ? 'text-[#33C3F0] font-bold bg-blue-50' : 'text-gray-700'} hover:bg-blue-50 hover:text-[#33C3F0] transition-colors`}
               >
                 {items.egyptOffer}
               </motion.button>
@@ -132,8 +152,8 @@ export const MonthlyOffersMenu = ({ title, items, isEnglish = true, onItemClick 
                 variants={itemVariants}
                 initial="hidden"
                 animate="visible"
-                onClick={() => handleNavigation("/paris-offer")}
-                className="flex w-full items-center px-4 py-2.5 text-sm font-tajawal text-gray-700 hover:bg-blue-50 hover:text-[#33C3F0] transition-colors"
+                onClick={() => handleNavigation(offerPaths.parisOffer)}
+                className={`flex w-full items-center px-4 py-2.5 text-sm font-tajawal ${currentPath === offerPaths.parisOffer ? 'text-[#33C3F0] font-bold bg-blue-50' : 'text-gray-700'} hover:bg-blue-50 hover:text-[#33C3F0] transition-colors`}
               >
                 {items.parisOffer}
               </motion.button>
@@ -142,8 +162,8 @@ export const MonthlyOffersMenu = ({ title, items, isEnglish = true, onItemClick 
                 variants={itemVariants}
                 initial="hidden"
                 animate="visible"
-                onClick={() => handleNavigation("/london-tour")}
-                className="flex w-full items-center px-4 py-2.5 text-sm font-tajawal text-gray-700 hover:bg-blue-50 hover:text-[#33C3F0] transition-colors"
+                onClick={() => handleNavigation(offerPaths.londonOffer)}
+                className={`flex w-full items-center px-4 py-2.5 text-sm font-tajawal ${currentPath === offerPaths.londonOffer ? 'text-[#33C3F0] font-bold bg-blue-50' : 'text-gray-700'} hover:bg-blue-50 hover:text-[#33C3F0] transition-colors`}
               >
                 {items.londonOffer}
               </motion.button>
@@ -152,8 +172,8 @@ export const MonthlyOffersMenu = ({ title, items, isEnglish = true, onItemClick 
                 variants={itemVariants}
                 initial="hidden"
                 animate="visible"
-                onClick={() => handleNavigation("/moscow-offers")}
-                className="flex w-full items-center px-4 py-2.5 text-sm font-tajawal text-gray-700 hover:bg-blue-50 hover:text-[#33C3F0] transition-colors"
+                onClick={() => handleNavigation(offerPaths.moscowOffer)}
+                className={`flex w-full items-center px-4 py-2.5 text-sm font-tajawal ${currentPath === offerPaths.moscowOffer ? 'text-[#33C3F0] font-bold bg-blue-50' : 'text-gray-700'} hover:bg-blue-50 hover:text-[#33C3F0] transition-colors`}
               >
                 {items.moscowOffer}
               </motion.button>

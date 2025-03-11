@@ -1,5 +1,5 @@
 
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { LanguageContext } from "../App";
 import { motion, AnimatePresence } from "framer-motion";
 import { useScrollPosition } from "../hooks/use-scroll";
@@ -8,12 +8,19 @@ import { MobileMenuButton } from "./navbar/MobileMenuButton";
 import { NavbarLogo } from "./navbar/NavbarLogo";
 import { MobileMenu } from "./navbar/MobileMenu";
 import { navbarContent } from "./navbar/navbarContent";
+import { useLocation } from "react-router-dom";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { isEnglish, setIsEnglish } = useContext(LanguageContext);
   const scrollPosition = useScrollPosition();
   const isScrolled = scrollPosition > 20;
+  const location = useLocation();
+
+  // Close mobile menu when changing routes
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
 
   const toggleLanguage = () => {
     setIsEnglish(!isEnglish);
@@ -55,6 +62,7 @@ export const Navbar = () => {
             offersDropdown={text.offersDropdown} 
             toggleLanguage={toggleLanguage}
             isEnglish={isEnglish}
+            currentPath={location.pathname}
           />
 
           {/* Mobile menu button */}
@@ -71,7 +79,8 @@ export const Navbar = () => {
               text={text} 
               isEnglish={isEnglish} 
               toggleLanguage={toggleLanguage} 
-              onClose={() => setIsOpen(false)} 
+              onClose={() => setIsOpen(false)}
+              currentPath={location.pathname}
             />
           )}
         </AnimatePresence>

@@ -8,8 +8,8 @@ interface NavigationMenuProps {
   menuItems: {
     home: string;
     monthlyOffers: string;
-    hotels: string;
-    flights: string;
+    tourismPackages: string;
+    cruise: string;
     visas: string;
     cars: string;
   };
@@ -21,14 +21,25 @@ interface NavigationMenuProps {
   };
   isEnglish?: boolean;
   onItemClick?: () => void;
+  currentPath?: string;
 }
 
-export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, isEnglish = true, onItemClick }: NavigationMenuProps) => {
+export const NavigationMenu = ({ 
+  menuItems, 
+  monthlyOffersDropdown, 
+  isEnglish = true, 
+  onItemClick,
+  currentPath = '/'
+}: NavigationMenuProps) => {
   const navigate = useNavigate();
 
   const handleNavigation = (path: string) => {
     navigate(path);
     onItemClick?.();
+  };
+
+  const isActive = (path: string) => {
+    return currentPath === path;
   };
 
   const menuItemVariants = {
@@ -42,6 +53,11 @@ export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, isEnglish = t
     }
   };
 
+  const getButtonStyle = (path: string) => {
+    const isActivePath = isActive(path);
+    return `font-tajawal ${isActivePath ? 'text-[#33C3F0] font-bold' : 'text-black'} hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg font-medium relative`;
+  };
+
   return (
     <div className={`flex flex-col md:flex-row md:items-center gap-4 ${!isEnglish ? "flex-row-reverse" : ""}`}>
       <motion.div
@@ -51,7 +67,7 @@ export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, isEnglish = t
       >
         <Button
           variant="ghost"
-          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg font-medium relative"
+          className={getButtonStyle('/')}
           onClick={() => handleNavigation("/")}
         >
           {menuItems.home}
@@ -63,6 +79,7 @@ export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, isEnglish = t
         items={monthlyOffersDropdown}
         isEnglish={isEnglish}
         onItemClick={onItemClick}
+        currentPath={currentPath}
       />
 
       <motion.div
@@ -72,10 +89,10 @@ export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, isEnglish = t
       >
         <Button
           variant="ghost"
-          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg font-medium relative"
+          className={getButtonStyle('/package')}
           onClick={() => handleNavigation("/package")}
         >
-          {menuItems.hotels}
+          {menuItems.tourismPackages}
         </Button>
       </motion.div>
 
@@ -86,10 +103,10 @@ export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, isEnglish = t
       >
         <Button
           variant="ghost"
-          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg font-medium relative"
+          className={getButtonStyle('/cruise')}
           onClick={() => handleNavigation("/cruise")}
         >
-          {menuItems.flights}
+          {menuItems.cruise}
         </Button>
       </motion.div>
 
@@ -100,7 +117,7 @@ export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, isEnglish = t
       >
         <Button
           variant="ghost"
-          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg font-medium relative"
+          className={getButtonStyle('/visas')}
           onClick={() => handleNavigation("/visas")}
         >
           {menuItems.visas}
@@ -114,7 +131,7 @@ export const NavigationMenu = ({ menuItems, monthlyOffersDropdown, isEnglish = t
       >
         <Button
           variant="ghost"
-          className="font-tajawal text-black hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg font-medium relative"
+          className={getButtonStyle('/cars')}
           onClick={() => handleNavigation("/cars")}
         >
           {menuItems.cars}

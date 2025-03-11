@@ -5,8 +5,8 @@ export const navbarContent = {
     menu: {
       home: "Home",
       monthlyOffers: "Monthly Offers",
-      hotels: "Tourism Packages",
-      flights: "Cruise",
+      tourismPackages: "Tourism Packages",
+      cruise: "Cruise",
       visas: "Visas",
       cars: "Cars",
       call: "Call Us"
@@ -23,8 +23,8 @@ export const navbarContent = {
     menu: {
       home: "الرئيسية",
       monthlyOffers: "عروض الشهر",
-      hotels: "باقات سياحية",
-      flights: "كروز",
+      tourismPackages: "باقات سياحية",
+      cruise: "كروز",
       visas: "التأشيرات",
       cars: "السيارات",
       call: "اتصل بنا"

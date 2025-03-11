@@ -10,8 +10,8 @@ interface MobileMenuProps {
     menu: {
       home: string;
       monthlyOffers: string;
-      hotels: string;
-      flights: string;
+      tourismPackages: string;
+      cruise: string;
       visas: string;
       cars: string;
       call: string;
@@ -26,9 +26,10 @@ interface MobileMenuProps {
   isEnglish: boolean;
   toggleLanguage: () => void;
   onClose: () => void;
+  currentPath: string;
 }
 
-export const MobileMenu = ({ text, isEnglish, toggleLanguage, onClose }: MobileMenuProps) => {
+export const MobileMenu = ({ text, isEnglish, toggleLanguage, onClose, currentPath }: MobileMenuProps) => {
   const mobileMenuVariants = {
     hidden: { opacity: 0, y: -20, height: 0 },
     visible: { 
@@ -64,7 +65,8 @@ export const MobileMenu = ({ text, isEnglish, toggleLanguage, onClose }: MobileM
           menuItems={text.menu} 
           monthlyOffersDropdown={text.offersDropdown}
           isEnglish={isEnglish}
-          onItemClick={onClose} 
+          onItemClick={onClose}
+          currentPath={currentPath}
         />
         <Button 
           onClick={toggleLanguage}
