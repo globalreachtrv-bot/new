@@ -42,8 +42,6 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
 
   const handleClick = () => {
     console.log("Package clicked:", pkg.title);
-    console.log("Package link:", pkg.link);
-    
     if (pkg.link) {
       console.log("Navigating to:", pkg.link);
       navigate(pkg.link);
@@ -59,12 +57,14 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
 
   // Function to render description lines with appropriate icons
   const renderDescription = () => {
-    const descLines = pkg.description.split('\n');
+    if (!pkg.description) return null;
+    
+    const descLines = pkg.description.split('\n').filter(line => line.trim() !== '');
     
     return descLines.map((line, index) => {
       // Determine which icon to use based on content
       let icon = null;
-      let iconColor = "#33C3F0";
+      const iconColor = "#33C3F0";
       
       if (line.toLowerCase().includes("days") || line.toLowerCase().includes("ايام")) {
         icon = <Calendar className="h-4 w-4" style={{ color: iconColor }} />;
@@ -95,17 +95,17 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
       return (
         <motion.div 
           key={index} 
-          className="flex items-start gap-2 mb-3 rtl:text-right ltr:text-left"
-          initial={{ opacity: 0, x: -5 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.3, delay: index * 0.1 }}
+          className="flex items-start gap-2 mb-2"
+          initial={{ opacity: 0, y: 5 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2, delay: index * 0.05 }}
         >
           {icon && (
-            <span className="flex-shrink-0 mt-0.5">
+            <span className="flex-shrink-0 mt-1">
               {icon}
             </span>
           )}
-          <span className="text-gray-700 font-tajawal text-sm">
+          <span className={`text-gray-700 font-tajawal text-sm ${isEnglish ? 'text-left' : 'text-right'}`}>
             {line.replace(/^- /, '')}
           </span>
         </motion.div>
@@ -163,7 +163,7 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
           className="w-full h-full object-cover"
           onError={handleImageError}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent hover:opacity-100 transition-opacity duration-300" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
         
         <div className="absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[#33C3F0] px-2 py-1 rounded-full text-xs font-medium shadow-sm flex items-center gap-1">
           <Plane className="h-3 w-3" />
@@ -190,6 +190,7 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
         <div className="mb-4 flex-grow">
           {renderDescription()}
         </div>
+        
         <div className="pt-3 border-t border-gray-100">
           <Button 
             onClick={handleClick}
