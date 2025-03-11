@@ -16,8 +16,8 @@ const MoscowOffers = () => {
       title: isEnglish ? "St. Regis Moscow Nikolskaya" : "فندق سانت ريجيس موسكو نيكولسكايا",
       stars: 5,
       description: isEnglish 
-        ? "5 Days\nDeluxe Room\nBreakfast Included\nTax Included" 
-        : "٥ أيام\nغرفة ديلوكس\nشامل الافطار\nشامل الضريبة",
+        ? "5 Days\nDeluxe Room\nBreakfast for Two\nTax Included" 
+        : "٥ أيام\nغرفة ديلوكس\nشامل الافطار لشخصين\nشامل الضريبة",
       image: "/lovable-uploads/93ccb194-adbd-4192-b9b8-21145160620a.png",
       price: isEnglish ? "7962 SAR" : "7962 ريال"
     },
@@ -90,8 +90,8 @@ const MoscowOffers = () => {
       title: isEnglish ? "Boutique Hotel Arbat" : "فندق بوتيك أربات",
       stars: 4,
       description: isEnglish 
-        ? "7 Nights\nDeluxe Room\nBreakfast Included\nTax Included" 
-        : "٧ ليالي\nغرفة ديلوكس\nإفطار مجاني\nشامل الضريبة",
+        ? "7 Nights\nDeluxe Room\nBreakfast for Two\nTax Included" 
+        : "٧ ليالي\nغرفة ديلوكس\nشامل الافطار لشخصين\nشامل الضريبة",
       image: "/lovable-uploads/ff32e8e2-8de8-4f3e-b046-ad3963178a07.png",
       price: isEnglish ? "3511 SAR" : "3511 ريال"
     },
@@ -99,8 +99,8 @@ const MoscowOffers = () => {
       title: isEnglish ? "Hotel Prosko Moscow" : "فندق بروسكو موسكو",
       stars: 4,
       description: isEnglish 
-        ? "7 Nights\nDeluxe Room\nBreakfast Included\nTax Included" 
-        : "٧ ليالي\nغرفة ديلوكس\nإفطار مجاني\nشامل الضريبة",
+        ? "7 Nights\nDeluxe Room\nBreakfast for Two\nTax Included" 
+        : "٧ ليالي\nغرفة ديلوكس\nشامل الافطار لشخصين\nشامل الضريبة",
       image: "/lovable-uploads/81ad15d7-4e66-4ac9-b781-caae5db61d42.png",
       price: isEnglish ? "3264 SAR" : "3264 ريال"
     },
@@ -108,8 +108,8 @@ const MoscowOffers = () => {
       title: isEnglish ? "Hotel Mercure Arbat Moskva" : "فندق ميركيور أربات موسكفا",
       stars: 4,
       description: isEnglish 
-        ? "7 Nights\nDeluxe Room\nBreakfast Included\nTax Included" 
-        : "٧ ليالي\nغرفة ديلوكس\nإفطار مجاني\nشامل الضريبة",
+        ? "7 Nights\nDeluxe Room\nBreakfast for Two\nTax Included" 
+        : "٧ ليالي\nغرفة ديلوكس\nشامل الافطار لشخصين\nشامل الضريبة",
       image: "/lovable-uploads/620ac010-f571-4edd-bbd8-3ecd1410bbc9.png",
       price: isEnglish ? "4737 SAR" : "4737 ريال"
     },
@@ -117,8 +117,8 @@ const MoscowOffers = () => {
       title: isEnglish ? "Intermark Residence Hotel & Resort" : "فندق ومنتجع إنترمارك ريزيدنس",
       stars: 5,
       description: isEnglish 
-        ? "7 Nights\nDeluxe Room\nBreakfast Included\nTax Included" 
-        : "٧ ليالي\nغرفة ديلوكس\nإفطار مجاني\nشامل الضريبة",
+        ? "7 Nights\nDeluxe Room\nBreakfast for Two\nTax Included" 
+        : "٧ ليالي\nغرفة ديلوكس\nشامل الافطار لشخصين\nشامل الضريبة",
       image: "/lovable-uploads/40cc63f2-8d26-4b1f-9ffd-a159789339f8.png",
       price: isEnglish ? "6359 SAR" : "6359 ريال"
     }
