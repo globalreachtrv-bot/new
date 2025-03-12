@@ -1,5 +1,5 @@
 
-import { Facebook, Instagram, Twitter, Phone, Mail } from "lucide-react";
+import { Phone, Mail } from "lucide-react";
 import { useContext } from "react";
 import { LanguageContext } from "../../App";
 import { Link } from "react-router-dom";
@@ -157,42 +157,13 @@ export const FooterSection = () => {
             </div>
           </div>
 
-          {/* Logo and Social Links */}
+          {/* Logo */}
           <div>
             <img
               src="/lovable-uploads/99a947d5-fd81-44c1-b178-23f22d8c971e.png"
               alt={text.altText}
               className="h-14 w-auto mb-4"
             />
-            <div className="flex items-center gap-4">
-              <a 
-                href="https://facebook.com" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="text-white/80 hover:text-white transition-colors"
-              >
-                <Facebook size={24} />
-              </a>
-              <a 
-                href="https://twitter.com" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                aria-label="Twitter"
-                className="text-white/80 hover:text-white transition-colors"
-              >
-                <Twitter size={24} />
-              </a>
-              <a 
-                href="https://instagram.com" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="text-white/80 hover:text-white transition-colors"
-              >
-                <Instagram size={24} />
-              </a>
-            </div>
           </div>
         </div>
 
