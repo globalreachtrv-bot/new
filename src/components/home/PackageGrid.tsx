@@ -1,5 +1,5 @@
 
-import { EnhancedPackageCard } from "../packages/EnhancedPackageCard";
+import { PackageCard } from "./PackageCard";
 import { motion } from "framer-motion";
 
 interface Package {
@@ -15,20 +15,10 @@ interface PackageGridProps {
   packages: Package[];
   buttonText: string;
   className?: string;
-  onPackageClick?: (packageData: any) => void;
-  horizontal?: boolean;
-  compactSize?: boolean;
+  onPackageClick?: (packageTitle: any) => void;
 }
 
-export const PackageGrid = ({ 
-  title, 
-  packages, 
-  buttonText, 
-  className, 
-  onPackageClick,
-  horizontal = false,
-  compactSize = false
-}: PackageGridProps) => {
+export const PackageGrid = ({ title, packages, buttonText, className, onPackageClick }: PackageGridProps) => {
   const container = {
     hidden: { opacity: 0 },
     show: {
@@ -38,6 +28,11 @@ export const PackageGrid = ({
         delayChildren: 0.3,
       },
     },
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } },
   };
 
   const titleVariants = {
@@ -53,7 +48,8 @@ export const PackageGrid = ({
   };
   
   return (
-    <section className={`py-12 ${compactSize ? 'py-8' : 'py-16'} px-4 relative ${className || ''}`}>
+    <section className={`py-20 px-4 relative ${className || ''}`}>
+      {/* Background Image for Travel Section */}
       <div className="absolute inset-0 z-0 opacity-10 bg-center bg-cover bg-no-repeat pointer-events-none" 
            style={{ backgroundImage: "url('/lovable-uploads/e0c222fd-bcf4-46d9-b433-c3c8732c8a5d.png')" }}></div>
       
@@ -63,9 +59,9 @@ export const PackageGrid = ({
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={titleVariants}
-          className="mb-8 text-center"
+          className="mb-16 text-center"
         >
-          <h2 className="text-3xl font-tajawal font-bold text-white inline-block mx-auto relative">
+          <h2 className="text-4xl font-tajawal font-bold text-white inline-block mx-auto relative">
             <span className="relative z-10">{title}</span>
             <motion.span 
               className="absolute inset-x-0 bottom-0 h-2 bg-gradient-to-r from-[#33C3F0] to-purple-500 rounded-full" 
@@ -78,23 +74,18 @@ export const PackageGrid = ({
         </motion.div>
           
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 max-w-7xl mx-auto"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
           variants={container}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.1 }}
         >
           {packages.map((pkg, index) => (
-            <motion.div key={index} className="h-full">
-              <EnhancedPackageCard
-                title={pkg.title}
-                description={pkg.description}
-                price={pkg.price || ""}
-                image={pkg.image}
+            <motion.div key={index} className="h-full" variants={item}>
+              <PackageCard
+                package={pkg}
                 buttonText={buttonText}
                 onClick={() => onPackageClick?.(pkg)}
-                duration={pkg.description.split('\n')[0]}
-                compactSize={compactSize}
               />
             </motion.div>
           ))}
