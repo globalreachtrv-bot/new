@@ -6,6 +6,7 @@ import { LanguageContext } from "../App";
 import { CairoHotelCard } from "@/components/hotels/CairoHotelCard";
 import { cairoHotelsContent } from "@/data/cairoHotelsContent";
 import { CairoHotelBookingForm } from "@/components/cairo/CairoHotelBookingForm";
+import { MoscowHotelsGrid } from "@/components/moscow/MoscowHotelsGrid";
 
 const CairoHotels = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -62,7 +63,7 @@ const CairoHotels = () => {
     <div className="min-h-screen bg-gray-50">
       <Navbar />
       
-      <div className="w-full h-[300px] relative overflow-hidden">
+      <div className="w-full h-[350px] relative overflow-hidden">
         <img 
           src="/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png"
           alt="Cairo Hotels Banner"
@@ -72,34 +73,40 @@ const CairoHotels = () => {
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center"
+            className="text-center px-4"
           >
             <h1 className="text-4xl md:text-5xl font-bold text-white font-tajawal mb-4">
               {text.title}
             </h1>
-            <p className="text-xl text-white/90 font-tajawal">
+            <p className="text-xl text-white/90 font-tajawal max-w-2xl mx-auto">
               {text.subtitle}
             </p>
           </motion.div>
         </div>
       </div>
 
-      <main className="container mx-auto px-4 py-12">
+      <main className="container mx-auto px-4 py-16">
         <motion.div 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-7xl mx-auto mb-12"
+          className="mb-20"
         >
-          {text.hotels.map((hotel, index) => (
-            <CairoHotelCard
-              key={index}
-              {...hotel}
-              onBookNow={handleBookNow}
-              bookNowText={text.bookNow}
-              index={index}
-            />
-          ))}
+          <h2 className="text-3xl font-bold text-center mb-10 font-tajawal">
+            {isEnglish ? "Cairo Luxury Hotels" : "فنادق القاهرة الفاخرة"}
+          </h2>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+            {text.hotels.map((hotel, index) => (
+              <CairoHotelCard
+                key={index}
+                {...hotel}
+                onBookNow={handleBookNow}
+                bookNowText={text.bookNow}
+                index={index}
+              />
+            ))}
+          </div>
         </motion.div>
         
         {/* Sharm El Sheikh Resorts Section */}
@@ -108,12 +115,12 @@ const CairoHotels = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="mt-16 mb-12"
+          className="mt-16 mb-20"
         >
-          <h2 className="text-3xl font-bold text-center mb-8 font-tajawal">
+          <h2 className="text-3xl font-bold text-center mb-10 font-tajawal">
             {isEnglish ? "Sharm El Sheikh Resorts" : "منتجعات شرم الشيخ"}
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
             {sharmResorts.map((resort, index) => (
               <CairoHotelCard
                 key={`sharm-${index}`}
@@ -134,7 +141,7 @@ const CairoHotels = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="max-w-3xl mx-auto"
+          className="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-md"
           id="booking-form"
         >
           <h2 className="text-3xl font-bold text-center mb-8 font-tajawal">
