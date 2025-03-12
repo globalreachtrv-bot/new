@@ -1,15 +1,15 @@
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { Card } from "@/components/ui/card";
 import { HeroSection } from "@/components/poland-tour/HeroSection";
-import { MapPin, PlaneTakeoff, Waves, Umbrella, Car, Hotel, Coffee } from "lucide-react";
 import { HotelTimeline } from "@/components/thailand/HotelTimeline";
 import { HotelTimelinePackage2 } from "@/components/thailand/HotelTimelinePackage2";
 import { PackageFeatures } from "@/components/thailand/PackageFeatures";
 import { HotelSection } from "@/components/thailand/HotelSection";
 import { BookingSection } from "@/components/thailand/BookingSection";
 import { Separator } from "@/components/ui/separator";
+import { motion } from "framer-motion";
 
 const ThailandPackages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -112,60 +112,136 @@ const ThailandPackages = () => {
   const text = isEnglish ? content.en : content.ar;
   
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-green-900 to-gray-900">
-      <Navbar />
+    <div 
+      className="min-h-screen relative"
+      style={{
+        backgroundImage: "url('/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png')",
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundAttachment: 'fixed'
+      }}
+    >
+      <div className="absolute inset-0 bg-gradient-to-b from-green-950/90 via-gray-900/80 to-gray-900/90 backdrop-blur-sm" />
       
-      <div className="relative pt-24 pb-16">
-        <div className="absolute inset-0 z-0 opacity-20 bg-[url('/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png')] bg-cover bg-center"></div>
-        <div className="relative z-10 container mx-auto px-4">
-          <HeroSection title={text.title} description={text.description} />
+      <div className="relative z-10">
+        <Navbar />
+        
+        <div className="container mx-auto px-4 pt-24 pb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <HeroSection 
+              title={text.title} 
+              description={text.description}
+              className="mb-16" 
+            />
+          </motion.div>
           
-          <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
-            {text.subtitle}
-          </h2>
-          
-          <PackageFeatures features={text.features}>
-            <div className="md:col-span-3">
-              <HotelTimeline />
-            </div>
-          </PackageFeatures>
-
-          <HotelSection title={isEnglish ? "5-Star Luxury Hotels" : "فنادق فاخرة 5 نجوم"} hotels={text.hotels} isEnglish={isEnglish} />
-          
-          {/* Add separator here */}
-          <div className="max-w-6xl mx-auto my-16">
-            <Separator className="h-1 bg-white/20" />
-          </div>
-          
-          <div className="max-w-6xl mx-auto mt-12">
-            <h2 className="text-2xl font-bold text-white text-center font-tajawal mb-8">
-              {text.subtitle2}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {text.additionalFeatures.map((feature, index) => (
-                <div key={index} className="bg-white/10 backdrop-blur-sm p-4 rounded-lg flex items-center gap-3">
-                  {index === 0 && <Car className="h-5 w-5 text-green-400" />}
-                  {index === 1 && <Hotel className="h-5 w-5 text-purple-400" />}
-                  {index === 2 && <Coffee className="h-5 w-5 text-amber-400" />}
-                  {index === 3 && <MapPin className="h-5 w-5 text-red-400" />}
-                  <span className="text-white font-tajawal">{feature}</span>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="space-y-16"
+          >
+            <div className="space-y-8">
+              <h2 className="text-3xl font-bold text-white text-center font-tajawal relative inline-block mx-auto w-full">
+                <span className="relative z-10">{text.subtitle}</span>
+                <motion.span 
+                  className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-green-500 to-[#33C3F0] rounded-full" 
+                  initial={{ scaleX: 0, originX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.5, duration: 0.8 }}
+                />
+              </h2>
+              
+              <PackageFeatures features={text.features}>
+                <div className="md:col-span-3">
+                  <HotelTimeline />
                 </div>
-              ))}
+              </PackageFeatures>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                <HotelSection 
+                  title={isEnglish ? "5-Star Luxury Hotels" : "فنادق فاخرة 5 نجوم"} 
+                  hotels={text.hotels} 
+                  isEnglish={isEnglish}
+                  className="bg-white/5 backdrop-blur-sm rounded-xl p-8" 
+                />
+              </motion.div>
             </div>
-          </div>
-          
-          {/* Add the new HotelTimelinePackage2 component */}
-          <div className="max-w-6xl mx-auto mt-12">
-            <PackageFeatures features={text.features}>
-              <div className="md:col-span-3">
-                <HotelTimelinePackage2 />
+            
+            <Separator className="h-px bg-gradient-to-r from-transparent via-white/20 to-transparent my-16" />
+            
+            <div className="space-y-8">
+              <h2 className="text-3xl font-bold text-white text-center font-tajawal relative inline-block mx-auto w-full">
+                <span className="relative z-10">{text.subtitle2}</span>
+                <motion.span 
+                  className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#33C3F0] to-purple-500 rounded-full" 
+                  initial={{ scaleX: 0, originX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.5, duration: 0.8 }}
+                />
+              </h2>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {text.additionalFeatures.map((feature, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="bg-white/10 backdrop-blur-sm p-4 rounded-lg flex items-center gap-3 hover:bg-white/15 transition-colors duration-300"
+                  >
+                    {index === 0 && <Car className="h-5 w-5 text-green-400" />}
+                    {index === 1 && <Hotel className="h-5 w-5 text-purple-400" />}
+                    {index === 2 && <Coffee className="h-5 w-5 text-amber-400" />}
+                    {index === 3 && <MapPin className="h-5 w-5 text-red-400" />}
+                    <span className="text-white font-tajawal">{feature}</span>
+                  </motion.div>
+                ))}
               </div>
-            </PackageFeatures>
-          </div>
+              
+              <PackageFeatures features={text.features}>
+                <div className="md:col-span-3">
+                  <HotelTimelinePackage2 />
+                </div>
+              </PackageFeatures>
 
-          <HotelSection title={isEnglish ? "4-Star Comfortable Hotels" : "فنادق مريحة 4 نجوم"} hotels={text.fourStarHotels} isEnglish={isEnglish} />
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                <HotelSection 
+                  title={isEnglish ? "4-Star Comfortable Hotels" : "فنادق مريحة 4 نجوم"} 
+                  hotels={text.fourStarHotels} 
+                  isEnglish={isEnglish}
+                  className="bg-white/5 backdrop-blur-sm rounded-xl p-8" 
+                />
+              </motion.div>
+            </div>
 
-          <BookingSection isEnglish={isEnglish} />
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="mt-16"
+            >
+              <BookingSection isEnglish={isEnglish} />
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </div>
