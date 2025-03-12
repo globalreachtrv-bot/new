@@ -50,7 +50,7 @@ export const EnhancedPackageCard = ({
       className="h-full"
     >
       <Card className="overflow-hidden border border-gray-200 shadow-lg h-full flex flex-col bg-white/80 backdrop-blur-sm">
-        <div className={`relative ${compactSize ? 'h-36' : 'h-48'}`}>
+        <div className={`relative ${compactSize ? 'h-44' : 'h-48'}`}>
           <img 
             src={image} 
             alt={title}
@@ -66,30 +66,30 @@ export const EnhancedPackageCard = ({
           )}
 
           <div className="absolute bottom-4 left-4 right-4">
-            <h3 className={`${compactSize ? 'text-lg' : 'text-xl'} font-tajawal font-bold text-white`}>{title}</h3>
-            <div className="flex items-center gap-2 mt-1">
+            <h3 className={`${compactSize ? 'text-xl' : 'text-2xl'} font-tajawal font-bold text-white mb-1`}>{title}</h3>
+            <div className="flex items-center gap-2">
               <MapPin className="h-4 w-4 text-[#33C3F0]" />
               <span className="text-white/90 text-sm font-tajawal">{descriptionLines[0]}</span>
             </div>
           </div>
         </div>
 
-        <CardContent className={`p-4 flex-grow flex flex-col ${compactSize ? 'p-3' : 'p-4'}`}>
-          <div className="space-y-2 flex-grow">
+        <CardContent className={`flex-grow flex flex-col ${compactSize ? 'p-4' : 'p-6'}`}>
+          <div className="space-y-3 flex-grow">
             {descriptionLines.slice(1, compactSize ? 3 : undefined).map((line, i) => (
               <div key={i} className="flex items-start gap-3">
                 <span className="mt-1 flex-shrink-0">
                   {getIconForLine(line)}
                 </span>
-                <p className={`text-gray-600 font-tajawal ${compactSize ? 'text-xs' : 'text-sm'}`}>{line}</p>
+                <p className={`text-gray-600 font-tajawal ${compactSize ? 'text-sm' : 'text-base'}`}>{line}</p>
               </div>
             ))}
           </div>
 
-          <div className={`mt-4 pt-3 border-t border-gray-100 ${compactSize ? 'mt-3 pt-2' : 'mt-4 pt-4'}`}>
+          <div className={`mt-4 pt-4 border-t border-gray-100`}>
             <div className="flex items-center justify-between mb-3">
-              <div className={`text-gray-500 font-tajawal ${compactSize ? 'text-xs' : 'text-sm'}`}>تبدأ من</div>
-              <div className={`font-bold text-[#33C3F0] font-tajawal ${compactSize ? 'text-lg' : 'text-xl'}`}>{price}</div>
+              <div className={`text-gray-500 font-tajawal ${compactSize ? 'text-sm' : 'text-base'}`}>تبدأ من</div>
+              <div className={`font-bold text-[#33C3F0] font-tajawal ${compactSize ? 'text-xl' : 'text-2xl'}`}>{price}</div>
             </div>
 
             <motion.button
@@ -102,7 +102,7 @@ export const EnhancedPackageCard = ({
                 "text-white font-tajawal font-medium",
                 "transition-all duration-200",
                 "hover:shadow-lg",
-                compactSize ? "text-sm py-1.5" : "py-2.5"
+                compactSize ? "text-sm py-2" : "text-base py-3"
               )}
             >
               {buttonText}
