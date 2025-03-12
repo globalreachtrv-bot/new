@@ -4,6 +4,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { UseFormReturn } from "react-hook-form";
 import { FormValues, packages, packagesAr } from "./types";
+import { motion } from "framer-motion";
 
 interface PackageSelectProps {
   form: UseFormReturn<FormValues>;
@@ -22,30 +23,35 @@ export const PackageSelect = ({ form, isEnglish }: PackageSelectProps) => {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <motion.div 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+      className="grid grid-cols-1 md:grid-cols-2 gap-6"
+    >
       <FormField
         control={form.control}
         name="packageType"
         render={({ field }) => (
           <FormItem>
-            <FormLabel className="font-tajawal">
+            <FormLabel className="font-tajawal text-white">
               {isEnglish ? "Select Package" : "اختر الباكج"}
             </FormLabel>
             <Select onValueChange={handlePackageChange} defaultValue={field.value}>
               <FormControl>
-                <SelectTrigger className="bg-white font-tajawal">
+                <SelectTrigger className="bg-white/10 backdrop-blur-md border-white/30 text-white font-tajawal">
                   <SelectValue placeholder={isEnglish ? "Select Package" : "اختر الباكج"} />
                 </SelectTrigger>
               </FormControl>
-              <SelectContent className="bg-white">
+              <SelectContent className="bg-slate-800 text-white border-white/20">
                 {packageList.map((pkg) => (
-                  <SelectItem key={pkg.name} value={pkg.name} className="font-tajawal">
+                  <SelectItem key={pkg.name} value={pkg.name} className="font-tajawal focus:bg-white/20 focus:text-white">
                     {pkg.name}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            <FormMessage className="font-tajawal" />
+            <FormMessage className="font-tajawal text-red-300" />
           </FormItem>
         )}
       />
@@ -55,19 +61,19 @@ export const PackageSelect = ({ form, isEnglish }: PackageSelectProps) => {
         name="price"
         render={({ field }) => (
           <FormItem>
-            <FormLabel className="font-tajawal">
+            <FormLabel className="font-tajawal text-white">
               {isEnglish ? "Price (SAR)" : "السعر (ريال)"}
             </FormLabel>
             <FormControl>
               <Input 
                 readOnly
                 value={field.value ? `${field.value} ${isEnglish ? "SAR" : "ريال"}` : ""}
-                className="font-tajawal bg-gray-100"
+                className="font-tajawal bg-white/10 backdrop-blur-md border-white/30 text-white"
               />
             </FormControl>
           </FormItem>
         )}
       />
-    </div>
+    </motion.div>
   );
 };
