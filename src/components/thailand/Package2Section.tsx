@@ -1,13 +1,16 @@
+
 import { motion } from "framer-motion";
 import { Car, Hotel, Coffee, MapPin } from "lucide-react";
 import { HotelTimelinePackage2 } from "./HotelTimelinePackage2";
 import { PackageFeatures } from "./PackageFeatures";
 import { HotelSection } from "./HotelSection";
 import { ThailandContentType } from "./ThailandContent";
+
 interface Package2SectionProps {
   text: ThailandContentType;
   isEnglish: boolean;
 }
+
 export const Package2Section = ({
   text,
   isEnglish
@@ -29,7 +32,20 @@ export const Package2Section = ({
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {text.additionalFeatures.map((feature, index) => {})}
+        {text.additionalFeatures.map((feature, index) => (
+          <div 
+            key={index} 
+            className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300"
+          >
+            <div className="flex flex-col items-center gap-4 text-center">
+              {index === 0 ? <Car className="w-8 h-8 text-purple-400" /> : 
+               index === 1 ? <Hotel className="w-8 h-8 text-purple-400" /> :
+               index === 2 ? <Coffee className="w-8 h-8 text-purple-400" /> : 
+               <MapPin className="w-8 h-8 text-purple-400" />}
+              <p className="text-white font-tajawal">{feature}</p>
+            </div>
+          </div>
+        ))}
       </div>
       
       <PackageFeatures features={text.features}>
