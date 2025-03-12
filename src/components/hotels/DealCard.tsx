@@ -16,6 +16,7 @@ interface DealCardProps {
   onClick: () => void;
   onBookNow?: (deal: { title: string; price: string }) => void;
   showCornerLabel?: boolean;
+  showSaleLabel?: boolean;
 }
 
 export const DealCard = ({
@@ -27,7 +28,8 @@ export const DealCard = ({
   index,
   onClick,
   onBookNow,
-  showCornerLabel = false
+  showCornerLabel = false,
+  showSaleLabel = false
 }: DealCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
 
@@ -104,6 +106,14 @@ export const DealCard = ({
         {showCornerLabel && (
           <div className="absolute top-0 left-0 bg-[#ea384c] text-white py-1 px-4 shadow-md font-tajawal font-medium text-xs transform rotate-0 translate-y-0 origin-top-left z-10">
             {isEnglish ? "In April" : "في أبريل"}
+          </div>
+        )}
+        
+        {showSaleLabel && (
+          <div className="absolute top-0 left-0 w-28 h-28 overflow-hidden">
+            <div className="absolute top-0 left-0 w-[150%] h-[26px] bg-[#ea384c] -rotate-45 origin-top-left transform translate-x-[-22%] translate-y-[55%] shadow-md z-20 flex items-center justify-center">
+              <span className="text-white font-bold text-xs tracking-wider rotate-45">{isEnglish ? "SALE" : "تخفيض"}</span>
+            </div>
           </div>
         )}
         

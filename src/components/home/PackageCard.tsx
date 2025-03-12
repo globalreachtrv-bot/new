@@ -17,9 +17,16 @@ interface PackageCardProps {
   buttonText: string;
   onClick: () => void;
   showCornerLabel?: boolean;
+  showSaleLabel?: boolean;
 }
 
-export const PackageCard = ({ package: pkg, buttonText, onClick, showCornerLabel = false }: PackageCardProps) => {
+export const PackageCard = ({ 
+  package: pkg, 
+  buttonText, 
+  onClick, 
+  showCornerLabel = false,
+  showSaleLabel = false
+}: PackageCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
   
   return (
@@ -48,6 +55,14 @@ export const PackageCard = ({ package: pkg, buttonText, onClick, showCornerLabel
         {showCornerLabel && (
           <div className="absolute top-0 left-0 bg-[#ea384c] text-white py-1 px-4 shadow-md font-tajawal font-medium text-xs z-10">
             {isEnglish ? "In April" : "في أبريل"}
+          </div>
+        )}
+        
+        {showSaleLabel && (
+          <div className="absolute top-0 left-0 w-28 h-28 overflow-hidden">
+            <div className="absolute top-0 left-0 w-[150%] h-[26px] bg-[#ea384c] -rotate-45 origin-top-left transform translate-x-[-22%] translate-y-[55%] shadow-md z-20 flex items-center justify-center">
+              <span className="text-white font-bold text-xs tracking-wider rotate-45">{isEnglish ? "SALE" : "تخفيض"}</span>
+            </div>
           </div>
         )}
         

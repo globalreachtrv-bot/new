@@ -65,7 +65,12 @@ const Hotels = () => {
           </motion.div>
 
           <DestinationsChart title={text.chartTitle} />
-          <DealsGrid deals={text.deals} onDealClick={handleDealClick} onBookNow={handleBookNow} />
+          <DealsGrid 
+            deals={text.deals} 
+            onDealClick={handleDealClick} 
+            onBookNow={handleBookNow} 
+            showSaleLabels={true}
+          />
           
           <div className="max-w-3xl mx-auto mt-16">
             <h2 className="text-3xl font-bold text-center mb-8 font-tajawal text-white">
