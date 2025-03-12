@@ -16,9 +16,19 @@ interface PackageGridProps {
   buttonText: string;
   className?: string;
   onPackageClick?: (packageData: any) => void;
+  horizontal?: boolean;
+  compactSize?: boolean;
 }
 
-export const PackageGrid = ({ title, packages, buttonText, className, onPackageClick }: PackageGridProps) => {
+export const PackageGrid = ({ 
+  title, 
+  packages, 
+  buttonText, 
+  className, 
+  onPackageClick,
+  horizontal = false,
+  compactSize = false
+}: PackageGridProps) => {
   const container = {
     hidden: { opacity: 0 },
     show: {
@@ -43,7 +53,7 @@ export const PackageGrid = ({ title, packages, buttonText, className, onPackageC
   };
   
   return (
-    <section className={`py-20 px-4 relative ${className || ''}`}>
+    <section className={`py-12 ${compactSize ? 'py-8' : 'py-16'} px-4 relative ${className || ''}`}>
       <div className="absolute inset-0 z-0 opacity-10 bg-center bg-cover bg-no-repeat pointer-events-none" 
            style={{ backgroundImage: "url('/lovable-uploads/e0c222fd-bcf4-46d9-b433-c3c8732c8a5d.png')" }}></div>
       
@@ -53,9 +63,9 @@ export const PackageGrid = ({ title, packages, buttonText, className, onPackageC
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           variants={titleVariants}
-          className="mb-16 text-center"
+          className="mb-10"
         >
-          <h2 className="text-4xl font-tajawal font-bold text-white inline-block mx-auto relative">
+          <h2 className="text-3xl font-tajawal font-bold text-white inline-block mx-auto relative">
             <span className="relative z-10">{title}</span>
             <motion.span 
               className="absolute inset-x-0 bottom-0 h-2 bg-gradient-to-r from-[#33C3F0] to-purple-500 rounded-full" 
@@ -68,7 +78,7 @@ export const PackageGrid = ({ title, packages, buttonText, className, onPackageC
         </motion.div>
           
         <motion.div 
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+          className={`grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6`}
           variants={container}
           initial="hidden"
           whileInView="show"
@@ -84,6 +94,7 @@ export const PackageGrid = ({ title, packages, buttonText, className, onPackageC
                 buttonText={buttonText}
                 onClick={() => onPackageClick?.(pkg)}
                 duration={pkg.description.split('\n')[0]}
+                compactSize={compactSize}
               />
             </motion.div>
           ))}

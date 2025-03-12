@@ -45,6 +45,7 @@ const Index = () => {
           buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
           className="bg-gradient-to-br from-black/40 to-[#33C3F0]/10"
           onPackageClick={handlePackageClick}
+          compactSize={true}
         />
 
         <TimelineSection />
@@ -55,6 +56,7 @@ const Index = () => {
           buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
           className="bg-gradient-to-br from-[#33C3F0]/10 to-black/40"
           onPackageClick={handlePackageClick}
+          compactSize={true}
         />
 
         <PackageGrid
@@ -63,6 +65,7 @@ const Index = () => {
           buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
           className="bg-gradient-to-br from-black/40 to-[#33C3F0]/10"
           onPackageClick={handlePackageClick}
+          compactSize={true}
         />
 
         <ContactSection text={content} />

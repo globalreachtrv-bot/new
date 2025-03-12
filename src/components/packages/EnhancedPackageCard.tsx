@@ -13,6 +13,7 @@ interface PackageCardProps {
   features?: string[];
   onClick?: () => void;
   buttonText: string;
+  compactSize?: boolean;
 }
 
 export const EnhancedPackageCard = ({ 
@@ -23,7 +24,8 @@ export const EnhancedPackageCard = ({
   duration,
   features = [],
   onClick,
-  buttonText
+  buttonText,
+  compactSize = false
 }: PackageCardProps) => {
   const descriptionLines = description.split('\n').filter(line => line.trim());
 
@@ -48,7 +50,7 @@ export const EnhancedPackageCard = ({
       className="h-full"
     >
       <Card className="overflow-hidden border border-gray-200 shadow-lg h-full flex flex-col bg-white/80 backdrop-blur-sm">
-        <div className="relative h-48">
+        <div className={`relative ${compactSize ? 'h-36' : 'h-48'}`}>
           <img 
             src={image} 
             alt={title}
@@ -64,7 +66,7 @@ export const EnhancedPackageCard = ({
           )}
 
           <div className="absolute bottom-4 left-4 right-4">
-            <h3 className="text-xl font-tajawal font-bold text-white">{title}</h3>
+            <h3 className={`${compactSize ? 'text-lg' : 'text-xl'} font-tajawal font-bold text-white`}>{title}</h3>
             <div className="flex items-center gap-2 mt-1">
               <MapPin className="h-4 w-4 text-[#33C3F0]" />
               <span className="text-white/90 text-sm font-tajawal">{descriptionLines[0]}</span>
@@ -72,22 +74,22 @@ export const EnhancedPackageCard = ({
           </div>
         </div>
 
-        <CardContent className="p-4 flex-grow flex flex-col">
-          <div className="space-y-3 flex-grow">
-            {descriptionLines.slice(1).map((line, i) => (
+        <CardContent className={`p-4 flex-grow flex flex-col ${compactSize ? 'p-3' : 'p-4'}`}>
+          <div className="space-y-2 flex-grow">
+            {descriptionLines.slice(1, compactSize ? 3 : undefined).map((line, i) => (
               <div key={i} className="flex items-start gap-3">
                 <span className="mt-1 flex-shrink-0">
                   {getIconForLine(line)}
                 </span>
-                <p className="text-gray-600 font-tajawal text-sm">{line}</p>
+                <p className={`text-gray-600 font-tajawal ${compactSize ? 'text-xs' : 'text-sm'}`}>{line}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-4 pt-4 border-t border-gray-100">
-            <div className="flex items-center justify-between mb-4">
-              <div className="text-sm text-gray-500 font-tajawal">تبدأ من</div>
-              <div className="text-xl font-bold text-[#33C3F0] font-tajawal">{price}</div>
+          <div className={`mt-4 pt-3 border-t border-gray-100 ${compactSize ? 'mt-3 pt-2' : 'mt-4 pt-4'}`}>
+            <div className="flex items-center justify-between mb-3">
+              <div className={`text-gray-500 font-tajawal ${compactSize ? 'text-xs' : 'text-sm'}`}>تبدأ من</div>
+              <div className={`font-bold text-[#33C3F0] font-tajawal ${compactSize ? 'text-lg' : 'text-xl'}`}>{price}</div>
             </div>
 
             <motion.button
@@ -95,11 +97,12 @@ export const EnhancedPackageCard = ({
               whileTap={{ scale: 0.98 }}
               onClick={onClick}
               className={cn(
-                "w-full py-2.5 px-4 rounded-lg",
+                "w-full py-2 px-4 rounded-lg",
                 "bg-gradient-to-r from-[#33C3F0] to-[#2B4C7E]",
                 "text-white font-tajawal font-medium",
                 "transition-all duration-200",
-                "hover:shadow-lg"
+                "hover:shadow-lg",
+                compactSize ? "text-sm py-1.5" : "py-2.5"
               )}
             >
               {buttonText}
