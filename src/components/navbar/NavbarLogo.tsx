@@ -13,7 +13,7 @@ export const NavbarLogo = ({ text, isEnglish }: NavbarLogoProps) => {
       <motion.img 
         whileHover={{ scale: 1.05 }}
         transition={{ type: "spring", stiffness: 400, damping: 10 }}
-        src="/lovable-uploads/e4ad6768-ca93-4b09-a6e6-7950a0f773b3.png" 
+        src="/lovable-uploads/141a3478-0592-4bd5-b6a3-9c4bbb9462a6.png" 
         alt="Fursan Najd Logo" 
         className="h-14 w-auto"
       />
