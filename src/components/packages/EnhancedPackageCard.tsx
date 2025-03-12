@@ -47,7 +47,7 @@ export const EnhancedPackageCard = ({
       }}
       className="h-full"
     >
-      <Card className="overflow-hidden border-0 shadow-lg h-full flex flex-col bg-white">
+      <Card className="overflow-hidden border border-gray-200 shadow-lg h-full flex flex-col bg-white/80 backdrop-blur-sm">
         <div className="relative h-48">
           <img 
             src={image} 
@@ -62,18 +62,19 @@ export const EnhancedPackageCard = ({
               <span>{duration}</span>
             </div>
           )}
+
+          <div className="absolute bottom-4 left-4 right-4">
+            <h3 className="text-xl font-tajawal font-bold text-white">{title}</h3>
+            <div className="flex items-center gap-2 mt-1">
+              <MapPin className="h-4 w-4 text-[#33C3F0]" />
+              <span className="text-white/90 text-sm font-tajawal">{descriptionLines[0]}</span>
+            </div>
+          </div>
         </div>
 
-        <CardHeader className="p-4">
-          <div className="flex items-center justify-between mb-2">
-            <h3 className="text-lg font-tajawal font-bold text-gray-800">{title}</h3>
-            <div className="text-[#33C3F0] font-bold font-tajawal">{price}</div>
-          </div>
-        </CardHeader>
-
-        <CardContent className="p-4 pt-0 flex-grow">
-          <div className="space-y-3">
-            {descriptionLines.map((line, i) => (
+        <CardContent className="p-4 flex-grow flex flex-col">
+          <div className="space-y-3 flex-grow">
+            {descriptionLines.slice(1).map((line, i) => (
               <div key={i} className="flex items-start gap-3">
                 <span className="mt-1 flex-shrink-0">
                   {getIconForLine(line)}
@@ -83,20 +84,28 @@ export const EnhancedPackageCard = ({
             ))}
           </div>
 
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={onClick}
-            className={cn(
-              "mt-6 w-full py-2.5 px-4 rounded-lg",
-              "bg-gradient-to-r from-[#33C3F0] to-[#2B4C7E]",
-              "text-white font-tajawal font-medium",
-              "transition-all duration-200",
-              "hover:shadow-lg"
-            )}
-          >
-            {buttonText}
-          </motion.button>
+          <div className="mt-4 pt-4 border-t border-gray-100">
+            <div className="flex items-center justify-between mb-4">
+              <div className="text-sm text-gray-500 font-tajawal">تبدأ من</div>
+              <div className="text-xl font-bold text-[#33C3F0] font-tajawal">{price}</div>
+            </div>
+
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={onClick}
+              className={cn(
+                "w-full py-2.5 px-4 rounded-lg",
+                "bg-gradient
+-to-r from-[#33C3F0] to-[#2B4C7E]",
+                "text-white font-tajawal font-medium",
+                "transition-all duration-200",
+                "hover:shadow-lg"
+              )}
+            >
+              {buttonText}
+            </motion.button>
+          </div>
         </CardContent>
       </Card>
     </motion.div>

@@ -1,3 +1,4 @@
+
 import { EnhancedPackageCard } from "../packages/EnhancedPackageCard";
 import { motion } from "framer-motion";
 
@@ -43,7 +44,6 @@ export const PackageGrid = ({ title, packages, buttonText, className, onPackageC
   
   return (
     <section className={`py-20 px-4 relative ${className || ''}`}>
-      {/* Background Image for Travel Section */}
       <div className="absolute inset-0 z-0 opacity-10 bg-center bg-cover bg-no-repeat pointer-events-none" 
            style={{ backgroundImage: "url('/lovable-uploads/e0c222fd-bcf4-46d9-b433-c3c8732c8a5d.png')" }}></div>
       
@@ -83,7 +83,7 @@ export const PackageGrid = ({ title, packages, buttonText, className, onPackageC
                 image={pkg.image}
                 buttonText={buttonText}
                 onClick={() => onPackageClick?.(pkg)}
-                duration={pkg.description.split('\n')[0]} // First line usually contains duration
+                duration={pkg.description.split('\n')[0]}
               />
             </motion.div>
           ))}
