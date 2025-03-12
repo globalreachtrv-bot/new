@@ -10,6 +10,14 @@ export const HeroSection = ({ text }: { text: any }) => {
   return (
     <section className="pt-40 pb-32 px-4">
       <div className="container mx-auto text-center">
+        <motion.img 
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8 }}
+          src="/lovable-uploads/141a3478-0592-4bd5-b6a3-9c4bbb9462a6.png"
+          alt="Fursan Najd Logo"
+          className="mx-auto mb-8 h-28 w-auto"
+        />
         <motion.h1 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
