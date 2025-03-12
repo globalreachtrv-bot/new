@@ -4,7 +4,7 @@ import { Button } from "../ui/button";
 import { LanguageContext } from "../../App";
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Hotel, Star, Plane, Coffee, Car, Calendar, MapPin, DollarSign, Compass } from "lucide-react";
+import { Hotel, Star, Plane, Coffee, Calendar, MapPin, DollarSign, Compass, Car, Building, MapIcon } from "lucide-react";
 
 interface Package {
   title: string;
@@ -55,16 +55,18 @@ export const PackageCard = ({ package: pkg, onClick, buttonText }: PackageCardPr
         icon = <Calendar className="h-4 w-4 text-[#33C3F0]" />;
       } else if (line.toLowerCase().includes("نجوم") || line.toLowerCase().includes("star")) {
         icon = <Star className="h-4 w-4 text-yellow-400" />;
-      } else if (line.toLowerCase().includes("إفطار") || line.toLowerCase().includes("breakfast")) {
+      } else if (line.toLowerCase().includes("إفطار") || line.toLowerCase().includes("افطار") || line.toLowerCase().includes("breakfast")) {
         icon = <Coffee className="h-4 w-4 text-[#33C3F0]" />;
-      } else if (line.toLowerCase().includes("سيارة") || line.toLowerCase().includes("استقبال") || line.toLowerCase().includes("airport") || line.toLowerCase().includes("transfer")) {
-        icon = <Car className="h-4 w-4 text-[#33C3F0]" />;
+      } else if (line.toLowerCase().includes("سيارة") || line.toLowerCase().includes("استقبال") || line.toLowerCase().includes("توصيل") || line.toLowerCase().includes("airport") || line.toLowerCase().includes("transfer")) {
+        icon = <Plane className="h-4 w-4 text-[#33C3F0]" />;
       } else if (line.toLowerCase().includes("فندق") || line.toLowerCase().includes("hotel")) {
-        icon = <Hotel className="h-4 w-4 text-[#33C3F0]" />;
+        icon = <Building className="h-4 w-4 text-[#33C3F0]" />;
       } else if (line.toLowerCase().includes("سياحية") || line.toLowerCase().includes("جولات") || line.toLowerCase().includes("tour")) {
-        icon = <MapPin className="h-4 w-4 text-[#33C3F0]" />;
+        icon = <MapIcon className="h-4 w-4 text-[#33C3F0]" />;
       } else if (line.toLowerCase().includes("ضريبة") || line.toLowerCase().includes("tax")) {
         icon = <DollarSign className="h-4 w-4 text-[#33C3F0]" />;
+      } else if (line.toLowerCase().includes("سياره خاصه") || line.toLowerCase().includes("private car")) {
+        icon = <Car className="h-4 w-4 text-[#33C3F0]" />;
       } else {
         icon = <Compass className="h-4 w-4 text-[#33C3F0]" />;
       }
