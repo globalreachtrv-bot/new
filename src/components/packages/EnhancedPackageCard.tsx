@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import { MapPin, Star, Plane, Coffee, Car, Calendar, Users, Check } from "lucide-react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -96,8 +95,7 @@ export const EnhancedPackageCard = ({
               onClick={onClick}
               className={cn(
                 "w-full py-2.5 px-4 rounded-lg",
-                "bg-gradient
--to-r from-[#33C3F0] to-[#2B4C7E]",
+                "bg-gradient-to-r from-[#33C3F0] to-[#2B4C7E]",
                 "text-white font-tajawal font-medium",
                 "transition-all duration-200",
                 "hover:shadow-lg"
