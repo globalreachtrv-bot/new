@@ -32,7 +32,7 @@ const Index = () => {
         backgroundAttachment: 'fixed'
       }}
     >
-      <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black/80" />
       
       <div className="relative">
         <Navbar />
@@ -67,9 +67,6 @@ const Index = () => {
 
         <TimelineSection />
         <ContactSection text={content} />
-        <div className="bg-gradient-to-t from-transparent to-black/60 py-10">
-          {/* Empty div to create gradient transition to footer */}
-        </div>
         <FooterSection />
       </div>
     </div>
