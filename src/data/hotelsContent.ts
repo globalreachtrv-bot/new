@@ -38,12 +38,6 @@ export const hotelsContent: Record<string, HotelsContent> = {
         image: "/lovable-uploads/c4110423-e10f-4a24-bef0-d158eb12a725.png"
       },
       {
-        title: "Azerbaijan Package - 9 Days",
-        description: "Baku - Gabala\n9 days\nHilton Baku Hotel\nQafqaz Plus Gabala Hotel\nBreakfast included for 2 persons\nTouristic tours included\nPrivate car\nAirport transfers included",
-        price: "Starting from $1,867",
-        image: "/lovable-uploads/c4110423-e10f-4a24-bef0-d158eb12a725.png"
-      },
-      {
         title: "Northern Turkey",
         description: "Trabzon - Rize\n10 days\n5-star hotels\nBreakfast included for 2 persons\nTaxes included\nAirport pickup & drop-off included",
         price: "Starting from $1,947",
@@ -96,12 +90,6 @@ export const hotelsContent: Record<string, HotelsContent> = {
         title: "باكج اذربيجان 7 ايام",
         description: "باكو - قبالا\n7 أيام\nفنادق 5 نجوم\nشامل الإفطار\nشامل الضريبة\nشامل الاستقبال والتوصيل\nشامل جولات سياحية",
         price: "5300 ريال",
-        image: "/lovable-uploads/c4110423-e10f-4a24-bef0-d158eb12a725.png"
-      },
-      {
-        title: "باكج اذربيجان 9 ايام",
-        description: "باكو - قبالا\n9 أيام\nفندق هلتون باكو\nفندق قفقاز بلاس قبالا\nشامل الافطار لشخصين\nشامل الجولات السياحية\nسياره خاصه\nشامل الاستقبال والتوصيل",
-        price: "7001 ريال",
         image: "/lovable-uploads/c4110423-e10f-4a24-bef0-d158eb12a725.png"
       },
       {
