@@ -8,7 +8,7 @@ export const HotelTimeline = () => {
   } = useContext(LanguageContext);
   return <div className="bg-white/10 backdrop-blur-md rounded-xl border border-white/20 overflow-hidden shadow-lg hover:bg-white/15 transition-all duration-300">
       <div className="bg-green-600/80 text-white font-bold text-center py-3">
-        {isEnglish ? "HOTEL ITINERARY" : "برنامج الإقامة"}
+        {isEnglish ? "PACKAGE 1: BANGKOK - PHUKET" : "باكج 1: بانكوك - بوكيت"}
       </div>
       <div className="p-4 space-y-4">
         <div className="flex items-center gap-3">
@@ -88,6 +88,30 @@ export const HotelTimeline = () => {
                 </div>
                 <div className="font-bold text-center text-white">3</div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Package features */}
+        <div className="grid grid-cols-2 gap-2 mx-2 mt-3">
+          <div className="bg-white/15 backdrop-blur-sm rounded-lg p-2 text-center">
+            <div className="text-white text-sm">
+              {isEnglish ? "Airport Transfers" : "استقبال وتوديع"}
+            </div>
+          </div>
+          <div className="bg-white/15 backdrop-blur-sm rounded-lg p-2 text-center">
+            <div className="text-white text-sm">
+              {isEnglish ? "5-Star Hotels" : "فندق 5 نجوم"}
+            </div>
+          </div>
+          <div className="bg-white/15 backdrop-blur-sm rounded-lg p-2 text-center">
+            <div className="text-white text-sm">
+              {isEnglish ? "Internal Flights" : "طيران داخلي"}
+            </div>
+          </div>
+          <div className="bg-white/15 backdrop-blur-sm rounded-lg p-2 text-center">
+            <div className="text-white text-sm">
+              {isEnglish ? "Breakfast for Two" : "الافطار لشخصين"}
             </div>
           </div>
         </div>
