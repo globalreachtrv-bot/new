@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -96,7 +95,7 @@ const SpainTour = () => {
       }, {
         title: "باكج 3",
         stars: 4,
-        description: "الاندلس\nمدريد - اشبيليه - ماربيا - غرناطه\nسياره من المطار\nفندق مدريد\nفندق اشبيليه\nفندق ماربيا\nفندق غرناطه\nافطار لشخصين",
+        description: "مدريد - اشبيليه - ماربيا - غرناطه\nسياره من المطار\nفندق مدريد\nفندق اشبيليه\nفندق ماربيا\nفندق غرناطه\nافطار لشخصين",
         price: "$175/ليلة",
         images: ["/lovable-uploads/b2fc7451-0f46-4450-a39e-9043f7477bec.png"]
       }, {
