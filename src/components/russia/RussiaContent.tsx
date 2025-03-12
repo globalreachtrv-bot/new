@@ -1,4 +1,3 @@
-
 export interface RussiaContent {
   title: string;
   description: string;
@@ -81,7 +80,7 @@ const arabicContent: RussiaContent = {
     {
       title: "باكج 1",
       stars: 5,
-      description: "استقبال و توصيل \nفندق ناشيونال موسكو  الساحة الحمرا\nفندق كراون سانت بطرسبرغ \nافطار لشخصين\nتذاكر قطار ذهاب وعودة \n\n7500 ريال",
+      description: "موسكو - سانت بطرسبرغ\n\nاستقبال و توصيل\n\nفندق ناشيونال موسكو الساحة الحمرا\n\nفندق كراون سانت بطرسبرغ\n\nافطار لشخصين\n\nتذاكر قطار ذهاب وعودة\n\n7500 ريال",
       price: "$220/ليلة",
       images: ["/lovable-uploads/a987e292-c472-4109-a5ea-4817d46d2f28.png"]
     },
