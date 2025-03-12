@@ -7,7 +7,7 @@ import { IndonesiaBookingForm } from "@/components/indonesia/booking-form/Indone
 import { PageBackground } from "@/components/thailand/PageBackground";
 import { PackageGrid } from "@/components/home/PackageGrid";
 import { FooterSection } from "@/components/home/FooterSection";
-import { Palm, Plane, Hotel, Utensils } from "lucide-react";
+import { PalmTree, Plane, Hotel, Utensils } from "lucide-react";
 
 const IndonesiaPackages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -72,7 +72,7 @@ const IndonesiaPackages = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             <FeatureCard 
-              icon={<Palm className="w-10 h-10 text-[#33C3F0]" />}
+              icon={<PalmTree className="w-10 h-10 text-[#33C3F0]" />}
               title={isEnglish ? "Tropical Paradise" : "جنة استوائية"}
               description={isEnglish ? "Experience pristine beaches and lush tropical forests" : "استمتع بالشواطئ النقية والغابات الاستوائية"}
             />
