@@ -35,6 +35,15 @@ export const RussiaHotelCard = ({ hotel, index, isEnglish, onBookNow }: RussiaHo
     onBookNow(hotel);
   };
 
+  const renderStars = () => {
+    return Array(hotel.stars).fill(0).map((_, i) => (
+      <span key={i} className="text-yellow-400">★</span>
+    ));
+  };
+
+  // Split description into lines and filter out empty lines
+  const descriptionLines = hotel.description.split('\n').filter(line => line.trim() !== '');
+
   return (
     <div className="bg-white rounded-lg shadow-lg overflow-hidden h-full flex flex-col">
       <div className="relative h-48">
@@ -46,26 +55,30 @@ export const RussiaHotelCard = ({ hotel, index, isEnglish, onBookNow }: RussiaHo
       </div>
       
       <div className="p-4 flex-grow">
-        <div className="flex items-center mb-3">
+        <div className="flex items-center gap-2 mb-3">
           <h3 className="text-lg font-semibold font-tajawal">{hotel.title}</h3>
+          <div className="flex">{renderStars()}</div>
         </div>
         
         <div className="space-y-2 text-sm text-gray-700 font-tajawal">
-          {hotel.description.split('\n').map((paragraph, i) => {
-            if (paragraph.trim() === "") return null;
-            
-            // Check if this is the price line
-            const isPrice = paragraph.includes('ريال') || paragraph.includes('SAR');
+          {descriptionLines.map((line, i) => {
+            // Check if this line contains the price
+            const isPrice = line.includes('ريال') || line.includes('SAR');
             // Get the appropriate icon for this line
-            const icon = getIconForLine(paragraph);
+            const icon = getIconForLine(line);
+            
+            // Check if this is a destination line
+            const isDestination = i === 0 && (line.includes('موسكو') || line.includes('Moscow'));
             
             return (
               <div key={i} className="flex items-start gap-2">
                 {icon && <span className="flex-shrink-0 mt-0.5">{icon}</span>}
-                {isPrice ? (
-                  <p className="text-red-600 font-bold text-lg">{paragraph}</p>
+                {isDestination ? (
+                  <p className="text-blue-600 font-semibold">{line}</p>
+                ) : isPrice ? (
+                  <p className="text-red-600 font-bold text-lg">{line}</p>
                 ) : (
-                  <p>{paragraph}</p>
+                  <p>{line}</p>
                 )}
               </div>
             );
