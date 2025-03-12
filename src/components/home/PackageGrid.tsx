@@ -16,17 +16,9 @@ interface PackageGridProps {
   buttonText: string;
   className?: string;
   onPackageClick?: (packageData: any) => void;
-  horizontal?: boolean; // New prop for horizontal layout
 }
 
-export const PackageGrid = ({ 
-  title, 
-  packages, 
-  buttonText, 
-  className, 
-  onPackageClick,
-  horizontal = false // Default to standard grid layout
-}: PackageGridProps) => {
+export const PackageGrid = ({ title, packages, buttonText, className, onPackageClick }: PackageGridProps) => {
   const container = {
     hidden: { opacity: 0 },
     show: {
@@ -49,11 +41,6 @@ export const PackageGrid = ({
       } 
     }
   };
-  
-  // Use flex for horizontal layout or grid for standard layout
-  const layoutClass = horizontal 
-    ? "flex flex-nowrap gap-6 overflow-x-auto pb-4 snap-x snap-mandatory" 
-    : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8";
   
   return (
     <section className={`py-20 px-4 relative ${className || ''}`}>
@@ -81,17 +68,14 @@ export const PackageGrid = ({
         </motion.div>
           
         <motion.div 
-          className={layoutClass}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
           variants={container}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.1 }}
         >
           {packages.map((pkg, index) => (
-            <motion.div 
-              key={index} 
-              className={horizontal ? "flex-shrink-0 w-80 snap-start" : "h-full"}
-            >
+            <motion.div key={index} className="h-full">
               <EnhancedPackageCard
                 title={pkg.title}
                 description={pkg.description}
