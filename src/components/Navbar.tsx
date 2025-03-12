@@ -1,3 +1,4 @@
+
 import { useState, useContext, useEffect } from "react";
 import { LanguageContext } from "../App";
 import { motion, AnimatePresence } from "framer-motion";
@@ -55,22 +56,24 @@ export const Navbar = () => {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center h-20 justify-between">
-          {/* Logo section - Keep it on the right for Arabic and RTL layout */}
+          {/* Logo section - Always on the right */}
           <div className="order-last md:order-last ml-auto">
             <NavbarLogo text={text.logo} isEnglish={isEnglish} />
           </div>
 
-          {/* Navigation menu and language toggle */}
-          <DesktopNavigation 
-            menuItems={text.menu} 
-            offersDropdown={text.offersDropdown} 
-            toggleLanguage={toggleLanguage}
-            isEnglish={isEnglish}
-            currentPath={location.pathname}
-          />
+          {/* Navigation menu and language toggle - Always on the left */}
+          <div className="flex items-center">
+            <DesktopNavigation 
+              menuItems={text.menu} 
+              offersDropdown={text.offersDropdown} 
+              toggleLanguage={toggleLanguage}
+              isEnglish={isEnglish}
+              currentPath={location.pathname}
+            />
 
-          {/* Mobile menu button */}
-          <MobileMenuButton isOpen={isOpen} setIsOpen={setIsOpen} />
+            {/* Mobile menu button */}
+            <MobileMenuButton isOpen={isOpen} setIsOpen={setIsOpen} />
+          </div>
         </div>
         
         {/* Mobile menu */}

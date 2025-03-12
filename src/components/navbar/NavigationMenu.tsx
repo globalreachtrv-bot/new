@@ -58,8 +58,10 @@ export const NavigationMenu = ({
     return `font-tajawal ${isActivePath ? 'text-[#33C3F0] font-bold' : 'text-black'} hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg font-medium relative`;
   };
 
+  // المكونات مرتبة حسب الطلب: الرئيسية، عروض الشهر، باقات سياحية، كروز، التأشيرات، السيارات
   return (
     <div className={`flex flex-col md:flex-row md:items-center gap-4 ${!isEnglish ? "flex-row-reverse" : ""}`}>
+      {/* الرئيسية */}
       <motion.div
         variants={menuItemVariants}
         whileHover="hover"
@@ -74,6 +76,7 @@ export const NavigationMenu = ({
         </Button>
       </motion.div>
 
+      {/* عروض الشهر */}
       <MonthlyOffersMenu 
         title={menuItems.monthlyOffers}
         items={monthlyOffersDropdown}
@@ -82,6 +85,7 @@ export const NavigationMenu = ({
         currentPath={currentPath}
       />
 
+      {/* باقات سياحية */}
       <motion.div
         variants={menuItemVariants}
         whileHover="hover"
@@ -96,6 +100,7 @@ export const NavigationMenu = ({
         </Button>
       </motion.div>
 
+      {/* كروز */}
       <motion.div
         variants={menuItemVariants}
         whileHover="hover"
@@ -110,6 +115,7 @@ export const NavigationMenu = ({
         </Button>
       </motion.div>
 
+      {/* التأشيرات */}
       <motion.div
         variants={menuItemVariants}
         whileHover="hover"
@@ -124,6 +130,7 @@ export const NavigationMenu = ({
         </Button>
       </motion.div>
 
+      {/* السيارات */}
       <motion.div
         variants={menuItemVariants}
         whileHover="hover"
