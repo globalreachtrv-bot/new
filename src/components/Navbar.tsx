@@ -56,8 +56,8 @@ export const Navbar = () => {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center h-20 justify-between">
-          {/* Logo section - now consistently on the right */}
-          <div className="flex justify-end ml-auto">
+          {/* Logo section - consistently on the right */}
+          <div className="flex justify-end ml-auto order-last md:order-last">
             <NavbarLogo text={text.logo} isEnglish={isEnglish} />
           </div>
 

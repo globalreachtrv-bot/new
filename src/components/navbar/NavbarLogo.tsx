@@ -9,7 +9,7 @@ interface NavbarLogoProps {
 
 export const NavbarLogo = ({ text, isEnglish }: NavbarLogoProps) => {
   return (
-    <Link to="/" className="flex items-center gap-4 order-first">
+    <Link to="/" className="flex items-center gap-4">
       <motion.img 
         whileHover={{ scale: 1.05 }}
         transition={{ type: "spring", stiffness: 400, damping: 10 }}
@@ -17,7 +17,7 @@ export const NavbarLogo = ({ text, isEnglish }: NavbarLogoProps) => {
         alt="Fursan Najd Logo" 
         className="h-14 w-auto"
       />
-      {isEnglish && (
+      {isEnglish ? (
         <motion.h1 
           className="text-xl md:text-2xl font-tajawal font-bold bg-gradient-to-r from-[#33C3F0] to-[#2B4C7E] bg-clip-text text-transparent hidden md:block"
           whileHover={{ scale: 1.03 }}
@@ -25,8 +25,7 @@ export const NavbarLogo = ({ text, isEnglish }: NavbarLogoProps) => {
         >
           {text}
         </motion.h1>
-      )}
-      {!isEnglish && (
+      ) : (
         <motion.h1 
           className="text-xl md:text-2xl font-tajawal font-bold bg-gradient-to-r from-[#33C3F0] to-[#2B4C7E] bg-clip-text text-transparent hidden md:block"
           whileHover={{ scale: 1.03 }}
