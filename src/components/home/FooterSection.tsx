@@ -1,4 +1,3 @@
-
 import { Phone, Mail } from "lucide-react";
 import { useContext } from "react";
 import { LanguageContext } from "../../App";
@@ -38,7 +37,7 @@ export const FooterSection = () => {
       featuredDestinations: "وجهات مميزة",
       home: "الرئيسية",
       services: "خدماتنا",
-      packages: "البرامج السياحية",
+      packages: "باكجات سياحية",
       destinations: {
         indonesia: "اندونيسيا",
         russia: "روسيا",
