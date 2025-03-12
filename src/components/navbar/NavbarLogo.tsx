@@ -8,8 +8,8 @@ interface NavbarLogoProps {
 }
 
 export const NavbarLogo = ({ text, isEnglish }: NavbarLogoProps) => {
-  // In Arabic mode, we'll show "فرسان نجد" instead of the full company name
-  const displayText = isEnglish ? text : "فرسان نجد";
+  // In Arabic mode, we'll show "فرسان نجد للسفر والسياحة" instead of the full company name
+  const displayText = isEnglish ? text : "فرسان نجد للسفر والسياحة";
   
   return (
     <Link to="/" className="flex flex-row-reverse items-center gap-2 md:gap-4">
