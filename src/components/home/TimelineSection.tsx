@@ -132,7 +132,7 @@ export const TimelineSection = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
                   whileHover={{ scale: 1.05 }}
-                  className={`bg-gradient-to-br ${item.color} backdrop-blur-md rounded-2xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden cursor-pointer flex flex-col`}
+                  className={`bg-gradient-to-br ${item.color} backdrop-blur-md rounded-2xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden cursor-pointer flex flex-col relative`}
                   onClick={() => handleCountryClick(item.country)}
                 >
                   <div className="relative h-48 overflow-hidden">
@@ -147,6 +147,10 @@ export const TimelineSection = () => {
                         {item.price}
                       </p>
                     </div>
+                  </div>
+                  
+                  <div className="absolute top-0 left-0 bg-[#ea384c] text-white py-1 px-4 shadow-md font-tajawal font-medium text-xs z-10">
+                    {isEnglish ? "In April" : "في أبريل"}
                   </div>
 
                   <div className="p-8 flex-grow flex flex-col">

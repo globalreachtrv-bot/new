@@ -16,9 +16,17 @@ interface PackageGridProps {
   buttonText: string;
   className?: string;
   onPackageClick?: (packageTitle: any) => void;
+  showCornerLabels?: boolean;
 }
 
-export const PackageGrid = ({ title, packages, buttonText, className, onPackageClick }: PackageGridProps) => {
+export const PackageGrid = ({ 
+  title, 
+  packages, 
+  buttonText, 
+  className, 
+  onPackageClick,
+  showCornerLabels = false
+}: PackageGridProps) => {
   const container = {
     hidden: { opacity: 0 },
     show: {
@@ -86,6 +94,7 @@ export const PackageGrid = ({ title, packages, buttonText, className, onPackageC
                 package={pkg}
                 buttonText={buttonText}
                 onClick={() => onPackageClick?.(pkg)}
+                showCornerLabel={showCornerLabels}
               />
             </motion.div>
           ))}

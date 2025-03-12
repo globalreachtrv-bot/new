@@ -15,6 +15,7 @@ interface DealCardProps {
   index: number;
   onClick: () => void;
   onBookNow?: (deal: { title: string; price: string }) => void;
+  showCornerLabel?: boolean;
 }
 
 export const DealCard = ({
@@ -25,7 +26,8 @@ export const DealCard = ({
   image,
   index,
   onClick,
-  onBookNow
+  onBookNow,
+  showCornerLabel = false
 }: DealCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
 
@@ -68,7 +70,7 @@ export const DealCard = ({
       whileHover={{ y: -5, transition: { duration: 0.2 } }}
     >
       <Card 
-        className="overflow-hidden h-full flex flex-col bg-white/90 backdrop-blur-sm cursor-pointer hover:shadow-xl transition-shadow duration-300 border border-gray-100"
+        className="overflow-hidden h-full flex flex-col bg-white/90 backdrop-blur-sm cursor-pointer hover:shadow-xl transition-shadow duration-300 border border-gray-100 relative"
         onClick={onClick}
       >
         <div className="h-[200px] overflow-hidden relative">
@@ -98,6 +100,12 @@ export const DealCard = ({
             </div>
           )}
         </div>
+        
+        {showCornerLabel && (
+          <div className="absolute top-0 left-0 bg-[#ea384c] text-white py-1 px-4 shadow-md font-tajawal font-medium text-xs transform rotate-0 translate-y-0 origin-top-left z-10">
+            {isEnglish ? "In April" : "في أبريل"}
+          </div>
+        )}
         
         <CardHeader className="p-4 pb-2">
           <CardTitle className="text-lg tracking-tight font-tajawal line-clamp-1">{title}</CardTitle>

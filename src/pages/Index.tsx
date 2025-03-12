@@ -45,6 +45,7 @@ const Index = () => {
           buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
           className="bg-gradient-to-br from-black/40 to-[#33C3F0]/10"
           onPackageClick={handlePackageClick}
+          showCornerLabels={true}
         />
 
         <PackageGrid

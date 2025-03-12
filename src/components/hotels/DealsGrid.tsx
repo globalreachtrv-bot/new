@@ -14,9 +14,15 @@ interface DealsGridProps {
   deals: Deal[];
   onDealClick: (title: string) => void;
   onBookNow?: (deal: { title: string; price: string }) => void;
+  showCornerLabels?: boolean;
 }
 
-export const DealsGrid = ({ deals, onDealClick, onBookNow }: DealsGridProps) => {
+export const DealsGrid = ({ 
+  deals, 
+  onDealClick, 
+  onBookNow,
+  showCornerLabels = false
+}: DealsGridProps) => {
   const container = {
     hidden: { opacity: 0 },
     show: {
@@ -46,6 +52,7 @@ export const DealsGrid = ({ deals, onDealClick, onBookNow }: DealsGridProps) => 
             index={index}
             onClick={() => onDealClick(deal.title)}
             onBookNow={onBookNow ? () => onBookNow(deal) : undefined}
+            showCornerLabel={showCornerLabels}
           />
         ))}
       </div>
