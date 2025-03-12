@@ -39,34 +39,36 @@ const Index = () => {
         <HeroSection text={content} />
         <ServicesSection text={content} />
         
-        <PackageGrid
-          title={content.hotDeals.title}
-          packages={content.hotDeals.packages}
-          buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
-          className="bg-gradient-to-br from-black/40 to-[#33C3F0]/10"
-          onPackageClick={handlePackageClick}
-          compactSize={true}
-        />
+        <div className="max-w-7xl mx-auto px-4">
+          <PackageGrid
+            title={content.hotDeals.title}
+            packages={content.hotDeals.packages}
+            buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
+            className="bg-gradient-to-br from-black/40 to-[#33C3F0]/10"
+            onPackageClick={handlePackageClick}
+            compactSize={true}
+          />
 
-        <TimelineSection />
+          <TimelineSection />
 
-        <PackageGrid
-          title={islandPackages.title}
-          packages={islandPackages.packages}
-          buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
-          className="bg-gradient-to-br from-[#33C3F0]/10 to-black/40"
-          onPackageClick={handlePackageClick}
-          compactSize={true}
-        />
+          <PackageGrid
+            title={islandPackages.title}
+            packages={islandPackages.packages}
+            buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
+            className="bg-gradient-to-br from-[#33C3F0]/10 to-black/40"
+            onPackageClick={handlePackageClick}
+            compactSize={true}
+          />
 
-        <PackageGrid
-          title={content.asiaPackages.title}
-          packages={content.asiaPackages.packages}
-          buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
-          className="bg-gradient-to-br from-black/40 to-[#33C3F0]/10"
-          onPackageClick={handlePackageClick}
-          compactSize={true}
-        />
+          <PackageGrid
+            title={content.asiaPackages.title}
+            packages={content.asiaPackages.packages}
+            buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
+            className="bg-gradient-to-br from-black/40 to-[#33C3F0]/10"
+            onPackageClick={handlePackageClick}
+            compactSize={true}
+          />
+        </div>
 
         <ContactSection text={content} />
         <FooterSection />
