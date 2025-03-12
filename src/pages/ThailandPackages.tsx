@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -10,6 +11,7 @@ import { HotelSection } from "@/components/thailand/HotelSection";
 import { BookingSection } from "@/components/thailand/BookingSection";
 import { Separator } from "@/components/ui/separator";
 import { motion } from "framer-motion";
+import { Car, Hotel, Coffee, MapPin } from "lucide-react";
 
 const ThailandPackages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -135,7 +137,6 @@ const ThailandPackages = () => {
             <HeroSection 
               title={text.title} 
               description={text.description}
-              className="mb-16" 
             />
           </motion.div>
           
@@ -168,12 +169,12 @@ const ThailandPackages = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
+                className="bg-white/5 backdrop-blur-sm rounded-xl p-8"
               >
                 <HotelSection 
                   title={isEnglish ? "5-Star Luxury Hotels" : "فنادق فاخرة 5 نجوم"} 
                   hotels={text.hotels} 
                   isEnglish={isEnglish}
-                  className="bg-white/5 backdrop-blur-sm rounded-xl p-8" 
                 />
               </motion.div>
             </div>
@@ -222,12 +223,12 @@ const ThailandPackages = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
+                className="bg-white/5 backdrop-blur-sm rounded-xl p-8"
               >
                 <HotelSection 
                   title={isEnglish ? "4-Star Comfortable Hotels" : "فنادق مريحة 4 نجوم"} 
                   hotels={text.fourStarHotels} 
                   isEnglish={isEnglish}
-                  className="bg-white/5 backdrop-blur-sm rounded-xl p-8" 
                 />
               </motion.div>
             </div>
