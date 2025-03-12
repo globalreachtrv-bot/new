@@ -15,7 +15,7 @@ interface PackageGridProps {
   packages: Package[];
   buttonText: string;
   className?: string;
-  onPackageClick?: (packageTitle: any) => void;
+  onPackageClick?: (packageData: any) => void;
 }
 
 export const PackageGrid = ({ title, packages, buttonText, className, onPackageClick }: PackageGridProps) => {

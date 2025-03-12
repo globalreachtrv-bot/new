@@ -47,6 +47,8 @@ const Index = () => {
           onPackageClick={handlePackageClick}
         />
 
+        <TimelineSection />
+
         <PackageGrid
           title={islandPackages.title}
           packages={islandPackages.packages}
@@ -63,7 +65,6 @@ const Index = () => {
           onPackageClick={handlePackageClick}
         />
 
-        <TimelineSection />
         <ContactSection text={content} />
         <FooterSection />
       </div>

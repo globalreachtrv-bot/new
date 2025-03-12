@@ -1,5 +1,6 @@
+
 import { motion } from "framer-motion";
-import { MapPin, Star, Plane, Coffee, Car, Calendar, Users, Check } from "lucide-react";
+import { MapPin, Star, Plane, Coffee, Car, Calendar, Users, Check, Heart } from "lucide-react";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 

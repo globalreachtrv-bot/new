@@ -2,7 +2,7 @@
 import { useContext } from "react";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../../App";
-import { MapPin } from "lucide-react";
+import { MapPin, Calendar } from "lucide-react";
 import { Button } from "../ui/button";
 import { useNavigate } from "react-router-dom";
 
@@ -116,11 +116,28 @@ export const TimelineSection = () => {
   };
 
   return (
-    <section className="py-24 px-4 bg-black/30 backdrop-blur-sm">
-      <div className="container mx-auto">
-        <h2 className="text-5xl font-tajawal font-bold text-white text-center mb-16">
-          {isEnglish ? "Europe Packages" : "باقات أوروبا"}
-        </h2>
+    <section className="py-24 px-4 relative bg-gradient-to-br from-black/40 via-[#33C3F0]/5 to-black/40">
+      <div className="absolute inset-0 z-0 opacity-5 bg-[url('/lovable-uploads/e0c222fd-bcf4-46d9-b433-c3c8732c8a5d.png')] bg-center bg-cover bg-no-repeat pointer-events-none"></div>
+      
+      <div className="container mx-auto relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-16 text-center"
+        >
+          <h2 className="text-4xl md:text-5xl font-tajawal font-bold text-white inline-block mx-auto relative">
+            <span className="relative z-10">{isEnglish ? "Europe Packages" : "باقات أوروبا"}</span>
+            <motion.span 
+              className="absolute inset-x-0 bottom-0 h-2 bg-gradient-to-r from-[#33C3F0] to-purple-500 rounded-full" 
+              initial={{ scaleX: 0, originX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5, duration: 0.8 }}
+            />
+          </h2>
+        </motion.div>
 
         <div className="space-y-8">
           {groupedItems.map((group, groupIndex) => (
@@ -130,48 +147,56 @@ export const TimelineSection = () => {
                   key={item.country}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  whileHover={{ scale: 1.05 }}
-                  className={`bg-gradient-to-br ${item.color} backdrop-blur-md rounded-2xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden cursor-pointer flex flex-col`}
+                  whileHover={{ 
+                    y: -8,
+                    transition: { duration: 0.2 }
+                  }}
+                  className="overflow-hidden rounded-xl shadow-lg cursor-pointer h-full"
                   onClick={() => handleCountryClick(item.country)}
                 >
                   <div className="relative h-48 overflow-hidden">
-                    <motion.div
-                      className="absolute inset-0 bg-cover bg-center"
-                      whileHover={{ scale: 1.1 }}
-                      style={{ backgroundImage: `url(${item.image})` }}
+                    <motion.img
+                      src={item.image}
+                      alt={item.country}
+                      className="w-full h-full object-cover"
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.4 }}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/50" />
-                    <div className="absolute top-4 right-4 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
-                      <p className="text-white font-bold">
-                        {item.price}
-                      </p>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                    
+                    <div className="absolute top-4 left-4 bg-[#33C3F0]/90 text-white px-3 py-1 rounded-full text-sm font-medium backdrop-blur-sm flex items-center gap-2">
+                      <Calendar className="h-4 w-4" />
+                      <span>{isEnglish ? "7 Days" : "7 أيام"}</span>
+                    </div>
+                    
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <h3 className="text-xl font-tajawal font-bold text-white">{item.country}</h3>
+                      <div className="flex items-center gap-2 mt-1">
+                        <MapPin className="h-4 w-4 text-[#33C3F0]" />
+                        <span className="text-white/90 text-sm font-tajawal">{item.description}</span>
+                      </div>
                     </div>
                   </div>
-
-                  <div className="p-8 flex-grow flex flex-col">
-                    <div className="flex items-center gap-4 justify-center mb-6">
-                      <div className="bg-white/10 p-3 rounded-xl">
-                        <MapPin className="w-8 h-8 text-white" />
-                      </div>
-                      <h3 className="text-3xl font-tajawal font-bold text-white">
-                        {item.country}
-                      </h3>
+                  
+                  <div className="p-4 bg-white/10 backdrop-blur-md">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="text-sm text-gray-300 font-tajawal">{isEnglish ? "Starting from" : "تبدأ من"}</div>
+                      <div className="text-xl font-bold text-[#33C3F0] font-tajawal">{item.price}</div>
                     </div>
-                    <p className="text-lg text-white/80 font-tajawal mb-6 text-center">
-                      {item.description}
-                    </p>
-                    <div className="mt-auto flex justify-center">
-                      <Button 
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleCountryClick(item.country);
-                        }}
-                        className="w-full max-w-[200px] bg-white/10 hover:bg-white/20 text-white font-tajawal"
-                      >
-                        {isEnglish ? "Discover Package" : "اكتشف الباكج"}
-                      </Button>
-                    </div>
+                    
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleCountryClick(item.country);
+                      }}
+                      className="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-[#33C3F0] to-[#2B4C7E] text-white font-tajawal font-medium transition-all duration-200 hover:shadow-lg"
+                    >
+                      {isEnglish ? "Discover Package" : "اكتشف الباكج"}
+                    </motion.button>
                   </div>
                 </motion.div>
               ))}
