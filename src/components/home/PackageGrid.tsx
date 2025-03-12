@@ -1,5 +1,4 @@
-
-import { PackageCard } from "./PackageCard";
+import { EnhancedPackageCard } from "../packages/EnhancedPackageCard";
 import { motion } from "framer-motion";
 
 interface Package {
@@ -28,11 +27,6 @@ export const PackageGrid = ({ title, packages, buttonText, className, onPackageC
         delayChildren: 0.3,
       },
     },
-  };
-
-  const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } },
   };
 
   const titleVariants = {
@@ -74,18 +68,22 @@ export const PackageGrid = ({ title, packages, buttonText, className, onPackageC
         </motion.div>
           
         <motion.div 
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
           variants={container}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.1 }}
         >
           {packages.map((pkg, index) => (
-            <motion.div key={index} className="h-full" variants={item}>
-              <PackageCard
-                package={pkg}
+            <motion.div key={index} className="h-full">
+              <EnhancedPackageCard
+                title={pkg.title}
+                description={pkg.description}
+                price={pkg.price || ""}
+                image={pkg.image}
                 buttonText={buttonText}
                 onClick={() => onPackageClick?.(pkg)}
+                duration={pkg.description.split('\n')[0]} // First line usually contains duration
               />
             </motion.div>
           ))}
