@@ -20,7 +20,6 @@ export const FooterSection = () => {
       services: "Our Services",
       packages: "Tourism Packages",
       destinations: {
-        indonesia: "Indonesia",
         russia: "Russia",
         mauritius: "Mauritius",
         thailand: "Thailand",
@@ -40,7 +39,6 @@ export const FooterSection = () => {
       services: "خدماتنا",
       packages: "باكجات سياحية",
       destinations: {
-        indonesia: "اندونيسيا",
         russia: "روسيا",
         mauritius: "موريشيوس",
         thailand: "تايلند",
@@ -118,12 +116,6 @@ export const FooterSection = () => {
               {text.featuredDestinations}
             </h3>
             <div className="space-y-2">
-              <Link 
-                to="/indonesia-packages" 
-                className="block text-white/80 hover:text-white transition-colors font-tajawal"
-              >
-                {text.destinations.indonesia}
-              </Link>
               <Link 
                 to="/russia-tour" 
                 className="block text-white/80 hover:text-white transition-colors font-tajawal"
