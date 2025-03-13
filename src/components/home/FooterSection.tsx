@@ -1,3 +1,4 @@
+
 import { Phone, Mail } from "lucide-react";
 import { useContext } from "react";
 import { LanguageContext } from "../../App";
@@ -11,7 +12,7 @@ export const FooterSection = () => {
       copyright: "© 2025 All rights reserved to Fursan Najd Travel & Tourism",
       terms: "Terms & Conditions",
       about: "About Us",
-      altText: "Ministry Logos",
+      altText: "Ministry and Travel Authority Logos",
       contactUs: "Contact Us",
       importantPages: "Important Pages",
       featuredDestinations: "Featured Destinations",
@@ -31,7 +32,7 @@ export const FooterSection = () => {
       copyright: "© جميع الحقوق محفوظة لوكالة فرسان نجد للسفر والسياحة 2025",
       terms: "الشروط والأحكام",
       about: "من نحن",
-      altText: "شعارات الوزارات",
+      altText: "شعارات الوزارات وهيئات السفر",
       contactUs: "تواصل معنا",
       importantPages: "صفحات تهمك",
       featuredDestinations: "وجهات مميزة",
@@ -156,13 +157,44 @@ export const FooterSection = () => {
             </div>
           </div>
 
-          {/* Logo */}
+          {/* Logos Section */}
           <div>
-            <img
-              src="/lovable-uploads/99a947d5-fd81-44c1-b178-23f22d8c971e.png"
-              alt={text.altText}
-              className="h-14 w-auto mb-4"
-            />
+            <div className="flex flex-wrap gap-4 justify-center">
+              {/* Ministry of Tourism */}
+              <img
+                src="/lovable-uploads/db85381e-e66e-4d92-b1de-bd43d7d12fdc.png"
+                alt="Ministry of Tourism"
+                className="h-14 w-auto"
+              />
+              
+              {/* Tourism Authority */}
+              <img
+                src="/lovable-uploads/53250239-dabd-422a-a97e-6f4e1b0e8a50.png"
+                alt="Tourism Authority"
+                className="h-14 w-auto"
+              />
+              
+              {/* Ministry of Commerce */}
+              <img
+                src="/lovable-uploads/e853912d-561a-4ee6-a7d9-82fde2f8ab17.png"
+                alt="Ministry of Commerce"
+                className="h-14 w-auto"
+              />
+              
+              {/* Fursan Najd Travel */}
+              <img
+                src="/lovable-uploads/e5fe00f1-38c8-4cfc-8555-f76e0e044fc1.png"
+                alt="Fursan Najd Travel"
+                className="h-14 w-auto"
+              />
+              
+              {/* IATA */}
+              <img
+                src="/lovable-uploads/53b26d22-f6af-4d79-80a9-8cc60768fbec.png"
+                alt="IATA"
+                className="h-14 w-auto"
+              />
+            </div>
           </div>
         </div>
 
