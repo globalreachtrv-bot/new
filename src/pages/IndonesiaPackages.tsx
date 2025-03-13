@@ -35,6 +35,28 @@ const IndonesiaPackages = () => {
       packageTypeEn: "Punchak - Bandung - Jakarta",
       packageTypeAr: "بونشاك - باندونغ - جاكرتا",
       priceValue: "5950"
+    },
+    {
+      title: isEnglish ? "Bali Island Paradise" : "جنة جزيرة بالي",
+      description: isEnglish 
+        ? "8 Nights and 9 Days\nExclusive to Bali Island\nLuxury Beach Resort\nPrivate Guided Tours\nCultural Experiences\nWater Activities" 
+        : `8 ليالي و9 أيام\nحصريًا في جزيرة بالي\nمنتجع فاخر على الشاطئ\nجولات مع مرشد خاص\nتجارب ثقافية\nأنشطة مائية`,
+      price: isEnglish ? "From $890" : "ابتداء من 4,950 ريال",
+      image: "/lovable-uploads/20fd4743-c7f5-4d76-a2df-d626d5567f7b.png",
+      packageTypeEn: "Bali Island Exclusive",
+      packageTypeAr: "حصريًا جزيرة بالي",
+      priceValue: "4950"
+    },
+    {
+      title: isEnglish ? "Adventure Package" : "باقة المغامرة",
+      description: isEnglish 
+        ? "7 Nights and 8 Days\nJava - Lombok\nHiking & Trekking\nVolcano Tours\nWildlife Exploration\nAuthentic Local Experiences" 
+        : `7 ليالي و8 أيام\nجافا - لومبوك\nالمشي لمسافات طويلة والتنزه\nجولات البراكين\nاستكشاف الحياة البرية\nتجارب محلية أصيلة`,
+      price: isEnglish ? "From $850" : "ابتداء من 4,650 ريال",
+      image: "/lovable-uploads/616930b4-8c8f-4d4c-a5ba-83962c657cae.png",
+      packageTypeEn: "Java - Lombok Adventure",
+      packageTypeAr: "مغامرة جافا - لومبوك",
+      priceValue: "4650"
     }
   ];
 

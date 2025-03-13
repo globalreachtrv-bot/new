@@ -29,8 +29,16 @@ export const packages = [
     price: "9915"
   },
   {
-    name: "Phuket - Krabi - Bangkok",
-    price: "10862"
+    name: "Punchak - Bandung - Jakarta",
+    price: "5950"
+  },
+  {
+    name: "Bali Island Exclusive",
+    price: "4950"
+  },
+  {
+    name: "Java - Lombok Adventure",
+    price: "4650"
   }
 ];
 
@@ -42,5 +50,13 @@ export const packagesAr = [
   {
     name: "بونشاك - باندونغ - جاكرتا",
     price: "5950"
+  },
+  {
+    name: "حصريًا جزيرة بالي",
+    price: "4950"
+  },
+  {
+    name: "مغامرة جافا - لومبوك",
+    price: "4650"
   }
 ];
