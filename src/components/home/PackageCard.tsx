@@ -1,3 +1,4 @@
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { motion } from "framer-motion";
@@ -58,12 +59,12 @@ export const PackageCard = ({
         </CardHeader>
         
         <CardContent className="p-4 pt-0 pb-2 flex-grow">
-          <p className="text-gray-300 text-sm line-clamp-2 font-tajawal my-[67px]">{pkg.description}</p>
+          <p className="text-gray-300 text-sm line-clamp-2 font-tajawal min-h-[2.5rem]">{pkg.description}</p>
         </CardContent>
         
         <CardFooter className="p-4 flex justify-between items-center mt-auto">
           {pkg.price && <p className="text-white font-tajawal font-bold">
-              {pkg.price}
+               {pkg.price}
             </p>}
           
           <motion.div whileHover={{

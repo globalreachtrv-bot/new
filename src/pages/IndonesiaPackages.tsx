@@ -7,7 +7,7 @@ import { IndonesiaBookingForm } from "@/components/indonesia/booking-form/Indone
 import { PageBackground } from "@/components/thailand/PageBackground";
 import { PackageGrid } from "@/components/home/PackageGrid";
 import { FooterSection } from "@/components/home/FooterSection";
-import { Palmtree, Plane, Hotel, Utensils } from "lucide-react";
+import { Palmtree, Plane, Hotel, Coffee } from "lucide-react";
 
 const IndonesiaPackages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -109,9 +109,9 @@ const IndonesiaPackages = () => {
               description={isEnglish ? "Hand-picked accommodations for your comfort" : "أماكن إقامة مختارة بعناية لراحتك"}
             />
             <FeatureCard 
-              icon={<Utensils className="w-10 h-10 text-[#33C3F0]" />}
-              title={isEnglish ? "Culinary Delights" : "متع الطهي"}
-              description={isEnglish ? "Taste the authentic Indonesian cuisine" : "تذوق المأكولات الإندونيسية الأصيلة"}
+              icon={<Coffee className="w-10 h-10 text-[#33C3F0]" />}
+              title={isEnglish ? "Breakfast Included" : "شامل الافطار لشخصين"}
+              description={isEnglish ? "Breakfast included for two people" : "شامل الافطار لشخصين"}
             />
           </div>
           
