@@ -22,9 +22,9 @@ interface PackageDescriptionProps {
 export const PackageDescription = ({ descriptionLines, type }: PackageDescriptionProps) => {
   const iconProps = { className: "h-5 w-5 text-primary" };
 
-  // Strip bullet points from the description lines
+  // Remove any existing bullet points from the description lines
   const cleanLines = descriptionLines.map(line => 
-    line.trim().startsWith('•') ? line.trim().substring(1).trim() : line.trim()
+    line.trim().replace(/^[-•]?\s*/, '')
   );
 
   if (type === 'default') {

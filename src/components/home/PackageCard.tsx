@@ -81,7 +81,7 @@ export const PackageCard = ({
             {descriptionLines.map((line, index) => (
               <li key={index} className="flex items-start gap-1.5">
                 <span className="text-[#33C3F0] font-bold">•</span>
-                <span>{line.trim().startsWith('•') ? line.trim().substring(1).trim() : line.trim()}</span>
+                <span>{line.trim()}</span>
               </li>
             ))}
           </ul>
