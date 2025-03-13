@@ -58,7 +58,7 @@ export const PackageDescription = ({ descriptionLines, type }: PackageDescriptio
 
   const daysIndex = findIndex(['days', 'nights', 'أيام', 'ليالي'], cleanLines);
   const transferIndex = findIndex(['airport', 'pickup', 'transfer', 'drop-off', 'استقبال', 'توصيل'], cleanLines);
-  const hotelIndex = findIndex(['hotel', 'فندق', 'star', 'نجوم'], cleanLines);
+  const hotelIndex = findIndex(['hotel', 'فندق', 'star', 'نجوم', 'regency'], cleanLines);
   const breakfastIndex = findIndex(['breakfast', 'إفطار'], cleanLines);
   const taxIndex = findIndex(['tax', 'taxes', 'ضريبة'], cleanLines);
   const toursIndex = findIndex(['tour', 'tours', 'جولات'], cleanLines);
