@@ -95,7 +95,7 @@ export function MalaysiaBookingForm({
       <Form {...form}>
         <motion.form onSubmit={form.handleSubmit(onSubmit)} initial="hidden" whileInView="visible" viewport={{
         once: true
-      }} variants={formVariants} className="space-y-6 bg-white/95 p-6 rounded-xl shadow-lg backdrop-blur-sm mx-[210px]">
+      }} variants={formVariants} className="space-y-6 bg-white/95 p-6 rounded-xl shadow-lg backdrop-blur-sm mx-[240px]">
           <motion.div variants={itemVariants}>
             <PackageSelect form={form} isEnglish={isEnglish} selectedPackage={selectedPackage} />
           </motion.div>
