@@ -152,7 +152,7 @@ export const packagesData: PackageItem[] = [
       "إفطار لشخصين"
     ],
     price: "5050 ريال",
-    image: "/lovable-uploads/6f36f050-2dbc-4852-bbcb-49880bd8556e.png",
+    image: "/lovable-uploads/b1444796-9bb5-4d6a-994f-2535bec380a8.png",
     destinations: ["بلغراد", "نوفي ساد"],
     duration: "8 أيام",
     highlights: ["قلعة بلغراد", "شارع كنيز ميخائيلو", "دانوب ريفر"]
