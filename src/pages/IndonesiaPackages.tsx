@@ -95,8 +95,8 @@ const IndonesiaPackages = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             <FeatureCard 
               icon={<Palmtree className="w-10 h-10 text-[#33C3F0]" />}
-              title={isEnglish ? "Tropical Paradise" : "جنة استوائية"}
-              description={isEnglish ? "Experience pristine beaches and lush tropical forests" : "استمتع بالشواطئ النقية والغابات الاستوائية"}
+              title={isEnglish ? "Airport Transfer" : "استقبال وتوديع"}
+              description={isEnglish ? "Complimentary airport pickup and drop-off service" : "خدمة استقبال وتوديع مجانية من وإلى المطار"}
             />
             <FeatureCard 
               icon={<Plane className="w-10 h-10 text-[#33C3F0]" />}
