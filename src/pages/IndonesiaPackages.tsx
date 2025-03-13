@@ -7,7 +7,7 @@ import { IndonesiaBookingForm } from "@/components/indonesia/booking-form/Indone
 import { PageBackground } from "@/components/thailand/PageBackground";
 import { PackageGrid } from "@/components/home/PackageGrid";
 import { FooterSection } from "@/components/home/FooterSection";
-import { Palmtree, Plane, Hotel, Coffee } from "lucide-react";
+import { Palmtree, Plane, Hotel, Coffee, Calendar, UserCheck, Bed } from "lucide-react";
 
 const IndonesiaPackages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -17,8 +17,8 @@ const IndonesiaPackages = () => {
     {
       title: isEnglish ? "Premium Package" : "باكج بريميوم",
       description: isEnglish 
-        ? "11 Nights and 12 Days\nJakarta - Bali - Punchak\nInternal Flights Included\nLuxury Resort\nPrivate Tours & Activities\nAll Transfers Included" 
-        : `11 ليلة و12 يومًا\nفي جاكرتا - بالي - بونشاك\nشامل الطيران الداخلي\nمنتجع فاخر\nجولات ونشاطات خاصة\nجميع التنقلات مشمولة`,
+        ? "• 12 days, 11 nights\n• Meet and Greet\n• Domestic Flight\n• Jakarta Hotel\n• Bali Hotel\n• Punchak Hotel\n• Breakfast for two" 
+        : `• ١٢ يوم، ١١ ليلة\n• استقبال وتوديع\n• رحلات داخلية\n• فندق جاكرتا\n• فندق بالي\n• فندق بونشاك\n• شامل الافطار لشخصين`,
       price: isEnglish ? "From $1,200" : "ابتداء من 9,915 ريال",
       image: "/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png",
       packageTypeEn: "Jakarta - Bali - Punchak (Internal Flights Included)",
@@ -28,8 +28,8 @@ const IndonesiaPackages = () => {
     {
       title: isEnglish ? "Nature Experience" : "تجربة الطبيعة",
       description: isEnglish 
-        ? "10 Days\nPunchak - Bandung - Jakarta\nExperience the stunning natural beauty\nUnforgettable journey\nComfort and enjoyment in one" 
-        : `10 ليالي 11 يوم في بونشاك - باندونغ - جاكرتا\nاستمتع بجمال الطبيعة الخلابة\nرحلة لا تُنسى\nتمنحك الراحة والمتعة في آن واحد`,
+        ? "• 10 days, 9 nights\n• Meet and Greet\n• Punchak Hotel\n• Bandung Hotel\n• Jakarta Hotel\n• Nature Tours\n• Breakfast for two" 
+        : `• ١٠ أيام، ٩ ليالي\n• استقبال وتوديع\n• فندق بونشاك\n• فندق باندونغ\n• فندق جاكرتا\n• جولات طبيعية\n• شامل الافطار لشخصين`,
       price: isEnglish ? "From $950" : "ابتداء من 5,950 ريال",
       image: "/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png",
       packageTypeEn: "Punchak - Bandung - Jakarta",
@@ -39,8 +39,8 @@ const IndonesiaPackages = () => {
     {
       title: isEnglish ? "Bali Island Paradise" : "جنة جزيرة بالي",
       description: isEnglish 
-        ? "8 Nights and 9 Days\nExclusive to Bali Island\nLuxury Beach Resort\nPrivate Guided Tours\nCultural Experiences\nWater Activities" 
-        : `8 ليالي و9 أيام\nحصريًا في جزيرة بالي\nمنتجع فاخر على الشاطئ\nجولات مع مرشد خاص\nتجارب ثقافية\nأنشطة مائية`,
+        ? "• 9 days, 8 nights\n• Meet and Greet\n• Bali Resort Stay\n• Beach Activities\n• Cultural Tours\n• Spa Treatment\n• Breakfast for two" 
+        : `• ٩ أيام، ٨ ليالي\n• استقبال وتوديع\n• إقامة في منتجع بالي\n• أنشطة شاطئية\n• جولات ثقافية\n• علاج سبا\n• شامل الافطار لشخصين`,
       price: isEnglish ? "From $890" : "ابتداء من 4,950 ريال",
       image: "/lovable-uploads/20fd4743-c7f5-4d76-a2df-d626d5567f7b.png",
       packageTypeEn: "Bali Island Exclusive",
@@ -50,8 +50,8 @@ const IndonesiaPackages = () => {
     {
       title: isEnglish ? "Adventure Package" : "باقة المغامرة",
       description: isEnglish 
-        ? "7 Nights and 8 Days\nJava - Lombok\nHiking & Trekking\nVolcano Tours\nWildlife Exploration\nAuthentic Local Experiences" 
-        : `7 ليالي و8 أيام\nجافا - لومبوك\nالمشي لمسافات طويلة والتنزه\nجولات البراكين\nاستكشاف الحياة البرية\nتجارب محلية أصيلة`,
+        ? "• 8 days, 7 nights\n• Meet and Greet\n• Java Hotel Stay\n• Lombok Resort\n• Volcano Tours\n• Hiking Activities\n• Breakfast for two" 
+        : `• ٨ أيام، ٧ ليالي\n• استقبال وتوديع\n• إقامة في فندق جافا\n• منتجع لومبوك\n• جولات البراكين\n• أنشطة المشي\n• شامل الافطار لشخصين`,
       price: isEnglish ? "From $850" : "ابتداء من 4,650 ريال",
       image: "/lovable-uploads/616930b4-8c8f-4d4c-a5ba-83962c657cae.png",
       packageTypeEn: "Java - Lombok Adventure",
@@ -94,7 +94,7 @@ const IndonesiaPackages = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
             <FeatureCard 
-              icon={<Palmtree className="w-10 h-10 text-[#33C3F0]" />}
+              icon={<UserCheck className="w-10 h-10 text-[#33C3F0]" />}
               title={isEnglish ? "Airport Transfer" : "استقبال وتوديع"}
               description={isEnglish ? "Complimentary airport pickup and drop-off service" : "خدمة استقبال وتوديع مجانية من وإلى المطار"}
             />
