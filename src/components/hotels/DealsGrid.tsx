@@ -35,6 +35,11 @@ export const DealsGrid = ({
     }
   };
 
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+  };
+
   return (
     <motion.div
       className="mt-10"
@@ -44,19 +49,24 @@ export const DealsGrid = ({
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {deals.map((deal, index) => (
-          <DealCard
+          <motion.div
             key={index}
-            title={deal.title}
-            description={deal.description}
-            price={deal.price}
-            bookNowText={deal.title.includes("London") || deal.title.includes("لندن") ? "Explore" : "Book Now"}
-            image={deal.image}
-            index={index}
-            onClick={() => onDealClick(deal.title)}
-            onBookNow={onBookNow ? () => onBookNow(deal) : undefined}
-            showCornerLabel={showCornerLabels}
-            showSaleLabel={showSaleLabels}
-          />
+            variants={item}
+            className="h-full"
+          >
+            <DealCard
+              title={deal.title}
+              description={deal.description}
+              price={deal.price}
+              bookNowText={deal.title.includes("London") || deal.title.includes("لندن") ? "Explore" : "Book Now"}
+              image={deal.image}
+              index={index}
+              onClick={() => onDealClick(deal.title)}
+              onBookNow={onBookNow ? () => onBookNow(deal) : undefined}
+              showCornerLabel={showCornerLabels}
+              showSaleLabel={showSaleLabels && index % 3 === 0} // Add sale labels to some cards
+            />
+          </motion.div>
         ))}
       </div>
     </motion.div>

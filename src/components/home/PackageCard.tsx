@@ -77,13 +77,13 @@ export const PackageCard = ({
         </CardHeader>
         
         <CardContent className="p-4 pt-0 pb-2 flex-grow">
-          <div className="text-gray-300 text-sm min-h-[180px] font-tajawal">
+          <ul className="text-gray-300 text-sm space-y-1 min-h-[180px] font-tajawal list-inside">
             {descriptionLines.map((line, index) => (
-              <div key={index} className="mb-1">
-                {line}
-              </div>
+              <li key={index} className={`${line.trim().startsWith('•') ? 'list-none' : 'list-disc'} ml-1`}>
+                {line.trim().startsWith('•') ? line.trim() : line}
+              </li>
             ))}
-          </div>
+          </ul>
         </CardContent>
         
         <CardFooter className="p-4 flex justify-between items-center mt-auto">

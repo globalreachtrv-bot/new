@@ -1,6 +1,6 @@
 
 import { ReactNode } from "react";
-import { CalendarDays, Hotel, Users, Car, MapPin, Map } from "lucide-react";
+import { CalendarDays, Hotel, Users, Car, MapPin, Map, DollarSign, Check } from "lucide-react";
 
 interface DescriptionItemProps {
   icon: ReactNode;
@@ -9,7 +9,7 @@ interface DescriptionItemProps {
 
 const DescriptionItem = ({ icon, text }: DescriptionItemProps) => (
   <div className="flex items-center gap-2">
-    {icon}
+    <div className="flex-shrink-0">{icon}</div>
     <span>{text}</span>
   </div>
 );
@@ -22,98 +22,70 @@ interface PackageDescriptionProps {
 export const PackageDescription = ({ descriptionLines, type }: PackageDescriptionProps) => {
   const iconProps = { className: "h-5 w-5 text-primary" };
 
+  // Strip bullet points from the description lines
+  const cleanLines = descriptionLines.map(line => 
+    line.trim().startsWith('•') ? line.trim().substring(1).trim() : line.trim()
+  );
+
   if (type === 'default') {
     return (
-      <p className="text-gray-600 font-tajawal mb-4 whitespace-pre-line text-base leading-relaxed">
-        {descriptionLines.join('\n')}
-      </p>
+      <div className="text-gray-600 font-tajawal mb-4 space-y-2">
+        {cleanLines.map((line, index) => (
+          <DescriptionItem 
+            key={index}
+            icon={<Check {...iconProps} />} 
+            text={line} 
+          />
+        ))}
+      </div>
     );
   }
 
+  const getDaysNightsIcon = () => <CalendarDays {...iconProps} />;
+  const getHotelIcon = () => <Hotel {...iconProps} />;
+  const getBreakfastIcon = () => <Users {...iconProps} />;
+  const getTaxIcon = () => <DollarSign {...iconProps} />;
+  const getTransferIcon = () => <Car {...iconProps} />;
+  const getLocationIcon = () => <MapPin {...iconProps} />;
+  const getToursIcon = () => <Map {...iconProps} />;
+
+  // Find indices for specific content based on keywords
+  const findIndex = (keywords: string[], lines: string[]) => {
+    return lines.findIndex(line => 
+      keywords.some(keyword => line.toLowerCase().includes(keyword.toLowerCase()))
+    );
+  };
+
+  const daysIndex = findIndex(['days', 'nights', 'أيام', 'ليالي'], cleanLines);
+  const transferIndex = findIndex(['airport', 'pickup', 'transfer', 'drop-off', 'استقبال', 'توصيل'], cleanLines);
+  const hotelIndex = findIndex(['hotel', 'فندق', 'star', 'نجوم'], cleanLines);
+  const breakfastIndex = findIndex(['breakfast', 'إفطار'], cleanLines);
+  const taxIndex = findIndex(['tax', 'taxes', 'ضريبة'], cleanLines);
+  const toursIndex = findIndex(['tour', 'tours', 'جولات'], cleanLines);
+  const locationIndex = findIndex(['tbilisi', 'batumi', 'baku', 'gabala', 'trabzon', 'rize', 'istanbul', 'bursa', 'yerevan', 'sevan', 'tirana', 'belgrade', 'novi', 'باكو', 'قبالا', 'طرابزون', 'تبليسي', 'باتومي', 'اسطنبول', 'بورصة', 'يريفان', 'تيرانا', 'بلغراد'], cleanLines);
+
   return (
-    <div className="text-gray-600 font-tajawal mb-4 text-base leading-relaxed space-y-2">
-      {type === 'bosnia' && (
-        <>
-          <DescriptionItem icon={<CalendarDays {...iconProps} />} text={descriptionLines[0]} />
-          <DescriptionItem icon={<Hotel {...iconProps} />} text={descriptionLines[1]} />
-          <DescriptionItem icon={<Users {...iconProps} />} text={descriptionLines[2]} />
-          <DescriptionItem icon={<Car {...iconProps} />} text={descriptionLines[3]} />
-        </>
-      )}
+    <div className="text-gray-600 font-tajawal mb-4 space-y-2">
+      {daysIndex >= 0 && <DescriptionItem icon={getDaysNightsIcon()} text={cleanLines[daysIndex]} />}
+      {transferIndex >= 0 && <DescriptionItem icon={getTransferIcon()} text={cleanLines[transferIndex]} />}
+      {locationIndex >= 0 && <DescriptionItem icon={getLocationIcon()} text={cleanLines[locationIndex]} />}
+      {hotelIndex >= 0 && <DescriptionItem icon={getHotelIcon()} text={cleanLines[hotelIndex]} />}
+      {breakfastIndex >= 0 && <DescriptionItem icon={getBreakfastIcon()} text={cleanLines[breakfastIndex]} />}
+      {toursIndex >= 0 && <DescriptionItem icon={getToursIcon()} text={cleanLines[toursIndex]} />}
+      {taxIndex >= 0 && <DescriptionItem icon={getTaxIcon()} text={cleanLines[taxIndex]} />}
       
-      {type === 'istanbul' && (
-        <>
-          <DescriptionItem icon={<MapPin {...iconProps} />} text={descriptionLines[0]} />
-          <DescriptionItem icon={<Hotel {...iconProps} />} text={descriptionLines[1]} />
-          <DescriptionItem icon={<Users {...iconProps} />} text={descriptionLines[2]} />
-          <DescriptionItem icon={<Car {...iconProps} />} text={descriptionLines[3]} />
-          <DescriptionItem icon={<CalendarDays {...iconProps} />} text={descriptionLines[4]} />
-        </>
-      )}
-      
-      {type === 'azerbaijan' && (
-        <>
-          <DescriptionItem icon={<MapPin {...iconProps} />} text={descriptionLines[0]} />
-          <DescriptionItem icon={<Hotel {...iconProps} />} text={descriptionLines[1]} />
-          <DescriptionItem icon={<Users {...iconProps} />} text={descriptionLines[2]} />
-          <DescriptionItem icon={<Car {...iconProps} />} text={descriptionLines[3]} />
-          <DescriptionItem icon={<CalendarDays {...iconProps} />} text={descriptionLines[4]} />
-        </>
-      )}
-      
-      {type === 'northernTurkey' && (
-        <>
-          <DescriptionItem icon={<MapPin {...iconProps} />} text={descriptionLines[0]} />
-          <DescriptionItem icon={<CalendarDays {...iconProps} />} text={descriptionLines[1]} />
-          <DescriptionItem icon={<Hotel {...iconProps} />} text={descriptionLines[2]} />
-          <DescriptionItem icon={<Users {...iconProps} />} text={descriptionLines[3]} />
-          <DescriptionItem icon={<Car {...iconProps} />} text={descriptionLines[4]} />
-        </>
-      )}
-      
-      {type === 'georgia' && (
-        <>
-          <DescriptionItem icon={<MapPin {...iconProps} />} text={descriptionLines[0]} />
-          <DescriptionItem icon={<CalendarDays {...iconProps} />} text={descriptionLines[1]} />
-          <DescriptionItem icon={<Hotel {...iconProps} />} text={descriptionLines[2]} />
-          <DescriptionItem icon={<Users {...iconProps} />} text={descriptionLines[3]} />
-          <DescriptionItem icon={<Car {...iconProps} />} text={descriptionLines[4]} />
-          <DescriptionItem icon={<Map {...iconProps} />} text={descriptionLines[5]} />
-        </>
-      )}
-      
-      {type === 'armenia' && (
-        <>
-          <DescriptionItem icon={<MapPin {...iconProps} />} text={descriptionLines[0]} />
-          <DescriptionItem icon={<CalendarDays {...iconProps} />} text={descriptionLines[1]} />
-          <DescriptionItem icon={<Hotel {...iconProps} />} text={descriptionLines[2]} />
-          <DescriptionItem icon={<Users {...iconProps} />} text={descriptionLines[3]} />
-          <DescriptionItem icon={<Car {...iconProps} />} text={descriptionLines[4]} />
-          <DescriptionItem icon={<Map {...iconProps} />} text={descriptionLines[5]} />
-        </>
-      )}
-      
-      {type === 'albania' && (
-        <>
-          <DescriptionItem icon={<MapPin {...iconProps} />} text={descriptionLines[0]} />
-          <DescriptionItem icon={<CalendarDays {...iconProps} />} text={descriptionLines[1]} />
-          <DescriptionItem icon={<Hotel {...iconProps} />} text={descriptionLines[2]} />
-          <DescriptionItem icon={<Users {...iconProps} />} text={descriptionLines[3]} />
-          <DescriptionItem icon={<Car {...iconProps} />} text={descriptionLines[4]} />
-          <DescriptionItem icon={<Map {...iconProps} />} text={descriptionLines[5]} />
-        </>
-      )}
-      
-      {type === 'serbia' && (
-        <>
-          <DescriptionItem icon={<MapPin {...iconProps} />} text={descriptionLines[0]} />
-          <DescriptionItem icon={<CalendarDays {...iconProps} />} text={descriptionLines[1]} />
-          <DescriptionItem icon={<Hotel {...iconProps} />} text={descriptionLines[2]} />
-          <DescriptionItem icon={<Users {...iconProps} />} text={descriptionLines[3]} />
-          <DescriptionItem icon={<Car {...iconProps} />} text={descriptionLines[4]} />
-          <DescriptionItem icon={<Map {...iconProps} />} text={descriptionLines[5]} />
-        </>
-      )}
+      {/* Add remaining lines that weren't matched with specific icons */}
+      {cleanLines
+        .filter((_, i) => ![daysIndex, transferIndex, hotelIndex, breakfastIndex, taxIndex, toursIndex, locationIndex]
+          .includes(i) && i >= 0)
+        .map((line, index) => (
+          <DescriptionItem 
+            key={`other-${index}`}
+            icon={<Check {...iconProps} />} 
+            text={line}
+          />
+        ))
+      }
     </div>
   );
 };
