@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { createContext, useState, useEffect } from "react";
 import Index from "./pages/Index";
 import Packages from "./pages/Hotels"; // Renamed import but same file
+import Packages2 from "./pages/Packages2"; // New packages2 page
 import Flights from "./pages/Flights";
 import Visas from "./pages/Visas";
 import Cars from "./pages/Cars";
@@ -86,6 +87,7 @@ const App = () => {
               {/* Main Routes */}
               <Route path="/" element={<Index />} />
               <Route path="/package" element={<Packages />} />
+              <Route path="/package2" element={<Packages2 />} /> {/* New route */}
               {/* Redirect old hotels route to new package route */}
               <Route path="/hotels" element={<Navigate to="/package" replace />} />
               <Route path="/cruise" element={<Flights />} />
