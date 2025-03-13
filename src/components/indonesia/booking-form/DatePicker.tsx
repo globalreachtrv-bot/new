@@ -44,7 +44,7 @@ export function DatePicker({ form, isEnglish }: DatePickerProps) {
         render={({ field }) => (
           <FormItem className="flex flex-col">
             <FormLabel className={cn("text-white", isEnglish ? "" : "font-tajawal")}>
-              {isEnglish ? "Departure Date" : "تاريخ المغادرة"}
+              {isEnglish ? "Booking Date" : "تاريخ الحجز"}
             </FormLabel>
             <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
               <PopoverTrigger asChild>
