@@ -25,7 +25,7 @@ export const getIslandPackagesContent = (isEnglish: boolean) => ({
     },
     {
       title: isEnglish ? "Seychelles Wonder" : "روعة سيشل",
-      description: isEnglish ? "8 days of luxury" : "8 أيام من الفخامة",
+      description: isEnglish ? "7 Days\nLuxury Honeymoon Resorts\nIncludes Pick-up and Drop-off\nIncludes Breakfast\nIncludes Taxes" : "7 أيام\nمنتجعات فاخرة لشهر العسل\nتشمل خدمة الاستقبال والتوصيل\nتشمل وجبة الإفطار\nشاملة الضرائب",
       price: isEnglish ? "15,000 SAR" : "15,000 ريال",
       image: "/lovable-uploads/616930b4-8c8f-4d4c-a5ba-83962c657cae.png",
       link: "/seychelles-magic"
