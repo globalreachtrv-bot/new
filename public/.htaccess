@@ -14,5 +14,7 @@ RewriteRule ^(.*)$ index.html [QSA,L]
     Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"
     Header set Expires 0
+    # Set ETag to prevent caching
+    Header unset ETag
+    FileETag None
 </IfModule>
-
