@@ -22,6 +22,7 @@ import { UseFormReturn } from "react-hook-form";
 import { FormValues } from "./types";
 import { LanguageContext } from "../../../App";
 import { motion } from "framer-motion";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface DatePickerProps {
   form: UseFormReturn<FormValues>;
@@ -31,6 +32,7 @@ interface DatePickerProps {
 export function DatePicker({ form, isEnglish }: DatePickerProps) {
   const [calendarOpen, setCalendarOpen] = useState(false);
   const { isEnglish: contextIsEnglish } = useContext(LanguageContext);
+  const isMobile = useIsMobile();
 
   return (
     <motion.div
@@ -67,7 +69,10 @@ export function DatePicker({ form, isEnglish }: DatePickerProps) {
                   </Button>
                 </FormControl>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0 bg-slate-800 border-white/20" align="start">
+              <PopoverContent 
+                className={`w-auto p-0 bg-slate-800 border-white/20 ${isMobile ? 'max-w-[280px]' : ''}`} 
+                align="start"
+              >
                 <Calendar
                   mode="single"
                   selected={field.value}

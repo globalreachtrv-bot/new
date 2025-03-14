@@ -6,6 +6,7 @@ import { UseFormReturn } from "react-hook-form";
 import { FormValues, getPackageOptions } from "./types";
 import { useEffect } from "react";
 import { PackageItem } from "@/data/packages2Content";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface PackageSelectProps {
   form: UseFormReturn<FormValues>;
@@ -15,6 +16,7 @@ interface PackageSelectProps {
 
 export const PackageSelect = ({ form, isEnglish, selectedPackage }: PackageSelectProps) => {
   const packageOptions = getPackageOptions(isEnglish);
+  const isMobile = useIsMobile();
 
   const handlePackageChange = (value: string) => {
     const selectedPackage = packageOptions.find(p => p.name === value);
@@ -33,7 +35,7 @@ export const PackageSelect = ({ form, isEnglish, selectedPackage }: PackageSelec
   }, [selectedPackage, form]);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className={`grid gap-6 ${isMobile ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'}`}>
       <FormField
         control={form.control}
         name="packageType"

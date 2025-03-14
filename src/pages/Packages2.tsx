@@ -1,3 +1,4 @@
+
 import { Layout } from "@/components/layout/Layout";
 import { PackagesGrid } from "@/components/packages2/PackagesGrid";
 import { packagesData } from "@/data/packages2Content";
@@ -6,12 +7,16 @@ import { LanguageContext } from "@/App";
 import { motion } from "framer-motion";
 import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
 import { PackageItem } from "@/data/packages2Content";
+import { useIsMobile } from "@/hooks/use-mobile";
+
 const Packages2 = () => {
   const {
     isEnglish
   } = useContext(LanguageContext);
   const [selectedPackage, setSelectedPackage] = useState<PackageItem | null>(null);
   const bookingFormRef = useRef<HTMLDivElement>(null);
+  const isMobile = useIsMobile();
+  
   const handlePackageSelect = (pkg: PackageItem) => {
     setSelectedPackage(pkg);
     // Scroll to booking form
@@ -21,9 +26,10 @@ const Packages2 = () => {
       });
     }
   };
+  
   return <Layout>
       <div className="min-h-screen bg-gradient-to-b from-[#1A1F2C] to-[#2d3748] text-white">
-        <div className="container mx-auto px-4 py-16">
+        <div className={`container mx-auto px-4 ${isMobile ? 'py-6' : 'py-16'}`}>
           <motion.div initial={{
           opacity: 0,
           y: -20
@@ -33,7 +39,7 @@ const Packages2 = () => {
         }} transition={{
           duration: 0.5
         }} className="text-center mb-12">
-            <h1 className="text-4xl font-bold font-tajawal mb-4 my-[61px]">
+            <h1 className={`text-4xl font-bold font-tajawal mb-4 ${isMobile ? 'my-6 text-3xl' : 'my-[61px]'}`}>
               {isEnglish ? "Various Packages" : "باقات متنوعة"}
             </h1>
             <div className="w-24 h-1 bg-[#33C3F0] mx-auto"></div>
@@ -44,11 +50,12 @@ const Packages2 = () => {
           
           <PackagesGrid packages={packagesData} onPackageSelect={handlePackageSelect} />
           
-          <div ref={bookingFormRef} className="mt-20">
+          <div ref={bookingFormRef} className={`${isMobile ? 'mt-8' : 'mt-20'}`}>
             <Packages2BookingForm selectedPackage={selectedPackage} />
           </div>
         </div>
       </div>
     </Layout>;
 };
+
 export default Packages2;
