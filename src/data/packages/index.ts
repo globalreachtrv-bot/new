@@ -1,25 +1,24 @@
 
-import { PackageItem } from "./types";
-import { turkeyPackages } from "./turkeyPackages";
 import { balkanPackages } from "./balkanPackages";
-import { caucasusPackages } from "./caucasusPackages"; 
-import { asiaPackages } from "./asiaPackages";
+import { caucasusPackages } from "./caucasusPackages";
+import { turkeyPackages } from "./turkeyPackages";
 import { africaPackages } from "./africaPackages";
 import { sriLankaPackages } from "./sriLankaPackages";
 import { indiaPackages } from "./indiaPackages";
 import { vietnamPackages } from "./vietnamPackages";
+import { asiaPackages } from "./asiaPackages";
+import { PackageItem } from "./types";
 
-// Combine all package arrays
+// Combine all packages
 export const packagesData: PackageItem[] = [
-  ...turkeyPackages,
   ...balkanPackages,
   ...caucasusPackages,
-  ...asiaPackages,
+  ...turkeyPackages,
   ...africaPackages,
   ...sriLankaPackages,
   ...indiaPackages,
-  ...vietnamPackages
+  ...vietnamPackages,
+  ...asiaPackages
 ];
 
-// Re-export the PackageItem type
 export type { PackageItem } from "./types";
