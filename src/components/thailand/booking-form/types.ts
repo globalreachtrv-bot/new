@@ -29,3 +29,17 @@ export const packageOptionsAr = [
   { value: "bangkok-phuket", label: "بانكوك - بوكيت" },
   { value: "luxury-thailand", label: "تجربة تايلاند الفاخرة" },
 ];
+
+export interface BookingSectionProps {
+  bookings: any[];
+  isEnglish: boolean;
+  onSubmit: (formData: any) => void;
+  formLabels: {
+    name: string;
+    people: string;
+    date: string;
+    mobile: string;
+    email: string;
+    submit: string;
+  };
+}
