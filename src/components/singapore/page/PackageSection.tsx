@@ -12,7 +12,7 @@ export const PackageSection = ({ onBookNowClick }: { onBookNowClick: () => void 
       title: isEnglish ? "5 Days Package" : "باكج 5 أيام",
       description: isEnglish 
         ? "5 Days\n5-Star Hotel\nBreakfast Included\nAirport Transfers\nCity Tours" 
-        : "خمسة أيام\nفندق ميركيور آيكون سيتي سنتر\nشامل الإفطار\nشامل الاستقبال و التوديع\nشامل الجولات السياحية",
+        : "- 5 أيام\n- فندق ميركيور آيكون سيتي سنتر\n- شامل الإفطار\n- شامل الاستقبال و التوديع\n- شامل الجولات السياحية",
       price: isEnglish ? "From 3,000 ﷼" : "من 3,000 ﷼",
       image: "/lovable-uploads/19180e37-e7b7-496c-a358-04a1e2e8ff53.png"
     },
