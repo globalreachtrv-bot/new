@@ -14,7 +14,9 @@ export const getAsiaPackagesContent = (isEnglish: boolean) => ({
     {
       title: isEnglish ? "Thailand Adventure" : "تايلند",
       price: isEnglish ? "9,500 SAR" : "9,500 ريال",
-      description: isEnglish ? "10 days in the land of smiles with luxury resort and tours" : "10 أيام في أرض الابتسامات مع منتجع فاخر وجولات",
+      description: isEnglish 
+        ? "Resorts and Hotels\nFeatured hotels\nTransportation included\nInbound flights\nBreakfast\nTaxes included" 
+        : "منتجعات وفنادق\nفنادق مميزة\nيشمل المواصلات\nرحلات داخلية\nإفطار\nيشمل الضرائب",
       image: "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png",
       link: "/thailand-packages"
     },
