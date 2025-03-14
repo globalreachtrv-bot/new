@@ -2,17 +2,15 @@
 import { Phone, Mail, MapPin } from "lucide-react";
 
 interface ContactSectionProps {
-  title?: string; // Made title optional
+  title: string;
 }
 
 export const ContactSection = ({ title }: ContactSectionProps) => {
   return (
     <div>
-      {title && (
-        <h3 className="text-white font-tajawal font-bold text-lg mb-4 border-b border-white/20 pb-2">
-          {title}
-        </h3>
-      )}
+      <h3 className="text-white font-tajawal font-bold text-lg mb-4 border-b border-white/20 pb-2">
+        {title}
+      </h3>
       <div className="space-y-4">
         <a 
           href="tel:00966535199242" 
