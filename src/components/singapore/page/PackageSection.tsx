@@ -14,7 +14,7 @@ export const PackageSection = ({ onBookNowClick }: { onBookNowClick: () => void 
         ? "5 Days\n5-Star Hotel\nBreakfast Included\nAirport Transfers\nCity Tours" 
         : "خمسة أيام\nفندق ميركيور آيكون سيتي سنتر\nشامل الإفطار\nشامل الاستقبال و التوديع\nشامل الجولات السياحية",
       price: isEnglish ? "From 3,000 ﷼" : "من 3,000 ﷼",
-      image: "/lovable-uploads/95472127-29a4-4561-97bd-2b160d70a083.png"
+      image: "/lovable-uploads/19180e37-e7b7-496c-a358-04a1e2e8ff53.png"
     },
     {
       title: isEnglish ? "6 Days Package" : "باكج 6 أيام",
