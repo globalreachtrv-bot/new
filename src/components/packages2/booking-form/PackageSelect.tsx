@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { UseFormReturn } from "react-hook-form";
 import { FormValues, getPackageOptions } from "./types";
 import { useEffect } from "react";
-import { PackageItem } from "@/data/packages2Content";
+import { PackageItem } from "@/data/packages2/index";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 interface PackageSelectProps {
