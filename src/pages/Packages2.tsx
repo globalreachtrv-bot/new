@@ -2,13 +2,25 @@
 import { Layout } from "@/components/layout/Layout";
 import { PackagesGrid } from "@/components/packages2/PackagesGrid";
 import { packagesData } from "@/data/packages2Content";
-import { useContext } from "react";
+import { useContext, useState, useRef } from "react";
 import { LanguageContext } from "@/App";
 import { motion } from "framer-motion";
+import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
+import { PackageItem } from "@/data/packages2Content";
 
 const Packages2 = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const [selectedPackage, setSelectedPackage] = useState<PackageItem | null>(null);
+  const bookingFormRef = useRef<HTMLDivElement>(null);
   
+  const handlePackageSelect = (pkg: PackageItem) => {
+    setSelectedPackage(pkg);
+    // Scroll to booking form
+    if (bookingFormRef.current) {
+      bookingFormRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <Layout>
       <div className="min-h-screen bg-gradient-to-b from-[#1A1F2C] to-[#2d3748] text-white">
@@ -30,7 +42,11 @@ const Packages2 = () => {
             </p>
           </motion.div>
           
-          <PackagesGrid packages={packagesData} />
+          <PackagesGrid packages={packagesData} onPackageSelect={handlePackageSelect} />
+          
+          <div ref={bookingFormRef} className="mt-20">
+            <Packages2BookingForm selectedPackage={selectedPackage} />
+          </div>
         </div>
       </div>
     </Layout>

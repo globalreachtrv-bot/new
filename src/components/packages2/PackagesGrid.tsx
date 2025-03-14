@@ -6,15 +6,17 @@ import { useState } from "react";
 
 interface PackagesGridProps {
   packages: PackageItem[];
+  onPackageSelect?: (pkg: PackageItem) => void;
 }
 
-export const PackagesGrid = ({ packages }: PackagesGridProps) => {
+export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) => {
   const [selectedPackage, setSelectedPackage] = useState<PackageItem | null>(null);
 
   const handlePackageClick = (pkg: PackageItem) => {
     setSelectedPackage(pkg);
-    // Scroll to booking form or open modal if needed
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (onPackageSelect) {
+      onPackageSelect(pkg);
+    }
   };
 
   const container = {
@@ -39,6 +41,7 @@ export const PackagesGrid = ({ packages }: PackagesGridProps) => {
           key={pkg.id}
           package={pkg} 
           onClick={() => handlePackageClick(pkg)}
+          isSelected={selectedPackage?.id === pkg.id}
         />
       ))}
     </motion.div>

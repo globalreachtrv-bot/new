@@ -8,9 +8,10 @@ import { CalendarDays, Hotel, Users, Car, MapPin, Check, DollarSign, Info } from
 interface PackageCardProps {
   package: PackageItem;
   onClick: () => void;
+  isSelected?: boolean;
 }
 
-export const PackageCard = ({ package: pkg, onClick }: PackageCardProps) => {
+export const PackageCard = ({ package: pkg, onClick, isSelected = false }: PackageCardProps) => {
   const item = {
     hidden: { opacity: 0, y: 20 },
     show: { opacity: 1, y: 0 }
@@ -43,7 +44,7 @@ export const PackageCard = ({ package: pkg, onClick }: PackageCardProps) => {
       whileHover={{ y: -10, transition: { duration: 0.3 } }}
       className="h-full"
     >
-      <Card className="h-full flex flex-col overflow-hidden bg-white/10 backdrop-blur-sm border-white/20 text-white hover:bg-white/15 transition duration-300">
+      <Card className={`h-full flex flex-col overflow-hidden ${isSelected ? 'bg-white/20 ring-2 ring-[#33C3F0]' : 'bg-white/10'} backdrop-blur-sm border-white/20 text-white hover:bg-white/15 transition duration-300`}>
         <div className="relative h-48 overflow-hidden">
           <img 
             src={pkg.image} 
@@ -107,9 +108,9 @@ export const PackageCard = ({ package: pkg, onClick }: PackageCardProps) => {
           >
             <Button 
               onClick={onClick}
-              className="bg-gradient-to-r from-[#33C3F0] to-[#33C3F0]/70 hover:from-[#33C3F0]/90 hover:to-[#33C3F0]/60 text-white border-none font-tajawal"
+              className={`${isSelected ? 'bg-gradient-to-r from-green-500 to-green-600' : 'bg-gradient-to-r from-[#33C3F0] to-[#33C3F0]/70'} hover:from-[#33C3F0]/90 hover:to-[#33C3F0]/60 text-white border-none font-tajawal`}
             >
-              احجز الآن
+              {isSelected ? "تم الاختيار" : "احجز الآن"}
             </Button>
           </motion.div>
         </CardFooter>
