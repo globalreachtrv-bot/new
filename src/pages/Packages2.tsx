@@ -9,7 +9,8 @@ import { Packages2BookingForm } from "@/components/packages2/Packages2BookingFor
 import { PackageItem } from "@/data/packages2Content";
 import { useIsMobile } from "@/hooks/use-mobile";
 
-const Packages2 = () => {
+// Renamed to Packages for semantic consistency
+const Packages = () => {
   const {
     isEnglish
   } = useContext(LanguageContext);
@@ -58,4 +59,4 @@ const Packages2 = () => {
     </Layout>;
 };
 
-export default Packages2;
+export default Packages;

@@ -6,7 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { createContext, useState, useEffect } from "react";
 import Index from "./pages/Index";
-import Packages2 from "./pages/Packages2"; // Package page
+import Packages from "./pages/Packages2"; // Renamed for clarity while keeping the file name
 import Flights from "./pages/Flights";
 import Visas from "./pages/Visas";
 import Cars from "./pages/Cars";
@@ -85,7 +85,7 @@ const App = () => {
             <Routes>
               {/* Main Routes */}
               <Route path="/" element={<Index />} />
-              <Route path="/package" element={<Packages2 />} />
+              <Route path="/package" element={<Packages />} />
               {/* Redirect old package2 route to new package route */}
               <Route path="/package2" element={<Navigate to="/package" replace />} />
               <Route path="/cruise" element={<Flights />} />
@@ -143,8 +143,9 @@ const App = () => {
 
               {/* Redirect old routes */}
               <Route path="/london" element={<Navigate to="/contact" replace />} />
-              <Route path="/package" element={<Navigate to="/package2" replace />} />
-              <Route path="/hotels" element={<Navigate to="/package2" replace />} />
+              {/* Remove this redirect as it creates a circular dependency */}
+              {/* <Route path="/package" element={<Navigate to="/package2" replace />} /> */}
+              <Route path="/hotels" element={<Navigate to="/package" replace />} />
 
               {/* 404 Route */}
               <Route path="*" element={<NotFound />} />
