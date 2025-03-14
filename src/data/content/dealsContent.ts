@@ -26,7 +26,7 @@ export const getHotDealsContent = (isEnglish: boolean) => ({
     {
       title: isEnglish ? "London Joy" : "متعة لندن",
       price: isEnglish ? "Starting from 4,249 SAR" : "تبدأ من 4,249 ريال",
-      description: isEnglish ? "7 days in the city of fog" : "7 أيام في مدينة الضباب",
+      description: isEnglish ? "7 days\nSelected hotels\nDistinctive hotels\nBreakfast included\nTax included" : "7 أيام\nفنادق مختارة\nفنادق مميزة\nإفطار مجاني\nشامل الضريبة",
       image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
       link: "/london-tour"
     }
