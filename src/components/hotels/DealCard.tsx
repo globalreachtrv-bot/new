@@ -104,8 +104,12 @@ export const DealCard = ({
         </div>
         
         {showCornerLabel && (
-          <div className="absolute top-0 left-0 bg-[#ea384c] text-white py-1 px-4 shadow-md font-tajawal font-medium text-xs transform rotate-0 translate-y-0 origin-top-left z-10">
-            {isEnglish ? "In April" : "في أبريل"}
+          <div className="absolute top-0 left-0 w-36 h-36 overflow-hidden">
+            <div className="absolute top-0 left-0 w-[150%] bg-gradient-to-r from-[#ea384c] to-[#e6264b] text-white py-1 -rotate-45 origin-top-left transform translate-x-[-25%] translate-y-[70%] shadow-lg z-10 flex items-center justify-center">
+              <span className="text-white font-bold tracking-wider px-6 py-1 text-xs rotate-45">
+                {isEnglish ? "In April" : "في أبريل"}
+              </span>
+            </div>
           </div>
         )}
         
