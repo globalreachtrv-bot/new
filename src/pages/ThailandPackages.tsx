@@ -1,5 +1,5 @@
 
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
@@ -15,6 +15,20 @@ import { ThailandCallToAction } from "@/components/thailand/ThailandCallToAction
 const ThailandPackages = () => {
   const { isEnglish } = useContext(LanguageContext);
   const text = useThailandContent();
+  const [bookings, setBookings] = useState<any[]>([]);
+  
+  const formLabels = {
+    name: isEnglish ? "Full Name" : "الاسم الكامل",
+    people: isEnglish ? "Number of Guests" : "عدد الضيوف",
+    date: isEnglish ? "Travel Date" : "تاريخ السفر",
+    mobile: isEnglish ? "Phone Number" : "رقم الهاتف",
+    email: isEnglish ? "Email Address" : "البريد الإلكتروني",
+    submit: isEnglish ? "Book Now" : "احجز الآن"
+  };
+  
+  const handleSubmit = (formData: any) => {
+    setBookings([...bookings, formData]);
+  };
   
   return (
     <PageBackground backgroundImage="/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png">
@@ -73,7 +87,12 @@ const ThailandPackages = () => {
             transition={{ duration: 0.6 }}
             className="mt-16"
           >
-            <BookingSection isEnglish={isEnglish} />
+            <BookingSection 
+              isEnglish={isEnglish} 
+              bookings={bookings}
+              onSubmit={handleSubmit}
+              formLabels={formLabels}
+            />
           </motion.div>
         </div>
       </motion.div>
