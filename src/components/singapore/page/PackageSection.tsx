@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "../../../App";
 import { motion } from "framer-motion";
@@ -27,10 +26,10 @@ export const PackageSection = ({ onBookNowClick }: { onBookNowClick: () => void 
     {
       title: isEnglish ? "8 Days Package" : "باكج 8 أيام",
       description: isEnglish 
-        ? "8 Days\n5-Star Hotel\nBreakfast Included\nAirport Transfers\nCity Tours" 
-        : "8 أيام\nفندق 5 نجوم\nشامل الإفطار\nشامل الاستقبال والتوديع\nشامل الجولات السياحية",
+        ? "8 Days\nNovotel Kitchener Hotel\nBreakfast Included\nMeet and Greet\nSightseeing Included" 
+        : "- 8 أيام\n- فندق نوفوتيل كيتشنر\n- شامل الإفطار\n- شامل الاستقبال والتوديع\n- شامل الجولات السياحية",
       price: isEnglish ? "From 5,600 ﷼" : "من 5,600 ﷼",
-      image: "/lovable-uploads/990eb21b-9a7d-4024-9bf9-2cd329f4c6dd.png"
+      image: "/lovable-uploads/c1f54471-ff60-4308-83d4-6da484394928.png"
     }
   ];
 
