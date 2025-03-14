@@ -1,4 +1,6 @@
 
+import { z } from "zod";
+
 export const packages = [
   { name: "5 Days Package", price: "800" },
   { name: "6 Days Package", price: "1,200" },
@@ -20,8 +22,6 @@ export interface FormValues {
   phone: string;
   guests: string;
 }
-
-import { z } from "zod";
 
 export const formSchema = z.object({
   packageType: z.string().min(1, { message: "Please select a package" }),

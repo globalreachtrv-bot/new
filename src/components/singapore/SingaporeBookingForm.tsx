@@ -5,10 +5,10 @@ import { Form } from "@/components/ui/form";
 import { useContext } from "react";
 import { LanguageContext } from "../../App";
 import { toast } from "sonner";
-import { FormValues, formSchema } from "../london/booking-form/types";
+import { FormValues, formSchema } from "./booking-form/types";
 import { PackageSelect } from "./booking-form/PackageSelect";
-import { DatePicker } from "../london/booking-form/DatePicker";
-import { PersonalInfoFields } from "../london/booking-form/PersonalInfoFields";
+import { DatePicker } from "./booking-form/DatePicker";
+import { PersonalInfoFields } from "./booking-form/PersonalInfoFields";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
