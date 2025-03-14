@@ -61,7 +61,7 @@ export const PackageSelect = ({ form, isEnglish }: PackageSelectProps) => {
             <FormControl>
               <Input 
                 readOnly
-                value={field.value ? `${field.value} ${isEnglish ? "SAR" : "ريال"}` : ""}
+                value={field.value || ""}
                 className="font-tajawal bg-gray-100"
               />
             </FormControl>

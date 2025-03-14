@@ -76,7 +76,7 @@ export const HotelSelect = ({ form, isEnglish, selectedHotel }: HotelSelectProps
             <FormControl>
               <Input 
                 readOnly
-                value={field.value ? `${field.value} ${isEnglish ? "SAR" : "ريال"}` : ""}
+                value={field.value || ""}
                 className="font-tajawal bg-gray-100"
               />
             </FormControl>

@@ -57,7 +57,7 @@ export const PackageSelect = ({ form, isEnglish, selectedPackage }: PackageSelec
               <SelectContent className="bg-white max-h-[300px]">
                 {packages.map((pkg) => (
                   <SelectItem key={pkg.name} value={pkg.name} className="font-tajawal">
-                    {pkg.name} - {pkg.price} {isEnglish ? "SAR" : "ريال"}
+                    {pkg.name}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -78,7 +78,7 @@ export const PackageSelect = ({ form, isEnglish, selectedPackage }: PackageSelec
             <FormControl>
               <Input 
                 readOnly
-                value={field.value ? `${field.value} ${isEnglish ? "SAR" : "ريال"}` : ""}
+                value={field.value || ""}
                 className="font-tajawal bg-gray-100"
               />
             </FormControl>

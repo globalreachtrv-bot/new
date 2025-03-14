@@ -11,9 +11,12 @@ export const HotelPriceDisplay = ({ price }: HotelPriceDisplayProps) => {
   
   if (!price) return null;
   
+  // Remove any existing SAR/ريال from the price string
+  const cleanPrice = price.replace(/ SAR$/, '').replace(/ ريال$/, '');
+  
   return (
     <p className="text-[#ea384c] font-bold font-tajawal text-lg">
-      {price} {isEnglish ? "SAR" : "ريال"}
+      {cleanPrice} {isEnglish ? "SAR" : "ريال"}
     </p>
   );
 };
