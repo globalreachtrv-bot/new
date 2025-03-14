@@ -7,6 +7,7 @@ import { asiaPackages } from "./asiaPackages";
 import { africaPackages } from "./africaPackages";
 import { sriLankaPackages } from "./sriLankaPackages";
 import { indiaPackages } from "./indiaPackages";
+import { vietnamPackages } from "./vietnamPackages";
 
 // Combine all package arrays
 export const packagesData: PackageItem[] = [
@@ -16,7 +17,8 @@ export const packagesData: PackageItem[] = [
   ...asiaPackages,
   ...africaPackages,
   ...sriLankaPackages,
-  ...indiaPackages
+  ...indiaPackages,
+  ...vietnamPackages
 ];
 
 // Re-export the PackageItem type
