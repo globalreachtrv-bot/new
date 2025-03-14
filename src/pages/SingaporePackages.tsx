@@ -1,5 +1,5 @@
 
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { HeroBanner } from "@/components/singapore/page/HeroBanner";
@@ -8,11 +8,24 @@ import { PackageSection } from "@/components/singapore/page/PackageSection";
 import { BookingSection } from "@/components/singapore/page/BookingSection";
 import { CallToAction } from "@/components/singapore/page/CallToAction";
 
+interface Package {
+  title: string;
+  description: string;
+  price: string;
+  image: string;
+}
+
 const SingaporePackages = () => {
   const { isEnglish } = useContext(LanguageContext);
+  const [selectedPackage, setSelectedPackage] = useState<Package | null>(null);
 
   const scrollToBookingForm = () => {
     document.getElementById('booking-form')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleBookNowClick = (pkg: Package) => {
+    setSelectedPackage(pkg);
+    scrollToBookingForm();
   };
 
   return (
@@ -23,8 +36,8 @@ const SingaporePackages = () => {
 
       <div className="container mx-auto px-4 py-12">
         <WhyChooseSingapore />
-        <PackageSection onBookNowClick={scrollToBookingForm} />
-        <BookingSection />
+        <PackageSection onBookNowClick={handleBookNowClick} />
+        <BookingSection selectedPackage={selectedPackage} />
       </div>
 
       <CallToAction />

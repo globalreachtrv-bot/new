@@ -4,7 +4,18 @@ import { LanguageContext } from "../../../App";
 import { motion } from "framer-motion";
 import { SingaporeBookingForm } from "@/components/singapore/SingaporeBookingForm";
 
-export const BookingSection = () => {
+interface Package {
+  title: string;
+  description: string;
+  price: string;
+  image: string;
+}
+
+interface BookingSectionProps {
+  selectedPackage: Package | null;
+}
+
+export const BookingSection = ({ selectedPackage }: BookingSectionProps) => {
   const { isEnglish } = useContext(LanguageContext);
 
   return (
@@ -20,7 +31,7 @@ export const BookingSection = () => {
         {isEnglish ? "Book Your Singapore Adventure" : "احجز مغامرتك في سنغافورة"}
       </h2>
       <div className="w-16 h-1 bg-gradient-to-r from-[#33C3F0] to-[#6366F1] mx-auto mb-8 rounded-full"></div>
-      <SingaporeBookingForm />
+      <SingaporeBookingForm selectedPackage={selectedPackage} />
     </motion.div>
   );
 };

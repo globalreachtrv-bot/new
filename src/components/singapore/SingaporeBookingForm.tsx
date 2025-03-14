@@ -1,7 +1,7 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { LanguageContext } from "../../App";
 import { Form } from "@/components/ui/form";
 import { toast } from "@/hooks/use-toast";
@@ -11,7 +11,18 @@ import { SingaporeDatePicker } from "./booking-form/SingaporeDatePicker";
 import { SingaporePersonalInfoFields } from "./booking-form/SingaporePersonalInfoFields";
 import { SingaporeSubmitButton } from "./booking-form/SingaporeSubmitButton";
 
-export const SingaporeBookingForm = () => {
+interface Package {
+  title: string;
+  description: string;
+  price: string;
+  image: string;
+}
+
+interface SingaporeBookingFormProps {
+  selectedPackage: Package | null;
+}
+
+export const SingaporeBookingForm = ({ selectedPackage }: SingaporeBookingFormProps) => {
   const { isEnglish } = useContext(LanguageContext);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -23,6 +34,20 @@ export const SingaporeBookingForm = () => {
       guests: "2",
     },
   });
+
+  // Update form when selectedPackage changes
+  useEffect(() => {
+    if (selectedPackage) {
+      // Get the package name without "From" or "من" prefix and without the price
+      const packageName = selectedPackage.title;
+      form.setValue("packageType", packageName);
+      
+      // Get price without "From" or "من" prefix
+      const priceString = selectedPackage.price;
+      const priceValue = priceString.replace(isEnglish ? "From " : "من ", "").replace(" ﷼", "");
+      form.setValue("price", priceValue);
+    }
+  }, [selectedPackage, form, isEnglish]);
 
   const onSubmit = async (data: FormValues) => {
     setIsSubmitting(true);

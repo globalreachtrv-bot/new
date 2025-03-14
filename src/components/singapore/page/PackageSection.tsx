@@ -2,10 +2,16 @@
 import { useContext } from "react";
 import { LanguageContext } from "../../../App";
 import { motion } from "framer-motion";
-import { PackageCard } from "@/components/home/PackageCard";
 import { PackageDescription } from "@/components/hotels/PackageDescription";
 
-export const PackageSection = ({ onBookNowClick }: { onBookNowClick: () => void }) => {
+interface Package {
+  title: string;
+  description: string;
+  price: string;
+  image: string;
+}
+
+export const PackageSection = ({ onBookNowClick }: { onBookNowClick: (pkg: Package) => void }) => {
   const { isEnglish } = useContext(LanguageContext);
 
   const packages = [
@@ -80,7 +86,7 @@ export const PackageSection = ({ onBookNowClick }: { onBookNowClick: () => void 
                 <div className="flex justify-between items-center">
                   <span className="text-lg font-bold text-[#33C3F0] font-tajawal">{pkg.price}</span>
                   <button 
-                    onClick={onBookNowClick}
+                    onClick={() => onBookNowClick(pkg)}
                     className="bg-gradient-to-r from-[#33C3F0] to-[#6366F1] text-white px-4 py-2 rounded-full font-medium transition-all duration-300 hover:shadow-lg transform hover:scale-105 font-tajawal"
                   >
                     {isEnglish ? "Book Now" : "احجز الآن"}
