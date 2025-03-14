@@ -19,7 +19,7 @@ export const getHotDealsContent = (isEnglish: boolean) => ({
     {
       title: isEnglish ? "Moscow Beauty" : "جمال موسكو",
       price: isEnglish ? "Starting from 2,562 SAR" : "تبدأ من 2,562 ريال",
-      description: isEnglish ? "8 days exploring Moscow landmarks" : "8 أيام في استكشاف معالم موسكو",
+      description: isEnglish ? "8 days\nSelected hotels\nFeatured hotels\nBreakfast included\nTax included" : "8 أيام\nفنادق مختارة\nفنادق مميزة\nإفطار مجاني\nشامل الضريبة",
       image: "https://images.unsplash.com/photo-1513326738677-b964603b136d",
       link: "/moscow-offers"
     },
