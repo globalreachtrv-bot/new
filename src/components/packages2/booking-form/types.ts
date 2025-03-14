@@ -59,4 +59,5 @@ export const getPackageOptions = (isEnglish: boolean) => [
   { name: "باكج سريلانكا", price: "4900" },
   { name: "باكج الهند", price: "5760" },
   { name: "باكج فيتنام", price: "6699" },
+  { name: "باكج البرتغال", price: "8960" },
 ];
