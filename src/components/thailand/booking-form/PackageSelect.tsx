@@ -2,9 +2,8 @@
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { UseFormReturn } from "react-hook-form";
 import { FormValues, packageOptions, packageOptionsAr } from "./types";
-import { CheckCircle, Package } from "lucide-react";
-import { motion } from "framer-motion";
 import { useState } from "react";
+import { PackageOption } from "./PackageOption";
 
 interface PackageSelectProps {
   form: UseFormReturn<FormValues>;
@@ -32,26 +31,13 @@ export const PackageSelect = ({ form, isEnglish }: PackageSelectProps) => {
           <FormControl>
             <div className="space-y-3">
               {options.map((option) => (
-                <motion.div
+                <PackageOption
                   key={option.value}
-                  className={`flex items-center p-3 rounded-lg border cursor-pointer transition-all ${
-                    selectedPackage === option.value
-                      ? "bg-gradient-to-r from-green-500/30 to-green-600/20 border-green-400/50"
-                      : "bg-white/10 border-white/20 hover:bg-white/15"
-                  }`}
-                  onClick={() => handlePackageSelect(option.value)}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  <div className="flex-1">
-                    <p className="text-white font-medium">{option.label}</p>
-                  </div>
-                  {selectedPackage === option.value ? (
-                    <CheckCircle className="h-5 w-5 text-green-400" />
-                  ) : (
-                    <Package className="h-5 w-5 text-white/70" />
-                  )}
-                </motion.div>
+                  label={option.label}
+                  value={option.value}
+                  isSelected={selectedPackage === option.value}
+                  onSelect={() => handlePackageSelect(option.value)}
+                />
               ))}
             </div>
           </FormControl>
