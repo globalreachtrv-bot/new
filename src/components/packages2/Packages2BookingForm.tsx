@@ -1,3 +1,4 @@
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Form } from "@/components/ui/form";
@@ -78,10 +79,10 @@ export function Packages2BookingForm({
       }} transition={{
         duration: 0.3
       }} className="space-y-2">
-          <h2 className="text-2xl font-bold text-white font-tajawal mb-6 py-0 px-[234px] my-[29px] mx-[143px]">
+          <h2 className="text-2xl font-bold text-white font-tajawal mb-6 text-center">
             {isEnglish ? "Book Your Package" : "احجز الباقة السياحية"}
           </h2>
-          <div className="bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20 space-y-6 py-[32px] mx-[143px] px-[160px]">
+          <div className="bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20 space-y-6 max-w-3xl mx-auto">
             <PackageSelect form={form} isEnglish={isEnglish} selectedPackage={selectedPackage} />
             <DatePicker form={form} isEnglish={isEnglish} />
             <PersonalInfoFields form={form} isEnglish={isEnglish} />
