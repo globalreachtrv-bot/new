@@ -44,7 +44,7 @@ export const ContactSection = ({
             }} transition={{
               duration: 0.5,
               delay: 0.1
-            }} className="text-xl md:text-2xl mb-4 font-tajawal font-bold">
+            }} className="text-xl md:text-2xl mb-4 font-tajawal font-bold text-white">
                 {isEnglish ? "Contact us via WhatsApp" : "تواصل معنا عبر الواتساب"}
               </motion.h3>
             </div>
