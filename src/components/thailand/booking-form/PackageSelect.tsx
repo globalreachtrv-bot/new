@@ -1,9 +1,10 @@
 
-import { FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
+import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { UseFormReturn } from "react-hook-form";
-import { FormValues, packages, packagesAr } from "./types";
+import { FormValues, packageOptions, packageOptionsAr } from "./types";
+import { CheckCircle, Package } from "lucide-react";
+import { motion } from "framer-motion";
+import { useState } from "react";
 
 interface PackageSelectProps {
   form: UseFormReturn<FormValues>;
@@ -11,63 +12,52 @@ interface PackageSelectProps {
 }
 
 export const PackageSelect = ({ form, isEnglish }: PackageSelectProps) => {
-  const packageList = isEnglish ? packages : packagesAr;
+  const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
+  const options = isEnglish ? packageOptions : packageOptionsAr;
 
-  const handlePackageChange = (value: string) => {
-    const selectedPackage = packageList.find(p => p.name === value);
+  const handlePackageSelect = (value: string) => {
+    setSelectedPackage(value);
     form.setValue("packageType", value);
-    if (selectedPackage) {
-      form.setValue("price", selectedPackage.price);
-    }
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <FormField
-        control={form.control}
-        name="packageType"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel className="font-tajawal">
-              {isEnglish ? "Select Package" : "اختر الباكج"}
-            </FormLabel>
-            <Select onValueChange={handlePackageChange} defaultValue={field.value}>
-              <FormControl>
-                <SelectTrigger className="bg-white font-tajawal">
-                  <SelectValue placeholder={isEnglish ? "Select Package" : "اختر الباكج"} />
-                </SelectTrigger>
-              </FormControl>
-              <SelectContent className="bg-white">
-                {packageList.map((pkg) => (
-                  <SelectItem key={pkg.name} value={pkg.name} className="font-tajawal">
-                    {pkg.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <FormMessage className="font-tajawal" />
-          </FormItem>
-        )}
-      />
-
-      <FormField
-        control={form.control}
-        name="price"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel className="font-tajawal">
-              {isEnglish ? "Price (SAR)" : "السعر (ريال)"}
-            </FormLabel>
-            <FormControl>
-              <Input 
-                readOnly
-                value={field.value || ""}
-                className="font-tajawal bg-gray-100"
-              />
-            </FormControl>
-          </FormItem>
-        )}
-      />
-    </div>
+    <FormField
+      control={form.control}
+      name="packageType"
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel className="block text-white mb-2 font-medium">
+            {isEnglish ? "Select Package" : "اختر الباقة"}
+          </FormLabel>
+          <FormControl>
+            <div className="space-y-3">
+              {options.map((option) => (
+                <motion.div
+                  key={option.value}
+                  className={`flex items-center p-3 rounded-lg border cursor-pointer transition-all ${
+                    selectedPackage === option.value
+                      ? "bg-gradient-to-r from-green-500/30 to-green-600/20 border-green-400/50"
+                      : "bg-white/10 border-white/20 hover:bg-white/15"
+                  }`}
+                  onClick={() => handlePackageSelect(option.value)}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <div className="flex-1">
+                    <p className="text-white font-medium">{option.label}</p>
+                  </div>
+                  {selectedPackage === option.value ? (
+                    <CheckCircle className="h-5 w-5 text-green-400" />
+                  ) : (
+                    <Package className="h-5 w-5 text-white/70" />
+                  )}
+                </motion.div>
+              ))}
+            </div>
+          </FormControl>
+          <FormMessage className="text-red-400 text-sm mt-1" />
+        </FormItem>
+      )}
+    />
   );
 };

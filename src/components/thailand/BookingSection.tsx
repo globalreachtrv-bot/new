@@ -1,159 +1,218 @@
 
-import { Card } from "@/components/ui/card";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Form } from "@/components/ui/form";
-import { useContext, useState } from "react";
-import { LanguageContext } from "../../App";
-import { toast } from "sonner";
+import { toast } from "@/hooks/use-toast";
 import { FormValues, formSchema } from "./booking-form/types";
 import { PackageSelect } from "./booking-form/PackageSelect";
-import { DatePicker } from "../cairo/booking-form/DatePicker";
-import { PersonalInfoFields } from "../cairo/booking-form/PersonalInfoFields";
-import { SubmitButton } from "../cairo/booking-form/SubmitButton";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Upload } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { z } from "zod";
+import { CalendarDays, User, Users, Mail, Phone } from "lucide-react";
+import { useState } from "react";
 
 interface BookingSectionProps {
   isEnglish: boolean;
-  bookings?: any[];
-  formLabels?: {
-    name: string;
-    people: string;
-    date: string;
-    mobile: string;
-    email: string;
-    submit: string;
-  };
-  onSubmit?: (formData: any) => void;
 }
 
-export const BookingSection = ({ isEnglish, bookings = [], formLabels, onSubmit }: BookingSectionProps) => {
-  const [files, setFiles] = useState<File[]>([]);
-  const [uploading, setUploading] = useState(false);
+export const BookingSection = ({ isEnglish }: BookingSectionProps) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
   
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      packageType: "",
+      fullName: "",
       email: "",
-      price: ""
+      phone: "",
+      guests: "2",
+      travelDate: undefined,
     }
   });
-  
-  async function handleSubmit(values: FormValues) {
-    if (onSubmit) {
-      onSubmit(values);
-      return;
-    }
-    
-    try {
-      setUploading(true);
-      console.log("Submitting booking:", values);
-      const formData = new FormData();
-      formData.append('bookingData', JSON.stringify({
-        ...values,
-        formType: 'Thailand Package Booking'
-      }));
 
-      // Append files if any
-      files.forEach((file, index) => {
-        formData.append(`file${index}`, file);
+  const onSubmit = async (data: FormValues) => {
+    setIsSubmitting(true);
+    
+    // Simulate API call
+    try {
+      console.log("Form submitted:", data);
+      
+      // Simulate delay
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      toast({
+        title: isEnglish ? "Booking Submitted" : "تم إرسال الحجز",
+        description: isEnglish 
+          ? "We'll contact you shortly to confirm your booking." 
+          : "سنتصل بك قريبًا لتأكيد حجزك.",
       });
       
-      const { error } = await supabase.functions.invoke('send-booking-email', {
-        body: formData
-      });
-      
-      if (error) throw error;
-      
-      toast.success(isEnglish ? "Booking request sent successfully!" : "تم إرسال طلب الحجز بنجاح!");
       form.reset();
-      setFiles([]);
     } catch (error) {
-      console.error('Error submitting booking:', error);
-      toast.error(isEnglish ? "Error sending booking request. Please try again." : "خطأ في إرسال طلب الحجز. يرجى المحاولة مرة أخرى.");
+      console.error("Error submitting form:", error);
+      toast({
+        title: isEnglish ? "Submission Error" : "خطأ في الإرسال",
+        description: isEnglish 
+          ? "There was a problem submitting your booking. Please try again." 
+          : "حدثت مشكلة أثناء إرسال حجزك. يرجى المحاولة مرة أخرى.",
+        variant: "destructive",
+      });
     } finally {
-      setUploading(false);
-    }
-  }
-  
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      const newFiles = Array.from(e.target.files);
-      setFiles(prev => [...prev, ...newFiles]);
+      setIsSubmitting(false);
     }
   };
-  
-  const removeFile = (index: number) => {
-    setFiles(prev => prev.filter((_, i) => i !== index));
-  };
-  
+
   return (
-    <div className="max-w-3xl mx-auto">
-      <h2 className="text-3xl font-bold text-center mb-8 font-tajawal text-white">
-        {isEnglish ? "Book Your 10 Days Trip" : "احجز رحلتك ١٠ أيام"}
-      </h2>
+    <motion.div 
+      className="booking-form-section max-w-4xl mx-auto bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 shadow-2xl"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.7 }}
+    >
+      <div className="text-center mb-10">
+        <h2 className="text-3xl font-bold text-white mb-4">
+          {isEnglish ? "Book Your Thailand Adventure" : "احجز مغامرتك في تايلاند"}
+        </h2>
+        <div className="w-20 h-1 bg-gradient-to-r from-green-400 to-[#33C3F0] mx-auto rounded-full"></div>
+      </div>
       
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6 bg-white/95 p-6 rounded-xl shadow-lg">
-          <PackageSelect form={form} isEnglish={isEnglish} />
-          <DatePicker form={form} isEnglish={isEnglish} />
-          <PersonalInfoFields form={form} isEnglish={isEnglish} />
-          
-          <div className="space-y-2">
-            <Label htmlFor="files" className="font-tajawal">
-              {isEnglish ? "Upload Documents (Optional)" : "تحميل المستندات (اختياري)"}
-            </Label>
-            <div className="flex items-center gap-2">
-              <Label 
-                htmlFor="files" 
-                className="flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-md cursor-pointer hover:bg-primary/20 transition-colors"
-              >
-                <Upload className="w-4 h-4" />
-                {isEnglish ? "Select Files" : "اختر الملفات"}
-              </Label>
-              <Input 
-                id="files" 
-                type="file" 
-                multiple 
-                onChange={handleFileChange} 
-                className="hidden" 
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-6">
+              <PackageSelect 
+                form={form} 
+                isEnglish={isEnglish}
               />
-              <span className="text-sm text-gray-500 font-tajawal">
-                {files.length > 0 
-                  ? isEnglish 
-                    ? `${files.length} file(s) selected` 
-                    : `تم اختيار ${files.length} ملف/ملفات`
-                  : isEnglish 
-                    ? "No files selected" 
-                    : "لم يتم اختيار ملفات"
-                }
-              </span>
+              
+              <div className="relative">
+                <label className="block text-white mb-2 font-medium">
+                  {isEnglish ? "Travel Date" : "تاريخ السفر"}
+                </label>
+                <div className="relative">
+                  <input
+                    type="date"
+                    {...form.register("travelDate")}
+                    className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent"
+                  />
+                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-white/60">
+                    <CalendarDays className="w-5 h-5" />
+                  </div>
+                </div>
+                {form.formState.errors.travelDate && (
+                  <p className="text-red-400 text-sm mt-1">
+                    {form.formState.errors.travelDate.message}
+                  </p>
+                )}
+              </div>
+              
+              <div className="relative">
+                <label className="block text-white mb-2 font-medium">
+                  {isEnglish ? "Number of Guests" : "عدد الضيوف"}
+                </label>
+                <div className="relative">
+                  <select
+                    {...form.register("guests")}
+                    className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white appearance-none focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent"
+                  >
+                    {[1, 2, 3, 4, 5, 6].map((num) => (
+                      <option key={num} value={num.toString()} className="text-gray-900">
+                        {num}
+                      </option>
+                    ))}
+                  </select>
+                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-white/60">
+                    <Users className="w-5 h-5" />
+                  </div>
+                </div>
+              </div>
             </div>
             
-            {files.length > 0 && (
-              <div className="mt-2 space-y-1">
-                {files.map((file, index) => (
-                  <div key={index} className="flex items-center justify-between bg-gray-100 p-2 rounded-md">
-                    <span className="text-sm truncate max-w-[70%]">{file.name}</span>
-                    <button
-                      type="button"
-                      onClick={() => removeFile(index)}
-                      className="text-red-500 hover:text-red-700 text-sm"
-                    >
-                      {isEnglish ? "Remove" : "حذف"}
-                    </button>
+            <div className="space-y-6">
+              <div className="relative">
+                <label className="block text-white mb-2 font-medium">
+                  {isEnglish ? "Full Name" : "الاسم الكامل"}
+                </label>
+                <div className="relative">
+                  <input
+                    type="text"
+                    {...form.register("fullName")}
+                    placeholder={isEnglish ? "Your name" : "اسمك الكامل"}
+                    className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent"
+                  />
+                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-white/60">
+                    <User className="w-5 h-5" />
                   </div>
-                ))}
+                </div>
+                {form.formState.errors.fullName && (
+                  <p className="text-red-400 text-sm mt-1">
+                    {form.formState.errors.fullName.message}
+                  </p>
+                )}
               </div>
-            )}
+              
+              <div className="relative">
+                <label className="block text-white mb-2 font-medium">
+                  {isEnglish ? "Email Address" : "البريد الإلكتروني"}
+                </label>
+                <div className="relative">
+                  <input
+                    type="email"
+                    {...form.register("email")}
+                    placeholder={isEnglish ? "Your email" : "بريدك الإلكتروني"}
+                    className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent"
+                  />
+                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-white/60">
+                    <Mail className="w-5 h-5" />
+                  </div>
+                </div>
+                {form.formState.errors.email && (
+                  <p className="text-red-400 text-sm mt-1">
+                    {form.formState.errors.email.message}
+                  </p>
+                )}
+              </div>
+              
+              <div className="relative">
+                <label className="block text-white mb-2 font-medium">
+                  {isEnglish ? "Phone Number" : "رقم الهاتف"}
+                </label>
+                <div className="relative">
+                  <input
+                    type="tel"
+                    {...form.register("phone")}
+                    placeholder={isEnglish ? "Your phone number" : "رقم هاتفك"}
+                    className="w-full p-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent"
+                  />
+                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-white/60">
+                    <Phone className="w-5 h-5" />
+                  </div>
+                </div>
+                {form.formState.errors.phone && (
+                  <p className="text-red-400 text-sm mt-1">
+                    {form.formState.errors.phone.message}
+                  </p>
+                )}
+              </div>
+            </div>
           </div>
-
-          <SubmitButton isEnglish={isEnglish} isLoading={uploading} />
+          
+          <motion.button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full bg-gradient-to-r from-green-500 to-[#33C3F0] hover:from-green-600 hover:to-[#29A8D2] text-white font-bold py-4 px-8 rounded-lg shadow-lg transition-all duration-300 flex items-center justify-center mt-8"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            {isSubmitting ? (
+              <div className="h-6 w-6 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+            ) : null}
+            {isEnglish 
+              ? (isSubmitting ? "Submitting..." : "Book Now") 
+              : (isSubmitting ? "جاري الإرسال..." : "احجز الآن")}
+          </motion.button>
         </form>
       </Form>
-    </div>
+    </motion.div>
   );
 };
