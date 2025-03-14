@@ -3,7 +3,7 @@ import { PackageItem } from "./types";
 
 export const sriLankaPackages: PackageItem[] = [
   {
-    id: "sri-lanka-1",
+    id: 1,
     title: "باكج سريلانكا",
     duration: "7 أيام",
     price: "4900 ريال",
