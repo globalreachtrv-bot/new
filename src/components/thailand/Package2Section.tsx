@@ -31,11 +31,11 @@ export const Package2Section = ({
       }} />
       </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="flex flex-wrap justify-center gap-4">
         {text.additionalFeatures.map((feature, index) => (
           <div 
             key={index} 
-            className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300"
+            className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300 w-full md:w-[calc(50%-8px)] lg:w-[calc(25%-12px)]"
           >
             <div className="flex flex-col items-center gap-4 text-center">
               {index === 0 ? <Car className="w-8 h-8 text-purple-400" /> : 
