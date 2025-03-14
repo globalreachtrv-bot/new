@@ -10,6 +10,7 @@ import { FooterSection } from "@/components/home/FooterSection";
 import { useNavigate } from "react-router-dom";
 import { PackageGrid } from "@/components/home/PackageGrid";
 import { useHomeContent } from "@/data/homeContent";
+import { africaPackages } from "@/data/packages/africaPackages";
 
 const Index = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -65,6 +66,14 @@ const Index = () => {
           packages={content.asiaPackages.packages}
           buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
           className="bg-gradient-to-br from-black/40 to-[#33C3F0]/10"
+          onPackageClick={handlePackageClick}
+        />
+
+        <PackageGrid
+          title={isEnglish ? "Africa & Europe Packages" : "باقات أفريقيا وأوروبا"}
+          packages={africaPackages}
+          buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
+          className="bg-gradient-to-br from-[#33C3F0]/10 to-black/40"
           onPackageClick={handlePackageClick}
         />
 

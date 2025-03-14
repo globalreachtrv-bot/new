@@ -22,7 +22,7 @@ export const caucasusPackages: PackageItem[] = [
   },
   {
     id: 5,
-    title: "باكج جورجيا",
+    title: "باكج جورجيا الشاملة",
     description: [
       "تبليسي - باكورياني - باتومي",
       "10 أيام",
@@ -42,7 +42,7 @@ export const caucasusPackages: PackageItem[] = [
   },
   {
     id: 6,
-    title: "باكج جورجيا",
+    title: "باكج جورجيا القصيرة",
     description: [
       "تبليسي - باكورياني",
       "6 أيام",

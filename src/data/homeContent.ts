@@ -6,6 +6,7 @@ import { getServicesContent } from "./content/servicesContent";
 import { getHotDealsContent } from "./content/dealsContent";
 import { getAsiaPackagesContent } from "./content/asiaContent";
 import { getIslandPackagesContent } from "./content/islandContent";
+import { africaPackages } from "./packages/africaPackages";
 
 export const useHomeContent = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -15,7 +16,12 @@ export const useHomeContent = () => {
     services: getServicesContent(isEnglish),
     hotDeals: getHotDealsContent(isEnglish),
     asiaPackages: getAsiaPackagesContent(isEnglish),
-    contact: getGeneralContent(isEnglish).contact
+    contact: getGeneralContent(isEnglish).contact,
+    africanPackages: {
+      title: getGeneralContent(isEnglish).africanPackages.title,
+      description: getGeneralContent(isEnglish).africanPackages.description,
+      packages: africaPackages
+    }
   };
 
   const islandPackages = getIslandPackagesContent(isEnglish);
