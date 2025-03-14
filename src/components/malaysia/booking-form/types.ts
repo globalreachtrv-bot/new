@@ -59,5 +59,20 @@ export const packagesAr = [
     name: "باكج VIP",
     price: "14860",
     days: 13
+  },
+  {
+    name: "باكج سريلانكا",
+    price: "4900",
+    days: 7
+  },
+  {
+    name: "باكج الهند",
+    price: "5760",
+    days: 10
+  },
+  {
+    name: "باكج فيتنام",
+    price: "6699",
+    days: 10
   }
 ];
