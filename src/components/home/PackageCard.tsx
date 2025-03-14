@@ -55,9 +55,9 @@ export const PackageCard = ({
         </div>
         
         {showCornerLabel && (
-          <div className="absolute top-0 left-0 w-36 h-36 overflow-hidden">
-            <div className="absolute top-0 left-0 w-[150%] bg-gradient-to-r from-[#ea384c] to-[#e6264b] text-white py-1 -rotate-45 origin-top-left transform translate-x-[-25%] translate-y-[70%] shadow-lg z-10 flex items-center justify-center">
-              <span className="text-white font-bold tracking-wider px-6 py-1 text-xs rotate-45">
+          <div className="absolute top-0 left-0 w-32 h-32 overflow-hidden">
+            <div className="absolute top-0 left-0 w-[150%] bg-gradient-to-r from-[#ea384c] to-[#e6264b] text-white py-1.5 -rotate-45 origin-top-left transform translate-x-[-25%] translate-y-[70%] shadow-xl z-10 flex items-center justify-center">
+              <span className="text-white font-bold tracking-wider px-4 py-1 text-sm rotate-45">
                 {isEnglish ? "In April" : "في أبريل"}
               </span>
             </div>
