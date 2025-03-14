@@ -12,7 +12,7 @@ export const getHotDealsContent = (isEnglish: boolean) => ({
     {
       title: isEnglish ? "Paris Romance" : "رومانسية باريس",
       price: isEnglish ? "Starting from 4,414 SAR" : "تبدأ من 4,414 ريال",
-      description: isEnglish ? "7 days in the city of love" : "5 أيام في مدينة الحب",
+      description: isEnglish ? "5 days\nSelected hotels\nPrivate location\nBreakfast included\nTax included" : "5 أيام\nفنادق مختارة\nموقع خاص\nإفطار مجاني\nشامل الضريبة",
       image: "https://images.unsplash.com/photo-1431274172761-fca41d930114",
       link: "/paris-offer"
     },
@@ -32,4 +32,3 @@ export const getHotDealsContent = (isEnglish: boolean) => ({
     }
   ]
 });
-
