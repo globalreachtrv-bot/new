@@ -39,7 +39,7 @@ export const defaultValues: Partial<FormValues> = {
   notes: "",
 };
 
-// Package options for the select dropdown
+// Package options for the select dropdown - sync with packages2Content.ts
 export const getPackageOptions = (isEnglish: boolean) => [
   { name: "باكج تركيا (طرابزون)", price: "7300" },
   { name: "باكج تركيا (إسطنبول - بورصة)", price: "8800" },

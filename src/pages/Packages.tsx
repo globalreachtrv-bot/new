@@ -1,12 +1,10 @@
-
 import { useContext, useState, useRef } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { LanguageContext } from "@/App";
 import { motion } from "framer-motion";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { PackagesGrid } from "@/components/packages2/PackagesGrid";
-import { packagesData } from "@/data/packages2Content";
-import { PackageItem } from "@/data/packages2Content";
+import { packagesData, PackageItem } from "@/data/packages2Content";
 import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
 import { DestinationsChart } from "@/components/hotels/DestinationsChart";
 import { DealsGrid } from "@/components/hotels/DealsGrid";

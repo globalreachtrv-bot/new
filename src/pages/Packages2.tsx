@@ -1,12 +1,10 @@
-
 import { Layout } from "@/components/layout/Layout";
 import { PackagesGrid } from "@/components/packages2/PackagesGrid";
-import { packagesData } from "@/data/packages2Content";
+import { packagesData, PackageItem } from "@/data/packages2Content";
 import { useContext, useState, useRef } from "react";
 import { LanguageContext } from "@/App";
 import { motion } from "framer-motion";
 import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
-import { PackageItem } from "@/data/packages2Content";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 // Renamed to Packages for semantic consistency

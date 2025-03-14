@@ -1,4 +1,14 @@
-import { PackageItem } from "./packages/types";
+
+export interface PackageItem {
+  id: number;
+  title: string;
+  description: string[];
+  price: string;
+  image: string;
+  destinations: string[];
+  duration: string;
+  highlights: string[];
+}
 
 // Helper to generate IDs
 let nextId = 1;
@@ -26,7 +36,7 @@ const createPackage = (
 // Reset ID counter for packages
 nextId = 1;
 
-export const packages: PackageItem[] = [
+export const packagesData = [
   createPackage(
     "باكج تركيا (طرابزون)",
     [
@@ -336,3 +346,6 @@ export const packages: PackageItem[] = [
     ["قصر بينا", "برج بيليم", "جسر لويس الأول", "نهر دورو", "حي ألفاما"]
   ),
 ];
+
+// For backward compatibility, export packages as an alias
+export const packages = packagesData;
