@@ -34,7 +34,7 @@ export interface BookingSectionProps {
   bookings: any[];
   isEnglish: boolean;
   onSubmit: (formData: any) => void;
-  formLabels: {
+  formLabels?: {
     name: string;
     people: string;
     date: string;

@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { Car, Hotel, Coffee, MapPin, Plane, Utensils, CalendarDays, Palmtree } from "lucide-react";
 import { HotelTimelinePackage2 } from "./HotelTimelinePackage2";
@@ -91,7 +92,22 @@ export const Package2Section = ({
           bg: "bg-orange-500/30",
           icon: <MapPin className="w-7 h-7 text-orange-400" />
         }];
-        return;
+        
+        return (
+          <motion.div
+            key={index}
+            className="bg-white/5 backdrop-blur-sm p-4 rounded-xl border border-white/10 shadow-lg"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.1, duration: 0.5 }}
+          >
+            <div className={`p-3 rounded-full w-14 h-14 flex items-center justify-center mb-3 ${icons[index % icons.length].bg}`}>
+              {icons[index % icons.length].icon}
+            </div>
+            <h3 className="text-lg font-medium text-white mb-2">{feature}</h3>
+          </motion.div>
+        );
       })}
       </motion.div>
       
