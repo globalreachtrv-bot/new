@@ -12,6 +12,7 @@ export const ContactSection = ({
   text: any;
 }) => {
   const navigate = useNavigate();
+  const { isEnglish } = useContext(LanguageContext);
   const whatsappNumber = "966535199242";
   const whatsappLink = `https://wa.me/${whatsappNumber}`;
   
@@ -31,6 +32,15 @@ export const ContactSection = ({
                   <MessageCircle size={30} className="text-primary" />
                 </div>
               </motion.div>
+              
+              <motion.h3
+                initial={{ y: 20, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="text-xl md:text-2xl font-bold mb-4 font-tajawal"
+              >
+                {isEnglish ? "Contact us via WhatsApp" : "تواصل معنا عبر الواتساب"}
+              </motion.h3>
             </div>
             
             <div className="flex flex-col items-center justify-center space-y-4">
