@@ -43,7 +43,7 @@ export const SingaporePackagePicker = ({ form, packages, isEnglish }: SingaporeP
                 <SelectContent>
                   {packages.map((pkg) => (
                     <SelectItem key={pkg.name} value={pkg.name} className="font-tajawal">
-                      {pkg.name} - ${pkg.price}
+                      {pkg.name} - {pkg.price} ﷼
                     </SelectItem>
                   ))}
                 </SelectContent>

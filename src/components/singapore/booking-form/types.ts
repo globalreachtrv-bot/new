@@ -2,15 +2,15 @@
 import { z } from "zod";
 
 export const packages = [
-  { name: "5 Days Package", price: "800" },
-  { name: "6 Days Package", price: "1,200" },
-  { name: "8 Days Package", price: "1,500" },
+  { name: "5 Days Package", price: "3,000" },
+  { name: "6 Days Package", price: "4,500" },
+  { name: "8 Days Package", price: "5,600" },
 ];
 
 export const packagesAr = [
-  { name: "باكج 5 أيام", price: "800" },
-  { name: "باكج 6 أيام", price: "1,200" },
-  { name: "باكج 8 أيام", price: "1,500" },
+  { name: "باكج 5 أيام", price: "3,000" },
+  { name: "باكج 6 أيام", price: "4,500" },
+  { name: "باكج 8 أيام", price: "5,600" },
 ];
 
 export interface FormValues {

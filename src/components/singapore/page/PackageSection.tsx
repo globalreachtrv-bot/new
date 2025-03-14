@@ -1,12 +1,11 @@
 
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { LanguageContext } from "../../../App";
 import { motion } from "framer-motion";
 import { PackageCard } from "@/components/home/PackageCard";
 
 export const PackageSection = ({ onBookNowClick }: { onBookNowClick: () => void }) => {
   const { isEnglish } = useContext(LanguageContext);
-  const [activeTab, setActiveTab] = useState("packages");
 
   const packages = [
     {
@@ -14,7 +13,7 @@ export const PackageSection = ({ onBookNowClick }: { onBookNowClick: () => void 
       description: isEnglish 
         ? "5 Days\n5-Star Hotel\nBreakfast Included\nAirport Transfers\nCity Tours" 
         : "5 أيام\nفندق 5 نجوم\nشامل الإفطار\nشامل الاستقبال والتوديع\nشامل الجولات السياحية",
-      price: isEnglish ? "From $800" : "من 800 دولار",
+      price: isEnglish ? "From 3,000 ﷼" : "من 3,000 ﷼",
       image: "/lovable-uploads/95472127-29a4-4561-97bd-2b160d70a083.png"
     },
     {
@@ -22,7 +21,7 @@ export const PackageSection = ({ onBookNowClick }: { onBookNowClick: () => void 
       description: isEnglish 
         ? "6 Days\n5-Star Hotel\nBreakfast Included\nAirport Transfers\nCity Tours" 
         : "6 أيام\nفندق 5 نجوم\nشامل الإفطار\nشامل الاستقبال والتوديع\nشامل الجولات السياحية",
-      price: isEnglish ? "From $1,200" : "من 1,200 دولار",
+      price: isEnglish ? "From 4,500 ﷼" : "من 4,500 ﷼",
       image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
     },
     {
@@ -30,7 +29,7 @@ export const PackageSection = ({ onBookNowClick }: { onBookNowClick: () => void 
       description: isEnglish 
         ? "8 Days\n5-Star Hotel\nBreakfast Included\nAirport Transfers\nCity Tours" 
         : "8 أيام\nفندق 5 نجوم\nشامل الإفطار\nشامل الاستقبال والتوديع\nشامل الجولات السياحية",
-      price: isEnglish ? "From $1,500" : "من 1,500 دولار",
+      price: isEnglish ? "From 5,600 ﷼" : "من 5,600 ﷼",
       image: "/lovable-uploads/990eb21b-9a7d-4024-9bf9-2cd329f4c6dd.png"
     }
   ];
@@ -50,56 +49,42 @@ export const PackageSection = ({ onBookNowClick }: { onBookNowClick: () => void 
         <div className="w-24 h-1 bg-gradient-to-r from-[#33C3F0] to-[#6366F1] mx-auto mb-6 rounded-full"></div>
       </motion.div>
 
-      <div className="flex justify-center mb-8">
-        <div className="bg-white rounded-full p-1 shadow-md">
-          <button
-            className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
-              activeTab === "packages" 
-                ? "bg-gradient-to-r from-[#33C3F0] to-[#6366F1] text-white shadow-md" 
-                : "text-gray-600 hover:bg-gray-100"
-            }`}
-            onClick={() => setActiveTab("packages")}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {packages.map((pkg, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: index * 0.1 }}
           >
-            {isEnglish ? "Packages" : "الباقات"}
-          </button>
-          <button
-            className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
-              activeTab === "booking" 
-                ? "bg-gradient-to-r from-[#33C3F0] to-[#6366F1] text-white shadow-md" 
-                : "text-gray-600 hover:bg-gray-100"
-            }`}
-            onClick={() => {
-              setActiveTab("booking");
-              onBookNowClick();
-            }}
-          >
-            {isEnglish ? "Book Now" : "احجز الآن"}
-          </button>
-        </div>
+            <div className="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl transform hover:-translate-y-1">
+              <div className="h-48 overflow-hidden">
+                <img 
+                  src={pkg.image} 
+                  alt={pkg.title} 
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-gray-800 mb-2 font-tajawal">{pkg.title}</h3>
+                <p className="text-gray-600 mb-4 whitespace-pre-line font-tajawal">
+                  {pkg.description}
+                </p>
+                <div className="flex justify-between items-center">
+                  <span className="text-lg font-bold text-[#33C3F0] font-tajawal">{pkg.price}</span>
+                  <button 
+                    onClick={onBookNowClick}
+                    className="bg-gradient-to-r from-[#33C3F0] to-[#6366F1] text-white px-4 py-2 rounded-full font-medium transition-all duration-300 hover:shadow-lg transform hover:scale-105 font-tajawal"
+                  >
+                    {isEnglish ? "Book Now" : "احجز الآن"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        ))}
       </div>
-
-      {activeTab === "packages" && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {packages.map((pkg, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
-              <PackageCard
-                package={pkg}
-                buttonText={isEnglish ? "Book Now" : "احجز الآن"}
-                onClick={() => {
-                  setActiveTab("booking");
-                  onBookNowClick();
-                }}
-              />
-            </motion.div>
-          ))}
-        </div>
-      )}
     </div>
   );
 };
