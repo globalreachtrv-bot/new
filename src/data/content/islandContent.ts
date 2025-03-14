@@ -18,7 +18,7 @@ export const getIslandPackagesContent = (isEnglish: boolean) => ({
     },
     {
       title: isEnglish ? "Mauritius Archipelago" : "ارخبيل موريشيوس",
-      description: isEnglish ? "7 days in paradise" : "7 ايام فى جنة الجزر",
+      description: isEnglish ? "7 days\nFeatured resorts\nTransportation included\nBreakfast included\nTaxes included" : "7 ايام\nمنتجعات مميزة\nيشمل المواصلات\nيشمل الإفطار\nيشمل الضرائب",
       price: isEnglish ? "5,835 SAR" : "5,835 ريال",
       image: "/lovable-uploads/9a3444c2-f6c4-4322-af4c-88f18f9c836d.png",
       link: "/mauritius-magic"
