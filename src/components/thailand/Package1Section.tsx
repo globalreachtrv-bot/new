@@ -4,7 +4,7 @@ import { HotelTimeline } from "./HotelTimeline";
 import { PackageFeatures } from "./PackageFeatures";
 import { HotelSection } from "./HotelSection";
 import { ThailandContentType } from "./ThailandContent";
-import { PalmTree } from "lucide-react";
+import { Palmtree } from "lucide-react";
 
 interface Package1SectionProps {
   text: ThailandContentType;
@@ -23,7 +23,7 @@ export const Package1Section = ({ text, isEnglish }: Package1SectionProps) => {
           transition={{ duration: 0.8 }}
         />
         <div className="bg-green-500/20 p-3 rounded-full backdrop-blur-sm border border-green-500/30">
-          <PalmTree className="w-8 h-8 text-green-400" />
+          <Palmtree className="w-8 h-8 text-green-400" />
         </div>
         <motion.div 
           className="h-1 bg-gradient-to-r from-green-400 via-transparent to-transparent rounded-full flex-grow max-w-xs"

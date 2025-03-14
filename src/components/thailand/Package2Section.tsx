@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { Car, Hotel, Coffee, MapPin, Plane, Utensils, CalendarDays, PalmTree } from "lucide-react";
+import { Car, Hotel, Coffee, MapPin, Plane, Utensils, CalendarDays, Palmtree } from "lucide-react";
 import { HotelTimelinePackage2 } from "./HotelTimelinePackage2";
 import { PackageFeatures } from "./PackageFeatures";
 import { HotelSection } from "./HotelSection";
@@ -26,7 +26,7 @@ export const Package2Section = ({
           transition={{ duration: 0.8 }}
         />
         <div className="bg-[#33C3F0]/20 p-3 rounded-full backdrop-blur-sm border border-[#33C3F0]/30">
-          <PalmTree className="w-8 h-8 text-[#33C3F0]" />
+          <Palmtree className="w-8 h-8 text-[#33C3F0]" />
         </div>
         <motion.div 
           className="h-1 bg-gradient-to-r from-[#33C3F0] via-transparent to-transparent rounded-full flex-grow max-w-xs"
