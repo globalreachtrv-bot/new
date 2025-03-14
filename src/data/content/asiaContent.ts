@@ -21,7 +21,9 @@ export const getAsiaPackagesContent = (isEnglish: boolean) => ({
     {
       title: isEnglish ? "Malaysia Experience" : "ماليزيا",
       price: isEnglish ? "10,580 SAR" : "10,580 ريال",
-      description: isEnglish ? "11 days in the jewel of Asia with luxury stays and attractions" : "11 أيام في جوهرة آسيا مع إقامة فاخرة ومعالم سياحية",
+      description: isEnglish 
+        ? "Choose the package that suits you\nMultiple programs\nDistinctive hotels with a view\nTransportation included\nDomestic flights\nBreakfast\nTaxes included" 
+        : "اختر الباقة التي تناسبك\nبرامج متعددة\nفنادق مميزة ذات إطلالة\nيشمل المواصلات\nرحلات داخلية\nإفطار\nيشمل الضرائب",
       image: "/lovable-uploads/e52fd395-0a47-46cb-bf81-9c2d1234512c.png",
       link: "/malaysia-packages"
     },
