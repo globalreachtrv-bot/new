@@ -18,9 +18,11 @@ const Index = () => {
   const { content, islandPackages } = useHomeContent();
 
   const handlePackageClick = (packageData: any) => {
-    // Update any "/package" links to "/package2" if needed
+    // Update any "/package" links to "/packages2" if needed
     if (packageData.link === "/package") {
-      navigate("/package2");
+      navigate("/packages2");
+    } else if (packageData.link === "/package2") {
+      navigate("/packages2");
     } else if (packageData.link) {
       navigate(packageData.link);
     }
@@ -33,7 +35,7 @@ const Index = () => {
     description: pkg.description.join(', '), // Convert array to string
     price: pkg.price,
     image: pkg.image,
-    link: "/package2"
+    link: "/packages2"
   }));
 
   return (

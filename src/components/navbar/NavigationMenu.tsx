@@ -93,8 +93,8 @@ export const NavigationMenu = ({
       >
         <Button
           variant="ghost"
-          className={getButtonStyle('/package2')}
-          onClick={() => handleNavigation("/package2")}
+          className={getButtonStyle('/packages2')}
+          onClick={() => handleNavigation("/packages2")}
         >
           {menuItems.tourismPackages}
         </Button>
