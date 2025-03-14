@@ -11,7 +11,7 @@ export const getIslandPackagesContent = (isEnglish: boolean) => ({
     },
     {
       title: isEnglish ? "Bali Serenity" : "سحر بالي",
-      description: isEnglish ? "10 days of pure relaxation" : "10 أيام من الاسترخاء",
+      description: isEnglish ? "10 days\nResorts and villas with private pools\nTransportation included\nBreakfast included\nTaxes included" : "10 أيام\nمنتجعات وفلل مع مسابح خاصة\nيشمل المواصلات\nيشمل الإفطار\nيشمل الضرائب",
       price: isEnglish ? "5,614 SAR" : "5,614 ريال",
       image: "/lovable-uploads/74515925-0966-4196-9d4f-5fd74da5738a.png",
       link: "/bali-magic"
@@ -32,4 +32,3 @@ export const getIslandPackagesContent = (isEnglish: boolean) => ({
     }
   ]
 });
-
