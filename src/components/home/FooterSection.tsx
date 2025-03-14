@@ -49,7 +49,7 @@ export const FooterSection = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="backdrop-blur-sm bg-white/5 p-6 rounded-xl border border-white/10"
           >
-            <ContactSection title={text.contactUs} />
+            <ContactSection />
           </motion.div>
 
           {/* Important Pages with improved styling */}
