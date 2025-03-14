@@ -28,8 +28,8 @@ export const getGeneralContent = (isEnglish: boolean) => {
     },
     ar: {
       hero: {
-        title: "اكتشف العالم مع فرسان نجد",
-        subtitle: "بوابتك لتجارب سفر استثنائية",
+        title: "اكتشف العالم معنا",
+        subtitle: "نقدم لك خدمات سفر متكاملة لتستمتع برحلة لا تُنسى",
         cta: "استكشف الوجهات"
       },
       contact: {
