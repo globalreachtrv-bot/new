@@ -30,7 +30,9 @@ export const getAsiaPackagesContent = (isEnglish: boolean) => ({
     {
       title: isEnglish ? "Singapore Discovery" : "سنغافورة",
       price: isEnglish ? "8,900 SAR" : "8,900 ريال",
-      description: isEnglish ? "6 days exploring the modern city-state with luxury accommodations" : "6 أيام في استكشاف المدينة العصرية مع إقامة فاخرة",
+      description: isEnglish 
+        ? "Daily tours\nMultiple programs\nSpecial hotels\nTransportation included\nBreakfast\nTaxes included" 
+        : "جولات يومية\nبرامج متعددة\nفنادق مميزة\nيشمل المواصلات\nإفطار\nيشمل الضرائب",
       image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
       link: "/singapore-packages"
     }
