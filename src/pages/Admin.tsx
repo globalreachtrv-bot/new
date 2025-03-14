@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useContext } from "react";
 import { LanguageContext } from "@/App";
-import { HomeIcon, Users, FileText, Settings, BarChart } from "lucide-react";
+import { HomeIcon, Users, FileText, Settings } from "lucide-react";
 
 const Admin = () => {
   const navigate = useNavigate();
@@ -23,25 +23,6 @@ const Admin = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* CRM Dashboard Card */}
-          <Card className="p-6 border-accent border-2 shadow-lg">
-            <h2 className="text-xl font-bold text-accent font-tajawal mb-4">
-              {isEnglish ? "CRM Dashboard" : "لوحة إدارة علاقات العملاء"}
-            </h2>
-            <p className="text-gray-600 mb-4 font-tajawal">
-              {isEnglish 
-                ? "Complete customer relationship management system" 
-                : "نظام متكامل لإدارة علاقات العملاء"}
-            </p>
-            <Button 
-              className="w-full font-tajawal flex items-center gap-2 bg-accent hover:bg-accent/90"
-              onClick={() => navigate("/admin/crm")}
-            >
-              <BarChart className="w-5 h-5" />
-              {isEnglish ? "Open CRM Dashboard" : "فتح لوحة إدارة العملاء"}
-            </Button>
-          </Card>
-
           {/* Homepage Management Card */}
           <Card className="p-6">
             <h2 className="text-xl font-bold text-primary font-tajawal mb-4">

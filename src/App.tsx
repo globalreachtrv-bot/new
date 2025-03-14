@@ -38,7 +38,6 @@ import LondonTour from "./pages/LondonTour";
 import SpecialRequests from "./pages/SpecialRequests";
 import Admin from "./pages/Admin";
 import AdminHome from "./pages/AdminHome";
-import AdminCRM from "./pages/AdminCRM";
 import AboutUs from "./pages/AboutUs";
 
 const queryClient = new QueryClient();
@@ -139,12 +138,9 @@ const App = () => {
               {/* Admin Routes */}
               <Route path="/admin" element={<Admin />} />
               <Route path="/admin/home" element={<AdminHome />} />
-              <Route path="/admin/crm" element={<AdminCRM />} />
 
               {/* Redirect old routes */}
               <Route path="/london" element={<Navigate to="/contact" replace />} />
-              {/* Remove this redirect as it creates a circular dependency */}
-              {/* <Route path="/package" element={<Navigate to="/package2" replace />} /> */}
               <Route path="/hotels" element={<Navigate to="/package" replace />} />
 
               {/* 404 Route */}
