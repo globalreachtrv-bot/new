@@ -7,6 +7,7 @@ import { ImportantPagesSection } from "./footer/ImportantPagesSection";
 import { DestinationsSection } from "./footer/DestinationsSection";
 import { LogosSection } from "./footer/LogosSection";
 import { CopyrightSection } from "./footer/CopyrightSection";
+import { SocialMediaIcons } from "./footer/SocialMediaIcons";
 
 export const FooterSection = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -42,10 +43,15 @@ export const FooterSection = () => {
           />
         </div>
 
-        {/* Copyright */}
-        <CopyrightSection 
-          copyright={text.copyright} 
-        />
+        <div className="flex flex-col-reverse md:flex-row justify-between items-center px-4">
+          {/* Copyright */}
+          <CopyrightSection 
+            copyright={text.copyright} 
+          />
+          
+          {/* Social Media Icons */}
+          <SocialMediaIcons />
+        </div>
       </div>
     </footer>
   );
