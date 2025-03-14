@@ -1,47 +1,23 @@
 
 import { PackageItem } from "./types";
-
-// Helper to generate IDs
-let nextId = 1;
-const getId = () => nextId++;
-
-const createPackage = (
-  title: string,
-  description: string[],
-  price: string,
-  image: string,
-  destinations: string[],
-  duration: string,
-  highlights: string[]
-): PackageItem => ({
-  id: getId(),
-  title,
-  description,
-  price,
-  image,
-  destinations,
-  duration,
-  highlights
-});
+import { createPackage } from "./utils";
 
 // Reset ID counter for packages
-nextId = 1;
-
 export const turkishPackages: PackageItem[] = [
   createPackage(
-    "باكج تركيا (طرابزون)",
+    "باكج شمال تركيا",
     [
-      "7 أيام",
-      "شامل تذاكر الطيران",
-      "فندق 4 نجوم",
-      "وجبة فطور يومية",
-      "جولات سياحية",
-      "مرشد سياحي"
+      "10 أيام",
+      "سيارة",
+      "فندق طرابزون",
+      "فندق ازنقول",
+      "افطار لشخصين",
+      "شامل الضريبة"
     ],
     "7300 ريال",
     "/lovable-uploads/6f649599-a951-4a9d-842d-939a969c9531.png",
-    ["طرابزون"],
-    "7 أيام",
+    ["طرابزون", "ازنقول"],
+    "10 أيام",
     ["دير سوميلا", "بحيرة أوزنجول", "مرتفعات حيدر نبي"]
   ),
   createPackage(
