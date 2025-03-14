@@ -1,69 +1,85 @@
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Form } from "@/components/ui/form";
-import { useContext } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useContext, useState } from "react";
 import { LanguageContext } from "../../App";
-import { toast } from "sonner";
-import { FormValues, formSchema } from "./booking-form/types";
-import { PackageSelect } from "./booking-form/PackageSelect";
-import { DatePicker } from "./booking-form/DatePicker";
-import { PersonalInfoFields } from "./booking-form/PersonalInfoFields";
-import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { Form } from "@/components/ui/form";
+import { toast } from "@/hooks/use-toast";
+import { FormValues, formSchema, packages, packagesAr } from "./booking-form/types";
+import { SingaporePackagePicker } from "./booking-form/SingaporePackagePicker";
+import { SingaporeDatePicker } from "./booking-form/SingaporeDatePicker";
+import { SingaporePersonalInfoFields } from "./booking-form/SingaporePersonalInfoFields";
+import { SingaporeSubmitButton } from "./booking-form/SingaporeSubmitButton";
 
-export function SingaporeBookingForm() {
+export const SingaporeBookingForm = () => {
   const { isEnglish } = useContext(LanguageContext);
-  
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       packageType: "",
       price: "",
-      date: new Date(),
-      fullName: "",
-      email: "",
-      phone: "",
       guests: "2",
-    }
+    },
   });
 
-  async function onSubmit(values: FormValues) {
+  const onSubmit = async (data: FormValues) => {
+    setIsSubmitting(true);
+    
+    // Simulate API call
     try {
-      console.log("Submitting booking:", values);
-      const formData = new FormData();
-      formData.append('bookingData', JSON.stringify({
-        ...values,
-        formType: 'Singapore Package Booking'
-      }));
+      console.log("Form submitted:", data);
       
-      const { error } = await supabase.functions.invoke('send-booking-email', {
-        body: formData
+      // Simulate delay
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      toast({
+        title: isEnglish ? "Booking Submitted" : "تم إرسال الحجز",
+        description: isEnglish 
+          ? "We'll contact you shortly to confirm your booking." 
+          : "سنتصل بك قريبًا لتأكيد حجزك.",
       });
       
-      if (error) throw error;
-      
-      toast.success(isEnglish ? "Booking request sent successfully!" : "تم إرسال طلب الحجز بنجاح!");
       form.reset();
     } catch (error) {
-      console.error('Error submitting booking:', error);
-      toast.error(isEnglish ? "Error sending booking request. Please try again." : "خطأ في إرسال طلب الحجز. يرجى المحاولة مرة أخرى.");
+      console.error("Error submitting form:", error);
+      toast({
+        title: isEnglish ? "Submission Error" : "خطأ في الإرسال",
+        description: isEnglish 
+          ? "There was a problem submitting your booking. Please try again." 
+          : "حدثت مشكلة أثناء إرسال حجزك. يرجى المحاولة مرة أخرى.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
     }
-  }
+  };
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 bg-white/95 p-6 rounded-xl shadow-lg">
-        <h2 className="text-2xl font-bold text-primary font-tajawal mb-4">
-          {isEnglish ? "Book Your Singapore Adventure" : "احجز مغامرتك في سنغافورة"}
-        </h2>
-        <PackageSelect form={form} isEnglish={isEnglish} />
-        <DatePicker form={form} isEnglish={isEnglish} />
-        <PersonalInfoFields form={form} isEnglish={isEnglish} />
-        <Button type="submit" className="w-full">
-          {isEnglish ? "Submit Booking Request" : "إرسال طلب الحجز"}
-        </Button>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <SingaporePackagePicker 
+          form={form} 
+          packages={isEnglish ? packages : packagesAr} 
+          isEnglish={isEnglish} 
+        />
+        
+        <SingaporeDatePicker 
+          form={form} 
+          isEnglish={isEnglish} 
+        />
+        
+        <SingaporePersonalInfoFields 
+          form={form} 
+          isEnglish={isEnglish} 
+        />
+        
+        <SingaporeSubmitButton 
+          isEnglish={isEnglish} 
+          isLoading={isSubmitting} 
+        />
       </form>
     </Form>
   );
-}
+};
