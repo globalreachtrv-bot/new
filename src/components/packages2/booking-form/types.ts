@@ -3,7 +3,7 @@ import { z } from "zod";
 
 // Form validation schema
 export const formSchema = z.object({
-  name: z.string().min(2, {
+  fullName: z.string().min(2, {
     message: "Name must be at least 2 characters.",
   }),
   email: z.string().email({
@@ -15,16 +15,11 @@ export const formSchema = z.object({
   packageType: z.string().min(1, {
     message: "Please select a package.",
   }),
-  startDate: z.date({
-    required_error: "Please select a start date.",
+  date: z.date({
+    required_error: "Please select a date.",
   }),
-  adults: z.number().min(1, {
-    message: "At least 1 adult is required.",
-  }).max(10, {
-    message: "Maximum 10 adults allowed.",
-  }),
-  children: z.number().min(0).max(10, {
-    message: "Maximum 10 children allowed.",
+  guests: z.string().min(1, {
+    message: "Please specify number of guests.",
   }),
   price: z.string().optional(),
   notes: z.string().optional(),
@@ -35,12 +30,11 @@ export type FormValues = z.infer<typeof formSchema>;
 
 // Default form values
 export const defaultValues: Partial<FormValues> = {
-  name: "",
+  fullName: "",
   email: "",
   phone: "",
   packageType: "",
-  adults: 2,
-  children: 0,
+  guests: "2",
   price: "",
   notes: "",
 };

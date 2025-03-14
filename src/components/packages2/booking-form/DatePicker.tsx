@@ -82,7 +82,9 @@ export function DatePicker({ form, isEnglish }: DatePickerProps) {
                   }}
                   disabled={(date) => {
                     // Disable dates before today
-                    return date < new Date();
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+                    return date < today;
                   }}
                   initialFocus
                   className="bg-slate-800 text-white"

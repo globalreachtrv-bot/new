@@ -26,6 +26,16 @@ const Index = () => {
     }
   };
 
+  // Convert africaPackages to the format expected by PackageGrid
+  const formattedAfricaPackages = africaPackages.map(pkg => ({
+    id: pkg.id.toString(),
+    title: pkg.title,
+    description: pkg.description.join(', '), // Convert array to string
+    price: pkg.price,
+    image: pkg.image,
+    link: "/package2"
+  }));
+
   return (
     <div 
       className="min-h-screen relative overflow-hidden"
@@ -71,7 +81,7 @@ const Index = () => {
 
         <PackageGrid
           title={isEnglish ? "Africa & Europe Packages" : "باقات أفريقيا وأوروبا"}
-          packages={africaPackages}
+          packages={formattedAfricaPackages}
           buttonText={isEnglish ? "Discover Now" : "اكتشف الآن"}
           className="bg-gradient-to-br from-[#33C3F0]/10 to-black/40"
           onPackageClick={handlePackageClick}
