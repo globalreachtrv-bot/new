@@ -6,7 +6,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { createContext, useState, useEffect } from "react";
 import Index from "./pages/Index";
-import Packages from "./pages/Hotels"; // Renamed import but same file
 import Packages2 from "./pages/Packages2"; // New packages2 page
 import Flights from "./pages/Flights";
 import Visas from "./pages/Visas";
@@ -86,10 +85,8 @@ const App = () => {
             <Routes>
               {/* Main Routes */}
               <Route path="/" element={<Index />} />
-              <Route path="/package" element={<Packages />} />
-              <Route path="/package2" element={<Packages2 />} /> {/* New route */}
-              {/* Redirect old hotels route to new package route */}
-              <Route path="/hotels" element={<Navigate to="/package" replace />} />
+              <Route path="/package2" element={<Packages2 />} />
+              {/* Removed package route */}
               <Route path="/cruise" element={<Flights />} />
               {/* Redirect old flights route to new cruise route */}
               <Route path="/flights" element={<Navigate to="/cruise" replace />} />
@@ -143,8 +140,10 @@ const App = () => {
               <Route path="/admin/home" element={<AdminHome />} />
               <Route path="/admin/crm" element={<AdminCRM />} />
 
-              {/* Redirect old /london route to /contact */}
+              {/* Redirect old routes */}
               <Route path="/london" element={<Navigate to="/contact" replace />} />
+              <Route path="/package" element={<Navigate to="/package2" replace />} />
+              <Route path="/hotels" element={<Navigate to="/package2" replace />} />
 
               {/* 404 Route */}
               <Route path="*" element={<NotFound />} />
