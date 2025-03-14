@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -18,11 +17,9 @@ const Index = () => {
   const { content, islandPackages } = useHomeContent();
 
   const handlePackageClick = (packageData: any) => {
-    // Update any "/package" links to "/packages2" if needed
-    if (packageData.link === "/package") {
-      navigate("/packages2");
-    } else if (packageData.link === "/package2") {
-      navigate("/packages2");
+    // Update any "/package" links as needed
+    if (packageData.link === "/package2") {
+      navigate("/package");
     } else if (packageData.link) {
       navigate(packageData.link);
     }
@@ -35,7 +32,7 @@ const Index = () => {
     description: pkg.description.join(', '), // Convert array to string
     price: pkg.price,
     image: pkg.image,
-    link: "/packages2"
+    link: "/package"
   }));
 
   return (

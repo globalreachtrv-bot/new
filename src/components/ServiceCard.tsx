@@ -22,7 +22,7 @@ export const ServiceCard = ({ title, description, icon, onClick, image }: Servic
     } else if (title === "Cruise Trips" || title === "رحلات كروز") {
       navigate('/cruise');
     } else if (title === "Travel Packages" || title === "الباقات السياحية") {
-      navigate('/packages2'); // Updated to correct path
+      navigate('/package'); // Updated to use /package instead of /packages2
     } else if (title === "Car Rental" || title === "تأجير السيارات") {
       navigate('/cars');
     } else {
