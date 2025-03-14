@@ -1,6 +1,6 @@
 
 import { ReactNode } from "react";
-import { CalendarDays, Hotel, Users, Car, MapPin, Map, DollarSign, Check } from "lucide-react";
+import { CalendarDays, Hotel, Coffee, Plane, Map, MapPin, DollarSign, Check } from "lucide-react";
 
 interface DescriptionItemProps {
   icon: ReactNode;
@@ -16,7 +16,7 @@ const DescriptionItem = ({ icon, text }: DescriptionItemProps) => (
 
 interface PackageDescriptionProps {
   descriptionLines: string[];
-  type: 'bosnia' | 'istanbul' | 'azerbaijan' | 'northernTurkey' | 'georgia' | 'albania' | 'armenia' | 'serbia' | 'default';
+  type: 'bosnia' | 'istanbul' | 'azerbaijan' | 'northernTurkey' | 'georgia' | 'albania' | 'armenia' | 'serbia' | 'singapore' | 'default';
 }
 
 export const PackageDescription = ({ descriptionLines, type }: PackageDescriptionProps) => {
@@ -43,9 +43,9 @@ export const PackageDescription = ({ descriptionLines, type }: PackageDescriptio
 
   const getDaysNightsIcon = () => <CalendarDays {...iconProps} />;
   const getHotelIcon = () => <Hotel {...iconProps} />;
-  const getBreakfastIcon = () => <Users {...iconProps} />;
+  const getBreakfastIcon = () => <Coffee {...iconProps} />;
   const getTaxIcon = () => <DollarSign {...iconProps} />;
-  const getTransferIcon = () => <Car {...iconProps} />;
+  const getTransferIcon = () => <Plane {...iconProps} />;
   const getLocationIcon = () => <MapPin {...iconProps} />;
   const getToursIcon = () => <Map {...iconProps} />;
 
@@ -57,21 +57,21 @@ export const PackageDescription = ({ descriptionLines, type }: PackageDescriptio
   };
 
   const daysIndex = findIndex(['days', 'nights', 'أيام', 'ليالي'], cleanLines);
-  const transferIndex = findIndex(['airport', 'pickup', 'transfer', 'drop-off', 'استقبال', 'توصيل'], cleanLines);
-  const hotelIndex = findIndex(['hotel', 'فندق', 'star', 'نجوم', 'regency'], cleanLines);
-  const breakfastIndex = findIndex(['breakfast', 'إفطار'], cleanLines);
+  const transferIndex = findIndex(['airport', 'pickup', 'transfer', 'drop-off', 'استقبال', 'توصيل', 'meet', 'greet', 'ترحيب'], cleanLines);
+  const hotelIndex = findIndex(['hotel', 'فندق', 'star', 'نجوم', 'regency', 'novotel', 'mercure', 'ميركيور', 'نوفوتيل', 'غراند', 'grand', 'park'], cleanLines);
+  const breakfastIndex = findIndex(['breakfast', 'إفطار', 'مشمول'], cleanLines);
   const taxIndex = findIndex(['tax', 'taxes', 'ضريبة'], cleanLines);
-  const toursIndex = findIndex(['tour', 'tours', 'جولات'], cleanLines);
-  const locationIndex = findIndex(['tbilisi', 'batumi', 'baku', 'gabala', 'trabzon', 'rize', 'istanbul', 'bursa', 'yerevan', 'sevan', 'tirana', 'belgrade', 'novi', 'باكو', 'قبالا', 'طرابزون', 'تبليسي', 'باتومي', 'اسطنبول', 'بورصة', 'يريفان', 'تيرانا', 'بلغراد'], cleanLines);
+  const toursIndex = findIndex(['tour', 'tours', 'sightseeing', 'جولات', 'سياحية'], cleanLines);
+  const locationIndex = findIndex(['tbilisi', 'batumi', 'baku', 'gabala', 'trabzon', 'rize', 'istanbul', 'bursa', 'yerevan', 'sevan', 'tirana', 'belgrade', 'novi', 'singapore', 'سنغافورة', 'باكو', 'قبالا', 'طرابزون', 'تبليسي', 'باتومي', 'اسطنبول', 'بورصة', 'يريفان', 'تيرانا', 'بلغراد'], cleanLines);
 
   return (
     <div className="text-gray-600 font-tajawal mb-4 space-y-2">
       {daysIndex >= 0 && <DescriptionItem icon={getDaysNightsIcon()} text={cleanLines[daysIndex]} />}
-      {transferIndex >= 0 && <DescriptionItem icon={getTransferIcon()} text={cleanLines[transferIndex]} />}
-      {locationIndex >= 0 && <DescriptionItem icon={getLocationIcon()} text={cleanLines[locationIndex]} />}
       {hotelIndex >= 0 && <DescriptionItem icon={getHotelIcon()} text={cleanLines[hotelIndex]} />}
       {breakfastIndex >= 0 && <DescriptionItem icon={getBreakfastIcon()} text={cleanLines[breakfastIndex]} />}
+      {transferIndex >= 0 && <DescriptionItem icon={getTransferIcon()} text={cleanLines[transferIndex]} />}
       {toursIndex >= 0 && <DescriptionItem icon={getToursIcon()} text={cleanLines[toursIndex]} />}
+      {locationIndex >= 0 && <DescriptionItem icon={getLocationIcon()} text={cleanLines[locationIndex]} />}
       {taxIndex >= 0 && <DescriptionItem icon={getTaxIcon()} text={cleanLines[taxIndex]} />}
       
       {/* Add remaining lines that weren't matched with specific icons */}

@@ -1,7 +1,9 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../../../App";
 import { motion } from "framer-motion";
 import { PackageCard } from "@/components/home/PackageCard";
+import { PackageDescription } from "@/components/hotels/PackageDescription";
 
 export const PackageSection = ({ onBookNowClick }: { onBookNowClick: () => void }) => {
   const { isEnglish } = useContext(LanguageContext);
@@ -10,7 +12,7 @@ export const PackageSection = ({ onBookNowClick }: { onBookNowClick: () => void 
     {
       title: isEnglish ? "5 Days Package" : "باكج 5 أيام",
       description: isEnglish 
-        ? "5 Days\n5-Star Hotel\nBreakfast Included\nAirport Transfers\nCity Tours" 
+        ? "5 Days\nMercure Icon City Center Hotel\nBreakfast Included\nAirport Transfers\nCity Tours" 
         : "- 5 أيام\n- فندق ميركيور آيكون سيتي سنتر\n- شامل الإفطار\n- شامل الاستقبال و التوديع\n- شامل الجولات السياحية",
       price: isEnglish ? "From 3,000 ﷼" : "من 3,000 ﷼",
       image: "/lovable-uploads/19180e37-e7b7-496c-a358-04a1e2e8ff53.png"
@@ -18,7 +20,7 @@ export const PackageSection = ({ onBookNowClick }: { onBookNowClick: () => void 
     {
       title: isEnglish ? "6 Days Package" : "باكج 6 أيام",
       description: isEnglish 
-        ? "6 Days\n5-Star Hotel\nBreakfast Included\nAirport Transfers\nCity Tours" 
+        ? "6 Days\nGrand Park City Hall Hotel\nBreakfast Included\nMeet and Greet\nSightseeing Included" 
         : "- ٦ أيام\n- فندق قاعة مدينة غراند بارك\n- إفطار مشمول\n- استقبال وترحيب\n- جولات سياحية مشمولة",
       price: isEnglish ? "From 4,500 ﷼" : "من 4,500 ﷼",
       image: "/lovable-uploads/3415b219-ff11-4128-b2cf-856967496f4f.png"
@@ -67,9 +69,14 @@ export const PackageSection = ({ onBookNowClick }: { onBookNowClick: () => void 
               </div>
               <div className="p-6">
                 <h3 className="text-xl font-bold text-gray-800 mb-2 font-tajawal">{pkg.title}</h3>
-                <p className="text-gray-600 mb-4 whitespace-pre-line font-tajawal">
-                  {pkg.description}
-                </p>
+                
+                <div className="mb-4">
+                  <PackageDescription 
+                    descriptionLines={pkg.description.split('\n')}
+                    type="singapore"
+                  />
+                </div>
+                
                 <div className="flex justify-between items-center">
                   <span className="text-lg font-bold text-[#33C3F0] font-tajawal">{pkg.price}</span>
                   <button 
