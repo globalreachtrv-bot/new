@@ -4,7 +4,7 @@ export const getIslandPackagesContent = (isEnglish: boolean) => ({
   packages: [
     {
       title: isEnglish ? "Maldives Dream" : "حلم المالديف",
-      description: isEnglish ? "5 days in water villas" : "5 أيام في فلل مائية",
+      description: isEnglish ? "5 days\nHoneymoon programs tailored specifically for newlyweds\nResorts and water villas with private pools\nTransportation included\nAll meals included\nTaxes included" : "5 أيام\nبرامج شهر العسل مصممة خصيصاً للعرسان الجدد\nمنتجعات وفلل مائية مع مسابح خاصة\nيشمل المواصلات\nيشمل جميع الوجبات\nيشمل الضرائب",
       price: isEnglish ? "17,300 SAR" : "17,300 ريال",
       image: "/lovable-uploads/c32f7916-1d6e-4ce7-bc0c-8970a76a0f2d.png",
       link: "/maldives-offer"
