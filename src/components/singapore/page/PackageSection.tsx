@@ -20,9 +20,9 @@ export const PackageSection = ({ onBookNowClick }: { onBookNowClick: () => void 
       title: isEnglish ? "6 Days Package" : "باكج 6 أيام",
       description: isEnglish 
         ? "6 Days\n5-Star Hotel\nBreakfast Included\nAirport Transfers\nCity Tours" 
-        : "6 أيام\nفندق 5 نجوم\nشامل الإفطار\nشامل الاستقبال والتوديع\nشامل الجولات السياحية",
+        : "- ٦ أيام\n- فندق قاعة مدينة غراند بارك\n- إفطار مشمول\n- استقبال وترحيب\n- جولات سياحية مشمولة",
       price: isEnglish ? "From 4,500 ﷼" : "من 4,500 ﷼",
-      image: "/lovable-uploads/287e2a53-5e97-4fb5-abde-1309426ecd56.png"
+      image: "/lovable-uploads/3415b219-ff11-4128-b2cf-856967496f4f.png"
     },
     {
       title: isEnglish ? "8 Days Package" : "باكج 8 أيام",
