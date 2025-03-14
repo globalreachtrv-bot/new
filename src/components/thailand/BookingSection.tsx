@@ -4,17 +4,12 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form } from "@/components/ui/form";
 import { toast } from "@/hooks/use-toast";
-import { FormValues, formSchema } from "./booking-form/types";
+import { FormValues, formSchema, BookingSectionProps } from "./booking-form/types";
 import { PackageSelect } from "./booking-form/PackageSelect";
-import { z } from "zod";
 import { CalendarDays, User, Users, Mail, Phone } from "lucide-react";
 import { useState } from "react";
 
-interface BookingSectionProps {
-  isEnglish: boolean;
-}
-
-export const BookingSection = ({ isEnglish }: BookingSectionProps) => {
+export const BookingSection = ({ isEnglish, bookings, onSubmit, formLabels }: BookingSectionProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   
   const form = useForm<FormValues>({
@@ -29,7 +24,7 @@ export const BookingSection = ({ isEnglish }: BookingSectionProps) => {
     }
   });
 
-  const onSubmit = async (data: FormValues) => {
+  const handleSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
     
     // Simulate API call
@@ -47,6 +42,7 @@ export const BookingSection = ({ isEnglish }: BookingSectionProps) => {
       });
       
       form.reset();
+      onSubmit(data);
     } catch (error) {
       console.error("Error submitting form:", error);
       toast({
@@ -77,7 +73,7 @@ export const BookingSection = ({ isEnglish }: BookingSectionProps) => {
       </div>
       
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-6">
               <PackageSelect 
@@ -87,7 +83,7 @@ export const BookingSection = ({ isEnglish }: BookingSectionProps) => {
               
               <div className="relative">
                 <label className="block text-white mb-2 font-medium">
-                  {isEnglish ? "Travel Date" : "تاريخ السفر"}
+                  {formLabels.date}
                 </label>
                 <div className="relative">
                   <input
@@ -108,7 +104,7 @@ export const BookingSection = ({ isEnglish }: BookingSectionProps) => {
               
               <div className="relative">
                 <label className="block text-white mb-2 font-medium">
-                  {isEnglish ? "Number of Guests" : "عدد الضيوف"}
+                  {formLabels.people}
                 </label>
                 <div className="relative">
                   <select
@@ -131,7 +127,7 @@ export const BookingSection = ({ isEnglish }: BookingSectionProps) => {
             <div className="space-y-6">
               <div className="relative">
                 <label className="block text-white mb-2 font-medium">
-                  {isEnglish ? "Full Name" : "الاسم الكامل"}
+                  {formLabels.name}
                 </label>
                 <div className="relative">
                   <input
@@ -153,7 +149,7 @@ export const BookingSection = ({ isEnglish }: BookingSectionProps) => {
               
               <div className="relative">
                 <label className="block text-white mb-2 font-medium">
-                  {isEnglish ? "Email Address" : "البريد الإلكتروني"}
+                  {formLabels.email}
                 </label>
                 <div className="relative">
                   <input
@@ -175,7 +171,7 @@ export const BookingSection = ({ isEnglish }: BookingSectionProps) => {
               
               <div className="relative">
                 <label className="block text-white mb-2 font-medium">
-                  {isEnglish ? "Phone Number" : "رقم الهاتف"}
+                  {formLabels.mobile}
                 </label>
                 <div className="relative">
                   <input
@@ -207,9 +203,9 @@ export const BookingSection = ({ isEnglish }: BookingSectionProps) => {
             {isSubmitting ? (
               <div className="h-6 w-6 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
             ) : null}
-            {isEnglish 
-              ? (isSubmitting ? "Submitting..." : "Book Now") 
-              : (isSubmitting ? "جاري الإرسال..." : "احجز الآن")}
+            {isSubmitting 
+              ? (isEnglish ? "Submitting..." : "جاري الإرسال...") 
+              : formLabels.submit}
           </motion.button>
         </form>
       </Form>
