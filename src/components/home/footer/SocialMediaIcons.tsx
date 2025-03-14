@@ -21,22 +21,24 @@ const TiktokIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export const SocialMediaIcons = () => {
+  const socialIcons = [
+    { Icon: TiktokIcon, href: "https://tiktok.com", label: "TikTok", color: "from-[#ff0050] to-[#00f2ea]" },
+    { Icon: Instagram, href: "https://instagram.com", label: "Instagram", color: "from-[#833AB4] to-[#FD1D1D]" },
+    { Icon: Twitter, href: "https://twitter.com", label: "Twitter", color: "from-[#1DA1F2] to-[#1DA1F2]" },
+    { Icon: Facebook, href: "https://facebook.com", label: "Facebook", color: "from-[#4267B2] to-[#4267B2]" },
+  ];
+
   return (
-    <div className="flex items-center justify-center md:justify-end space-x-4 mb-4 md:mb-0">
-      {[
-        { Icon: TiktokIcon, href: "https://tiktok.com", label: "TikTok" },
-        { Icon: Instagram, href: "https://instagram.com", label: "Instagram" },
-        { Icon: Twitter, href: "https://twitter.com", label: "Twitter" },
-        { Icon: Facebook, href: "https://facebook.com", label: "Facebook" },
-      ].map(({ Icon, href, label }) => (
+    <div className="flex items-center justify-center space-x-4">
+      {socialIcons.map(({ Icon, href, label, color }) => (
         <motion.a
           key={label}
           href={href}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={label}
-          className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#F97316] hover:bg-[#FEC6A1] transition-colors duration-300"
-          whileHover={{ scale: 1.1 }}
+          className={`w-12 h-12 rounded-full bg-gradient-to-br ${color} flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all duration-300`}
+          whileHover={{ scale: 1.1, rotate: 5 }}
           whileTap={{ scale: 0.95 }}
         >
           <Icon size={20} />
