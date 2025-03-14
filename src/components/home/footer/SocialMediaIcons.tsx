@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { Facebook, Instagram, TiktokIcon, Twitter } from "lucide-react";
+import { Facebook, Instagram, Twitter } from "lucide-react";
 
 // Custom TikTok icon as it's not available in lucide-react
 const TiktokIcon = (props: React.SVGProps<SVGSVGElement>) => (
