@@ -6,8 +6,8 @@ export const getAsiaPackagesContent = (isEnglish: boolean) => ({
       title: isEnglish ? "Indonesia" : "إندونيسيا",
       price: isEnglish ? "9,915 SAR" : "9,915 ريال",
       description: isEnglish 
-        ? "11 Nights and 12 Days in Jakarta - Bali - Punchak with internal flights included" 
-        : `11 ليلة و12 يومًا في جاكرتا - بالي - بونشاك شامل الطيران الداخلي`,
+        ? "Choose the duration that suits you\nMultiple programs\nResorts and villas\nTransportation included\nDomestic flights\nBreakfast\nTaxes included" 
+        : "اختر المدة التي تناسبك\nبرامج متعددة\nمنتجعات وفلل\nيشمل المواصلات\nرحلات داخلية\nإفطار\nيشمل الضرائب",
       image: "/lovable-uploads/27e06fe7-ae67-4c17-9b9a-3eb677955255.png",
       link: "/indonesia-packages"
     },
