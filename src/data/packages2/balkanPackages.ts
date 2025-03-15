@@ -1,38 +1,16 @@
 
 import { PackageItem } from "./types";
-
-// Helper to generate IDs
-let nextId = 1;
-const getId = () => nextId++;
-
-const createPackage = (
-  title: string,
-  description: string[],
-  price: string,
-  image: string,
-  destinations: string[],
-  duration: string,
-  highlights: string[]
-): PackageItem => ({
-  id: getId(),
-  title,
-  description,
-  price,
-  image,
-  destinations,
-  duration,
-  highlights
-});
+import { createPackage, resetIdCounter } from "./utils";
 
 // Reset ID counter for packages
-nextId = 1;
+resetIdCounter();
 
 export const balkanPackages: PackageItem[] = [
   createPackage(
     "باكج البوسنة والهرسك",
     [
       "7 أيام",
-      "شامل تذاكر الطيران",
+      "شامل استقبال وتوديع",
       "فندق 4 نجوم",
       "وجبة فطور يومية",
       "جولات سياحية",
@@ -48,7 +26,7 @@ export const balkanPackages: PackageItem[] = [
     "باكج صربيا",
     [
       "7 أيام",
-      "شامل تذاكر الطيران",
+      "شامل استقبال وتوديع",
       "فندق 4 نجوم",
       "وجبة فطور يومية",
       "جولات سياحية",
@@ -64,7 +42,7 @@ export const balkanPackages: PackageItem[] = [
     "باكج البانيا",
     [
       "7 أيام",
-      "شامل تذاكر الطيران",
+      "شامل استقبال وتوديع",
       "فندق 4 نجوم",
       "وجبة فطور يومية",
       "جولات سياحية",

@@ -1,31 +1,9 @@
 
 import { PackageItem } from "./types";
-
-// Helper to generate IDs
-let nextId = 1;
-const getId = () => nextId++;
-
-const createPackage = (
-  title: string,
-  description: string[],
-  price: string,
-  image: string,
-  destinations: string[],
-  duration: string,
-  highlights: string[]
-): PackageItem => ({
-  id: getId(),
-  title,
-  description,
-  price,
-  image,
-  destinations,
-  duration,
-  highlights
-});
+import { createPackage, resetIdCounter } from "./utils";
 
 // Reset ID counter for packages
-nextId = 1;
+resetIdCounter();
 
 export const europePackages: PackageItem[] = [
   createPackage(
