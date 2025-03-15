@@ -18,6 +18,7 @@ import Cars from "./pages/Cars";
 import ContactUs from "./pages/Contact";
 import ItalyCruise from "./pages/ItalyCruise";
 import Index from "./pages/Index";
+import Packages from "./pages/Packages";
 
 // Create the context with default Arabic values
 export const LanguageContext = createContext({
@@ -53,6 +54,8 @@ function App() {
           <Route path="/visas" element={<Visas />} />
           <Route path="/cars" element={<Cars />} />
           <Route path="/italy-cruise" element={<ItalyCruise />} />
+          <Route path="/package" element={<Packages />} />
+          <Route path="/cruise" element={<ItalyCruise />} />
         </Routes>
       </BrowserRouter>
       <Toaster />

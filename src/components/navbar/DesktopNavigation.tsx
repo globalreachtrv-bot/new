@@ -110,8 +110,8 @@ export const DesktopNavigation = ({
       
       {/* الرحلات البحرية */}
       <Link 
-        to="/cruises" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/cruises") ? "text-primary" : ""}`}
+        to="/cruise" 
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/cruise") ? "text-primary" : ""}`}
       >
         {menuItems.cruise}
       </Link>

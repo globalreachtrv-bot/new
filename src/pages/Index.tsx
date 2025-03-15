@@ -17,11 +17,11 @@ const Index = () => {
   const { content, islandPackages } = useHomeContent();
 
   const handlePackageClick = (packageData: any) => {
-    // Update any "/package" links as needed
-    if (packageData.link === "/package2") {
-      navigate("/package");
-    } else if (packageData.link) {
+    // Update all package links to go to /package
+    if (packageData.link) {
       navigate(packageData.link);
+    } else {
+      navigate("/package");
     }
   };
 

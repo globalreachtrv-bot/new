@@ -114,8 +114,8 @@ export const MobileMenu = ({ text, isEnglish, onClose, currentPath }: MobileMenu
           
           {/* الرحلات البحرية */}
           <Link 
-            to="/cruises" 
-            className={`px-4 py-2 hover:bg-gray-100 ${isActive("/cruises") ? "text-primary" : ""}`}
+            to="/cruise" 
+            className={`px-4 py-2 hover:bg-gray-100 ${isActive("/cruise") ? "text-primary" : ""}`}
             onClick={onClose}
           >
             {text.menu.cruise}
