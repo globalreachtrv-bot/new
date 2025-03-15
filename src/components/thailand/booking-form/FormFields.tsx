@@ -34,18 +34,21 @@ export const FormFields = ({ form, isEnglish, formLabels, selectedHotel }: FormF
         <FullNameField 
           form={form}
           label={formLabels.name} 
+          placeholder={isEnglish ? "Enter your full name" : "أدخل الاسم الكامل"}
         />
         
         <PhoneField 
           form={form}
-          label={formLabels.mobile} 
+          label={formLabels.mobile}
+          placeholder={isEnglish ? "Enter your phone number" : "أدخل رقم الجوال"}
         />
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <EmailField 
           form={form}
-          label={formLabels.email} 
+          label={formLabels.email}
+          placeholder={isEnglish ? "Enter your email" : "أدخل البريد الإلكتروني"}
         />
         
         <GuestsField 

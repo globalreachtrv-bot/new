@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Car, Hotel, Coffee, Train } from "lucide-react";
+import { Car, Hotel, Coffee, Train, Star } from "lucide-react";
 import { BookNowButton } from "@/components/moscow/BookNowButton";
 
 interface RussiaHotelCardProps {
@@ -39,6 +39,15 @@ export const RussiaHotelCard = ({ hotel, index, isEnglish, onBookNow }: RussiaHo
     return priceLines.length > 0 ? priceLines[0] : null;
   }
 
+  // Function to render stars based on hotel stars count
+  const renderStars = (count: number) => {
+    const stars = [];
+    for (let i = 0; i < count; i++) {
+      stars.push(<Star key={i} className="w-4 h-4 text-yellow-400 fill-yellow-400" />);
+    }
+    return stars;
+  };
+
   const handleBookNow = () => {
     onBookNow(hotel);
   };
@@ -47,6 +56,9 @@ export const RussiaHotelCard = ({ hotel, index, isEnglish, onBookNow }: RussiaHo
   const descriptionWithoutPrice = hotel.description.split('\n').filter(line => 
     !(line.includes("ريال") || line.includes("SAR"))
   ).join('\n');
+
+  // Check if the title is a program number to apply red color
+  const isProgramTitle = hotel.title.includes("برنامج") || hotel.title.includes("باكج");
 
   return (
     <div className="bg-white rounded-lg shadow-lg overflow-hidden h-full flex flex-col">
@@ -60,7 +72,12 @@ export const RussiaHotelCard = ({ hotel, index, isEnglish, onBookNow }: RussiaHo
       
       <div className="p-4 flex-grow">
         <div className="flex items-center mb-3">
-          <h3 className="text-lg font-semibold font-tajawal">{hotel.title}</h3>
+          <h3 className={`text-lg font-semibold font-tajawal ${isProgramTitle ? 'text-red-600' : ''}`}>
+            {hotel.title}
+          </h3>
+          <div className="flex ml-2">
+            {renderStars(hotel.stars)}
+          </div>
         </div>
         
         <div className="space-y-2 text-sm text-gray-700 font-tajawal">
