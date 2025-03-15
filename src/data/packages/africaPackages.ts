@@ -76,7 +76,7 @@ export const africaPackages: PackageItem[] = [
       "شامل الضريبة"
     ],
     price: "8753 ريال",
-    image: "/lovable-uploads/4a69b3c8-e1a2-4561-8f1a-5028488bb5ab.png",
+    image: "/lovable-uploads/25f34660-cb2a-4cfc-83f4-8cda10866a65.png",
     destinations: ["اثينا", "سانتوريني", "ميكنوس"],
     duration: "10 ايام",
     highlights: ["الاكروبوليس", "الشواطئ البيضاء", "المطاعم اليونانية"]

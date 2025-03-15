@@ -65,7 +65,7 @@ export const africaPackages: PackageItem[] = [
       "مرشد سياحي"
     ],
     "8753 ريال",
-    "/lovable-uploads/greece.png",
+    "/lovable-uploads/25f34660-cb2a-4cfc-83f4-8cda10866a65.png",
     ["أثينا"],
     "7 أيام",
     ["الأكروبوليس", "المتحف الأثري الوطني", "حي بلاكا"]
