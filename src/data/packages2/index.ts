@@ -7,14 +7,41 @@ import { asiaPackages } from "./asiaPackages";
 import { africaPackages } from "./africaPackages";
 import { europePackages } from "./europePackages";
 
-// Combine all packages
+// Define the order of packages as requested by the user
 export const packagesData: PackageItem[] = [
+  // First row: Turkey and Bosnia packages
   ...turkishPackages,
-  ...balkanPackages,
-  ...caucasusPackages,
-  ...asiaPackages,
-  ...africaPackages,
-  ...europePackages
+  balkanPackages[0], // باكج البوسنة والهرسك
+  
+  // Second row: Azerbaijan and Georgia packages
+  caucasusPackages[0], // باكج أذربيجان
+  caucasusPackages[1], // باكج جورجيا القصيرة
+  caucasusPackages[2], // باكج جورجيا الشاملة
+  
+  // Third row: Armenia, Albania, Serbia packages
+  caucasusPackages[3], // باكج أرمينيا
+  balkanPackages[1], // باكج البانيا
+  balkanPackages[2], // باكج صربيا
+  
+  // Fourth row: Sri Lanka, India, Kyrgyzstan packages
+  asiaPackages[0], // باكج سريلانكا
+  asiaPackages[1], // باكج الهند
+  asiaPackages[2], // باكج قيرغيزستان
+  
+  // Fifth row: Philippines, Vietnam, China packages
+  asiaPackages[3], // باكج الفلبين
+  asiaPackages[4], // باكج فيتنام
+  asiaPackages[5], // باكج الصين
+  
+  // Sixth row: Morocco, Tunisia, Algeria packages
+  africaPackages[0], // باكج المغرب
+  africaPackages[1], // باكج تونس
+  africaPackages[2], // باكج الجزائر
+  
+  // Additional packages
+  europePackages,
+  africaPackages[3], // باكج اليونان
+  asiaPackages[6], // باكج أوزبكستان
 ];
 
 // For backward compatibility, export packages as an alias
