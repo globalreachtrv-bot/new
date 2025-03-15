@@ -1,83 +1,134 @@
 
 import { motion } from "framer-motion";
-import { Globe } from "lucide-react";
-import { NavigationMenu } from "./NavigationMenu";
-import { Button } from "../ui/button";
+import { Link } from "react-router-dom";
+import { ChevronDown } from "lucide-react";
+import { Disclosure } from "@headlessui/react";
 
 interface MobileMenuProps {
-  text: {
-    logo: string;
-    menu: {
-      home: string;
-      monthlyOffers: string;
-      tourismPackages: string;
-      cruise: string;
-      visas: string;
-      cars: string;
-      call: string;
-    };
-    offersDropdown: {
-      egyptOffer: string;
-      parisOffer: string;
-      londonOffer: string;
-      moscowOffer: string;
-    };
-  };
+  text: any;
   isEnglish: boolean;
-  toggleLanguage: () => void;
   onClose: () => void;
   currentPath: string;
 }
 
-export const MobileMenu = ({ text, isEnglish, toggleLanguage, onClose, currentPath }: MobileMenuProps) => {
-  const mobileMenuVariants = {
-    hidden: { opacity: 0, y: -20, height: 0 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      height: "auto",
-      transition: {
-        duration: 0.3,
-        ease: "easeInOut"
-      }
-    },
-    exit: {
-      opacity: 0,
-      y: -20,
-      height: 0,
-      transition: {
-        duration: 0.2,
-        ease: "easeInOut"
-      }
-    }
+export const MobileMenu = ({ 
+  text, 
+  onClose,
+  currentPath
+}: MobileMenuProps) => {
+  const isActive = (path: string) => {
+    return currentPath === path;
+  };
+  
+  const menuVariants = {
+    hidden: { opacity: 0, height: 0 },
+    visible: { opacity: 1, height: "auto", transition: { duration: 0.3 } },
+    exit: { opacity: 0, height: 0, transition: { duration: 0.3 } }
   };
 
   return (
     <motion.div 
+      variants={menuVariants}
       initial="hidden"
       animate="visible"
       exit="exit"
-      variants={mobileMenuVariants}
-      className="md:hidden bg-white/95 backdrop-blur-md shadow-lg rounded-b-xl overflow-hidden"
+      className="md:hidden overflow-hidden"
     >
-      <div className="flex flex-col space-y-4 p-6">
-        <NavigationMenu 
-          menuItems={text.menu} 
-          monthlyOffersDropdown={text.offersDropdown}
-          isEnglish={isEnglish}
-          onItemClick={onClose}
-          currentPath={currentPath}
-        />
-        <Button 
-          onClick={toggleLanguage}
-          variant="outline"
-          className="flex items-center justify-center gap-2 font-tajawal text-gray-700 hover:bg-transparent hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors bg-transparent w-full rounded-full py-2.5"
+      <div className="py-4 space-y-1 border-t">
+        <Link 
+          to="/" 
+          onClick={onClose}
+          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal ${isActive('/') ? 'font-bold text-primary' : ''}`}
         >
-          <Globe className="w-5 h-5" />
-          <span className="text-sm font-medium">
-            {isEnglish ? "العربية" : "English"}
-          </span>
-        </Button>
+          {text.menu.home}
+        </Link>
+        
+        <Disclosure>
+          {({ open }) => (
+            <>
+              <Disclosure.Button className="flex justify-between w-full px-4 py-2 text-left rounded-md hover:bg-gray-100 font-tajawal">
+                <span>{text.menu.monthlyOffers}</span>
+                <ChevronDown
+                  className={`${
+                    open ? 'transform rotate-180' : ''
+                  } w-5 h-5 text-gray-500`}
+                />
+              </Disclosure.Button>
+              <Disclosure.Panel className="px-4 pt-2 pb-2 bg-gray-50 text-sm">
+                <div className="flex flex-col space-y-1 font-tajawal">
+                  <Link 
+                    to="/cairo-hotels" 
+                    onClick={onClose}
+                    className="px-4 py-2 hover:bg-gray-100 rounded transition-colors"
+                  >
+                    {text.offersDropdown.egyptOffer}
+                  </Link>
+                  <Link 
+                    to="/paris-offer" 
+                    onClick={onClose}
+                    className="px-4 py-2 hover:bg-gray-100 rounded transition-colors"
+                  >
+                    {text.offersDropdown.parisOffer}
+                  </Link>
+                  <Link 
+                    to="/london-tour" 
+                    onClick={onClose}
+                    className="px-4 py-2 hover:bg-gray-100 rounded transition-colors"
+                  >
+                    {text.offersDropdown.londonOffer}
+                  </Link>
+                  <Link 
+                    to="/moscow-offers" 
+                    onClick={onClose}
+                    className="px-4 py-2 hover:bg-gray-100 rounded transition-colors"
+                  >
+                    {text.offersDropdown.moscowOffer}
+                  </Link>
+                </div>
+              </Disclosure.Panel>
+            </>
+          )}
+        </Disclosure>
+        
+        <Link 
+          to="/packages-gallery" 
+          onClick={onClose}
+          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal ${isActive('/packages-gallery') ? 'font-bold text-primary' : ''}`}
+        >
+          {text.menu.tourismPackages}
+        </Link>
+        
+        <Link 
+          to="/cruise" 
+          onClick={onClose}
+          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal ${isActive('/cruise') ? 'font-bold text-primary' : ''}`}
+        >
+          {text.menu.cruise}
+        </Link>
+        
+        <Link 
+          to="/visa-services" 
+          onClick={onClose}
+          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal ${isActive('/visa-services') ? 'font-bold text-primary' : ''}`}
+        >
+          {text.menu.visas}
+        </Link>
+        
+        <Link 
+          to="/cars" 
+          onClick={onClose}
+          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal ${isActive('/cars') ? 'font-bold text-primary' : ''}`}
+        >
+          {text.menu.cars}
+        </Link>
+        
+        <Link 
+          to="/contact" 
+          onClick={onClose}
+          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal ${isActive('/contact') ? 'font-bold text-primary' : ''}`}
+        >
+          {text.menu.call}
+        </Link>
       </div>
     </motion.div>
   );

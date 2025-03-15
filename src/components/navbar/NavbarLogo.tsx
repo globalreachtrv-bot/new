@@ -1,24 +1,28 @@
 
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 
 interface NavbarLogoProps {
   text: string;
   isEnglish: boolean;
 }
 
-export const NavbarLogo = ({ text, isEnglish }: NavbarLogoProps) => {
-  const displayText = isEnglish ? text : "فرسان نجد للسفر والسياحة";
-  
+export const NavbarLogo = ({ text }: NavbarLogoProps) => {
   return (
-    <Link to="/" className="flex flex-row-reverse items-center gap-2 md:gap-4">
-      <motion.h1 
-        className="text-lg md:text-2xl font-tajawal font-bold bg-gradient-to-r from-[#33C3F0] to-[#2B4C7E] bg-clip-text text-transparent"
+    <Link to="/">
+      <motion.div 
+        className="flex items-center"
         whileHover={{ scale: 1.03 }}
-        transition={{ duration: 0.2 }}
       >
-        {displayText}
-      </motion.h1>
+        <img 
+          src="/assets/logo.png" 
+          alt="Fursan Najd Logo" 
+          className="h-16 w-auto" 
+        />
+        <span className="text-xl font-bold text-primary ml-2 font-tajawal">
+          {text}
+        </span>
+      </motion.div>
     </Link>
   );
 };
