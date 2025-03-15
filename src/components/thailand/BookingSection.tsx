@@ -12,11 +12,11 @@ export const BookingSection = ({ isEnglish, bookings, onSubmit, formLabels }: Bo
       viewport={{ once: true }}
       transition={{ duration: 0.7 }}
     >
-      <div className="text-center mb-10">
-        <h2 className="text-3xl font-bold text-white mb-4">
+      <div className="text-center mb-8">
+        <h2 className="text-3xl font-bold text-white mb-3">
           {isEnglish ? "Book Your Trip" : "نموذج الحجز"}
         </h2>
-        <div className="w-20 h-1 bg-gradient-to-r from-green-400 to-[#33C3F0] mx-auto rounded-full"></div>
+        <div className="w-24 h-1 bg-gradient-to-r from-green-400 to-[#33C3F0] mx-auto rounded-full"></div>
       </div>
       
       <FormContainer 
