@@ -17,7 +17,7 @@ export const turkishPackages: PackageItem[] = [
       "مرشد سياحي"
     ],
     "8800 ريال",
-    "/lovable-uploads/696859a5-0953-4999-8969-7999949a961f.png",
+    "/lovable-uploads/3ec77be5-21a0-446f-838d-48ad2b2ba0ba.png",
     ["إسطنبول", "بورصة"],
     "7 أيام",
     ["آيا صوفيا", "السوق المسقوف", "جبل أولوداغ"]
