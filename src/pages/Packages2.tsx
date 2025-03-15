@@ -1,8 +1,9 @@
+
 import { Layout } from "@/components/layout/Layout";
 import { PackagesGrid } from "@/components/packages2/PackagesGrid";
 import { packagesData, PackageItem } from "@/data/packages2Content";
 import { useContext, useState, useRef } from "react";
-import { LanguageContext } from "@/App";
+import { LanguageContext } from "../context/LanguageContext";
 import { motion } from "framer-motion";
 import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
 import { useIsMobile } from "@/hooks/use-mobile";

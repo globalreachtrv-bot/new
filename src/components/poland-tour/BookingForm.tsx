@@ -1,6 +1,6 @@
 
 import { useState, useContext } from "react";
-import { LanguageContext } from "../../App";
+import { LanguageContext } from "../../context/LanguageContext";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Form } from "@/components/ui/form";

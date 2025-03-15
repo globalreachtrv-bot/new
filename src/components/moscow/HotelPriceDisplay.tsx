@@ -1,6 +1,5 @@
-
 import { useContext } from "react";
-import { LanguageContext } from "../../App";
+import { LanguageContext } from "../../context/LanguageContext";
 
 interface HotelPriceDisplayProps {
   price: string;

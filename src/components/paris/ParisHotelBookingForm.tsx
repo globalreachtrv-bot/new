@@ -1,17 +1,14 @@
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Form } from "@/components/ui/form";
-import { useContext, useState, useEffect } from "react";
-import { LanguageContext } from "../../App";
+import { useContext } from "react";
+import { LanguageContext } from "../../context/LanguageContext";
 import { toast } from "sonner";
 import { FormValues, formSchema } from "./booking-form/types";
 import { HotelSelect } from "./booking-form/HotelSelect";
 import { DatePicker } from "./booking-form/DatePicker";
-import { PersonalInfoFields } from "../../components/london/booking-form/PersonalInfoFields";
+import { PersonalInfoFields } from "./booking-form/PersonalInfoFields";
 import { SubmitButton } from "./booking-form/SubmitButton";
-import { supabase } from "@/integrations/supabase/client";
-import { motion } from "framer-motion";
 
 interface ParisHotelBookingFormProps {
   selectedHotel?: { title: string; price: string } | null;
@@ -35,7 +32,6 @@ export function ParisHotelBookingForm({ selectedHotel }: ParisHotelBookingFormPr
     },
   });
 
-  // Update form when selectedHotel changes
   useEffect(() => {
     if (selectedHotel) {
       form.setValue("hotel", selectedHotel.title);
@@ -67,7 +63,6 @@ export function ParisHotelBookingForm({ selectedHotel }: ParisHotelBookingFormPr
     }
   }
 
-  // Animation variants
   const formVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: { 

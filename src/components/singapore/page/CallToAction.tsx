@@ -1,6 +1,6 @@
-
 import { useContext } from "react";
-import { LanguageContext } from "../../../App";
+import { LanguageContext } from "../../../context/LanguageContext";
+import { Button } from "@/components/ui/button";
 
 export const CallToAction = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -16,12 +16,12 @@ export const CallToAction = () => {
             ? "Book your dream vacation today and discover why Singapore is one of the most exciting destinations in Asia."
             : "احجز عطلة أحلامك اليوم واكتشف لماذا تعتبر سنغافورة واحدة من أكثر الوجهات إثارة في آسيا."}
         </p>
-        <button 
+        <Button 
           onClick={() => document.getElementById('booking-form')?.scrollIntoView({ behavior: 'smooth' })}
           className="bg-gradient-to-r from-[#33C3F0] to-[#6366F1] hover:from-[#2BB3E0] hover:to-[#5354E1] text-white font-bold py-3 px-8 rounded-full shadow-lg transform transition duration-300 hover:scale-105"
         >
           {isEnglish ? "Book Now" : "احجز الآن"}
-        </button>
+        </Button>
       </div>
     </div>
   );

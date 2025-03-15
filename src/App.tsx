@@ -1,6 +1,6 @@
 
 import { useState, useEffect, ReactNode } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, BrowserRouter } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 import NotFound from "./pages/NotFound";
 import { Navbar } from "./components/Navbar";
@@ -57,40 +57,42 @@ const App = ({ children }: AppProps) => {
   }, []);
 
   return (
-    <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
-      <div className="font-tajawal">
-        <ScrollToTop />
-        <Navbar />
-        <Toaster />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/cairo-hotels" element={<CairoHotels />} />
-          <Route path="/cruise" element={<MonthlyCruise />} />
-          <Route path="/italy-cruise" element={<ItalyCruise />} />
-          <Route path="/turkish-packages" element={<TurkishPackages />} />
-          <Route path="/caucasus-packages" element={<CaucasusPackages />} />
-          <Route path="/balkan-packages" element={<BalkanPackages />} />
-          <Route path="/visa-services" element={<VisaServices />} />
-          <Route path="/visa-application/:visaType" element={<VisaApplication />} />
-          <Route path="/russia-tour" element={<RussiaTour />} />
-          <Route path="/london-tour" element={<LondonTour />} />
-          <Route path="/paris-offer" element={<ParisOffer />} />
-          <Route path="/thailand-package" element={<ThailandPackage />} />
-          <Route path="/moscow-offers" element={<MoscowOffers />} />
-          <Route path="/cars" element={<CarsService />} />
-          <Route path="/singapore-package" element={<SingaporePackage />} />
-          <Route path="/poland-tour" element={<PolandTour />} />
-          <Route path="/packages-gallery" element={<PackagesGallery />} />
-          <Route path="/asia-packages" element={<AsiaPackages />} />
-          <Route path="/africa-europe-packages" element={<AfricaEuropePackages />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/special-requests" element={<SpecialRequests />} />
-          <Route path="/admin/*" element={<Dashboard />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-        {children}
-      </div>
-    </LanguageContext.Provider>
+    <BrowserRouter>
+      <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
+        <div className="font-tajawal">
+          <ScrollToTop />
+          <Navbar />
+          <Toaster />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/cairo-hotels" element={<CairoHotels />} />
+            <Route path="/cruise" element={<MonthlyCruise />} />
+            <Route path="/italy-cruise" element={<ItalyCruise />} />
+            <Route path="/turkish-packages" element={<TurkishPackages />} />
+            <Route path="/caucasus-packages" element={<CaucasusPackages />} />
+            <Route path="/balkan-packages" element={<BalkanPackages />} />
+            <Route path="/visa-services" element={<VisaServices />} />
+            <Route path="/visa-application/:visaType" element={<VisaApplication />} />
+            <Route path="/russia-tour" element={<RussiaTour />} />
+            <Route path="/london-tour" element={<LondonTour />} />
+            <Route path="/paris-offer" element={<ParisOffer />} />
+            <Route path="/thailand-package" element={<ThailandPackage />} />
+            <Route path="/moscow-offers" element={<MoscowOffers />} />
+            <Route path="/cars" element={<CarsService />} />
+            <Route path="/singapore-package" element={<SingaporePackage />} />
+            <Route path="/poland-tour" element={<PolandTour />} />
+            <Route path="/packages-gallery" element={<PackagesGallery />} />
+            <Route path="/asia-packages" element={<AsiaPackages />} />
+            <Route path="/africa-europe-packages" element={<AfricaEuropePackages />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/special-requests" element={<SpecialRequests />} />
+            <Route path="/admin/*" element={<Dashboard />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+          {children}
+        </div>
+      </LanguageContext.Provider>
+    </BrowserRouter>
   );
 };
 

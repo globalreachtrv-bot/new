@@ -1,6 +1,6 @@
 
 import { useContext } from "react";
-import { LanguageContext } from "@/App";
+import { LanguageContext } from "../../context/LanguageContext";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { ContentSection, WebsiteContent } from "@/types/admin";

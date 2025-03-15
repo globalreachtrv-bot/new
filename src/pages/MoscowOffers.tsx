@@ -2,7 +2,7 @@
 import { Navbar } from "@/components/Navbar";
 import { MoscowHeader } from "@/components/moscow/MoscowHeader";
 import { useContext, useState } from "react";
-import { LanguageContext } from "../App";
+import { LanguageContext } from "../context/LanguageContext";
 import { motion } from "framer-motion";
 import { MoscowOffersList } from "@/components/moscow/offers/MoscowOffersList";
 import { MoscowBookingSection } from "@/components/moscow/offers/MoscowBookingSection";

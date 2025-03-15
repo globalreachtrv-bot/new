@@ -1,8 +1,9 @@
-
 import { useContext } from "react";
-import { LanguageContext } from "../../../App";
+import { LanguageContext } from "../../../context/LanguageContext";
 import { motion } from "framer-motion";
-import { PackageDescription } from "@/components/hotels/PackageDescription";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { singaporePackages } from "@/data/singaporeContent";
 
 interface Package {
   title: string;
@@ -11,92 +12,60 @@ interface Package {
   image: string;
 }
 
-export const PackageSection = ({ onBookNowClick }: { onBookNowClick: (pkg: Package) => void }) => {
-  const { isEnglish } = useContext(LanguageContext);
+interface PackageSectionProps {
+  onBookNowClick: (pkg: Package) => void;
+}
 
-  const packages = [
-    {
-      title: isEnglish ? "5 Days Package" : "باكج 5 أيام",
-      description: isEnglish 
-        ? "5 Days\nMercure Icon City Center Hotel\nBreakfast Included\nAirport Transfers\nCity Tours" 
-        : "- 5 أيام\n- فندق ميركيور آيكون سيتي سنتر\n- شامل الإفطار\n- شامل الاستقبال و التوديع\n- شامل الجولات السياحية",
-      price: isEnglish ? "From 3,000 ﷼" : "من 3,000 ﷼",
-      image: "/lovable-uploads/19180e37-e7b7-496c-a358-04a1e2e8ff53.png"
-    },
-    {
-      title: isEnglish ? "6 Days Package" : "باكج 6 أيام",
-      description: isEnglish 
-        ? "6 Days\nGrand Park City Hall Hotel\nBreakfast Included\nMeet and Greet\nSightseeing Included" 
-        : "- ٦ أيام\n- فندق قاعة مدينة غراند بارك\n- إفطار مشمول\n- استقبال وترحيب\n- جولات سياحية مشمولة",
-      price: isEnglish ? "From 4,500 ﷼" : "من 4,500 ﷼",
-      image: "/lovable-uploads/3415b219-ff11-4128-b2cf-856967496f4f.png"
-    },
-    {
-      title: isEnglish ? "8 Days Package" : "باكج 8 أيام",
-      description: isEnglish 
-        ? "8 Days\nNovotel Kitchener Hotel\nBreakfast Included\nMeet and Greet\nSightseeing Included" 
-        : "- 8 أيام\n- فندق نوفوتيل كيتشنر\n- شامل الإفطار\n- شامل الاستقبال والتوديع\n- شامل الجولات السياحية",
-      price: isEnglish ? "From 5,600 ﷼" : "من 5,600 ﷼",
-      image: "/lovable-uploads/c1f54471-ff60-4308-83d4-6da484394928.png"
-    }
-  ];
+export const PackageSection = ({ onBookNowClick }: PackageSectionProps) => {
+  const { isEnglish } = useContext(LanguageContext);
+  const packages = singaporePackages[isEnglish ? 'en' : 'ar'];
 
   return (
-    <div className="mb-16">
+    <section className="py-12">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
         className="text-center mb-8"
       >
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-800 font-tajawal mb-4">
-          {isEnglish ? "Our Singapore Packages" : "باقاتنا إلى سنغافورة"}
+        <h2 className="text-3xl font-tajawal font-bold text-gray-900 mb-4">
+          {isEnglish ? "Explore Our Singapore Packages" : "اكتشف باقاتنا في سنغافورة"}
         </h2>
-        <div className="w-24 h-1 bg-gradient-to-r from-[#33C3F0] to-[#6366F1] mx-auto mb-6 rounded-full"></div>
+        <p className="text-gray-600 font-tajawal">
+          {isEnglish ? "Discover curated packages for an unforgettable Singapore experience." : "اكتشف باقات مُعدة لتجربة لا تُنسى في سنغافورة."}
+        </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {packages.map((pkg, index) => (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {packages.map((pkg: Package, index: number) => (
           <motion.div
             key={index}
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: index * 0.1 }}
+            className="h-full"
           >
-            <div className="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl transform hover:-translate-y-1">
+            <Card className="h-full bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300">
               <div className="h-48 overflow-hidden">
-                <img 
-                  src={pkg.image} 
-                  alt={pkg.title} 
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
-                />
+                <img src={pkg.image} alt={pkg.title} className="w-full h-full object-cover" />
               </div>
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-800 mb-2 font-tajawal">{pkg.title}</h3>
-                
-                <div className="mb-4">
-                  <PackageDescription 
-                    descriptionLines={pkg.description.split('\n')}
-                    type="singapore"
-                  />
-                </div>
-                
-                <div className="flex justify-between items-center">
-                  <span className="text-lg font-bold text-[#33C3F0] font-tajawal">{pkg.price}</span>
-                  <button 
+              <CardContent className="p-4 flex flex-col">
+                <h3 className="text-lg font-tajawal font-bold text-gray-900 mb-2">{pkg.title}</h3>
+                <p className="text-gray-600 font-tajawal text-sm mb-4">{pkg.description}</p>
+                <div className="mt-auto">
+                  <p className="text-xl font-bold text-primary">{pkg.price}</p>
+                  <Button 
+                    className="w-full mt-3 font-tajawal"
                     onClick={() => onBookNowClick(pkg)}
-                    className="bg-gradient-to-r from-[#33C3F0] to-[#6366F1] text-white px-4 py-2 rounded-full font-medium transition-all duration-300 hover:shadow-lg transform hover:scale-105 font-tajawal"
                   >
                     {isEnglish ? "Book Now" : "احجز الآن"}
-                  </button>
+                  </Button>
                 </div>
-              </div>
-            </div>
+              </CardContent>
+            </Card>
           </motion.div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };

@@ -2,7 +2,7 @@
 import { Hotel } from "@/types/hotel";
 import { motion } from "framer-motion";
 import { useContext } from "react";
-import { LanguageContext } from "../../App";
+import { LanguageContext } from "../../context/LanguageContext";
 import { Button } from "@/components/ui/button";
 import { HotelImage } from "../moscow/HotelImage";
 import { HotelRating } from "../moscow/HotelRating";

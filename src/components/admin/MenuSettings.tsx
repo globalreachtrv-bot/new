@@ -1,6 +1,6 @@
 
 import { useState, useContext } from "react";
-import { LanguageContext } from "@/App";
+import { LanguageContext } from "../../context/LanguageContext";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

@@ -1,7 +1,6 @@
-
-import { Calendar, BedDouble, Coffee, Receipt } from "lucide-react";
+import { Calendar, BedDouble, Coffee, Receipt, CheckCircle2 } from "lucide-react";
 import { useContext } from "react";
-import { LanguageContext } from "../../App";
+import { LanguageContext } from "../../context/LanguageContext";
 
 export const HotelFeatures = () => {
   const { isEnglish } = useContext(LanguageContext);

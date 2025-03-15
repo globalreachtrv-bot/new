@@ -1,6 +1,6 @@
-
-import { useContext } from "react";
-import { LanguageContext } from "../../App";
+import { useContext } from 'react';
+import { LanguageContext } from '../../context/LanguageContext';
+import { ThailandContentType } from '@/types/thailand';
 
 export interface ThailandContentType {
   title: string;

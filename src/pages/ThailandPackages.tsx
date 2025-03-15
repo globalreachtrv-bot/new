@@ -1,6 +1,6 @@
 
 import { useContext, useState } from "react";
-import { LanguageContext } from "../App";
+import { LanguageContext } from "../context/LanguageContext";
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { Separator } from "@/components/ui/separator";

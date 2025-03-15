@@ -1,7 +1,8 @@
-
-import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 import { useContext } from "react";
-import { LanguageContext } from "../../App";
+import { LanguageContext } from "../../context/LanguageContext";
+import { motion } from "framer-motion";
 import { ArrowRight, ArrowLeft, CalendarDays, Plane } from "lucide-react";
 
 interface ThailandCallToActionProps {

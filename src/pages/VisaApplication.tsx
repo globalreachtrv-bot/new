@@ -2,7 +2,7 @@
 import { useContext } from "react";
 import { useParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
-import { LanguageContext } from "../App";
+import { LanguageContext } from "../context/LanguageContext";
 import { VisaPageHeader } from "@/components/visa/VisaPageHeader";
 import { VisaFormContent } from "@/components/visa/VisaFormContent";
 
