@@ -42,6 +42,8 @@ export const packagesData: PackageItem[] = [
   ...europePackages,
   africaPackages[3], // باكج اليونان
   asiaPackages[6], // باكج أوزبكستان
+  asiaPackages[7], // باكج كوريا
+  asiaPackages[8], // باكج اليابان
 ];
 
 // For backward compatibility, export packages as an alias

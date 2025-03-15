@@ -5,7 +5,7 @@ import { LanguageContext } from "@/App";
 import { motion } from "framer-motion";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { PackagesGrid } from "@/components/packages2/PackagesGrid";
-import { packagesData, PackageItem } from "@/data/packages2Content";
+import { packagesData, PackageItem } from "@/data/packages2/index";
 import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
 
 const Packages = () => {

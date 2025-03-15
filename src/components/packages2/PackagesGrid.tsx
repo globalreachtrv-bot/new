@@ -1,5 +1,5 @@
 
-import { PackageItem } from "@/data/packages2Content";
+import { PackageItem } from "@/data/packages2/index";
 import { PackageCard } from "./PackageCard";
 import { motion } from "framer-motion";
 import { useState } from "react";
@@ -36,9 +36,9 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
       animate="show"
       className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
     >
-      {packages.map((pkg) => (
+      {packages.map((pkg, index) => (
         <PackageCard 
-          key={pkg.id}
+          key={`${pkg.id}-${index}`}
           package={pkg} 
           onClick={() => handlePackageClick(pkg)}
           isSelected={selectedPackage?.id === pkg.id}
