@@ -21,15 +21,17 @@ interface FormFieldsProps {
     email: string;
     submit: string;
   };
+  selectedPackageType?: string;
 }
 
-export const FormFields = ({ form, isEnglish, formLabels }: FormFieldsProps) => {
+export const FormFields = ({ form, isEnglish, formLabels, selectedPackageType }: FormFieldsProps) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <div className="space-y-6">
         <PackageSelect 
           form={form} 
           isEnglish={isEnglish}
+          selectedPackageType={selectedPackageType}
         />
         
         <FormField

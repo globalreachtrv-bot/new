@@ -10,6 +10,7 @@ import { BookingSection } from "@/components/thailand/BookingSection";
 const ItalyTour = () => {
   const { isEnglish } = useContext(LanguageContext);
   const [bookings, setBookings] = useState<any[]>([]);
+  const [selectedPackageType, setSelectedPackageType] = useState<string | undefined>(undefined);
 
   const content = {
     en: {
@@ -113,13 +114,40 @@ const ItalyTour = () => {
   const handleSubmit = (formData: any) => {
     // Add price data from the selected hotel if not provided
     if (!formData.price && formData.packageType) {
-      const selectedPackage = text.hotels.find(h => h.title === formData.packageType);
+      const selectedPackage = text.hotels.find(h => {
+        if (isEnglish) {
+          return h.title === formData.packageType || getPackageValueFromTitle(h.title) === formData.packageType;
+        } else {
+          return getPackageValueFromTitle(h.title) === formData.packageType;
+        }
+      });
       if (selectedPackage) {
         formData.price = selectedPackage.price;
       }
     }
     
     setBookings([...bookings, formData]);
+  };
+
+  const getPackageValueFromTitle = (title: string): string => {
+    // Convert hotel title to package value format (lowercase, hyphenated)
+    const lowerTitle = title.toLowerCase();
+    if (lowerTitle.includes("roma") || lowerTitle.includes("برنامج 1")) return "roma-imperial";
+    if (lowerTitle.includes("florence") || lowerTitle.includes("برنامج 2")) return "florence-art";
+    if (lowerTitle.includes("venice") || lowerTitle.includes("برنامج 3")) return "venice-canal";
+    if (lowerTitle.includes("swiss") || lowerTitle.includes("باكج 4")) return "swiss-italian";
+    return "";
+  };
+
+  const handleBookNow = (hotel: any) => {
+    const packageValue = getPackageValueFromTitle(hotel.title);
+    setSelectedPackageType(packageValue);
+    
+    // Scroll to booking form
+    const bookingForm = document.getElementById('booking-form');
+    if (bookingForm) {
+      bookingForm.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   const text = isEnglish ? content.en : content.ar;
@@ -138,6 +166,7 @@ const ItalyTour = () => {
             title={isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
             hotels={text.hotels}
             isEnglish={isEnglish}
+            onBookNow={handleBookNow}
           />
 
           <BookingSection 
@@ -145,6 +174,7 @@ const ItalyTour = () => {
             bookings={bookings}
             isEnglish={isEnglish}
             onSubmit={handleSubmit}
+            selectedPackageType={selectedPackageType}
           />
         </div>
       </div>

@@ -19,15 +19,16 @@ interface FormContainerProps {
     email: string;
     submit: string;
   };
+  selectedPackageType?: string;
 }
 
-export const FormContainer = ({ isEnglish, onSubmit, formLabels }: FormContainerProps) => {
+export const FormContainer = ({ isEnglish, onSubmit, formLabels, selectedPackageType }: FormContainerProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      packageType: "",
+      packageType: selectedPackageType || "",
       fullName: "",
       email: "",
       phone: "",
@@ -75,7 +76,8 @@ export const FormContainer = ({ isEnglish, onSubmit, formLabels }: FormContainer
         <FormFields 
           form={form} 
           isEnglish={isEnglish} 
-          formLabels={formLabels} 
+          formLabels={formLabels}
+          selectedPackageType={selectedPackageType} 
         />
         
         <SubmitButton 
