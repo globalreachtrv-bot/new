@@ -1,3 +1,4 @@
+
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -80,21 +81,21 @@ const ItalyTour = () => {
           title: "برنامج 2",
           stars: 5,
           description: "شمال ايطاليا\nكومو - اورتساي - قردا - ميلانو\nسياره من المطار\nفندق كومو\nفندق اورتساي\nفندق قاردا\nفندق ميلان\nافطار لشخصين",
-          price: "10100 ريال",
+          price: "11600 ريال",
           images: ["/lovable-uploads/2353ab10-9cbb-4b45-b5d6-442a0ed283f3.png"]
         },
         {
           title: "برنامج 3",
           stars: 5,
           description: "شمال ايطاليا - النمسا 13 يوم\nكومو - اورتساي - زلمسى- فيرونا - ميلانو\nسياره من المطار\nفندق كومو\nفندق اورتساي\nفندق زلمسى\nفندق فيرونا\nفندق ميلان\nافطار لشخصين",
-          price: "10100 ريال",
+          price: "14600 ريال",
           images: ["/lovable-uploads/fb0d4ce0-e3b2-4e4a-9f4c-3056ddfaf7bc.png"]
         },
         {
           title: "باكج 4",
           stars: 5,
           description: "ايطاليا و سويسرا 13 يوم\nكومو - وينجن - انترلاكن - ميلانو\nسياره من المطار\nفندق كومو\nفندق وينجن\nفندق انترلاكن\nفندق ميلانو\nافطار لشخصين",
-          price: "15600 ريال",
+          price: "16500 ريال",
           images: ["/lovable-uploads/cd47224a-4bf4-42ff-9308-b0c215a6e784.png"]
         }
       ],
@@ -110,6 +111,7 @@ const ItalyTour = () => {
   };
 
   const handleSubmit = (formData: any) => {
+    // Add price data from the selected hotel if not provided
     if (!formData.price && formData.packageType) {
       const selectedPackage = text.hotels.find(h => h.title === formData.packageType);
       if (selectedPackage) {
