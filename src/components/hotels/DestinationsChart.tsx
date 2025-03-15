@@ -1,6 +1,6 @@
 
 import { useContext } from "react";
-import { LanguageContext } from "../../App";
+import { LanguageContext } from "../../context/LanguageContext";
 import { motion } from "framer-motion";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 

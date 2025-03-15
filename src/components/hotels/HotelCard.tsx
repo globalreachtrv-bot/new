@@ -2,7 +2,7 @@
 import { Star, Car, Hotel, Coffee, Train, DollarSign } from "lucide-react";
 import { BookNowButton } from "@/components/moscow/BookNowButton";
 import { useContext } from "react";
-import { LanguageContext } from "../../App";
+import { LanguageContext } from "../../context/LanguageContext";
 
 interface HotelCardProps {
   title: string;
@@ -133,4 +133,3 @@ export const HotelCard = ({
     </div>
   );
 };
-

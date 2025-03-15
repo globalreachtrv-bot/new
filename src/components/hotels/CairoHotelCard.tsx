@@ -37,7 +37,9 @@ export const CairoHotelCard = ({
   const price = extractPriceFromDescription(description);
 
   const handleBookNow = () => {
-    onBookNow({ title, price });
+    if (onBookNow) {
+      onBookNow({ title, price });
+    }
     
     // Scroll to booking form
     const bookingForm = document.getElementById('booking-form');
@@ -77,7 +79,7 @@ export const CairoHotelCard = ({
           <div className="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
             <HotelPriceDisplay price={price} />
             <div onClick={handleBookNow}>
-              <BookNowButton onClick={() => {}} />
+              <BookNowButton onClick={handleBookNow} />
             </div>
           </div>
         </CardContent>
