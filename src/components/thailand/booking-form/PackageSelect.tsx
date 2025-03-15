@@ -2,25 +2,17 @@
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { UseFormReturn } from "react-hook-form";
 import { FormValues, packageOptions, packageOptionsAr } from "./types";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { PackageOption } from "./PackageOption";
 
 interface PackageSelectProps {
   form: UseFormReturn<FormValues>;
   isEnglish: boolean;
-  selectedPackageType?: string;
 }
 
-export const PackageSelect = ({ form, isEnglish, selectedPackageType }: PackageSelectProps) => {
-  const [selectedPackage, setSelectedPackage] = useState<string | null>(selectedPackageType || null);
+export const PackageSelect = ({ form, isEnglish }: PackageSelectProps) => {
+  const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
   const options = isEnglish ? packageOptions : packageOptionsAr;
-
-  useEffect(() => {
-    if (selectedPackageType) {
-      setSelectedPackage(selectedPackageType);
-      form.setValue("packageType", selectedPackageType);
-    }
-  }, [selectedPackageType, form]);
 
   const handlePackageSelect = (value: string) => {
     setSelectedPackage(value);
