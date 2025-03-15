@@ -11,13 +11,15 @@ RewriteRule ^(.*)$ index.html [QSA,L]
 
 # Set headers to prevent caching
 <IfModule mod_headers.c>
-    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    # Disable caching for all files
+    Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0, private"
     Header set Pragma "no-cache"
-    Header set Expires 0
+    Header set Expires "0"
     # Set ETag to prevent caching
     Header unset ETag
     FileETag None
     # Clear site data
-    Header set Clear-Site-Data "\"cache\""
+    Header set Clear-Site-Data "\"cache\", \"cookies\", \"storage\""
+    # Force revalidation
+    Header set must-revalidate "true"
 </IfModule>
-

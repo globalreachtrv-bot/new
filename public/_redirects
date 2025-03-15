@@ -1,7 +1,9 @@
 
 # These rules will redirect all paths to index.html, which allows the React router to handle routing
-/*    /index.html   200
+/*    /index.html   200!
 
 # Force cache invalidation
 /index.html   /index.html   200!
 
+# Disable cache for all HTML files
+/*.html   /index.html   200!

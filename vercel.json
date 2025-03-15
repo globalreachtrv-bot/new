@@ -16,5 +16,21 @@
         { "key": "Clear-Site-Data", "value": "\"cache\"" }
       ]
     }
-  ]
+  ],
+  "github": {
+    "silent": false
+  },
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "functions": {
+    "api/*.js": {
+      "memory": 1024,
+      "maxDuration": 10
+    }
+  },
+  "build": {
+    "env": {
+      "NODE_ENV": "production"
+    }
+  }
 }
