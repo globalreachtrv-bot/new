@@ -19,7 +19,7 @@ interface RussiaHotelCardProps {
 export const RussiaHotelCard = ({ hotel, index, isEnglish, onBookNow }: RussiaHotelCardProps) => {
   // Helper function to determine which icon to show for each line
   const getIconForLine = (line: string) => {
-    if (line.includes("استقبال") || line.includes("توصيل") || line.includes("Airport pickup")) {
+    if (line.includes("استقبال") || line.includes("توصيل") || line.includes("Airport pickup") || line.includes("سياره من المطار")) {
       return <Car className="w-4 h-4 text-blue-500" />;
     } else if (line.includes("فندق") || line.includes("Hotel")) {
       return <Hotel className="w-4 h-4 text-blue-500" />;
@@ -31,9 +31,22 @@ export const RussiaHotelCard = ({ hotel, index, isEnglish, onBookNow }: RussiaHo
     return null;
   };
 
+  // Function to extract price from description
+  const extractPriceFromDesc = (description: string): string | null => {
+    const priceLines = description.split('\n').filter(line => 
+      line.includes("ريال") || line.includes("SAR")
+    );
+    return priceLines.length > 0 ? priceLines[0] : null;
+  }
+
   const handleBookNow = () => {
     onBookNow(hotel);
   };
+
+  // Extract description without price line for main content
+  const descriptionWithoutPrice = hotel.description.split('\n').filter(line => 
+    !(line.includes("ريال") || line.includes("SAR"))
+  ).join('\n');
 
   return (
     <div className="bg-white rounded-lg shadow-lg overflow-hidden h-full flex flex-col">
@@ -51,29 +64,26 @@ export const RussiaHotelCard = ({ hotel, index, isEnglish, onBookNow }: RussiaHo
         </div>
         
         <div className="space-y-2 text-sm text-gray-700 font-tajawal">
-          {hotel.description.split('\n').map((paragraph, i) => {
+          {descriptionWithoutPrice.split('\n').map((paragraph, i) => {
             if (paragraph.trim() === "") return null;
             
-            // Check if this is the price line
-            const isPrice = paragraph.includes('ريال') || paragraph.includes('SAR');
             // Get the appropriate icon for this line
             const icon = getIconForLine(paragraph);
             
             return (
               <div key={i} className="flex items-start gap-2">
                 {icon && <span className="flex-shrink-0 mt-0.5">{icon}</span>}
-                {isPrice ? (
-                  <p className="text-red-600 font-bold text-lg">{paragraph}</p>
-                ) : (
-                  <p>{paragraph}</p>
-                )}
+                <p>{paragraph}</p>
               </div>
             );
           })}
         </div>
       </div>
       
-      <div className="px-4 pb-4 mt-auto">
+      <div className="px-4 pb-4 mt-auto border-t pt-3">
+        <div className="flex justify-between items-center mb-3">
+          <p className="text-red-600 font-bold text-lg">{hotel.price}</p>
+        </div>
         <button 
           onClick={handleBookNow}
           className="w-full bg-red-600 text-white py-2 px-4 rounded hover:bg-red-700 transition-colors font-tajawal"

@@ -32,35 +32,30 @@ export const FormFields = ({ form, isEnglish, formLabels, selectedHotel }: FormF
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <FullNameField 
-          form={form} 
-          isEnglish={isEnglish} 
+          form={form}
           label={formLabels.name} 
         />
         
         <PhoneField 
-          form={form} 
-          isEnglish={isEnglish} 
+          form={form}
           label={formLabels.mobile} 
         />
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <EmailField 
-          form={form} 
-          isEnglish={isEnglish} 
+          form={form}
           label={formLabels.email} 
         />
         
         <GuestsField 
-          form={form} 
-          isEnglish={isEnglish} 
+          form={form}
           label={formLabels.people} 
         />
       </div>
       
       <TravelDateField 
-        form={form} 
-        isEnglish={isEnglish} 
+        form={form}
         label={formLabels.date} 
       />
     </div>
