@@ -1,6 +1,6 @@
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardImage } from "@/components/ui/card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import { MapPin, Star, Gift, Calendar } from "lucide-react";
 import { useContext } from "react";
@@ -72,38 +72,36 @@ export const DealCard = ({
       whileHover={{ y: -5, transition: { duration: 0.2 } }}
     >
       <Card 
-        className="h-full flex flex-col bg-white/90 backdrop-blur-sm cursor-pointer hover:shadow-xl transition-shadow duration-300 border border-gray-100 relative"
+        className="overflow-hidden h-full flex flex-col bg-white/90 backdrop-blur-sm cursor-pointer hover:shadow-xl transition-shadow duration-300 border border-gray-100 relative"
         onClick={onClick}
       >
-        {image && (
-          <CardImage
+        <div className="h-[200px] overflow-hidden relative">
+          <img
             src={image}
             alt={title}
-            aspectRatio="video"
-            className="relative group"
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
-        )}
-        
-        <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full py-1 px-3 flex items-center gap-1">
-          <Star className="h-3 w-3 text-yellow-500 fill-yellow-500" />
-          <span className="text-xs font-semibold text-gray-800 font-tajawal">{isEnglish ? "Featured" : "مميز"}</span>
-        </div>
-        
-        <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-full py-1 px-3 flex items-center gap-1">
-          <MapPin className="h-3 w-3 text-accent" />
-          <span className="text-xs font-medium text-gray-800 font-tajawal">
-            {isEnglish ? title.split(' ')[0] : title.split(' ')[0]}
-          </span>
-        </div>
-        
-        {days && (
-          <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm rounded-full py-1 px-3 flex items-center gap-1">
-            <Calendar className="h-3 w-3 text-primary" />
+          <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full py-1 px-3 flex items-center gap-1">
+            <Star className="h-3 w-3 text-yellow-500 fill-yellow-500" />
+            <span className="text-xs font-semibold text-gray-800 font-tajawal">{isEnglish ? "Featured" : "مميز"}</span>
+          </div>
+          
+          <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm rounded-full py-1 px-3 flex items-center gap-1">
+            <MapPin className="h-3 w-3 text-accent" />
             <span className="text-xs font-medium text-gray-800 font-tajawal">
-              {isEnglish ? `${days} Days` : `${days} أيام`}
+              {isEnglish ? title.split(' ')[0] : title.split(' ')[0]}
             </span>
           </div>
-        )}
+          
+          {days && (
+            <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm rounded-full py-1 px-3 flex items-center gap-1">
+              <Calendar className="h-3 w-3 text-primary" />
+              <span className="text-xs font-medium text-gray-800 font-tajawal">
+                {isEnglish ? `${days} Days` : `${days} أيام`}
+              </span>
+            </div>
+          )}
+        </div>
         
         {showCornerLabel && (
           <div className="absolute top-5 left-0">
