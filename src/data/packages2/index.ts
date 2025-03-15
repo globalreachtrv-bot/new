@@ -39,7 +39,7 @@ export const packagesData: PackageItem[] = [
   africaPackages[2], // باكج الجزائر
   
   // Additional packages
-  europePackages,
+  ...europePackages,
   africaPackages[3], // باكج اليونان
   asiaPackages[6], // باكج أوزبكستان
 ];
