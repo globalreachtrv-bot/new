@@ -15,9 +15,9 @@ import PolandTour from "./pages/PolandTour";
 import SpecialRequests from "./pages/SpecialRequests";
 import Visas from "./pages/Visas";
 import Cars from "./pages/Cars";
-import { Index as Home } from "./pages/Index";
 import ContactUs from "./pages/Contact";
 import ItalyCruise from "./pages/ItalyCruise";
+import Index from "./pages/Index";
 
 // Create the context with default Arabic values
 export const LanguageContext = createContext({
@@ -37,7 +37,7 @@ function App() {
     <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Index />} />
           <Route path="/cairo-hotels" element={<CairoHotels />} />
           <Route path="/mauritius-magic" element={<MauritiusMagic />} />
           <Route path="/moscow-offers" element={<MoscowOffers />} />
