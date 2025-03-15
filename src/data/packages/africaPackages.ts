@@ -36,7 +36,7 @@ export const africaPackages: PackageItem[] = [
       "شامل الضريبة"
     ],
     price: "8900 ريال",
-    image: "/lovable-uploads/482c2963-350c-4f4a-b2ef-594feda563d8.png",
+    image: "/lovable-uploads/4d987a98-0a81-412c-ad60-77e9838baca5.png",
     destinations: ["الدارالبيضاء", "مراكش", "اقدير"],
     duration: "10 ايام",
     highlights: ["المسجد الحسن الثاني", "ساحة جامع الفنا", "شواطئ اقدير"]

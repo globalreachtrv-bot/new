@@ -17,7 +17,7 @@ export const africaPackages: PackageItem[] = [
       "مرشد سياحي"
     ],
     "8900 ريال",
-    "/lovable-uploads/morocco.png",
+    "/lovable-uploads/4d987a98-0a81-412c-ad60-77e9838baca5.png",
     ["مراكش"],
     "7 أيام",
     ["ساحة جامع الفنا", "حدائق ماجوريل", "قصر الباهية"]
