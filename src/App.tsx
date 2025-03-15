@@ -2,37 +2,45 @@
 import { createContext, useState, useEffect, ReactNode } from "react";
 import { Routes, Route } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
-import Home from "./pages/Home";
-import CairoHotels from "./pages/CairoHotels";
-import MonthlyCruise from "./pages/MonthlyCruise";
-import ItalyCruise from "./pages/ItalyCruise";
-import TurkishPackages from "./pages/TurkishPackages";
-import CaucasusPackages from "./pages/CaucasusPackages";
-import BalkanPackages from "./pages/BalkanPackages";
-import VisaServices from "./pages/VisaServices";
-import VisaApplication from "./pages/VisaApplication";
-import RussiaTour from "./pages/RussiaTour";
-import LondonTour from "./pages/LondonTour";
-import ParisOffer from "./pages/ParisOffer";
-import ThailandPackage from "./pages/ThailandPackage";
-import MoscowOffers from "./pages/MoscowOffers";
-import CarsService from "./pages/CarsService";
-import SingaporePackage from "./pages/SingaporePackage";
-import PolandTour from "./pages/PolandTour";
-import PackagesGallery from "./pages/PackagesGallery";
-import AsiaPackages from "./pages/AsiaPackages";
-import AfricaEuropePackages from "./pages/AfricaEuropePackages";
-import ContactPage from "./pages/ContactPage";
-import SpecialRequests from "./pages/SpecialRequests";
 import NotFound from "./pages/NotFound";
-import ScrollToTop from "./components/ScrollToTop";
-import Dashboard from "./pages/admin/Dashboard";
+import { Navbar } from "./components/Navbar";
+import { LanguageContext } from "./context/LanguageContext";
 
-// Create context for language
-export const LanguageContext = createContext({
-  isEnglish: false,
-  setIsEnglish: (value: boolean) => {}
-});
+// Create page component for Index/Home
+import Index from "./pages/Index";
+
+// Create basic page components for all routes
+const Home = () => <Index />;
+const CairoHotels = () => <div className="pt-24 container mx-auto px-4">صفحة فنادق القاهرة</div>;
+const MonthlyCruise = () => <div className="pt-24 container mx-auto px-4">رحلات بحرية شهرية</div>;
+const ItalyCruise = () => <div className="pt-24 container mx-auto px-4">رحلات إيطاليا البحرية</div>;
+const TurkishPackages = () => <div className="pt-24 container mx-auto px-4">باقات تركيا</div>;
+const CaucasusPackages = () => <div className="pt-24 container mx-auto px-4">باقات القوقاز</div>;
+const BalkanPackages = () => <div className="pt-24 container mx-auto px-4">باقات البلقان</div>;
+const VisaServices = () => <div className="pt-24 container mx-auto px-4">خدمات التأشيرة</div>;
+const VisaApplication = () => <div className="pt-24 container mx-auto px-4">طلب تأشيرة</div>;
+const RussiaTour = () => <div className="pt-24 container mx-auto px-4">جولة روسيا</div>;
+const LondonTour = () => <div className="pt-24 container mx-auto px-4">جولة لندن</div>;
+const ParisOffer = () => <div className="pt-24 container mx-auto px-4">عروض باريس</div>;
+const ThailandPackage = () => <div className="pt-24 container mx-auto px-4">باقة تايلاند</div>;
+const MoscowOffers = () => <div className="pt-24 container mx-auto px-4">عروض موسكو</div>;
+const CarsService = () => <div className="pt-24 container mx-auto px-4">خدمة السيارات</div>;
+const SingaporePackage = () => <div className="pt-24 container mx-auto px-4">باقة سنغافورة</div>;
+const PolandTour = () => <div className="pt-24 container mx-auto px-4">جولة بولندا</div>;
+const PackagesGallery = () => <div className="pt-24 container mx-auto px-4">معرض الباقات</div>;
+const AsiaPackages = () => <div className="pt-24 container mx-auto px-4">باقات آسيا</div>;
+const AfricaEuropePackages = () => <div className="pt-24 container mx-auto px-4">باقات أفريقيا وأوروبا</div>;
+const ContactPage = () => <div className="pt-24 container mx-auto px-4">صفحة الاتصال</div>;
+const SpecialRequests = () => <div className="pt-24 container mx-auto px-4">طلبات خاصة</div>;
+const Dashboard = () => <div className="pt-24 container mx-auto px-4">لوحة التحكم</div>;
+
+// Simple ScrollToTop component
+const ScrollToTop = () => {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+  return null;
+};
 
 interface AppProps {
   children?: ReactNode;
@@ -52,6 +60,7 @@ const App = ({ children }: AppProps) => {
     <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
       <div className="font-tajawal">
         <ScrollToTop />
+        <Navbar />
         <Toaster />
         <Routes>
           <Route path="/" element={<Home />} />
