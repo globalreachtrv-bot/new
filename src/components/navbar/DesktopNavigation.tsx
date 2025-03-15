@@ -39,6 +39,15 @@ export const DesktopNavigation = ({
 
   return (
     <div className="hidden lg:flex items-center space-x-2 space-x-reverse">
+      {/* الصفحة الرئيسية */}
+      <Link 
+        to="/" 
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/") ? "text-primary" : ""}`}
+      >
+        {menuItems.home}
+      </Link>
+      
+      {/* العروض الشهرية */}
       <div className="relative group px-3 py-2">
         <button className="flex items-center hover:text-primary">
           <span className="font-tajawal text-base">{menuItems.monthlyOffers}</span>
@@ -75,6 +84,15 @@ export const DesktopNavigation = ({
         </div>
       </div>
       
+      {/* الباقات العالمية */}
+      <Link 
+        to="/package" 
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/package") ? "text-primary" : ""}`}
+      >
+        {menuItems.tourismPackages}
+      </Link>
+      
+      {/* التأشيرات */}
       <Link 
         to="/visas" 
         className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/visas") ? "text-primary" : ""}`}
@@ -82,6 +100,7 @@ export const DesktopNavigation = ({
         {menuItems.visas}
       </Link>
       
+      {/* السيارات */}
       <Link 
         to="/cars" 
         className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/cars") ? "text-primary" : ""}`}
@@ -89,6 +108,7 @@ export const DesktopNavigation = ({
         {menuItems.cars}
       </Link>
       
+      {/* الرحلات البحرية */}
       <Link 
         to="/cruises" 
         className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/cruises") ? "text-primary" : ""}`}
@@ -96,18 +116,12 @@ export const DesktopNavigation = ({
         {menuItems.cruise}
       </Link>
       
+      {/* اتصل بنا */}
       <Link 
         to="/contact-us" 
         className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/contact-us") ? "text-primary" : ""}`}
       >
         {menuItems.call}
-      </Link>
-      
-      <Link 
-        to="/" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/") ? "text-primary" : ""}`}
-      >
-        {menuItems.home}
       </Link>
     </div>
   );

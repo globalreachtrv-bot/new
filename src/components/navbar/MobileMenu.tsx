@@ -39,6 +39,7 @@ export const MobileMenu = ({ text, isEnglish, onClose, currentPath }: MobileMenu
     >
       <div className="py-4 bg-white shadow-md rounded-b-lg">
         <nav className="flex flex-col space-y-1 font-tajawal">
+          {/* الصفحة الرئيسية */}
           <Link 
             to="/" 
             className={`px-4 py-2 hover:bg-gray-100 ${isActive("/") ? "text-primary" : ""}`}
@@ -47,6 +48,7 @@ export const MobileMenu = ({ text, isEnglish, onClose, currentPath }: MobileMenu
             {text.menu.home}
           </Link>
           
+          {/* العروض الشهرية */}
           <div className="px-4 py-2 font-semibold border-t border-gray-100">
             {text.menu.monthlyOffers}
           </div>
@@ -83,6 +85,16 @@ export const MobileMenu = ({ text, isEnglish, onClose, currentPath }: MobileMenu
             {text.offersDropdown.moscowOffer}
           </Link>
           
+          {/* الباقات العالمية */}
+          <Link 
+            to="/package" 
+            className={`px-4 py-2 hover:bg-gray-100 border-t border-gray-100 ${isActive("/package") ? "text-primary" : ""}`}
+            onClick={onClose}
+          >
+            {text.menu.tourismPackages}
+          </Link>
+          
+          {/* التأشيرات */}
           <Link 
             to="/visas" 
             className={`px-4 py-2 hover:bg-gray-100 border-t border-gray-100 ${isActive("/visas") ? "text-primary" : ""}`}
@@ -91,6 +103,7 @@ export const MobileMenu = ({ text, isEnglish, onClose, currentPath }: MobileMenu
             {text.menu.visas}
           </Link>
           
+          {/* السيارات */}
           <Link 
             to="/cars" 
             className={`px-4 py-2 hover:bg-gray-100 ${isActive("/cars") ? "text-primary" : ""}`}
@@ -99,6 +112,7 @@ export const MobileMenu = ({ text, isEnglish, onClose, currentPath }: MobileMenu
             {text.menu.cars}
           </Link>
           
+          {/* الرحلات البحرية */}
           <Link 
             to="/cruises" 
             className={`px-4 py-2 hover:bg-gray-100 ${isActive("/cruises") ? "text-primary" : ""}`}
@@ -107,6 +121,7 @@ export const MobileMenu = ({ text, isEnglish, onClose, currentPath }: MobileMenu
             {text.menu.cruise}
           </Link>
           
+          {/* اتصل بنا */}
           <Link 
             to="/contact-us" 
             className={`px-4 py-2 hover:bg-gray-100 ${isActive("/contact-us") ? "text-primary" : ""}`}
