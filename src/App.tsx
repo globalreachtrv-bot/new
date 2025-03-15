@@ -42,9 +42,16 @@ import AboutUs from "./pages/AboutUs";
 
 const queryClient = new QueryClient();
 
-export const LanguageContext = createContext({
+// Define the LanguageContext interface to fix TypeScript errors
+interface LanguageContextType {
+  isEnglish: boolean;
+  setIsEnglish: (value: boolean) => void;
+}
+
+// Create the context with a default value that matches the interface
+export const LanguageContext = createContext<LanguageContextType>({
   isEnglish: false,
-  setIsEnglish: (value: boolean) => {}
+  setIsEnglish: () => {}
 });
 
 const App = () => {

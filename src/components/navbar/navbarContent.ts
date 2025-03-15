@@ -4,11 +4,11 @@ export const navbarContent = {
     logo: "Fursan Najd Travel & Tourism",
     menu: {
       home: "Home",
+      tourismPackages: "Tourist Packages",
       monthlyOffers: "Monthly Offers",
-      tourismPackages: "Tourism Packages",
-      cruise: "Cruise",
       visas: "Visas",
       cars: "Cars",
+      cruise: "Cruises",
       call: "Call Us"
     },
     offersDropdown: {
@@ -19,14 +19,14 @@ export const navbarContent = {
     }
   },
   ar: {
-    logo: "فرسان نجد للسياحة والسفر",
+    logo: "فرسان نجد للسفر والسياحة",
     menu: {
       home: "الرئيسية",
-      monthlyOffers: "عروض الشهر",
       tourismPackages: "باقات سياحية",
-      cruise: "كروز",
+      monthlyOffers: "عروض الشهر",
       visas: "التأشيرات",
       cars: "السيارات",
+      cruise: "كروز",
       call: "اتصل بنا"
     },
     offersDropdown: {

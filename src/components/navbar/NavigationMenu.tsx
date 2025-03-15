@@ -58,10 +58,10 @@ export const NavigationMenu = ({
     return `font-tajawal ${isActivePath ? 'text-[#33C3F0] font-bold' : 'text-black'} hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg font-medium relative`;
   };
 
-  // المكونات مرتبة حسب الطلب: الرئيسية، عروض الشهر، باقات سياحية، كروز، التأشيرات، السيارات
+  // Fixed menu order: Home, Tourist Packages, Monthly Offers, Visas, Cars, Cruises
   return (
-    <div className={`flex flex-col md:flex-row md:items-center gap-4 ${!isEnglish ? "flex-row-reverse" : ""}`}>
-      {/* الرئيسية */}
+    <div className="flex flex-col md:flex-row md:items-center gap-4">
+      {/* Home */}
       <motion.div
         variants={menuItemVariants}
         whileHover="hover"
@@ -76,16 +76,7 @@ export const NavigationMenu = ({
         </Button>
       </motion.div>
 
-      {/* عروض الشهر */}
-      <MonthlyOffersMenu 
-        title={menuItems.monthlyOffers}
-        items={monthlyOffersDropdown}
-        isEnglish={isEnglish}
-        onItemClick={onItemClick}
-        currentPath={currentPath}
-      />
-
-      {/* باقات سياحية */}
+      {/* Tourist Packages */}
       <motion.div
         variants={menuItemVariants}
         whileHover="hover"
@@ -100,22 +91,16 @@ export const NavigationMenu = ({
         </Button>
       </motion.div>
 
-      {/* كروز */}
-      <motion.div
-        variants={menuItemVariants}
-        whileHover="hover"
-        className="relative"
-      >
-        <Button
-          variant="ghost"
-          className={getButtonStyle('/cruise')}
-          onClick={() => handleNavigation("/cruise")}
-        >
-          {menuItems.cruise}
-        </Button>
-      </motion.div>
+      {/* Monthly Offers */}
+      <MonthlyOffersMenu 
+        title={menuItems.monthlyOffers}
+        items={monthlyOffersDropdown}
+        isEnglish={isEnglish}
+        onItemClick={onItemClick}
+        currentPath={currentPath}
+      />
 
-      {/* التأشيرات */}
+      {/* Visas */}
       <motion.div
         variants={menuItemVariants}
         whileHover="hover"
@@ -130,7 +115,7 @@ export const NavigationMenu = ({
         </Button>
       </motion.div>
 
-      {/* السيارات */}
+      {/* Cars */}
       <motion.div
         variants={menuItemVariants}
         whileHover="hover"
@@ -142,6 +127,21 @@ export const NavigationMenu = ({
           onClick={() => handleNavigation("/cars")}
         >
           {menuItems.cars}
+        </Button>
+      </motion.div>
+
+      {/* Cruises */}
+      <motion.div
+        variants={menuItemVariants}
+        whileHover="hover"
+        className="relative"
+      >
+        <Button
+          variant="ghost"
+          className={getButtonStyle('/cruise')}
+          onClick={() => handleNavigation("/cruise")}
+        >
+          {menuItems.cruise}
         </Button>
       </motion.div>
     </div>

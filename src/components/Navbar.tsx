@@ -56,13 +56,13 @@ export const Navbar = () => {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center h-20 justify-between">
-          {/* Logo section - Always on the right */}
-          <div className="order-last md:order-last ml-auto">
+          {/* Right side: Logo */}
+          <div className="flex-shrink-0 order-last">
             <NavbarLogo text={text.logo} isEnglish={isEnglish} />
           </div>
 
-          {/* Navigation menu and language toggle - Always on the left */}
-          <div className="flex items-center">
+          {/* Left side: Navigation & Language Toggle */}
+          <div className="flex items-center order-first">
             <DesktopNavigation 
               menuItems={text.menu} 
               offersDropdown={text.offersDropdown} 

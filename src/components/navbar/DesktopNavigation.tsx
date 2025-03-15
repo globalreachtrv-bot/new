@@ -34,7 +34,15 @@ export const DesktopNavigation = ({
 }: DesktopNavigationProps) => {
   return (
     <div className="hidden md:flex items-center gap-6">
-      {/* زر تبديل اللغة (يظهر أولاً من اليسار) */}
+      {/* Navigation menu */}
+      <NavigationMenu 
+        menuItems={menuItems} 
+        monthlyOffersDropdown={offersDropdown}
+        isEnglish={isEnglish}
+        currentPath={currentPath}
+      />
+      
+      {/* Language toggle button */}
       <motion.div whileHover={{ scale: 1.05 }}>
         <Button 
           onClick={toggleLanguage}
@@ -48,14 +56,6 @@ export const DesktopNavigation = ({
           </span>
         </Button>
       </motion.div>
-      
-      {/* قائمة التنقل (العناصر الرئيسية) */}
-      <NavigationMenu 
-        menuItems={menuItems} 
-        monthlyOffersDropdown={offersDropdown}
-        isEnglish={isEnglish}
-        currentPath={currentPath}
-      />
     </div>
   );
 };
