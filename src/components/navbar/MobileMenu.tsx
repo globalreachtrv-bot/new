@@ -38,7 +38,7 @@ export const MobileMenu = ({ text, isEnglish, onClose, currentPath }: MobileMenu
       className="lg:hidden overflow-hidden"
     >
       <div className="py-4 bg-white shadow-md rounded-b-lg">
-        <nav className="flex flex-col space-y-1 font-tajawal font-bold">
+        <nav className="flex flex-col space-y-1 font-tajawal">
           {/* الصفحة الرئيسية */}
           <Link 
             to="/" 
