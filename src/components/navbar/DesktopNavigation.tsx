@@ -42,7 +42,7 @@ export const DesktopNavigation = ({
       {/* الصفحة الرئيسية */}
       <Link 
         to="/" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/") ? "text-primary" : ""}`}
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base font-bold ${isActive("/") ? "text-primary" : ""}`}
       >
         {menuItems.home}
       </Link>
@@ -50,7 +50,7 @@ export const DesktopNavigation = ({
       {/* العروض الشهرية */}
       <div className="relative group px-3 py-2">
         <button className="flex items-center hover:text-primary">
-          <span className="font-tajawal text-base">{menuItems.monthlyOffers}</span>
+          <span className="font-tajawal text-base font-bold">{menuItems.monthlyOffers}</span>
           <ChevronDown className="w-4 h-4 mr-1" />
         </button>
         
@@ -87,7 +87,7 @@ export const DesktopNavigation = ({
       {/* الباقات العالمية */}
       <Link 
         to="/package" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/package") ? "text-primary" : ""}`}
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base font-bold ${isActive("/package") ? "text-primary" : ""}`}
       >
         {menuItems.tourismPackages}
       </Link>
@@ -95,7 +95,7 @@ export const DesktopNavigation = ({
       {/* التأشيرات */}
       <Link 
         to="/visas" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/visas") ? "text-primary" : ""}`}
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base font-bold ${isActive("/visas") ? "text-primary" : ""}`}
       >
         {menuItems.visas}
       </Link>
@@ -103,7 +103,7 @@ export const DesktopNavigation = ({
       {/* السيارات */}
       <Link 
         to="/cars" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/cars") ? "text-primary" : ""}`}
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base font-bold ${isActive("/cars") ? "text-primary" : ""}`}
       >
         {menuItems.cars}
       </Link>
@@ -111,7 +111,7 @@ export const DesktopNavigation = ({
       {/* الرحلات البحرية */}
       <Link 
         to="/cruises" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/cruises") ? "text-primary" : ""}`}
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base font-bold ${isActive("/cruises") ? "text-primary" : ""}`}
       >
         {menuItems.cruise}
       </Link>
@@ -119,7 +119,7 @@ export const DesktopNavigation = ({
       {/* اتصل بنا */}
       <Link 
         to="/contact-us" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/contact-us") ? "text-primary" : ""}`}
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base font-bold ${isActive("/contact-us") ? "text-primary" : ""}`}
       >
         {menuItems.call}
       </Link>
