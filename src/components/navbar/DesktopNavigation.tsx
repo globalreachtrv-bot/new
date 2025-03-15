@@ -1,8 +1,6 @@
 
 import { Menu, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useIsFirstRender } from "@/hooks/use-is-first-render";
-import { motion } from "framer-motion";
 
 interface OffersDropdown {
   egyptOffer: string;
@@ -34,7 +32,6 @@ export const DesktopNavigation = ({
   isEnglish,
   currentPath
 }: DesktopNavigationProps) => {
-  const isFirstRender = useIsFirstRender();
   
   const isActive = (path: string) => {
     return currentPath === path;
