@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -74,7 +73,7 @@ const ItalyTour = () => {
           title: "برنامج 1",
           stars: 5,
           description: "ايطاليا\nكومو - فيرونا - ميلانو \nسياره من المطار \nفندق كومو \nفندق فيرونا \nفندق ميلانو \nافطار لشخصين",
-          price: "7500 ريال",
+          price: "12600 ريال",
           images: ["/lovable-uploads/a983bfde-fee8-417e-9133-e9397d7f2e1a.png"]
         },
         {
@@ -111,7 +110,6 @@ const ItalyTour = () => {
   };
 
   const handleSubmit = (formData: any) => {
-    // Add price data from the selected hotel if not provided
     if (!formData.price && formData.packageType) {
       const selectedPackage = text.hotels.find(h => h.title === formData.packageType);
       if (selectedPackage) {
