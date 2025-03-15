@@ -66,7 +66,7 @@ export const caucasusPackages: PackageItem[] = [
       "مرشد سياحي"
     ],
     "6000 ريال",
-    "/lovable-uploads/399a895a-89a9-480f-a995-55039150471f.png",
+    "/lovable-uploads/9ed23827-ea01-49f4-88b5-4f4d238c102a.png",
     ["يريفان"],
     "7 أيام",
     ["معبد غارني", "دير غيغارد", "ساحة الجمهورية"]

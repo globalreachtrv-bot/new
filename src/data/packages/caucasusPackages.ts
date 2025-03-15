@@ -71,7 +71,7 @@ export const caucasusPackages: PackageItem[] = [
       "إفطار لشخصين"
     ],
     price: "6000 ريال",
-    image: "/lovable-uploads/c38e7230-873f-4dbf-8262-0edfecc49f10.png",
+    image: "/lovable-uploads/9ed23827-ea01-49f4-88b5-4f4d238c102a.png",
     destinations: ["يريفان", "بحيرة سيفان"],
     duration: "7 أيام",
     highlights: ["بحيرة سيفان", "ساحة الجمهورية", "كاسكيد"]
