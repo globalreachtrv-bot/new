@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 
 export const africaPackages: PackageItem[] = [
@@ -55,7 +56,7 @@ export const africaPackages: PackageItem[] = [
       "شامل الضريبة"
     ],
     price: "6800 ريال",
-    image: "/lovable-uploads/cfc6215a-2462-4ae1-8b02-aa87a354556f.png",
+    image: "/lovable-uploads/f274132a-05b9-43a0-afa7-06d0b53e01f9.png",
     destinations: ["الجزائر", "وهران", "بجاية"],
     duration: "10 ايام",
     highlights: ["قصبة الجزائر", "مقام الشهيد", "شاطئ بجاية"]
