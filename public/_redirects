@@ -3,4 +3,5 @@
 /*    /index.html   200
 
 # Force cache invalidation
-/index.html   /index.html   200
+/index.html   /index.html   200!
+

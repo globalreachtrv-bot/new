@@ -17,4 +17,7 @@ RewriteRule ^(.*)$ index.html [QSA,L]
     # Set ETag to prevent caching
     Header unset ETag
     FileETag None
+    # Clear site data
+    Header set Clear-Site-Data "\"cache\""
 </IfModule>
+
