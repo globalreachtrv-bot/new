@@ -51,7 +51,7 @@ export const balkanPackages: PackageItem[] = [
       "شامل الضريبة"
     ],
     price: "7459 ريال",
-    image: "/lovable-uploads/5f204faa-a87d-4073-9ac1-52d6fa84ee02.png",
+    image: "/lovable-uploads/7fa0dba4-4a28-4aba-8b0c-8dc2af2a098c.png",
     destinations: ["تيرانا", "الريفيرا الألبانية"],
     duration: "10 ايام",
     highlights: ["المدينة القديمة", "الشواطئ الألبانية", "جبال الألب الألبانية"]

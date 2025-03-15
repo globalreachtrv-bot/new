@@ -32,7 +32,7 @@ export const balkanPackages: PackageItem[] = [
       "مرشد سياحي"
     ],
     "7459 ريال",
-    "/lovable-uploads/albania.png",
+    "/lovable-uploads/7fa0dba4-4a28-4aba-8b0c-8dc2af2a098c.png",
     ["تيرانا"],
     "7 أيام",
     ["ساحة سكندربغ", "المتحف الوطني", "جبل دايتي"]
