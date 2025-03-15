@@ -85,6 +85,7 @@ const CardImage = React.forwardRef<
     fallback?: React.ReactNode;
     aspectRatio?: "auto" | "square" | "video" | "portrait";
     overlay?: boolean;
+    className?: string;
   }
 >(({ className, src, alt = "", fallback, aspectRatio = "auto", overlay = false, ...props }, ref) => {
   const [imageError, setImageError] = React.useState(false);

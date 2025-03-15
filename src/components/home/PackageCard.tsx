@@ -44,12 +44,14 @@ export const PackageCard = ({
         className="h-full flex flex-col bg-white/5 border-white/20 backdrop-blur-sm cursor-pointer hover:bg-white/10 transition-all duration-300 relative" 
         onClick={onClick}
       >
-        <CardImage 
-          src={pkg.image} 
-          alt={pkg.title} 
-          aspectRatio="video"
-          className="group"
-        />
+        {pkg.image && (
+          <CardImage 
+            src={pkg.image} 
+            alt={pkg.title} 
+            aspectRatio="video"
+            className="group"
+          />
+        )}
         
         {showCornerLabel && (
           <div className="absolute top-5 left-0">
@@ -106,6 +108,10 @@ export const PackageCard = ({
             <Button 
               size="sm" 
               className="bg-gradient-to-r from-[#33C3F0]/80 to-[#33C3F0]/60 hover:from-[#33C3F0] hover:to-[#33C3F0]/80 text-white border-none font-tajawal"
+              onClick={(e) => {
+                e.stopPropagation();
+                onClick();
+              }}
             >
               {buttonText}
             </Button>

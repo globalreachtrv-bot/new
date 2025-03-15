@@ -45,14 +45,15 @@ export const PackageCard = ({ package: pkg, onClick, isSelected = false }: Packa
       className="h-full"
     >
       <Card className={`h-full flex flex-col ${isSelected ? 'bg-white/20 ring-2 ring-[#33C3F0]' : 'bg-white/10'} backdrop-blur-sm border-white/20 text-white hover:bg-white/15 transition duration-300`}>
-        <CardImage
-          src={pkg.image}
-          alt={pkg.title}
-          aspectRatio="video"
-          overlay={true}
-          className="relative group"
-        >
-        </CardImage>
+        {pkg.image && (
+          <CardImage
+            src={pkg.image}
+            alt={pkg.title}
+            aspectRatio="video"
+            overlay={true}
+            className="relative group"
+          />
+        )}
         
         <div className="absolute top-3 right-3 bg-[#33C3F0]/80 backdrop-blur-sm text-white text-xs font-medium py-1 px-3 rounded-full">
           {pkg.duration}
@@ -110,7 +111,10 @@ export const PackageCard = ({ package: pkg, onClick, isSelected = false }: Packa
             whileTap={{ scale: 0.95 }}
           >
             <Button 
-              onClick={onClick}
+              onClick={(e) => {
+                e.stopPropagation();
+                onClick();
+              }}
               className={`${isSelected ? 'bg-gradient-to-r from-green-500 to-green-600' : 'bg-gradient-to-r from-[#33C3F0] to-[#33C3F0]/70'} hover:from-[#33C3F0]/90 hover:to-[#33C3F0]/60 text-white border-none font-tajawal`}
             >
               {isSelected ? "تم الاختيار" : "احجز الآن"}

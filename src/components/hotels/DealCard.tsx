@@ -75,13 +75,14 @@ export const DealCard = ({
         className="h-full flex flex-col bg-white/90 backdrop-blur-sm cursor-pointer hover:shadow-xl transition-shadow duration-300 border border-gray-100 relative"
         onClick={onClick}
       >
-        <CardImage
-          src={image}
-          alt={title}
-          aspectRatio="video"
-          className="relative group"
-        >
-        </CardImage>
+        {image && (
+          <CardImage
+            src={image}
+            alt={title}
+            aspectRatio="video"
+            className="relative group"
+          />
+        )}
         
         <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full py-1 px-3 flex items-center gap-1">
           <Star className="h-3 w-3 text-yellow-500 fill-yellow-500" />
