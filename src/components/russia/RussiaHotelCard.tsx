@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Car, Hotel, Coffee, Train, Star } from "lucide-react";
+import { Car, Hotel, Coffee, Train, Star, Plane } from "lucide-react";
 import { BookNowButton } from "@/components/moscow/BookNowButton";
 
 interface RussiaHotelCardProps {
@@ -27,6 +27,8 @@ export const RussiaHotelCard = ({ hotel, index, isEnglish, onBookNow }: RussiaHo
       return <Coffee className="w-4 h-4 text-blue-500" />;
     } else if (line.includes("قطار") || line.includes("train")) {
       return <Train className="w-4 h-4 text-blue-500" />;
+    } else if (line.includes("طيران") || line.includes("flight")) {
+      return <Plane className="w-4 h-4 text-blue-500" />;
     }
     return null;
   };
@@ -50,16 +52,13 @@ export const RussiaHotelCard = ({ hotel, index, isEnglish, onBookNow }: RussiaHo
 
   // Function to check if a line is a destination/location line
   const isDestinationLine = (text: string): boolean => {
-    // Check for Italy destination patterns
+    // Check for Russia destination patterns
     return (
       /[\u0600-\u06FF\s]+-[\u0600-\u06FF\s]+-[\u0600-\u06FF\s]+/.test(text) || // Arabic cities with dashes
-      text.includes("شمال ايطاليا") ||
-      text.includes("ايطاليا و سويسرا") ||
-      text.includes("النمسا") ||
-      /كومو -.*/.test(text) ||
-      text.includes("ايطاليا") ||
-      // Check for destination-looking lines (cities connected by dashes)
-      /كومو.*-.*ميلانو/.test(text)
+      text.includes("موسكو - سانت بطرسبرغ") ||
+      text.includes("سوشي -  موسكو - سانت بطرسبرغ") ||
+      /موسكو.*-.*سانت/.test(text) ||
+      text.includes("=")
     );
   };
 
@@ -68,7 +67,8 @@ export const RussiaHotelCard = ({ hotel, index, isEnglish, onBookNow }: RussiaHo
     return (
       text.includes("ايام") || 
       text.includes("يوم") || 
-      /\d+\s*(ايام|يوم)/.test(text)
+      /\d+\s*(ايام|يوم)/.test(text) ||
+      /=\s*\d+\s*يوم/.test(text)
     );
   };
 
