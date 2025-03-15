@@ -81,28 +81,6 @@ export const HotelCard = ({
     }
   };
   
-  // Extract the price from description if it contains one
-  const extractPrice = () => {
-    for (const paragraph of paragraphs) {
-      if (isPriceLine(paragraph)) {
-        return paragraph;
-      }
-    }
-    return null;
-  };
-  
-  const priceFromDescription = extractPrice();
-  
-  // Add price to package 1 if title is "برنامج 1"
-  const appendPriceToDescription = () => {
-    if (title === "برنامج 1" && !description.includes("12600 ريال")) {
-      return [...paragraphs, "12600 ريال"];
-    }
-    return paragraphs;
-  };
-  
-  const displayParagraphs = appendPriceToDescription();
-  
   return (
     <div className="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col h-full">
       <div className="relative h-48">
@@ -124,7 +102,7 @@ export const HotelCard = ({
         </div>
         
         <div className="space-y-2 text-sm text-gray-700 font-tajawal">
-          {displayParagraphs.map((paragraph, i) => {
+          {paragraphs.map((paragraph, i) => {
             const icon = getIconForLine(paragraph);
             if (paragraph.trim() === "") return null;
             
@@ -137,7 +115,7 @@ export const HotelCard = ({
               <div key={i} className="flex items-center gap-2">
                 {icon && <span className="flex-shrink-0">{icon}</span>}
                 {isPrice ? (
-                  <p className="text-green-600 font-bold text-lg">{paragraph}</p>
+                  <p className="text-red-600 font-bold text-lg">{paragraph}</p>
                 ) : isDestination ? (
                   <p className="text-red-600 font-bold text-base">{paragraph}</p>
                 ) : (
@@ -148,13 +126,6 @@ export const HotelCard = ({
           })}
         </div>
       </div>
-      
-      {/* Display price prominently if available */}
-      {priceFromDescription && (
-        <div className="bg-green-50 border-t border-green-200 py-2 px-4">
-          <p className="text-green-600 font-bold text-xl text-center">{priceFromDescription}</p>
-        </div>
-      )}
       
       <div className="px-4 pb-4 mt-auto">
         <BookNowButton onClick={handleBookNow} />
