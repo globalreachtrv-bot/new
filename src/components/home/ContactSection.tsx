@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../../App";
@@ -19,7 +18,7 @@ export const ContactSection = ({
   return <section className="py-16 relative overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="flex justify-center">
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-xl max-w-3xl w-full py-0 px-0 mx-0 my-0">
+          <div className="bg-white/5 backdrop-blur-sm border border-white/10 p-8 max-w-3xl w-full px-[36px] py-[2px] my-[2px] mx-[3px] rounded-none">
             <div className="text-center mb-6 px-0 py-0 my-0 mx-[185px]">
               <motion.div initial={{
               scale: 0.8,
@@ -29,7 +28,7 @@ export const ContactSection = ({
               opacity: 1
             }} transition={{
               duration: 0.5
-            }} className="flex justify-center mb-4">
+            }} className="flex justify-center mb-4 mx-[170px]">
                 <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
                   <MessageCircle size={30} className="text-primary" />
                 </div>
