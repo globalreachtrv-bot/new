@@ -33,7 +33,7 @@ export const turkishPackages: PackageItem[] = [
       "شامل الضريبة"
     ],
     "7300 ريال",
-    "/lovable-uploads/6f649599-a951-4a9d-842d-939a969c9531.png",
+    "/lovable-uploads/8aeaca38-c638-431e-8a66-3852edc2ccf9.png",
     ["طرابزون", "ازنقول"],
     "10 أيام",
     ["دير سوميلا", "بحيرة أوزنجول", "مرتفعات حيدر نبي"]
