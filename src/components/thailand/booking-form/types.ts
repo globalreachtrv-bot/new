@@ -41,4 +41,5 @@ export interface BookingSectionProps {
     email: string;
     submit: string;
   };
+  selectedHotel?: any;
 }

@@ -6,10 +6,12 @@ import { HeroSection } from "@/components/poland-tour/HeroSection";
 import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
 import { HotelSection } from "@/components/thailand/HotelSection";
 import { BookingSection } from "@/components/thailand/BookingSection";
+import { RussiaHotelCard } from "@/components/russia/RussiaHotelCard";
 
 const ItalyTour = () => {
   const { isEnglish } = useContext(LanguageContext);
   const [bookings, setBookings] = useState<any[]>([]);
+  const [selectedHotel, setSelectedHotel] = useState<any>(null);
 
   const content = {
     title: "باقة إيطاليا - 10 أيام",
@@ -72,6 +74,15 @@ const ItalyTour = () => {
     setBookings([...bookings, formData]);
   };
 
+  const handleBookNow = (hotel: any) => {
+    setSelectedHotel(hotel);
+    // Scroll to booking form
+    const bookingSection = document.getElementById('booking-section');
+    if (bookingSection) {
+      bookingSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-900 via-green-900 to-gray-900">
       <Navbar />
@@ -82,18 +93,32 @@ const ItalyTour = () => {
           <HeroSection title={content.title} description={content.description} />
           <FeaturesGrid features={content.features} />
 
-          <HotelSection 
-            title="الإقامات الفاخرة"
-            hotels={content.hotels}
-            isEnglish={isEnglish}
-          />
+          <section className="py-8">
+            <h2 className="text-2xl md:text-3xl font-bold mb-10 text-white text-center font-tajawal">
+              الإقامات الفاخرة
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+              {content.hotels.map((hotel, index) => (
+                <RussiaHotelCard 
+                  key={index}
+                  hotel={hotel}
+                  index={index}
+                  isEnglish={isEnglish}
+                  onBookNow={() => handleBookNow(hotel)}
+                />
+              ))}
+            </div>
+          </section>
 
-          <BookingSection 
-            formLabels={content.formLabels}
-            bookings={bookings}
-            isEnglish={isEnglish}
-            onSubmit={handleSubmit}
-          />
+          <div id="booking-section">
+            <BookingSection 
+              formLabels={content.formLabels}
+              bookings={bookings}
+              isEnglish={isEnglish}
+              onSubmit={handleSubmit}
+              selectedHotel={selectedHotel}
+            />
+          </div>
         </div>
       </div>
     </div>

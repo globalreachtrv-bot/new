@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Form } from "@/components/ui/form";
 import { toast } from "@/hooks/use-toast";
 import { FormValues, formSchema } from "./types";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FormFields } from "./FormFields";
 import { SubmitButton } from "./SubmitButton";
 
@@ -19,9 +19,10 @@ interface FormContainerProps {
     email: string;
     submit: string;
   };
+  selectedHotel?: any;
 }
 
-export const FormContainer = ({ isEnglish, onSubmit, formLabels }: FormContainerProps) => {
+export const FormContainer = ({ isEnglish, onSubmit, formLabels, selectedHotel }: FormContainerProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   
   const form = useForm<FormValues>({
@@ -35,6 +36,14 @@ export const FormContainer = ({ isEnglish, onSubmit, formLabels }: FormContainer
       travelDate: undefined,
     }
   });
+
+  // Update form when selectedHotel changes
+  useEffect(() => {
+    if (selectedHotel) {
+      form.setValue("packageType", selectedHotel.title);
+      form.setValue("price", selectedHotel.price);
+    }
+  }, [selectedHotel, form]);
 
   const handleSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
@@ -75,7 +84,8 @@ export const FormContainer = ({ isEnglish, onSubmit, formLabels }: FormContainer
         <FormFields 
           form={form} 
           isEnglish={isEnglish} 
-          formLabels={formLabels} 
+          formLabels={formLabels}
+          selectedHotel={selectedHotel}
         />
         
         <SubmitButton 

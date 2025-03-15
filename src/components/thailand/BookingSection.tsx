@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { BookingSectionProps } from "./booking-form/types";
 import { FormContainer } from "./booking-form/FormContainer";
 
-export const BookingSection = ({ isEnglish, bookings, onSubmit, formLabels }: BookingSectionProps) => {
+export const BookingSection = ({ isEnglish, bookings, onSubmit, formLabels, selectedHotel }: BookingSectionProps) => {
   return (
     <motion.div 
       className="booking-form-section max-w-4xl mx-auto bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 shadow-2xl"
@@ -22,7 +22,8 @@ export const BookingSection = ({ isEnglish, bookings, onSubmit, formLabels }: Bo
       <FormContainer 
         isEnglish={isEnglish} 
         onSubmit={onSubmit} 
-        formLabels={formLabels} 
+        formLabels={formLabels}
+        selectedHotel={selectedHotel}
       />
     </motion.div>
   );
