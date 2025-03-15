@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Form } from "@/components/ui/form";
-import { useContext } from "react";
+import { useContext, useState, useEffect } from "react";
 import { LanguageContext } from "../../context/LanguageContext";
 import { toast } from "sonner";
 import { FormValues, formSchema } from "./booking-form/types";
@@ -9,6 +9,8 @@ import { HotelSelect } from "./booking-form/HotelSelect";
 import { DatePicker } from "./booking-form/DatePicker";
 import { PersonalInfoFields } from "./booking-form/PersonalInfoFields";
 import { SubmitButton } from "./booking-form/SubmitButton";
+import { motion } from "framer-motion";
+import { supabase } from "@/integrations/supabase/client";
 
 interface ParisHotelBookingFormProps {
   selectedHotel?: { title: string; price: string } | null;
