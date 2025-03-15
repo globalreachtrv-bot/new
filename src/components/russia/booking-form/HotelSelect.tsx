@@ -68,7 +68,7 @@ export const HotelSelect = ({ form, isEnglish, selectedHotel, packages }: HotelS
               <SelectContent className="bg-white">
                 {packages.map((pkg) => (
                   <SelectItem key={pkg.name} value={pkg.name} className="font-tajawal">
-                    {pkg.name} - {pkg.price} {isEnglish ? "SAR" : "ريال"}
+                    {pkg.name}
                   </SelectItem>
                 ))}
               </SelectContent>

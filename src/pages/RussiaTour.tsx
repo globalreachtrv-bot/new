@@ -22,8 +22,7 @@ const RussiaTour = () => {
   const handleBookNow = (hotel: any) => {
     setSelectedHotel({
       title: hotel.title,
-      price: hotel.description.split('\n').find((line: string) => 
-        (line.includes('SAR') || line.includes('ريال'))) || ""
+      price: hotel.price
     });
     
     // Scroll to booking form

@@ -1,3 +1,4 @@
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Form } from "@/components/ui/form";
@@ -10,6 +11,7 @@ import { PersonalInfoFields } from "@/components/moscow/booking-form/PersonalInf
 import { HotelSelect } from "./booking-form/HotelSelect";
 import { SubmitButton } from "@/components/moscow/booking-form/SubmitButton";
 import { supabase } from "@/integrations/supabase/client";
+
 interface RussiaBookingFormProps {
   formLabels: any;
   onSubmit: (formData: any) => void;
@@ -21,6 +23,7 @@ interface RussiaBookingFormProps {
     price: string;
   } | null;
 }
+
 export function RussiaBookingForm({
   formLabels,
   onSubmit,
@@ -30,6 +33,7 @@ export function RussiaBookingForm({
   selectedHotel
 }: RussiaBookingFormProps) {
   const [submitting, setSubmitting] = useState(false);
+  
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -43,6 +47,7 @@ export function RussiaBookingForm({
       guests: "2"
     }
   });
+
   async function handleSubmit(values: FormValues) {
     try {
       setSubmitting(true);
@@ -88,17 +93,24 @@ export function RussiaBookingForm({
       setSubmitting(false);
     }
   }
-  return <div id="booking-form" className="bg-white rounded-lg shadow-lg p-6 mb-10 my-[32px] px-[48px] max-w-4xl py-[16px] mx-[91px]">
+
+  return (
+    <div id="booking-form" className="bg-white rounded-lg shadow-lg p-6 mb-10 my-[32px] px-[48px] max-w-4xl py-[16px] mx-[91px]">
       <h2 className="text-2xl font-bold mb-6 text-center font-tajawal">
         {isEnglish ? "Book Your Russia Tour" : "احجز جولتك في روسيا"}
       </h2>
       
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
-          <HotelSelect form={form} isEnglish={isEnglish} selectedHotel={selectedHotel} packages={hotels.map(h => ({
-          name: h.title,
-          price: h.description.split('\n').find((line: string) => line.includes('SAR') || line.includes('ريال')) || ""
-        }))} />
+          <HotelSelect 
+            form={form} 
+            isEnglish={isEnglish} 
+            selectedHotel={selectedHotel} 
+            packages={hotels.map(h => ({
+              name: h.title,
+              price: h.price
+            }))} 
+          />
 
           <DatePicker form={form} isEnglish={isEnglish} />
           
@@ -107,5 +119,6 @@ export function RussiaBookingForm({
           <SubmitButton isEnglish={isEnglish} isLoading={submitting} />
         </form>
       </Form>
-    </div>;
+    </div>
+  );
 }
