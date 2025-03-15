@@ -51,12 +51,12 @@ export const Navbar = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center h-20 justify-between">
           {/* Left side: Logo (اسم الشركة في الزاوية اليسرى) */}
-          <div className="flex-shrink-0 order-2 lg:order-2">
+          <div className="flex-shrink-0">
             <NavbarLogo text={text.logo} isEnglish={isEnglish} />
           </div>
 
           {/* Right side: Navigation */}
-          <div className="flex items-center order-1 lg:order-1">
+          <div className="flex items-center">
             <DesktopNavigation 
               menuItems={text.menu} 
               offersDropdown={text.offersDropdown} 

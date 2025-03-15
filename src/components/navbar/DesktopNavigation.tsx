@@ -38,45 +38,13 @@ export const DesktopNavigation = ({
   };
 
   return (
-    <div className="hidden lg:flex items-center space-x-2">
-      {/* اتصل بنا */}
+    <div className="hidden lg:flex items-center space-x-2 space-x-reverse">
+      {/* الصفحة الرئيسية */}
       <Link 
-        to="/contact-us" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/contact-us") ? "text-primary" : ""}`}
+        to="/" 
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/") ? "text-primary" : ""}`}
       >
-        {menuItems.call}
-      </Link>
-      
-      {/* الرحلات البحرية */}
-      <Link 
-        to="/cruises" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/cruises") ? "text-primary" : ""}`}
-      >
-        {menuItems.cruise}
-      </Link>
-      
-      {/* السيارات */}
-      <Link 
-        to="/cars" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/cars") ? "text-primary" : ""}`}
-      >
-        {menuItems.cars}
-      </Link>
-      
-      {/* التأشيرات */}
-      <Link 
-        to="/visas" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/visas") ? "text-primary" : ""}`}
-      >
-        {menuItems.visas}
-      </Link>
-      
-      {/* الباقات العالمية */}
-      <Link 
-        to="/package" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/package") ? "text-primary" : ""}`}
-      >
-        {menuItems.tourismPackages}
+        {menuItems.home}
       </Link>
       
       {/* العروض الشهرية */}
@@ -86,7 +54,7 @@ export const DesktopNavigation = ({
           <ChevronDown className="w-4 h-4 mr-1" />
         </button>
         
-        <div className="absolute left-0 top-full mt-1 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+        <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
           <div className="py-2 font-tajawal">
             <Link 
               to="/cairo-hotels" 
@@ -116,12 +84,44 @@ export const DesktopNavigation = ({
         </div>
       </div>
       
-      {/* الصفحة الرئيسية */}
+      {/* الباقات العالمية */}
       <Link 
-        to="/" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/") ? "text-primary" : ""}`}
+        to="/package" 
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/package") ? "text-primary" : ""}`}
       >
-        {menuItems.home}
+        {menuItems.tourismPackages}
+      </Link>
+      
+      {/* التأشيرات */}
+      <Link 
+        to="/visas" 
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/visas") ? "text-primary" : ""}`}
+      >
+        {menuItems.visas}
+      </Link>
+      
+      {/* السيارات */}
+      <Link 
+        to="/cars" 
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/cars") ? "text-primary" : ""}`}
+      >
+        {menuItems.cars}
+      </Link>
+      
+      {/* الرحلات البحرية */}
+      <Link 
+        to="/cruises" 
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/cruises") ? "text-primary" : ""}`}
+      >
+        {menuItems.cruise}
+      </Link>
+      
+      {/* اتصل بنا */}
+      <Link 
+        to="/contact-us" 
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/contact-us") ? "text-primary" : ""}`}
+      >
+        {menuItems.call}
       </Link>
     </div>
   );
