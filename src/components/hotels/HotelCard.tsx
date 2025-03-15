@@ -81,6 +81,18 @@ export const HotelCard = ({
     }
   };
   
+  // Extract the price from description if it contains one
+  const extractPrice = () => {
+    for (const paragraph of paragraphs) {
+      if (isPriceLine(paragraph)) {
+        return paragraph;
+      }
+    }
+    return null;
+  };
+  
+  const priceFromDescription = extractPrice();
+  
   return (
     <div className="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col h-full">
       <div className="relative h-48">
@@ -115,7 +127,7 @@ export const HotelCard = ({
               <div key={i} className="flex items-center gap-2">
                 {icon && <span className="flex-shrink-0">{icon}</span>}
                 {isPrice ? (
-                  <p className="text-red-600 font-bold text-lg">{paragraph}</p>
+                  <p className="text-green-600 font-bold text-lg">{paragraph}</p>
                 ) : isDestination ? (
                   <p className="text-red-600 font-bold text-base">{paragraph}</p>
                 ) : (
@@ -126,6 +138,13 @@ export const HotelCard = ({
           })}
         </div>
       </div>
+      
+      {/* Display price prominently if available */}
+      {priceFromDescription && (
+        <div className="bg-green-50 border-t border-green-200 py-2 px-4">
+          <p className="text-green-600 font-bold text-xl text-center">{priceFromDescription}</p>
+        </div>
+      )}
       
       <div className="px-4 pb-4 mt-auto">
         <BookNowButton onClick={handleBookNow} />
