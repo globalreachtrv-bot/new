@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import { useContext } from "react";
-import { LanguageContext } from "../../App";
+import { LanguageContext } from "../../context/LanguageContext";
 
 interface Package {
   title: string;

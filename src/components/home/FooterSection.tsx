@@ -1,6 +1,6 @@
 
 import { useContext } from "react";
-import { LanguageContext } from "../../App";
+import { LanguageContext } from "../../context/LanguageContext";
 import { getFooterContent } from "./FooterContent";
 import { ContactSection } from "./footer/ContactSection";
 import { ImportantPagesSection } from "./footer/ImportantPagesSection";

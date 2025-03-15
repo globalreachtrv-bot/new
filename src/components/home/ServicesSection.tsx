@@ -1,7 +1,7 @@
 
 import { useContext } from "react";
 import { motion } from "framer-motion";
-import { LanguageContext } from "../../App";
+import { LanguageContext } from "../../context/LanguageContext";
 import { ServiceCard } from "../ServiceCard";
 import { Hotel, Ship, FileText, Car, Package } from "lucide-react";
 import { useNavigate } from "react-router-dom";

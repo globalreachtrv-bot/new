@@ -1,7 +1,7 @@
 
 import { useState, useContext } from "react";
 import { motion } from "framer-motion";
-import { LanguageContext } from "@/App";
+import { LanguageContext } from "../../context/LanguageContext";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";

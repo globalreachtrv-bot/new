@@ -1,7 +1,6 @@
-
 import { useContext } from "react";
 import { motion } from "framer-motion";
-import { LanguageContext } from "../../App";
+import { LanguageContext } from "../../context/LanguageContext";
 import { MapPin } from "lucide-react";
 import { Button } from "../ui/button";
 import { useNavigate } from "react-router-dom";
