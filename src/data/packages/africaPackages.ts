@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 
 export const africaPackages: PackageItem[] = [
@@ -68,5 +69,24 @@ export const africaPackages: PackageItem[] = [
     destinations: ["أثينا"],
     duration: "7 أيام 6 ليالي",
     highlights: ["الأكروبوليس", "المتحف الأثري", "حي بلاكا"]
+  },
+  {
+    id: 5,
+    title: "باكج جنوب افريقيا",
+    description: [
+      "كيب تاون",
+      "8 يوم",
+      "شاملة الاستقبال و التوديع",
+      "فندق كيب تاون",
+      "شاملة فطور لشخصين",
+      "شامل القطار",
+      "شاملة الضرائب",
+      "برنامج سياحي"
+    ],
+    price: "3900 ريال",
+    image: "/lovable-uploads/a705c224-ad44-4e6e-abb9-17e70b94d96d.png",
+    destinations: ["كيب تاون"],
+    duration: "8 يوم",
+    highlights: ["جبل الطاولة", "رأس الرجاء الصالح", "حديقة كروجر الوطنية"]
   }
 ];

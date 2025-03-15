@@ -41,6 +41,7 @@ export const packagesData: PackageItem[] = [
   // Additional packages
   ...europePackages,
   africaPackages[3], // باكج اليونان
+  africaPackages[4], // باكج جنوب افريقيا
   asiaPackages[6], // باكج أوزبكستان
   asiaPackages[7], // باكج كوريا
   asiaPackages[8], // باكج اليابان
