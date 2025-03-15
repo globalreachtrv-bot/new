@@ -48,17 +48,33 @@ export const RussiaHotelCard = ({ hotel, index, isEnglish, onBookNow }: RussiaHo
     return stars;
   };
 
+  // Function to check if a line is a destination/location line
+  const isDestinationLine = (text: string): boolean => {
+    // Check for Italy destination patterns
+    return (
+      /[\u0600-\u06FF\s]+-[\u0600-\u06FF\s]+-[\u0600-\u06FF\s]+/.test(text) || // Arabic cities with dashes
+      text.includes("شمال ايطاليا") ||
+      text.includes("ايطاليا و سويسرا") ||
+      text.includes("النمسا") ||
+      /كومو -.*/.test(text) ||
+      text.includes("ايطاليا") ||
+      // Check for destination-looking lines (cities connected by dashes)
+      /كومو.*-.*ميلانو/.test(text)
+    );
+  };
+
+  // Function to check if a line mentions days/duration
+  const isDurationLine = (text: string): boolean => {
+    return (
+      text.includes("ايام") || 
+      text.includes("يوم") || 
+      /\d+\s*(ايام|يوم)/.test(text)
+    );
+  };
+
   const handleBookNow = () => {
     onBookNow(hotel);
   };
-
-  // Extract description without price line for main content
-  const descriptionWithoutPrice = hotel.description.split('\n').filter(line => 
-    !(line.includes("ريال") || line.includes("SAR"))
-  ).join('\n');
-
-  // Check if the title is a program number to apply red color
-  const isProgramTitle = hotel.title.includes("برنامج") || hotel.title.includes("باكج");
 
   return (
     <div className="bg-white rounded-lg shadow-lg overflow-hidden h-full flex flex-col">
@@ -72,7 +88,7 @@ export const RussiaHotelCard = ({ hotel, index, isEnglish, onBookNow }: RussiaHo
       
       <div className="p-4 flex-grow">
         <div className="flex items-center mb-3">
-          <h3 className={`text-lg font-semibold font-tajawal ${isProgramTitle ? 'text-red-600' : ''}`}>
+          <h3 className="text-lg font-semibold font-tajawal text-red-600">
             {hotel.title}
           </h3>
           <div className="flex ml-2">
@@ -81,16 +97,22 @@ export const RussiaHotelCard = ({ hotel, index, isEnglish, onBookNow }: RussiaHo
         </div>
         
         <div className="space-y-2 text-sm text-gray-700 font-tajawal">
-          {descriptionWithoutPrice.split('\n').map((paragraph, i) => {
+          {hotel.description.split('\n').map((paragraph, i) => {
             if (paragraph.trim() === "") return null;
             
             // Get the appropriate icon for this line
             const icon = getIconForLine(paragraph);
             
+            // Check if this is a destination line or duration line
+            const isDestination = isDestinationLine(paragraph);
+            const isDuration = isDurationLine(paragraph);
+            
             return (
               <div key={i} className="flex items-start gap-2">
                 {icon && <span className="flex-shrink-0 mt-0.5">{icon}</span>}
-                <p>{paragraph}</p>
+                <p className={`${(isDestination || isDuration) ? 'text-red-600 font-bold' : ''}`}>
+                  {paragraph}
+                </p>
               </div>
             );
           })}
