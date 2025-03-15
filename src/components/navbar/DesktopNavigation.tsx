@@ -1,61 +1,117 @@
 
+import { Menu, ChevronDown } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useIsFirstRender } from "@/hooks/use-is-first-render";
 import { motion } from "framer-motion";
-import { Globe } from "lucide-react";
-import { Button } from "../ui/button";
-import { NavigationMenu } from "./NavigationMenu";
+
+interface OffersDropdown {
+  egyptOffer: string;
+  parisOffer: string;
+  londonOffer: string;
+  moscowOffer: string;
+}
+
+interface MenuItems {
+  home: string;
+  tourismPackages: string;
+  monthlyOffers: string;
+  visas: string;
+  cars: string;
+  cruise: string;
+  call: string;
+}
 
 interface DesktopNavigationProps {
-  menuItems: {
-    home: string;
-    monthlyOffers: string;
-    tourismPackages: string;
-    cruise: string;
-    visas: string;
-    cars: string;
-    call: string;
-  };
-  offersDropdown: {
-    egyptOffer: string;
-    parisOffer: string;
-    londonOffer: string;
-    moscowOffer: string;
-  };
-  toggleLanguage: () => void;
+  menuItems: MenuItems;
+  offersDropdown: OffersDropdown;
   isEnglish: boolean;
   currentPath: string;
 }
 
 export const DesktopNavigation = ({ 
   menuItems, 
-  offersDropdown, 
-  toggleLanguage, 
+  offersDropdown,
   isEnglish,
   currentPath
 }: DesktopNavigationProps) => {
+  const isFirstRender = useIsFirstRender();
+  
+  const isActive = (path: string) => {
+    return currentPath === path;
+  };
+
   return (
-    <div className="hidden md:flex items-center gap-6">
-      {/* Navigation menu */}
-      <NavigationMenu 
-        menuItems={menuItems} 
-        monthlyOffersDropdown={offersDropdown}
-        isEnglish={isEnglish}
-        currentPath={currentPath}
-      />
+    <div className="hidden lg:flex items-center space-x-2 space-x-reverse">
+      <div className="relative group px-3 py-2">
+        <button className="flex items-center hover:text-primary">
+          <span className="font-tajawal text-base">{menuItems.monthlyOffers}</span>
+          <ChevronDown className="w-4 h-4 mr-1" />
+        </button>
+        
+        <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+          <div className="py-2 font-tajawal">
+            <Link 
+              to="/cairo-hotels" 
+              className={`block px-4 py-2 text-gray-800 hover:bg-gray-100 ${isActive("/cairo-hotels") ? "bg-gray-100" : ""}`}
+            >
+              {offersDropdown.egyptOffer}
+            </Link>
+            <Link 
+              to="/paris-offer" 
+              className={`block px-4 py-2 text-gray-800 hover:bg-gray-100 ${isActive("/paris-offer") ? "bg-gray-100" : ""}`}
+            >
+              {offersDropdown.parisOffer}
+            </Link>
+            <Link 
+              to="/london-tour" 
+              className={`block px-4 py-2 text-gray-800 hover:bg-gray-100 ${isActive("/london-tour") ? "bg-gray-100" : ""}`}
+            >
+              {offersDropdown.londonOffer}
+            </Link>
+            <Link 
+              to="/moscow-offers" 
+              className={`block px-4 py-2 text-gray-800 hover:bg-gray-100 ${isActive("/moscow-offers") ? "bg-gray-100" : ""}`}
+            >
+              {offersDropdown.moscowOffer}
+            </Link>
+          </div>
+        </div>
+      </div>
       
-      {/* Language toggle button */}
-      <motion.div whileHover={{ scale: 1.05 }}>
-        <Button 
-          onClick={toggleLanguage}
-          variant="outline"
-          className="flex items-center gap-2 font-tajawal text-gray-700 hover:bg-transparent hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors bg-transparent rounded-full px-6"
-          title={isEnglish ? "التبديل للغة العربية" : "Switch to English"}
-        >
-          <Globe className="w-5 h-5" />
-          <span className="text-sm hidden md:inline font-medium">
-            {isEnglish ? "العربية" : "English"}
-          </span>
-        </Button>
-      </motion.div>
+      <Link 
+        to="/visas" 
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/visas") ? "text-primary" : ""}`}
+      >
+        {menuItems.visas}
+      </Link>
+      
+      <Link 
+        to="/cars" 
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/cars") ? "text-primary" : ""}`}
+      >
+        {menuItems.cars}
+      </Link>
+      
+      <Link 
+        to="/cruises" 
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/cruises") ? "text-primary" : ""}`}
+      >
+        {menuItems.cruise}
+      </Link>
+      
+      <Link 
+        to="/contact-us" 
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/contact-us") ? "text-primary" : ""}`}
+      >
+        {menuItems.call}
+      </Link>
+      
+      <Link 
+        to="/" 
+        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/") ? "text-primary" : ""}`}
+      >
+        {menuItems.home}
+      </Link>
     </div>
   );
 };

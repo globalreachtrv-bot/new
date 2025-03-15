@@ -1,19 +1,16 @@
 
 import { motion } from "framer-motion";
-import { Globe } from "lucide-react";
-import { NavigationMenu } from "./NavigationMenu";
-import { Button } from "../ui/button";
+import { Link } from "react-router-dom";
 
 interface MobileMenuProps {
   text: {
-    logo: string;
     menu: {
       home: string;
-      monthlyOffers: string;
       tourismPackages: string;
-      cruise: string;
+      monthlyOffers: string;
       visas: string;
       cars: string;
+      cruise: string;
       call: string;
     };
     offersDropdown: {
@@ -24,60 +21,100 @@ interface MobileMenuProps {
     };
   };
   isEnglish: boolean;
-  toggleLanguage: () => void;
   onClose: () => void;
   currentPath: string;
 }
 
-export const MobileMenu = ({ text, isEnglish, toggleLanguage, onClose, currentPath }: MobileMenuProps) => {
-  const mobileMenuVariants = {
-    hidden: { opacity: 0, y: -20, height: 0 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      height: "auto",
-      transition: {
-        duration: 0.3,
-        ease: "easeInOut"
-      }
-    },
-    exit: {
-      opacity: 0,
-      y: -20,
-      height: 0,
-      transition: {
-        duration: 0.2,
-        ease: "easeInOut"
-      }
-    }
+export const MobileMenu = ({ text, isEnglish, onClose, currentPath }: MobileMenuProps) => {
+  const isActive = (path: string) => {
+    return currentPath === path;
   };
 
   return (
-    <motion.div 
-      initial="hidden"
-      animate="visible"
-      exit="exit"
-      variants={mobileMenuVariants}
-      className="md:hidden bg-white/95 backdrop-blur-md shadow-lg rounded-b-xl overflow-hidden"
+    <motion.div
+      initial={{ opacity: 0, height: 0 }}
+      animate={{ opacity: 1, height: "auto" }}
+      exit={{ opacity: 0, height: 0 }}
+      className="lg:hidden overflow-hidden"
     >
-      <div className="flex flex-col space-y-4 p-6">
-        <NavigationMenu 
-          menuItems={text.menu} 
-          monthlyOffersDropdown={text.offersDropdown}
-          isEnglish={isEnglish}
-          onItemClick={onClose}
-          currentPath={currentPath}
-        />
-        <Button 
-          onClick={toggleLanguage}
-          variant="outline"
-          className="flex items-center justify-center gap-2 font-tajawal text-gray-700 hover:bg-transparent hover:text-[#33C3F0] border-2 border-[#33C3F0] transition-colors bg-transparent w-full rounded-full py-2.5"
-        >
-          <Globe className="w-5 h-5" />
-          <span className="text-sm font-medium">
-            {isEnglish ? "العربية" : "English"}
-          </span>
-        </Button>
+      <div className="py-4 bg-white shadow-md rounded-b-lg">
+        <nav className="flex flex-col space-y-1 font-tajawal">
+          <Link 
+            to="/" 
+            className={`px-4 py-2 hover:bg-gray-100 ${isActive("/") ? "text-primary" : ""}`}
+            onClick={onClose}
+          >
+            {text.menu.home}
+          </Link>
+          
+          <div className="px-4 py-2 font-semibold border-t border-gray-100">
+            {text.menu.monthlyOffers}
+          </div>
+          
+          <Link 
+            to="/cairo-hotels" 
+            className={`px-6 py-2 hover:bg-gray-100 ${isActive("/cairo-hotels") ? "text-primary" : ""}`}
+            onClick={onClose}
+          >
+            {text.offersDropdown.egyptOffer}
+          </Link>
+          
+          <Link 
+            to="/paris-offer" 
+            className={`px-6 py-2 hover:bg-gray-100 ${isActive("/paris-offer") ? "text-primary" : ""}`}
+            onClick={onClose}
+          >
+            {text.offersDropdown.parisOffer}
+          </Link>
+          
+          <Link 
+            to="/london-tour" 
+            className={`px-6 py-2 hover:bg-gray-100 ${isActive("/london-tour") ? "text-primary" : ""}`}
+            onClick={onClose}
+          >
+            {text.offersDropdown.londonOffer}
+          </Link>
+          
+          <Link 
+            to="/moscow-offers" 
+            className={`px-6 py-2 hover:bg-gray-100 ${isActive("/moscow-offers") ? "text-primary" : ""}`}
+            onClick={onClose}
+          >
+            {text.offersDropdown.moscowOffer}
+          </Link>
+          
+          <Link 
+            to="/visas" 
+            className={`px-4 py-2 hover:bg-gray-100 border-t border-gray-100 ${isActive("/visas") ? "text-primary" : ""}`}
+            onClick={onClose}
+          >
+            {text.menu.visas}
+          </Link>
+          
+          <Link 
+            to="/cars" 
+            className={`px-4 py-2 hover:bg-gray-100 ${isActive("/cars") ? "text-primary" : ""}`}
+            onClick={onClose}
+          >
+            {text.menu.cars}
+          </Link>
+          
+          <Link 
+            to="/cruises" 
+            className={`px-4 py-2 hover:bg-gray-100 ${isActive("/cruises") ? "text-primary" : ""}`}
+            onClick={onClose}
+          >
+            {text.menu.cruise}
+          </Link>
+          
+          <Link 
+            to="/contact-us" 
+            className={`px-4 py-2 hover:bg-gray-100 ${isActive("/contact-us") ? "text-primary" : ""}`}
+            onClick={onClose}
+          >
+            {text.menu.call}
+          </Link>
+        </nav>
       </div>
     </motion.div>
   );

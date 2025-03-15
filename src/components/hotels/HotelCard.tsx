@@ -1,5 +1,5 @@
 
-import { Star, Car, Hotel, Coffee, Train, DollarSign } from "lucide-react";
+import { Star, Car, Hotel, Coffee, Train } from "lucide-react";
 import { BookNowButton } from "@/components/moscow/BookNowButton";
 import { useContext } from "react";
 import { LanguageContext } from "../../App";
@@ -26,13 +26,13 @@ export const HotelCard = ({
   
   // Function to get the appropriate icon for each line
   const getIconForLine = (line: string) => {
-    if (line.includes("استقبال") || line.includes("توصيل") || line.includes("Airport pickup") || line.includes("سياره من المطار")) {
+    if (line.includes("استقبال") || line.includes("توصيل") || line.includes("سياره من المطار")) {
       return <Car className="w-4 h-4 text-blue-500" />;
-    } else if (line.includes("فندق") || line.includes("Hotel")) {
+    } else if (line.includes("فندق")) {
       return <Hotel className="w-4 h-4 text-blue-500" />;
-    } else if (line.includes("افطار") || line.includes("Breakfast")) {
+    } else if (line.includes("افطار")) {
       return <Coffee className="w-4 h-4 text-blue-500" />;
-    } else if (line.includes("قطار") || line.includes("train")) {
+    } else if (line.includes("قطار")) {
       return <Train className="w-4 h-4 text-blue-500" />;
     }
     return null;
@@ -46,9 +46,6 @@ export const HotelCard = ({
       text.includes("SAR") || 
       text.includes("$") ||
       text.includes("السعر") ||
-      text.includes("price") ||
-      /\d+[.,]?\d*\s*(ريال|SAR|\$)/.test(text) ||
-      // Match numbers followed by price indicators with optional spaces
       /\d+[.,]?\d*\s*(ريال|SAR|\$|riyal)/.test(text.toLowerCase())
     );
   };
@@ -61,7 +58,6 @@ export const HotelCard = ({
       text.includes("شمال ايطاليا") ||
       text.includes("ايطاليا و سويسرا") ||
       /كومو -.*/.test(text) ||
-      /Como -.*/.test(text) ||
       text.includes("ايطاليا") ||
       // Check for patterns with cities connected by dashes
       /كومو - وينجن - انترلاكن - ميلانو/.test(text)
@@ -94,7 +90,7 @@ export const HotelCard = ({
       <div className="p-4 flex-grow">
         <div className="flex items-center mb-3">
           <h3 className="text-lg font-semibold font-tajawal">{title}</h3>
-          <div className="flex ml-2">
+          <div className="flex mr-2">
             {[...Array(stars)].map((_, i) => (
               <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
             ))}
@@ -133,4 +129,3 @@ export const HotelCard = ({
     </div>
   );
 };
-

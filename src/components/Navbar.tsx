@@ -12,7 +12,7 @@ import { useLocation } from "react-router-dom";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const { isEnglish, setIsEnglish } = useContext(LanguageContext);
+  const { isEnglish } = useContext(LanguageContext);
   const scrollPosition = useScrollPosition();
   const isScrolled = scrollPosition > 20;
   const location = useLocation();
@@ -22,13 +22,7 @@ export const Navbar = () => {
     setIsOpen(false);
   }, [location.pathname]);
 
-  const toggleLanguage = () => {
-    setIsEnglish(!isEnglish);
-    document.documentElement.dir = isEnglish ? 'rtl' : 'ltr';
-    document.documentElement.lang = isEnglish ? 'ar' : 'en';
-  };
-
-  const currentLang = isEnglish ? 'en' : 'ar';
+  const currentLang = 'ar';
   const text = navbarContent[currentLang];
 
   const navbarVariants = {
@@ -61,12 +55,11 @@ export const Navbar = () => {
             <NavbarLogo text={text.logo} isEnglish={isEnglish} />
           </div>
 
-          {/* Left side: Navigation & Language Toggle */}
+          {/* Left side: Navigation */}
           <div className="flex items-center order-first">
             <DesktopNavigation 
               menuItems={text.menu} 
               offersDropdown={text.offersDropdown} 
-              toggleLanguage={toggleLanguage}
               isEnglish={isEnglish}
               currentPath={location.pathname}
             />
@@ -82,7 +75,6 @@ export const Navbar = () => {
             <MobileMenu 
               text={text} 
               isEnglish={isEnglish} 
-              toggleLanguage={toggleLanguage} 
               onClose={() => setIsOpen(false)}
               currentPath={location.pathname}
             />
