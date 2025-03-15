@@ -93,6 +93,16 @@ export const HotelCard = ({
   
   const priceFromDescription = extractPrice();
   
+  // Add price to package 1 if title is "برنامج 1"
+  const appendPriceToDescription = () => {
+    if (title === "برنامج 1" && !description.includes("12600 ريال")) {
+      return [...paragraphs, "12600 ريال"];
+    }
+    return paragraphs;
+  };
+  
+  const displayParagraphs = appendPriceToDescription();
+  
   return (
     <div className="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col h-full">
       <div className="relative h-48">
@@ -114,7 +124,7 @@ export const HotelCard = ({
         </div>
         
         <div className="space-y-2 text-sm text-gray-700 font-tajawal">
-          {paragraphs.map((paragraph, i) => {
+          {displayParagraphs.map((paragraph, i) => {
             const icon = getIconForLine(paragraph);
             if (paragraph.trim() === "") return null;
             
