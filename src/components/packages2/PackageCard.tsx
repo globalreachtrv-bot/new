@@ -1,6 +1,6 @@
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import { Card, CardContent, CardFooter, CardHeader, CardImage } from "@/components/ui/card";
 import { PackageItem } from "@/data/packages2Content";
 import { motion } from "framer-motion";
 import { CalendarDays, Hotel, Users, Car, MapPin, Check, DollarSign, Info } from "lucide-react";
@@ -44,25 +44,28 @@ export const PackageCard = ({ package: pkg, onClick, isSelected = false }: Packa
       whileHover={{ y: -10, transition: { duration: 0.3 } }}
       className="h-full"
     >
-      <Card className={`h-full flex flex-col overflow-hidden ${isSelected ? 'bg-white/20 ring-2 ring-[#33C3F0]' : 'bg-white/10'} backdrop-blur-sm border-white/20 text-white hover:bg-white/15 transition duration-300`}>
-        <div className="relative h-48 overflow-hidden">
-          <img 
-            src={pkg.image} 
-            alt={pkg.title} 
-            className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
-          />
-          <div className="absolute top-3 right-3 bg-[#33C3F0]/80 backdrop-blur-sm text-white text-xs font-medium py-1 px-3 rounded-full">
-            {pkg.duration}
-          </div>
-          <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
-            <h3 className="text-xl font-bold font-tajawal">{pkg.title}</h3>
-            <div className="flex flex-wrap gap-2 mt-1">
-              {pkg.destinations.map((dest, i) => (
-                <span key={i} className="text-xs bg-white/20 backdrop-blur-sm rounded-full px-2 py-0.5 text-white/90 flex items-center gap-1">
-                  <MapPin className="h-3 w-3" /> {dest}
-                </span>
-              ))}
-            </div>
+      <Card className={`h-full flex flex-col ${isSelected ? 'bg-white/20 ring-2 ring-[#33C3F0]' : 'bg-white/10'} backdrop-blur-sm border-white/20 text-white hover:bg-white/15 transition duration-300`}>
+        <CardImage
+          src={pkg.image}
+          alt={pkg.title}
+          aspectRatio="video"
+          overlay={true}
+          className="relative group"
+        >
+        </CardImage>
+        
+        <div className="absolute top-3 right-3 bg-[#33C3F0]/80 backdrop-blur-sm text-white text-xs font-medium py-1 px-3 rounded-full">
+          {pkg.duration}
+        </div>
+        
+        <div className="absolute bottom-0 left-0 right-0 p-3">
+          <h3 className="text-xl font-bold font-tajawal">{pkg.title}</h3>
+          <div className="flex flex-wrap gap-2 mt-1">
+            {pkg.destinations.map((dest, i) => (
+              <span key={i} className="text-xs bg-white/20 backdrop-blur-sm rounded-full px-2 py-0.5 text-white/90 flex items-center gap-1">
+                <MapPin className="h-3 w-3" /> {dest}
+              </span>
+            ))}
           </div>
         </div>
         
