@@ -41,5 +41,22 @@ export const asiaPackages: PackageItem[] = [
     destinations: ["بيشكيك", "بورانا"],
     duration: "7 أيام",
     highlights: ["المناظر الطبيعية الخلابة", "جبال تيان شان", "بحيرة إيسيك كول"]
+  },
+  {
+    id: 12,
+    title: "باكج كوريا",
+    description: [
+      "سيول",
+      "8 أيام",
+      "شاملة الاستقبال و التوديع",
+      "LOTTE City Hotel Myeongdong",
+      "شاملة فطور لشخصين",
+      "شاملة الضرائب"
+    ],
+    price: "7911 ريال",
+    image: "/lovable-uploads/1c199603-75da-4744-bf9f-65d9cf9401f7.png",
+    destinations: ["سيول"],
+    duration: "8 أيام",
+    highlights: ["برج لوتيه", "قصر جيونغبوك", "قرية بوكتشون هانوك"]
   }
 ];
