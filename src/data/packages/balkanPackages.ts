@@ -32,7 +32,7 @@ export const balkanPackages: PackageItem[] = [
       "إفطار لشخصين"
     ],
     price: "5050 ريال",
-    image: "/lovable-uploads/b1444796-9bb5-4d6a-994f-2535bec380a8.png",
+    image: "/lovable-uploads/2eb14961-6f7e-48f7-b3af-1da74c2de0c5.png",
     destinations: ["بلغراد", "نوفي ساد"],
     duration: "8 أيام",
     highlights: ["قلعة بلغراد", "شارع كنيز ميخائيلو", "دانوب ريفر"]

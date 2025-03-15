@@ -48,7 +48,7 @@ export const balkanPackages: PackageItem[] = [
       "مرشد سياحي"
     ],
     "5050 ريال",
-    "/lovable-uploads/5997919d-999d-4999-b999-999999999999.png",
+    "/lovable-uploads/2eb14961-6f7e-48f7-b3af-1da74c2de0c5.png",
     ["بلغراد"],
     "7 أيام",
     ["قلعة بلغراد", "شارع كنياز ميهايلوفا", "كنيسة القديس سافا"]
