@@ -25,7 +25,7 @@ export const caucasusPackages: PackageItem[] = [
   createPackage(
     "باكج جورجيا القصيرة",
     [
-      "4 أيام",
+      "6 أيام",
       "شامل استقبال وتوديع",
       "فندق 4 نجوم",
       "وجبة فطور يومية",
@@ -33,9 +33,9 @@ export const caucasusPackages: PackageItem[] = [
       "مرشد سياحي"
     ],
     "3500 ريال",
-    "/lovable-uploads/99598997-4a93-494d-b949-94293a955999.png",
-    ["تبليسي"],
-    "4 أيام",
+    "/lovable-uploads/9f2e68e0-7a9d-4916-a47e-b2c7cd638cd7.png",
+    ["تبليسي", "باكورياني"],
+    "6 أيام",
     ["مدينة تبليسي القديمة", "قلعة ناريكالا", "جسر السلام"]
   ),
   createPackage(
