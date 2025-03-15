@@ -1,7 +1,7 @@
 
 import { useContext } from "react";
 import { motion } from "framer-motion";
-import { LanguageContext } from "../../App";
+import { LanguageContext } from "../../context/LanguageContext";
 import { NewsTicker } from "./NewsTicker";
 
 export const HeroSection = ({ text }: { text: any }) => {

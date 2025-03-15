@@ -1,31 +1,18 @@
 
-import { useContext } from "react";
-import { LanguageContext } from "../App";
-import { getGeneralContent } from "./content/generalContent";
-import { getServicesContent } from "./content/servicesContent";
-import { getHotDealsContent } from "./content/dealsContent";
-import { getAsiaPackagesContent } from "./content/asiaContent";
-import { getIslandPackagesContent } from "./content/islandContent";
-import { africaPackages } from "./packages/africaPackages";
+import { useContext } from 'react';
+import { useTranslation } from 'react-i18next';
+import { LanguageContext } from '../context/LanguageContext';
+import { homeContent, islandPackagesContent } from './content';
 
 export const useHomeContent = () => {
+  // Get language context
   const { isEnglish } = useContext(LanguageContext);
-
-  const content = {
-    hero: getGeneralContent(isEnglish).hero,
-    services: getServicesContent(isEnglish),
-    hotDeals: getHotDealsContent(isEnglish),
-    asiaPackages: getAsiaPackagesContent(isEnglish),
-    contact: getGeneralContent(isEnglish).contact,
-    africanPackages: {
-      title: getGeneralContent(isEnglish).africanPackages.title,
-      description: getGeneralContent(isEnglish).africanPackages.description,
-      packages: africaPackages
-    }
-  };
-
-  const islandPackages = getIslandPackagesContent(isEnglish);
-
+  
+  // Get the right content based on language
+  const lang = isEnglish ? 'en' : 'ar';
+  const content = homeContent[lang];
+  const islandPackages = islandPackagesContent[lang];
+  
   return {
     content,
     islandPackages

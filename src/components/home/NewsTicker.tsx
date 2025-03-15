@@ -1,7 +1,7 @@
 
 import { useContext, useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { LanguageContext } from "@/App";
+import { LanguageContext } from "../../context/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
 
 export const NewsTicker = () => {
