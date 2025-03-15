@@ -26,7 +26,7 @@ export const packageOptions = [
 ];
 
 export const packageOptionsAr = [
-  { value: "bangkok-phuket", label: "بانكوك - بوكيت" },
+  // The "بانكوك - بوكيت" option has been removed
 ];
 
 export interface BookingSectionProps {
