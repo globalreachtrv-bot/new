@@ -40,7 +40,7 @@ export const DesktopNavigation = ({
 
   return (
     <div className="hidden md:flex items-center justify-center">
-      <ul className={`flex ${isEnglish ? 'flex-row' : 'flex-row-reverse'} space-x-8 rtl:space-x-reverse`}>
+      <ul className="flex space-x-8 rtl:space-x-reverse">
         {/* الرئيسية - Home */}
         <li>
           <Link to="/" className={`text-gray-800 hover:text-primary font-tajawal transition-colors text-lg ${isActive('/') ? 'font-bold text-primary' : ''}`}>

@@ -46,11 +46,17 @@ export const Navbar = () => {
           ? "bg-white/95 backdrop-blur-md shadow-md" 
           : "bg-gradient-to-r from-white/90 to-white/85 backdrop-blur-sm"
       }`}
+      dir={isEnglish ? "ltr" : "rtl"}
     >
       <div className="container mx-auto px-4">
-        <div className="flex items-center h-20 justify-center">
-          {/* Navigation menu - Centered */}
-          <div className="flex items-center justify-center flex-grow">
+        <div className="flex items-center h-20 justify-between">
+          {/* Company name */}
+          <div className="text-gray-800 font-tajawal font-bold text-lg">
+            {text.logo}
+          </div>
+          
+          {/* Navigation menu */}
+          <div className="flex items-center justify-center">
             <DesktopNavigation 
               menuItems={text.menu} 
               offersDropdown={text.offersDropdown} 
