@@ -33,23 +33,6 @@ export const RussiaHotelCard = ({ hotel, index, isEnglish, onBookNow }: RussiaHo
     return null;
   };
 
-  // Function to extract price from description
-  const extractPriceFromDesc = (description: string): string | null => {
-    const priceLines = description.split('\n').filter(line => 
-      line.includes("ريال") || line.includes("SAR")
-    );
-    return priceLines.length > 0 ? priceLines[0] : null;
-  }
-
-  // Function to render stars based on hotel stars count
-  const renderStars = (count: number) => {
-    const stars = [];
-    for (let i = 0; i < count; i++) {
-      stars.push(<Star key={i} className="w-4 h-4 text-yellow-400 fill-yellow-400" />);
-    }
-    return stars;
-  };
-
   // Function to check if a line is a destination/location line
   const isDestinationLine = (text: string): boolean => {
     // Check for Russia destination patterns
@@ -92,7 +75,9 @@ export const RussiaHotelCard = ({ hotel, index, isEnglish, onBookNow }: RussiaHo
             {hotel.title}
           </h3>
           <div className="flex ml-2">
-            {renderStars(hotel.stars)}
+            {Array.from({ length: hotel.stars }).map((_, i) => (
+              <Star key={i} className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+            ))}
           </div>
         </div>
         
