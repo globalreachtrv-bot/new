@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 import { createPackage, resetIdCounter } from "./utils";
 
@@ -33,7 +32,7 @@ export const africaPackages: PackageItem[] = [
       "مرشد سياحي"
     ],
     "7600 ريال",
-    "/lovable-uploads/tunisia.png",
+    "/lovable-uploads/d476307b-c15e-4945-8796-dac9870910ef.png",
     ["تونس"],
     "7 أيام",
     ["مدينة تونس القديمة", "قرطاج", "سيدي بوسعيد"]

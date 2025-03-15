@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 
 export const africaPackages: PackageItem[] = [
@@ -17,7 +16,7 @@ export const africaPackages: PackageItem[] = [
       "شامل الضريبة"
     ],
     price: "7600 ريال",
-    image: "/lovable-uploads/336a624f-e9aa-464a-81ac-6aedd1bc8b95.png",
+    image: "/lovable-uploads/d476307b-c15e-4945-8796-dac9870910ef.png",
     destinations: ["تونس", "الحمامات", "سوسه"],
     duration: "10 ايام",
     highlights: ["المدينة العتيقة", "سيدي بو سعيد", "الشواطئ التونسية"]
