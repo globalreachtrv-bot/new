@@ -16,18 +16,17 @@ export const formSchema = z.object({
   }),
   guests: z.string(),
   travelDate: z.string().optional(),
+  price: z.string().optional(),
 });
 
 export type FormValues = z.infer<typeof formSchema>;
 
 export const packageOptions = [
   { value: "bangkok-phuket", label: "Bangkok - Phuket" },
-  { value: "luxury-thailand", label: "Luxury Thailand Experience" },
 ];
 
 export const packageOptionsAr = [
   { value: "bangkok-phuket", label: "بانكوك - بوكيت" },
-  { value: "luxury-thailand", label: "تجربة تايلاند الفاخرة" },
 ];
 
 export interface BookingSectionProps {

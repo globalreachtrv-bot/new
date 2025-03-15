@@ -7,6 +7,8 @@ import { GuestsField } from "./GuestsField";
 import { FullNameField } from "./FullNameField";
 import { EmailField } from "./EmailField";
 import { PhoneField } from "./PhoneField";
+import { FormField, FormItem, FormLabel, FormControl } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
 
 interface FormFieldsProps {
   form: UseFormReturn<FormValues>;
@@ -30,14 +32,28 @@ export const FormFields = ({ form, isEnglish, formLabels }: FormFieldsProps) => 
           isEnglish={isEnglish}
         />
         
+        <FormField
+          control={form.control}
+          name="price"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className="block text-white mb-2 font-medium">
+                {isEnglish ? "Price (SAR)" : "السعر (ريال)"}
+              </FormLabel>
+              <FormControl>
+                <Input
+                  {...field}
+                  placeholder={isEnglish ? "Enter price" : "أدخل السعر"}
+                  className="bg-white/10 text-white border-white/30 placeholder:text-white/50"
+                />
+              </FormControl>
+            </FormItem>
+          )}
+        />
+        
         <TravelDateField 
           form={form}
           label={formLabels.date}
-        />
-        
-        <GuestsField 
-          form={form}
-          label={formLabels.people}
         />
       </div>
       
@@ -58,6 +74,11 @@ export const FormFields = ({ form, isEnglish, formLabels }: FormFieldsProps) => 
           form={form}
           label={formLabels.mobile}
           placeholder={isEnglish ? "Your phone number" : "رقم هاتفك"}
+        />
+        
+        <GuestsField 
+          form={form}
+          label={formLabels.people}
         />
       </div>
     </div>

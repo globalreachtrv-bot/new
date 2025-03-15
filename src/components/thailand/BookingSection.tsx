@@ -14,7 +14,7 @@ export const BookingSection = ({ isEnglish, bookings, onSubmit, formLabels }: Bo
     >
       <div className="text-center mb-10">
         <h2 className="text-3xl font-bold text-white mb-4">
-          {isEnglish ? "Book Your Thailand Adventure" : "احجز مغامرتك في تايلاند"}
+          {isEnglish ? "Book Your Trip" : "نموذج الحجز"}
         </h2>
         <div className="w-20 h-1 bg-gradient-to-r from-green-400 to-[#33C3F0] mx-auto rounded-full"></div>
       </div>

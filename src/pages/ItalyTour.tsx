@@ -1,3 +1,4 @@
+
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -110,6 +111,14 @@ const ItalyTour = () => {
   };
 
   const handleSubmit = (formData: any) => {
+    // Add price data from the selected hotel if not provided
+    if (!formData.price && formData.packageType) {
+      const selectedPackage = text.hotels.find(h => h.title === formData.packageType);
+      if (selectedPackage) {
+        formData.price = selectedPackage.price;
+      }
+    }
+    
     setBookings([...bookings, formData]);
   };
 

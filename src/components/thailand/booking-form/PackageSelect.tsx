@@ -26,7 +26,7 @@ export const PackageSelect = ({ form, isEnglish }: PackageSelectProps) => {
       render={({ field }) => (
         <FormItem>
           <FormLabel className="block text-white mb-2 font-medium">
-            {isEnglish ? "Select Package" : "اختر الباقة"}
+            {isEnglish ? "Select Package" : "اختر الباكج"}
           </FormLabel>
           <FormControl>
             <div className="space-y-3">
