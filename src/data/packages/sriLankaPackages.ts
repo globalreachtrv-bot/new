@@ -7,8 +7,8 @@ export const sriLankaPackages: PackageItem[] = [
     title: "باكج سريلانكا",
     duration: "7 أيام",
     price: "4900 ريال",
-    image: "/lovable-uploads/eb25219f-8d69-4f8a-88eb-5f4cddf53d34.png",
-    destinations: ["كولومبو", "كاندي", "نوارا"],
+    image: "/lovable-uploads/6bcdf3a6-9669-4d10-9266-84815503c88f.png",
+    destinations: ["كولومبو", "كاندي", "نوراليا"],
     description: [
       "7 أيام / 6 ليالي",
       "استقبال وتوديع",
@@ -16,7 +16,7 @@ export const sriLankaPackages: PackageItem[] = [
       "جولات سياحية يومية",
       "فندق 5 نجوم في كولومبو",
       "فندق 5 نجوم في كاندي",
-      "فندق 5 نجوم في نوارا",
+      "فندق 5 نجوم في نوراليا",
       "شامل الإفطار",
       "شامل الضريبة"
     ],
