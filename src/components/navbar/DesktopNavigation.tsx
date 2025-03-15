@@ -1,7 +1,6 @@
 
 import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
-import { motion } from "framer-motion";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 type MenuItems = {
@@ -31,6 +30,7 @@ interface DesktopNavigationProps {
 export const DesktopNavigation = ({ 
   menuItems, 
   offersDropdown,
+  isEnglish,
   currentPath
 }: DesktopNavigationProps) => {
   
@@ -39,50 +39,29 @@ export const DesktopNavigation = ({
   };
 
   return (
-    <div className="hidden md:flex items-center">
-      <ul className="flex space-x-6">
-        {/* Call Us */}
+    <div className="hidden md:flex items-center justify-center">
+      <ul className={`flex ${isEnglish ? 'flex-row' : 'flex-row-reverse'} space-x-8 rtl:space-x-reverse`}>
+        {/* الرئيسية - Home */}
         <li>
-          <Link to="/contact" className="text-gray-800 hover:text-primary font-tajawal transition-colors">
-            {menuItems.call}
+          <Link to="/" className={`text-gray-800 hover:text-primary font-tajawal transition-colors text-lg ${isActive('/') ? 'font-bold text-primary' : ''}`}>
+            {menuItems.home}
           </Link>
         </li>
         
-        {/* Cars */}
+        {/* باقات سياحية - Tourism Packages */}
         <li>
-          <Link to="/cars" className={`text-gray-800 hover:text-primary font-tajawal transition-colors ${isActive('/cars') ? 'font-bold text-primary' : ''}`}>
-            {menuItems.cars}
-          </Link>
-        </li>
-        
-        {/* Visas */}
-        <li>
-          <Link to="/visa-services" className={`text-gray-800 hover:text-primary font-tajawal transition-colors ${isActive('/visa-services') ? 'font-bold text-primary' : ''}`}>
-            {menuItems.visas}
-          </Link>
-        </li>
-        
-        {/* Cruise */}
-        <li>
-          <Link to="/cruise" className={`text-gray-800 hover:text-primary font-tajawal transition-colors ${isActive('/cruise') ? 'font-bold text-primary' : ''}`}>
-            {menuItems.cruise}
-          </Link>
-        </li>
-        
-        {/* Tourism Packages */}
-        <li>
-          <Link to="/packages-gallery" className={`text-gray-800 hover:text-primary font-tajawal transition-colors ${isActive('/packages-gallery') ? 'font-bold text-primary' : ''}`}>
+          <Link to="/packages-gallery" className={`text-gray-800 hover:text-primary font-tajawal transition-colors text-lg ${isActive('/packages-gallery') ? 'font-bold text-primary' : ''}`}>
             {menuItems.tourismPackages}
           </Link>
         </li>
         
-        {/* Monthly Offers - with Dropdown */}
+        {/* عروض الشهر - Monthly Offers with Dropdown */}
         <li>
           <Popover>
             <PopoverTrigger asChild>
-              <button className="flex items-center text-gray-800 hover:text-primary font-tajawal transition-colors">
+              <button className="flex items-center text-gray-800 hover:text-primary font-tajawal transition-colors text-lg">
                 {menuItems.monthlyOffers}
-                <ChevronDown className="h-4 w-4 mr-0 ml-1" />
+                <ChevronDown className={`h-4 w-4 ${isEnglish ? 'ml-1' : 'mr-1'}`} />
               </button>
             </PopoverTrigger>
             <PopoverContent className="w-48 p-2">
@@ -116,10 +95,24 @@ export const DesktopNavigation = ({
           </Popover>
         </li>
         
-        {/* Home */}
+        {/* تأشيرات - Visas */}
         <li>
-          <Link to="/" className={`text-gray-800 hover:text-primary font-tajawal transition-colors ${isActive('/') ? 'font-bold text-primary' : ''}`}>
-            {menuItems.home}
+          <Link to="/visa-services" className={`text-gray-800 hover:text-primary font-tajawal transition-colors text-lg ${isActive('/visa-services') ? 'font-bold text-primary' : ''}`}>
+            {menuItems.visas}
+          </Link>
+        </li>
+        
+        {/* تأجير سيارات - Cars */}
+        <li>
+          <Link to="/cars" className={`text-gray-800 hover:text-primary font-tajawal transition-colors text-lg ${isActive('/cars') ? 'font-bold text-primary' : ''}`}>
+            {menuItems.cars}
+          </Link>
+        </li>
+        
+        {/* كروز - Cruise */}
+        <li>
+          <Link to="/cruise" className={`text-gray-800 hover:text-primary font-tajawal transition-colors text-lg ${isActive('/cruise') ? 'font-bold text-primary' : ''}`}>
+            {menuItems.cruise}
           </Link>
         </li>
       </ul>

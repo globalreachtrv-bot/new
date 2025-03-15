@@ -8,5 +8,5 @@ interface LanguageContextType {
 
 export const LanguageContext = createContext<LanguageContextType>({
   isEnglish: false,
-  setIsEnglish: () => {},
+  setIsEnglish: () => {}
 });

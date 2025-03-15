@@ -4,23 +4,25 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useScrollPosition } from "../hooks/use-scroll";
 import { DesktopNavigation } from "./navbar/DesktopNavigation";
 import { MobileMenuButton } from "./navbar/MobileMenuButton";
-import { NavbarLogo } from "./navbar/NavbarLogo";
 import { MobileMenu } from "./navbar/MobileMenu";
 import { navbarContent } from "./navbar/navbarContent";
 import { useLocation } from "react-router-dom";
+import { useContext } from "react";
+import { LanguageContext } from "../context/LanguageContext";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const scrollPosition = useScrollPosition();
   const isScrolled = scrollPosition > 20;
   const location = useLocation();
+  const { isEnglish } = useContext(LanguageContext);
 
   // Close mobile menu when changing routes
   useEffect(() => {
     setIsOpen(false);
   }, [location.pathname]);
 
-  const text = navbarContent.ar;
+  const text = isEnglish ? navbarContent.en : navbarContent.ar;
 
   const navbarVariants = {
     hidden: { opacity: 0, y: -20 },
@@ -46,18 +48,13 @@ export const Navbar = () => {
       }`}
     >
       <div className="container mx-auto px-4">
-        <div className="flex items-center h-20 justify-between">
-          {/* Logo section - Always on the right */}
-          <div className="order-last md:order-last ml-auto">
-            <NavbarLogo text={text.logo} isEnglish={false} />
-          </div>
-
-          {/* Navigation menu - Always on the left */}
-          <div className="flex items-center">
+        <div className="flex items-center h-20 justify-center">
+          {/* Navigation menu - Centered */}
+          <div className="flex items-center justify-center flex-grow">
             <DesktopNavigation 
               menuItems={text.menu} 
               offersDropdown={text.offersDropdown} 
-              isEnglish={false}
+              isEnglish={isEnglish}
               currentPath={location.pathname}
             />
 
@@ -71,7 +68,7 @@ export const Navbar = () => {
           {isOpen && (
             <MobileMenu 
               text={text} 
-              isEnglish={false} 
+              isEnglish={isEnglish} 
               onClose={() => setIsOpen(false)}
               currentPath={location.pathname}
             />

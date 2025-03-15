@@ -13,6 +13,7 @@ interface MobileMenuProps {
 
 export const MobileMenu = ({ 
   text, 
+  isEnglish,
   onClose,
   currentPath
 }: MobileMenuProps) => {
@@ -35,18 +36,29 @@ export const MobileMenu = ({
       className="md:hidden overflow-hidden"
     >
       <div className="py-4 space-y-1 border-t">
+        {/* الرئيسية - Home */}
         <Link 
           to="/" 
           onClick={onClose}
-          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal ${isActive('/') ? 'font-bold text-primary' : ''}`}
+          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal text-lg ${isActive('/') ? 'font-bold text-primary' : ''}`}
         >
           {text.menu.home}
         </Link>
         
+        {/* باقات سياحية - Tourism Packages */}
+        <Link 
+          to="/packages-gallery" 
+          onClick={onClose}
+          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal text-lg ${isActive('/packages-gallery') ? 'font-bold text-primary' : ''}`}
+        >
+          {text.menu.tourismPackages}
+        </Link>
+        
+        {/* عروض الشهر - Monthly Offers with Dropdown */}
         <Disclosure>
           {({ open }) => (
             <>
-              <Disclosure.Button className="flex justify-between w-full px-4 py-2 text-left rounded-md hover:bg-gray-100 font-tajawal">
+              <Disclosure.Button className="flex justify-between w-full px-4 py-2 text-left rounded-md hover:bg-gray-100 font-tajawal text-lg">
                 <span>{text.menu.monthlyOffers}</span>
                 <ChevronDown
                   className={`${
@@ -90,44 +102,31 @@ export const MobileMenu = ({
           )}
         </Disclosure>
         
-        <Link 
-          to="/packages-gallery" 
-          onClick={onClose}
-          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal ${isActive('/packages-gallery') ? 'font-bold text-primary' : ''}`}
-        >
-          {text.menu.tourismPackages}
-        </Link>
-        
-        <Link 
-          to="/cruise" 
-          onClick={onClose}
-          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal ${isActive('/cruise') ? 'font-bold text-primary' : ''}`}
-        >
-          {text.menu.cruise}
-        </Link>
-        
+        {/* تأشيرات - Visas */}
         <Link 
           to="/visa-services" 
           onClick={onClose}
-          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal ${isActive('/visa-services') ? 'font-bold text-primary' : ''}`}
+          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal text-lg ${isActive('/visa-services') ? 'font-bold text-primary' : ''}`}
         >
           {text.menu.visas}
         </Link>
         
+        {/* تأجير سيارات - Cars */}
         <Link 
           to="/cars" 
           onClick={onClose}
-          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal ${isActive('/cars') ? 'font-bold text-primary' : ''}`}
+          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal text-lg ${isActive('/cars') ? 'font-bold text-primary' : ''}`}
         >
           {text.menu.cars}
         </Link>
         
+        {/* كروز - Cruise */}
         <Link 
-          to="/contact" 
+          to="/cruise" 
           onClick={onClose}
-          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal ${isActive('/contact') ? 'font-bold text-primary' : ''}`}
+          className={`block px-4 py-2 rounded-md hover:bg-gray-100 font-tajawal text-lg ${isActive('/cruise') ? 'font-bold text-primary' : ''}`}
         >
-          {text.menu.call}
+          {text.menu.cruise}
         </Link>
       </div>
     </motion.div>
