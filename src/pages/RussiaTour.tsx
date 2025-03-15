@@ -1,6 +1,6 @@
 
 import { useContext, useState } from "react";
-import { LanguageContext } from "../context/LanguageContext";
+import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { RussiaBookingForm } from "@/components/russia/BookingForm";
 import { Toaster } from "@/components/ui/sonner";

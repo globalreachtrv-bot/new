@@ -2,7 +2,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useContext, useState, useEffect } from "react";
-import { LanguageContext } from "../../context/LanguageContext";
+import { LanguageContext } from "../../App";
 import { Form } from "@/components/ui/form";
 import { toast } from "@/hooks/use-toast";
 import { FormValues, formSchema, packages, packagesAr } from "./booking-form/types";

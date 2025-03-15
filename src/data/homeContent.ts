@@ -1,6 +1,6 @@
 
-import { useContext } from 'react';
-import { LanguageContext } from '../context/LanguageContext';
+import { useContext } from "react";
+import { LanguageContext } from "../App";
 import { getGeneralContent } from "./content/generalContent";
 import { getServicesContent } from "./content/servicesContent";
 import { getHotDealsContent } from "./content/dealsContent";

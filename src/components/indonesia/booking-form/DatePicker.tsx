@@ -1,14 +1,27 @@
-import { FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Calendar as CalendarIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
-import { cn } from "@/lib/utils";
-import { UseFormReturn } from "react-hook-form";
+
+import { CalendarIcon } from "lucide-react";
+import { useState, useContext } from "react";
 import { format } from "date-fns";
 import { ar } from "date-fns/locale";
-import { useContext } from "react";
-import { LanguageContext } from "../../../context/LanguageContext";
+import { cn } from "@/lib/utils";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+import { UseFormReturn } from "react-hook-form";
+import { FormValues } from "./types";
+import { LanguageContext } from "../../../App";
+import { motion } from "framer-motion";
 
 interface DatePickerProps {
   form: UseFormReturn<FormValues>;

@@ -1,7 +1,8 @@
+
 import { useContext } from "react";
-import { LanguageContext } from "../../../context/LanguageContext";
-import { SingaporeBookingForm } from "@/components/singapore/SingaporeBookingForm";
+import { LanguageContext } from "../../../App";
 import { motion } from "framer-motion";
+import { SingaporeBookingForm } from "@/components/singapore/SingaporeBookingForm";
 
 interface Package {
   title: string;

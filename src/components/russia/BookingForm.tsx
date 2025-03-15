@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Form } from "@/components/ui/form";
 import { useContext, useState } from "react";
-import { LanguageContext } from "../../context/LanguageContext";
+import { LanguageContext } from "../../App";
 import { toast } from "sonner";
 import { FormValues, formSchema } from "@/components/moscow/booking-form/types";
 import { DatePicker } from "./booking-form/DatePicker";
@@ -10,7 +10,6 @@ import { PersonalInfoFields } from "@/components/moscow/booking-form/PersonalInf
 import { HotelSelect } from "./booking-form/HotelSelect";
 import { SubmitButton } from "@/components/moscow/booking-form/SubmitButton";
 import { supabase } from "@/integrations/supabase/client";
-
 interface RussiaBookingFormProps {
   formLabels: any;
   onSubmit: (formData: any) => void;
@@ -22,7 +21,6 @@ interface RussiaBookingFormProps {
     price: string;
   } | null;
 }
-
 export function RussiaBookingForm({
   formLabels,
   onSubmit,
@@ -45,11 +43,11 @@ export function RussiaBookingForm({
       guests: "2"
     }
   });
-
   async function handleSubmit(values: FormValues) {
     try {
       setSubmitting(true);
 
+      // Add booking to Supabase
       const {
         error
       } = await supabase.from('bookings').insert([{
@@ -66,10 +64,13 @@ export function RussiaBookingForm({
       }]);
       if (error) throw error;
 
+      // Call the parent onSubmit function
       onSubmit(values);
 
+      // Show success toast
       toast.success(isEnglish ? "Booking request sent successfully!" : "تم إرسال طلب الحجز بنجاح!");
 
+      // Reset form
       form.reset({
         hotel: "",
         price: "",
@@ -87,7 +88,6 @@ export function RussiaBookingForm({
       setSubmitting(false);
     }
   }
-
   return <div id="booking-form" className="bg-white rounded-lg shadow-lg p-6 mb-10 my-[32px] px-[48px] max-w-4xl py-[16px] mx-[91px]">
       <h2 className="text-2xl font-bold mb-6 text-center font-tajawal">
         {isEnglish ? "Book Your Russia Tour" : "احجز جولتك في روسيا"}

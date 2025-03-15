@@ -1,7 +1,7 @@
+
 import { useContext } from "react";
-import { LanguageContext } from "../../../context/LanguageContext";
+import { LanguageContext } from "../../../App";
 import { motion } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Hotel, CalendarDays, Car, Coffee, Sparkles } from "lucide-react";
 
 export const WhyChooseSingapore = () => {

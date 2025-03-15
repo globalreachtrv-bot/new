@@ -1,28 +1,35 @@
 
-import { useState, useEffect } from "react";
+import { useState, useContext, useEffect } from "react";
+import { LanguageContext } from "../App";
 import { motion, AnimatePresence } from "framer-motion";
 import { useScrollPosition } from "../hooks/use-scroll";
 import { DesktopNavigation } from "./navbar/DesktopNavigation";
 import { MobileMenuButton } from "./navbar/MobileMenuButton";
+import { NavbarLogo } from "./navbar/NavbarLogo";
 import { MobileMenu } from "./navbar/MobileMenu";
 import { navbarContent } from "./navbar/navbarContent";
 import { useLocation } from "react-router-dom";
-import { useContext } from "react";
-import { LanguageContext } from "../context/LanguageContext";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { isEnglish, setIsEnglish } = useContext(LanguageContext);
   const scrollPosition = useScrollPosition();
   const isScrolled = scrollPosition > 20;
   const location = useLocation();
-  const { isEnglish } = useContext(LanguageContext);
 
   // Close mobile menu when changing routes
   useEffect(() => {
     setIsOpen(false);
   }, [location.pathname]);
 
-  const text = isEnglish ? navbarContent.en : navbarContent.ar;
+  const toggleLanguage = () => {
+    setIsEnglish(!isEnglish);
+    document.documentElement.dir = isEnglish ? 'rtl' : 'ltr';
+    document.documentElement.lang = isEnglish ? 'ar' : 'en';
+  };
+
+  const currentLang = isEnglish ? 'en' : 'ar';
+  const text = navbarContent[currentLang];
 
   const navbarVariants = {
     hidden: { opacity: 0, y: -20 },
@@ -46,20 +53,20 @@ export const Navbar = () => {
           ? "bg-white/95 backdrop-blur-md shadow-md" 
           : "bg-gradient-to-r from-white/90 to-white/85 backdrop-blur-sm"
       }`}
-      dir={isEnglish ? "ltr" : "rtl"}
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center h-20 justify-between">
-          {/* Company name */}
-          <div className="text-gray-800 font-tajawal font-bold text-lg">
-            {text.logo}
+          {/* Logo section - Always on the right */}
+          <div className="order-last md:order-last ml-auto">
+            <NavbarLogo text={text.logo} isEnglish={isEnglish} />
           </div>
-          
-          {/* Navigation menu */}
-          <div className="flex items-center justify-center">
+
+          {/* Navigation menu and language toggle - Always on the left */}
+          <div className="flex items-center">
             <DesktopNavigation 
               menuItems={text.menu} 
               offersDropdown={text.offersDropdown} 
+              toggleLanguage={toggleLanguage}
               isEnglish={isEnglish}
               currentPath={location.pathname}
             />
@@ -75,6 +82,7 @@ export const Navbar = () => {
             <MobileMenu 
               text={text} 
               isEnglish={isEnglish} 
+              toggleLanguage={toggleLanguage} 
               onClose={() => setIsOpen(false)}
               currentPath={location.pathname}
             />

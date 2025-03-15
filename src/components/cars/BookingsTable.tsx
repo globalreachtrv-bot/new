@@ -12,7 +12,7 @@ import {
 import { format } from "date-fns";
 import { ar } from "date-fns/locale";
 import { useContext } from "react";
-import { LanguageContext } from "../../context/LanguageContext";
+import { LanguageContext } from "../../App";
 
 interface Booking {
   name: string;

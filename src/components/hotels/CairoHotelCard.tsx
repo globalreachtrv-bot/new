@@ -2,7 +2,7 @@
 import { Hotel } from "@/types/hotel";
 import { motion } from "framer-motion";
 import { useContext } from "react";
-import { LanguageContext } from "../../context/LanguageContext";
+import { LanguageContext } from "../../App";
 import { Button } from "@/components/ui/button";
 import { HotelImage } from "../moscow/HotelImage";
 import { HotelRating } from "../moscow/HotelRating";
@@ -37,9 +37,7 @@ export const CairoHotelCard = ({
   const price = extractPriceFromDescription(description);
 
   const handleBookNow = () => {
-    if (onBookNow) {
-      onBookNow({ title, price });
-    }
+    onBookNow({ title, price });
     
     // Scroll to booking form
     const bookingForm = document.getElementById('booking-form');
@@ -79,7 +77,7 @@ export const CairoHotelCard = ({
           <div className="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
             <HotelPriceDisplay price={price} />
             <div onClick={handleBookNow}>
-              <BookNowButton onClick={handleBookNow} />
+              <BookNowButton onClick={() => {}} />
             </div>
           </div>
         </CardContent>

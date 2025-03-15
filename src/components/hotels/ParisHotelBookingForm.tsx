@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Form } from "@/components/ui/form";
 import { useContext } from "react";
-import { LanguageContext } from "../../context/LanguageContext";
+import { LanguageContext } from "../../App";
 import { toast } from "sonner";
 import { FormValues, formSchema } from "../../components/london/booking-form/types";
 import { HotelSelect } from "../../components/london/booking-form/HotelSelect";

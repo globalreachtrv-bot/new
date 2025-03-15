@@ -1,6 +1,6 @@
 
 import { useContext } from "react";
-import { LanguageContext } from "../../../context/LanguageContext";
+import { LanguageContext } from "../../../App";
 import { motion } from "framer-motion";
 
 export const HeroBanner = () => {

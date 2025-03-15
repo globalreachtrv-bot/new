@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { LanguageContext } from "../../context/LanguageContext";
+import { LanguageContext } from "../../App";
 import { toast } from "sonner";
 import { PersonalInfoFields } from "./booking-form/PersonalInfoFields";
 import { TripDetailsFields } from "./booking-form/TripDetailsFields";
