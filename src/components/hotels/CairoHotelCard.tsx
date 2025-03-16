@@ -63,7 +63,7 @@ export const CairoHotelCard = ({
         </div>
         <CardContent className="p-4 flex flex-col h-[calc(100%-180px)]">
           <div className="flex flex-wrap items-center gap-1 mb-2">
-            <h2 className="text-lg font-tajawal font-bold text-primary w-full">
+            <h2 className="text-lg font-tajawal font-bold text-red-600 w-full">
               {title}
             </h2>
           </div>
