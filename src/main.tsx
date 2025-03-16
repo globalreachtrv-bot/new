@@ -1,3 +1,4 @@
+
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
@@ -41,9 +42,6 @@ import Admin from './pages/Admin'
 import AdminHome from './pages/AdminHome'
 import AdminBookings from './pages/AdminBookings'
 import AdminMonthlyOffers from './pages/AdminMonthlyOffers'
-import AdminUsers from './pages/AdminUsers'
-import AdminContent from './pages/AdminContent'
-import AdminSettings from './pages/AdminSettings'
 
 const router = createBrowserRouter([
   {
@@ -198,18 +196,6 @@ const router = createBrowserRouter([
       {
         path: "admin/monthly-offers",
         element: <AdminMonthlyOffers />
-      },
-      {
-        path: "admin/users",
-        element: <AdminUsers />
-      },
-      {
-        path: "admin/content",
-        element: <AdminContent />
-      },
-      {
-        path: "admin/settings",
-        element: <AdminSettings />
       }
     ]
   }
