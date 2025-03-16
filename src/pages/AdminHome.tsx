@@ -12,6 +12,8 @@ import { ContentSettings } from "@/components/admin/ContentSettings";
 import { ExternalLinksSettings } from "@/components/admin/ExternalLinksSettings";
 import { ServiceEditor } from "@/components/admin/ServiceEditor";
 import { useAdminData } from "@/hooks/useAdminData";
+import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
+import { AlertCircle } from "lucide-react";
 
 const AdminHome = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -19,6 +21,7 @@ const AdminHome = () => {
   
   const {
     loading,
+    error,
     menuItems,
     setMenuItems,
     headerSettings,
@@ -30,7 +33,8 @@ const AdminHome = () => {
     websiteContent,
     setWebsiteContent,
     externalLinks,
-    setExternalLinks
+    setExternalLinks,
+    saveContentSection
   } = useAdminData(isEnglish);
 
   if (loading) {
@@ -42,6 +46,25 @@ const AdminHome = () => {
             {isEnglish ? "Loading..." : "جاري التحميل..."}
           </p>
         </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-4">
+        <Alert variant="destructive" className="max-w-xl">
+          <AlertCircle className="h-4 w-4" />
+          <AlertTitle>{isEnglish ? "Error" : "خطأ"}</AlertTitle>
+          <AlertDescription>{error}</AlertDescription>
+          <Button 
+            variant="outline" 
+            className="mt-4"
+            onClick={() => window.location.reload()}
+          >
+            {isEnglish ? "Reload Page" : "إعادة تحميل الصفحة"}
+          </Button>
+        </Alert>
       </div>
     );
   }
@@ -63,7 +86,7 @@ const AdminHome = () => {
           </Button>
         </div>
 
-        <Tabs defaultValue="menu" className="space-y-4">
+        <Tabs defaultValue="content" className="space-y-4">
           <TabsList className="font-tajawal">
             <TabsTrigger value="menu">
               {isEnglish ? "Menu Settings" : "إعدادات القائمة"}
@@ -112,6 +135,9 @@ const AdminHome = () => {
             <ContentSettings 
               websiteContent={websiteContent}
               setWebsiteContent={setWebsiteContent}
+              saveContentSection={saveContentSection}
+              loading={loading}
+              error={error}
             />
           </TabsContent>
 
