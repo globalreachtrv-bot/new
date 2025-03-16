@@ -1,104 +1,70 @@
 
-import { ContentSection, JsonContentSection, WebsiteContent } from "@/types/admin";
 import { supabase } from "@/integrations/supabase/client";
+import { ContentSection, JsonContentSection, WebsiteContent } from "@/types/admin";
 import { Json } from "@/integrations/supabase/types";
 
-export const contentSectionToJson = (section: ContentSection): JsonContentSection => {
-  // Create a copy that's compatible with JSON storage
-  const jsonSection: JsonContentSection = { ...section };
-  return jsonSection;
-};
-
-export const jsonToContentSection = (json: Json | null): ContentSection => {
-  if (!json || typeof json !== 'object') {
-    return {
-      title: { en: "", ar: "" },
-      items: []
-    };
-  }
-
-  // Convert the JSON back to a ContentSection
-  return json as unknown as ContentSection;
-};
-
+// Function to initialize content sections if they don't exist
 export const initializeContent = async (
-  websiteContent: WebsiteContent,
+  existingContent: WebsiteContent,
   setWebsiteContent: (content: WebsiteContent) => void,
-  setLoading: (isLoading: boolean) => void
+  setLoading: (loading: boolean) => void
 ) => {
+  setLoading(true);
+  
   try {
-    setLoading(true);
-
-    // Define sections that need to exist
+    // Sections that should exist in the database
     const requiredSections = [
-      {
-        section: 'services',
-        defaultContent: {
-          title: { en: "Our Services", ar: "خدماتنا" },
-          items: []
-        }
-      },
-      {
-        section: 'deals',
-        defaultContent: {
-          title: { en: "Monthly Offers", ar: "العروض الشهرية" },
-          packages: []
-        }
-      },
-      {
-        section: 'islands',
-        defaultContent: {
-          title: { en: "Paradise Islands", ar: "جزر الجنة" },
-          items: []
-        }
-      },
-      {
-        section: 'asia',
-        defaultContent: {
-          title: { en: "Asia Packages", ar: "باقات آسيا" },
-          items: []
-        }
-      },
-      {
-        section: 'social_media',
-        defaultContent: {
-          links: []
-        }
-      }
+      'services', 
+      'deals', 
+      'islands', 
+      'asia', 
+      'social_media'
     ];
-
-    for (const { section, defaultContent } of requiredSections) {
-      if (!websiteContent[section]) {
-        // Check if this section exists in the database
+    
+    for (const section of requiredSections) {
+      if (!existingContent[section]) {
+        // Create default empty section structure
+        const defaultSection: ContentSection = {
+          title: { en: "", ar: "" },
+          items: section === 'social_media' ? [] : undefined,
+          packages: (section === 'deals' || section === 'asia') ? [] : undefined,
+          links: section === 'social_media' ? [] : undefined,
+          visible: true
+        };
+        
+        // Create JSON-compatible version for storage
+        const jsonSection = contentSectionToJson(defaultSection);
+        
+        // Check if section exists in database
         const { data, error } = await supabase
           .from('website_content')
-          .select('content')
+          .select('*')
           .eq('section', section)
           .single();
-
+        
         if (error) {
-          // If it doesn't exist, create it
-          const jsonContent = contentSectionToJson(defaultContent);
+          // Section doesn't exist, create it
           await supabase
             .from('website_content')
             .insert({
               section,
-              content: jsonContent
+              content: jsonSection as Json
             });
-
-          // Update the state
-          setWebsiteContent((prev) => ({
-            ...prev,
-            [section]: defaultContent
-          }));
-        } else if (data) {
-          // If it exists, use that data
-          const contentSection = jsonToContentSection(data.content);
-          setWebsiteContent((prev) => ({
-            ...prev,
-            [section]: contentSection
-          }));
+        } else if (data && (!data.content || Object.keys(data.content).length === 0)) {
+          // Section exists but content is empty, update it
+          await supabase
+            .from('website_content')
+            .update({ content: jsonSection as Json })
+            .eq('section', section);
         }
+        
+        // Update local state with the new section
+        const updatedContent = {
+          ...existingContent,
+          [section]: defaultSection
+        };
+        
+        setWebsiteContent(updatedContent);
       }
     }
   } catch (error) {
@@ -106,4 +72,39 @@ export const initializeContent = async (
   } finally {
     setLoading(false);
   }
+};
+
+// Convert a ContentSection to a JSON-compatible format for Supabase storage
+export const contentSectionToJson = (
+  section: ContentSection
+): JsonContentSection => {
+  return {
+    title: section.title,
+    items: section.items,
+    packages: section.packages,
+    links: section.links,
+    visible: section.visible
+  };
+};
+
+// Convert a JSON object from Supabase to a ContentSection
+export const jsonToContentSection = (
+  jsonData: Json
+): ContentSection => {
+  if (!jsonData || typeof jsonData !== 'object') {
+    return {
+      title: { en: "", ar: "" },
+      items: []
+    };
+  }
+  
+  const data = jsonData as JsonContentSection;
+  
+  return {
+    title: data.title || { en: "", ar: "" },
+    items: data.items || [],
+    packages: data.packages || [],
+    links: data.links || [],
+    visible: data.visible
+  };
 };

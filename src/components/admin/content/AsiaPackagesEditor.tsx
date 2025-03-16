@@ -104,8 +104,8 @@ export function AsiaPackagesEditor({
         />
 
         <DealPackageEditor
-          packages={localContent.packages || []}
-          onPackageChange={handlePackagesChange}
+          items={localContent.packages || []}
+          onItemsChange={handlePackagesChange}
           onSave={saveChanges}
           isEnglish={isEnglish}
         />

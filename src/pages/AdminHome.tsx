@@ -13,7 +13,7 @@ import { ExternalLinksSettings } from "@/components/admin/ExternalLinksSettings"
 import { ServiceEditor } from "@/components/admin/ServiceEditor";
 import { useAdminData } from "@/hooks/useAdminData";
 import { supabase } from "@/integrations/supabase/client";
-import { HeaderSettings } from "@/types/admin";
+import { ContentSection, HeaderSettings, WebsiteContent } from "@/types/admin";
 
 const ensureHeaderProps = (settings: any): HeaderSettings => {
   return {
@@ -67,7 +67,11 @@ const AdminHome = () => {
         return;
       }
 
-      setWebsiteContent(data);
+      if (data && typeof data.content === 'object') {
+        // Convert to ContentSection before setting state
+        const contentData = data.content as Record<string, ContentSection>;
+        setWebsiteContent(contentData as WebsiteContent);
+      }
     } catch (error) {
       console.error('Error in fetchWebsiteContent:', error);
     }
@@ -76,7 +80,7 @@ const AdminHome = () => {
   const fetchCompanyInfo = async () => {
     try {
       const { data, error } = await supabase
-        .from('company_info')
+        .from('header_settings')
         .select('*')
         .single();
 

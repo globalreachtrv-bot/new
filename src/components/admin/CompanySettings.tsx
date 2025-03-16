@@ -8,13 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Save } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-
-interface HeaderSettings {
-  id: string;
-  company_name_en: string;
-  company_name_ar: string;
-  logo_url: string;
-}
+import { HeaderSettings } from "@/types/admin";
 
 export function CompanySettings({
   headerSettings,
@@ -39,7 +33,7 @@ export function CompanySettings({
         id: headerSettings.id,
         company_name_en: headerSettings.company_name_en,
         company_name_ar: headerSettings.company_name_ar,
-        logo_url: headerSettings.logo_url
+        logo_url: headerSettings.logo_url || ""
       });
 
     if (error) {
@@ -99,11 +93,13 @@ export function CompanySettings({
             {isEnglish ? "Company Logo" : "شعار الشركة"}
           </Label>
           <div className="mt-2">
-            <img 
-              src={headerSettings.logo_url} 
-              alt="Company Logo"
-              className="h-20 w-auto mb-4"
-            />
+            {headerSettings.logo_url && (
+              <img 
+                src={headerSettings.logo_url} 
+                alt="Company Logo"
+                className="h-20 w-auto mb-4"
+              />
+            )}
             <Input
               type="file"
               accept="image/*"
