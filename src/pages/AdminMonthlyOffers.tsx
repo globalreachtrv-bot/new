@@ -11,6 +11,7 @@ import { getHotDealsContent } from "@/data/content/dealsContent";
 import { BilingualInput } from "@/components/admin/content/BilingualInput";
 import { useAdminData } from "@/hooks/useAdminData";
 import { Json } from "@/integrations/supabase/types";
+import { ContentSection } from "@/types/admin";
 
 const AdminMonthlyOffers = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -19,7 +20,7 @@ const AdminMonthlyOffers = () => {
   
   const { loading, websiteContent, setWebsiteContent } = useAdminData(isEnglish);
   
-  const [deals, setDeals] = useState(() => {
+  const [deals, setDeals] = useState<ContentSection>(() => {
     // Initialize from existing content or default content
     if (websiteContent.hot_deals) {
       return websiteContent.hot_deals;
@@ -76,14 +77,12 @@ const AdminMonthlyOffers = () => {
     });
   };
 
-  const updateDealTitle = (index, language, value) => {
+  const updateDealTitle = (index: number, language: 'en' | 'ar', value: string) => {
     const updatedDeals = { ...deals };
-    const packagesCopy = [...updatedDeals.packages];
+    const packagesCopy = [...(updatedDeals.packages || [])];
     
     if (!packagesCopy[index].title) {
-      packagesCopy[index].title = isEnglish ? 
-        { en: "", ar: "" } : 
-        { en: "", ar: "" };
+      packagesCopy[index].title = { en: "", ar: "" };
     }
     
     packagesCopy[index].title[language] = value;
@@ -92,14 +91,12 @@ const AdminMonthlyOffers = () => {
     setDeals(updatedDeals);
   };
 
-  const updateDealPrice = (index, language, value) => {
+  const updateDealPrice = (index: number, language: 'en' | 'ar', value: string) => {
     const updatedDeals = { ...deals };
-    const packagesCopy = [...updatedDeals.packages];
+    const packagesCopy = [...(updatedDeals.packages || [])];
     
     if (!packagesCopy[index].price) {
-      packagesCopy[index].price = isEnglish ? 
-        { en: "", ar: "" } : 
-        { en: "", ar: "" };
+      packagesCopy[index].price = { en: "", ar: "" };
     }
     
     packagesCopy[index].price[language] = value;
@@ -108,14 +105,12 @@ const AdminMonthlyOffers = () => {
     setDeals(updatedDeals);
   };
 
-  const updateDealDescription = (index, language, value) => {
+  const updateDealDescription = (index: number, language: 'en' | 'ar', value: string) => {
     const updatedDeals = { ...deals };
-    const packagesCopy = [...updatedDeals.packages];
+    const packagesCopy = [...(updatedDeals.packages || [])];
     
     if (!packagesCopy[index].description) {
-      packagesCopy[index].description = isEnglish ? 
-        { en: "", ar: "" } : 
-        { en: "", ar: "" };
+      packagesCopy[index].description = { en: "", ar: "" };
     }
     
     packagesCopy[index].description[language] = value;
@@ -124,9 +119,9 @@ const AdminMonthlyOffers = () => {
     setDeals(updatedDeals);
   };
 
-  const updateDealImage = (index, value) => {
+  const updateDealImage = (index: number, value: string) => {
     const updatedDeals = { ...deals };
-    const packagesCopy = [...updatedDeals.packages];
+    const packagesCopy = [...(updatedDeals.packages || [])];
     
     packagesCopy[index].image = value;
     updatedDeals.packages = packagesCopy;
@@ -134,9 +129,9 @@ const AdminMonthlyOffers = () => {
     setDeals(updatedDeals);
   };
 
-  const updateDealLink = (index, value) => {
+  const updateDealLink = (index: number, value: string) => {
     const updatedDeals = { ...deals };
-    const packagesCopy = [...updatedDeals.packages];
+    const packagesCopy = [...(updatedDeals.packages || [])];
     
     packagesCopy[index].link = value;
     updatedDeals.packages = packagesCopy;

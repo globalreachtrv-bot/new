@@ -1,6 +1,9 @@
 
 export const getHotDealsContent = (isEnglish: boolean) => ({
-  title: isEnglish ? "Deal Of Month" : "عرض الشهر",
+  title: {
+    en: "Deal Of Month",
+    ar: "عرض الشهر"
+  },
   packages: [
     {
       title: {
