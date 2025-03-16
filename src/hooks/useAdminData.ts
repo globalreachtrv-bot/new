@@ -52,7 +52,7 @@ export function useAdminData(isEnglish: boolean) {
         
         const contentObj: WebsiteContent = {};
         contentData?.forEach(item => {
-          contentObj[item.section] = item.content;
+          contentObj[item.section] = item.content as any;
         });
         
         setWebsiteContent(contentObj);

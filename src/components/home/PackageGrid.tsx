@@ -17,6 +17,7 @@ interface PackageGridProps {
   className?: string;
   onPackageClick?: (packageTitle: any) => void;
   showSaleLabels?: boolean;
+  showCornerLabels?: boolean;
 }
 
 export const PackageGrid = ({ 
@@ -25,7 +26,8 @@ export const PackageGrid = ({
   buttonText, 
   className, 
   onPackageClick,
-  showSaleLabels = false
+  showSaleLabels = false,
+  showCornerLabels = false
 }: PackageGridProps) => {
   const container = {
     hidden: { opacity: 0 },
