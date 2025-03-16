@@ -2,16 +2,17 @@
 import { useContext, useState } from "react";
 import { LanguageContext } from "@/App";
 import { Button } from "@/components/ui/button";
-import { Loader2, ArrowLeft, Save } from "lucide-react";
+import { ArrowLeft, Save } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { getHotDealsContent } from "@/data/content/dealsContent";
-import { BilingualInput } from "@/components/admin/content/BilingualInput";
 import { useAdminData } from "@/hooks/useAdminData";
 import { Json } from "@/integrations/supabase/types";
 import { ContentSection } from "@/types/admin";
+import { MonthlyOfferEditor } from "@/components/admin/monthly-offers/MonthlyOfferEditor";
+import { LoadingSpinner } from "@/components/admin/common/LoadingSpinner";
 
 const AdminMonthlyOffers = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -29,16 +30,7 @@ const AdminMonthlyOffers = () => {
   });
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-8 w-8 animate-spin" />
-          <p className="text-lg font-tajawal">
-            {isEnglish ? "Loading..." : "جاري التحميل..."}
-          </p>
-        </div>
-      </div>
-    );
+    return <LoadingSpinner isEnglish={isEnglish} />;
   }
 
   const handleSaveDeals = async () => {
@@ -163,66 +155,15 @@ const AdminMonthlyOffers = () => {
             </h2>
             
             <div className="space-y-6">
-              {deals?.packages?.map((deal, index) => (
-                <Card key={index} className="p-4 border border-gray-200">
-                  <h3 className="text-lg font-semibold mb-4 font-tajawal">
-                    {isEnglish ? `Deal ${index + 1}` : `العرض ${index + 1}`}
-                  </h3>
-                  
-                  <div className="space-y-4">
-                    <BilingualInput 
-                      label={isEnglish ? "Title" : "العنوان"}
-                      valueEn={deal.title?.en || ""}
-                      valueAr={deal.title?.ar || ""}
-                      onChange={(language, value) => updateDealTitle(index, language, value)}
-                      isEnglish={isEnglish}
-                    />
-                    
-                    <BilingualInput 
-                      label={isEnglish ? "Price" : "السعر"}
-                      valueEn={deal.price?.en || ""}
-                      valueAr={deal.price?.ar || ""}
-                      onChange={(language, value) => updateDealPrice(index, language, value)}
-                      isEnglish={isEnglish}
-                    />
-                    
-                    <BilingualInput 
-                      label={isEnglish ? "Description" : "الوصف"}
-                      valueEn={deal.description?.en || ""}
-                      valueAr={deal.description?.ar || ""}
-                      onChange={(language, value) => updateDealDescription(index, language, value)}
-                      isTextarea
-                      isEnglish={isEnglish}
-                    />
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1 font-tajawal">
-                          {isEnglish ? "Image URL" : "رابط الصورة"}
-                        </label>
-                        <input
-                          type="text"
-                          value={deal.image || ""}
-                          onChange={(e) => updateDealImage(index, e.target.value)}
-                          className="w-full p-2 border border-gray-300 rounded-md"
-                        />
-                      </div>
-                      
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1 font-tajawal">
-                          {isEnglish ? "Link" : "الرابط"}
-                        </label>
-                        <input
-                          type="text"
-                          value={deal.link || ""}
-                          onChange={(e) => updateDealLink(index, e.target.value)}
-                          className="w-full p-2 border border-gray-300 rounded-md"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </Card>
-              ))}
+              <MonthlyOfferEditor 
+                deals={deals?.packages || []}
+                updateDealTitle={updateDealTitle}
+                updateDealPrice={updateDealPrice}
+                updateDealDescription={updateDealDescription}
+                updateDealImage={updateDealImage}
+                updateDealLink={updateDealLink}
+                isEnglish={isEnglish}
+              />
               
               <Button
                 onClick={handleSaveDeals}
