@@ -7,11 +7,6 @@ export interface MenuItem {
   order_index: number;
 }
 
-export interface BilateralText {
-  en: string;
-  ar: string;
-}
-
 export interface HeaderSettings {
   id: string;
   company_name_en: string;
@@ -19,52 +14,48 @@ export interface HeaderSettings {
   logo_url: string;
 }
 
-export interface ContentItem {
-  id?: string;
-  title_en: string;
-  title_ar: string;
-  description_en: string;
-  description_ar: string;
-  image_url?: string;
-  price?: string;
-  link?: string;
-}
-
 export interface DealPackage {
-  id?: string;
-  title_en: string;
-  title_ar: string;
-  description_en: string;
-  description_ar: string;
-  image_url?: string;
-  price?: string;
-  days?: string;
-  includes?: string[];
-  destination?: string;
+  title: {
+    en: string;
+    ar: string;
+  };
+  description: {
+    en: string;
+    ar: string;
+  };
+  price: {
+    en: string;
+    ar: string;
+  };
+  image: string;
+  link: string;
 }
 
 export interface ContentSection {
-  title?: BilateralText;
-  items?: ContentItem[];
+  title: {
+    en: string;
+    ar: string;
+  };
   packages?: DealPackage[];
-  visible?: boolean;
-  links?: SocialMediaLink[];
+  items?: Array<{
+    title: {
+      en: string;
+      ar: string;
+    };
+    description: {
+      en: string;
+      ar: string;
+    };
+    link: string;
+  }>;
 }
 
 export interface WebsiteContent {
   [key: string]: ContentSection;
 }
 
-export interface SocialMediaLink {
-  platform: string;
-  url: string;
-  icon: string;
-}
-
 export interface ExternalLink {
   id: string;
   key: string;
   url: string;
-  created_at?: string;
-  updated_at?: string;
 }

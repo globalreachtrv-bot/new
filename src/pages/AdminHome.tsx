@@ -1,5 +1,5 @@
 
-import { useContext, useEffect } from "react";
+import { useContext } from "react";
 import { LanguageContext } from "@/App";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -12,8 +12,6 @@ import { ContentSettings } from "@/components/admin/ContentSettings";
 import { ExternalLinksSettings } from "@/components/admin/ExternalLinksSettings";
 import { ServiceEditor } from "@/components/admin/ServiceEditor";
 import { useAdminData } from "@/hooks/useAdminData";
-import { supabase } from "@/integrations/supabase/client";
-import { ContentSection, HeaderSettings, WebsiteContent } from "@/types/admin";
 
 const AdminHome = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -47,66 +45,6 @@ const AdminHome = () => {
       </div>
     );
   }
-
-  const fetchWebsiteContent = async () => {
-    try {
-      const { data, error } = await supabase
-        .from('website_content')
-        .select('*');
-
-      if (error) {
-        console.error('Error fetching website content:', error);
-        return;
-      }
-
-      if (data && data.length > 0) {
-        const contentMap: WebsiteContent = {};
-        
-        data.forEach(item => {
-          if (item.content && typeof item.content === 'object') {
-            // Convert to ContentSection before setting state
-            contentMap[item.section] = item.content as ContentSection;
-          }
-        });
-        
-        setWebsiteContent(contentMap);
-      }
-    } catch (error) {
-      console.error('Error in fetchWebsiteContent:', error);
-    }
-  };
-
-  const fetchCompanyInfo = async () => {
-    try {
-      const { data, error } = await supabase
-        .from('header_settings')
-        .select('*')
-        .single();
-
-      if (error) {
-        console.error('Error fetching company info:', error);
-        return;
-      }
-
-      if (data) {
-        const headerData: HeaderSettings = {
-          id: data.id,
-          company_name_en: data.company_name_en,
-          company_name_ar: data.company_name_ar,
-          logo_url: data.logo_url || ""
-        };
-        
-        setHeaderSettings(headerData);
-      }
-    } catch (error) {
-      console.error('Error in fetchCompanyInfo:', error);
-    }
-  };
-
-  useEffect(() => {
-    fetchWebsiteContent();
-    fetchCompanyInfo();
-  }, []);
 
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">

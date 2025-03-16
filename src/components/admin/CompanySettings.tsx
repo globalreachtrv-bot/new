@@ -8,7 +8,13 @@ import { Button } from "@/components/ui/button";
 import { Save } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { HeaderSettings } from "@/types/admin";
+
+interface HeaderSettings {
+  id: string;
+  company_name_en: string;
+  company_name_ar: string;
+  logo_url: string;
+}
 
 export function CompanySettings({
   headerSettings,
@@ -26,58 +32,17 @@ export function CompanySettings({
 
   const handleSaveHeaderSettings = async () => {
     if (!headerSettings) return;
-    
-    try {
-      let logoUrl = headerSettings.logo_url || "";
-      
-      // Upload new logo if available
-      if (newLogo) {
-        const fileName = `${Date.now()}-${newLogo.name}`;
-        const { error: uploadError, data } = await supabase.storage
-          .from('logos')
-          .upload(fileName, newLogo);
-          
-        if (uploadError) {
-          throw uploadError;
-        }
-        
-        if (data) {
-          const { data: urlData } = supabase.storage
-            .from('logos')
-            .getPublicUrl(fileName);
-            
-          logoUrl = urlData.publicUrl;
-        }
-      }
 
-      const { error } = await supabase
-        .from('header_settings')
-        .upsert({
-          id: headerSettings.id,
-          company_name_en: headerSettings.company_name_en,
-          company_name_ar: headerSettings.company_name_ar,
-          logo_url: logoUrl
-        });
-
-      if (error) {
-        throw error;
-      }
-
-      setHeaderSettings({
-        ...headerSettings,
-        logo_url: logoUrl
+    const { error } = await supabase
+      .from('header_settings')
+      .upsert({
+        id: headerSettings.id,
+        company_name_en: headerSettings.company_name_en,
+        company_name_ar: headerSettings.company_name_ar,
+        logo_url: headerSettings.logo_url
       });
-      
-      toast({
-        title: isEnglish ? "Success" : "تم بنجاح",
-        description: isEnglish 
-          ? "Header settings updated successfully"
-          : "تم تحديث إعدادات الهيدر بنجاح"
-      });
-      
-      setNewLogo(null);
-    } catch (error) {
-      console.error('Error saving header settings:', error);
+
+    if (error) {
       toast({
         title: isEnglish ? "Error" : "خطأ",
         description: isEnglish 
@@ -85,7 +50,15 @@ export function CompanySettings({
           : "فشل تحديث إعدادات الهيدر",
         variant: "destructive"
       });
+      return;
     }
+
+    toast({
+      title: isEnglish ? "Success" : "تم بنجاح",
+      description: isEnglish 
+        ? "Header settings updated successfully"
+        : "تم تحديث إعدادات الهيدر بنجاح"
+    });
   };
 
   if (!headerSettings) return null;
@@ -126,13 +99,11 @@ export function CompanySettings({
             {isEnglish ? "Company Logo" : "شعار الشركة"}
           </Label>
           <div className="mt-2">
-            {headerSettings.logo_url && (
-              <img 
-                src={headerSettings.logo_url} 
-                alt="Company Logo"
-                className="h-20 w-auto mb-4"
-              />
-            )}
+            <img 
+              src={headerSettings.logo_url} 
+              alt="Company Logo"
+              className="h-20 w-auto mb-4"
+            />
             <Input
               type="file"
               accept="image/*"

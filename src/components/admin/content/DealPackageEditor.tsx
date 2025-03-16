@@ -8,41 +8,56 @@ import { ImagePlus, Plus, Save, Trash2 } from "lucide-react"
 import { BilingualInput } from "./BilingualInput"
 
 interface DealPackageEditorProps {
-  items: DealPackage[];
-  onItemsChange: (items: DealPackage[]) => void;
+  packages: DealPackage[];
+  onPackageChange: (packages: DealPackage[]) => void;
   onSave: () => void;
   isEnglish: boolean;
 }
 
 export const DealPackageEditor = ({ 
-  items, 
-  onItemsChange,
+  packages, 
+  onPackageChange,
   onSave,
   isEnglish 
 }: DealPackageEditorProps) => {
   const addPackage = () => {
     const newPackage: DealPackage = {
-      title_en: "",
-      title_ar: "",
-      description_en: "",
-      description_ar: "",
-      image_url: "",
-      price: "",
-      days: "",
-      destination: ""
+      title: { en: "", ar: "" },
+      description: { en: "", ar: "" },
+      price: { en: "", ar: "" },
+      image: "",
+      link: ""
     };
-    onItemsChange([...items, newPackage]);
+    onPackageChange([...packages, newPackage]);
   };
 
   const removePackage = (index: number) => {
-    const updatedPackages = items.filter((_, i) => i !== index);
-    onItemsChange(updatedPackages);
+    const updatedPackages = packages.filter((_, i) => i !== index);
+    onPackageChange(updatedPackages);
   };
 
   const updatePackage = (index: number, field: keyof DealPackage, value: any) => {
-    const updatedPackages = [...items];
+    const updatedPackages = [...packages];
     updatedPackages[index] = { ...updatedPackages[index], [field]: value };
-    onItemsChange(updatedPackages);
+    onPackageChange(updatedPackages);
+  };
+
+  const updateBilingualField = (
+    index: number, 
+    field: keyof DealPackage, 
+    language: 'en' | 'ar', 
+    value: string
+  ) => {
+    const updatedPackages = [...packages];
+    const currentValue = updatedPackages[index][field] as { en: string; ar: string };
+    updatedPackages[index] = { 
+      ...updatedPackages[index], 
+      [field]: { 
+        ...currentValue, 
+        [language]: value 
+      } 
+    };
+    onPackageChange(updatedPackages);
   };
 
   return (
@@ -56,12 +71,12 @@ export const DealPackageEditor = ({
           onClick={addPackage}
           className="font-tajawal"
         >
-          <Plus className="w-4 h-4 mr-2" />
+          <Plus className="w-4 h-4 ml-2" />
           {isEnglish ? "Add Package" : "إضافة باقة"}
         </Button>
       </div>
 
-      {items.map((pkg, index) => (
+      {packages.map((pkg, index) => (
         <Card key={index} className="p-4">
           <div className="space-y-4">
             <div className="flex justify-between items-center">
@@ -77,62 +92,30 @@ export const DealPackageEditor = ({
               </Button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <Label className="font-tajawal">
-                  {isEnglish ? "Package Title (English)" : "عنوان الباقة (بالإنجليزية)"}
-                </Label>
-                <Input
-                  value={pkg.title_en}
-                  onChange={(e) => updatePackage(index, 'title_en', e.target.value)}
-                  className="font-tajawal mt-2"
-                />
-              </div>
-              <div>
-                <Label className="font-tajawal">
-                  {isEnglish ? "Package Title (Arabic)" : "عنوان الباقة (بالعربية)"}
-                </Label>
-                <Input
-                  value={pkg.title_ar}
-                  onChange={(e) => updatePackage(index, 'title_ar', e.target.value)}
-                  className="font-tajawal mt-2"
-                />
-              </div>
-            </div>
+            <BilingualInput
+              label={isEnglish ? "Package Title" : "عنوان الباقة"}
+              valueEn={pkg.title.en}
+              valueAr={pkg.title.ar}
+              onChange={(language, value) => updateBilingualField(index, 'title', language, value)}
+              isEnglish={isEnglish}
+            />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <Label className="font-tajawal">
-                  {isEnglish ? "Description (English)" : "الوصف (بالإنجليزية)"}
-                </Label>
-                <Input
-                  value={pkg.description_en}
-                  onChange={(e) => updatePackage(index, 'description_en', e.target.value)}
-                  className="font-tajawal mt-2"
-                />
-              </div>
-              <div>
-                <Label className="font-tajawal">
-                  {isEnglish ? "Description (Arabic)" : "الوصف (بالعربية)"}
-                </Label>
-                <Input
-                  value={pkg.description_ar}
-                  onChange={(e) => updatePackage(index, 'description_ar', e.target.value)}
-                  className="font-tajawal mt-2"
-                />
-              </div>
-            </div>
+            <BilingualInput
+              label={isEnglish ? "Description" : "الوصف"}
+              valueEn={pkg.description.en}
+              valueAr={pkg.description.ar}
+              onChange={(language, value) => updateBilingualField(index, 'description', language, value)}
+              isTextarea
+              isEnglish={isEnglish}
+            />
 
-            <div>
-              <Label className="font-tajawal">
-                {isEnglish ? "Price" : "السعر"}
-              </Label>
-              <Input
-                value={pkg.price || ""}
-                onChange={(e) => updatePackage(index, 'price', e.target.value)}
-                className="font-tajawal mt-2"
-              />
-            </div>
+            <BilingualInput
+              label={isEnglish ? "Price" : "السعر"}
+              valueEn={pkg.price.en}
+              valueAr={pkg.price.ar}
+              onChange={(language, value) => updateBilingualField(index, 'price', language, value)}
+              isEnglish={isEnglish}
+            />
 
             <div>
               <Label className="font-tajawal">
@@ -140,8 +123,8 @@ export const DealPackageEditor = ({
               </Label>
               <div className="flex gap-2 items-center">
                 <Input
-                  value={pkg.image_url || ""}
-                  onChange={(e) => updatePackage(index, 'image_url', e.target.value)}
+                  value={pkg.image}
+                  onChange={(e) => updatePackage(index, 'image', e.target.value)}
                   className="font-tajawal mt-2"
                 />
                 <Button
@@ -157,23 +140,13 @@ export const DealPackageEditor = ({
 
             <div>
               <Label className="font-tajawal">
-                {isEnglish ? "Destination" : "الوجهة"}
+                {isEnglish ? "Link" : "الرابط"}
               </Label>
               <Input
-                value={pkg.destination || ""}
-                onChange={(e) => updatePackage(index, 'destination', e.target.value)}
+                value={pkg.link}
+                onChange={(e) => updatePackage(index, 'link', e.target.value)}
                 className="font-tajawal mt-2"
-              />
-            </div>
-
-            <div>
-              <Label className="font-tajawal">
-                {isEnglish ? "Days" : "الأيام"}
-              </Label>
-              <Input
-                value={pkg.days || ""}
-                onChange={(e) => updatePackage(index, 'days', e.target.value)}
-                className="font-tajawal mt-2"
+                placeholder="/example"
               />
             </div>
           </div>
@@ -184,7 +157,7 @@ export const DealPackageEditor = ({
         onClick={onSave}
         className="font-tajawal"
       >
-        <Save className="w-4 h-4 mr-2" />
+        <Save className="w-4 h-4 ml-2" />
         {isEnglish ? "Save Changes" : "حفظ التغييرات"}
       </Button>
     </div>

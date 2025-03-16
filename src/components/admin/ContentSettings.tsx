@@ -1,111 +1,125 @@
 
-import { useEffect, useState, useContext } from "react";
+import { useContext } from "react";
 import { LanguageContext } from "@/App";
-import { Card } from "@/components/ui/card";
-import { ContentSection, WebsiteContent, SocialMediaLink } from "@/types/admin";
+import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { Loader2 } from "lucide-react";
-import { ContentTabs } from "./content/ContentTabs";
-import { initializeContent, contentSectionToJson } from "./content/utils/contentInitializer";
+import { ContentSection, WebsiteContent } from "@/types/admin";
+import { ContentCard } from "./content/ContentCard";
+import { BilingualInput } from "./content/BilingualInput";
+import { DealPackageEditor } from "./content/DealPackageEditor";
+import { ServiceItemEditor } from "./content/ServiceItemEditor";
 import { Json } from "@/integrations/supabase/types";
+
+interface ContentSettingsProps {
+  websiteContent: WebsiteContent;
+  setWebsiteContent: (content: WebsiteContent) => void;
+}
 
 export function ContentSettings({
   websiteContent,
   setWebsiteContent,
-}: {
-  websiteContent: WebsiteContent;
-  setWebsiteContent: (content: WebsiteContent) => void;
-}) {
+}: ContentSettingsProps) {
   const { isEnglish } = useContext(LanguageContext);
-  const [loading, setLoading] = useState(false);
-  const [socialMediaLinks, setSocialMediaLinks] = useState<SocialMediaLink[]>([]);
+  const { toast } = useToast();
 
-  useEffect(() => {
-    // Fetch social media links
-    const fetchSocialMediaLinks = async () => {
-      try {
-        const { data, error } = await supabase
-          .from('website_content')
-          .select('content')
-          .eq('section', 'social_media')
-          .single();
+  const handleSaveContent = async (section: string) => {
+    const contentToSave = websiteContent[section];
+    
+    const { error } = await supabase
+      .from('website_content')
+      .update({ 
+        content: contentToSave as unknown as Json,
+        last_updated: new Date().toISOString()
+      })
+      .eq('section', section);
 
-        if (error) {
-          console.error('Error fetching social media links:', error);
-          return;
-        }
-
-        if (data && data.content && typeof data.content === 'object') {
-          const content = data.content as any;
-          if (Array.isArray(content.links)) {
-            setSocialMediaLinks(content.links);
-          } else {
-            // Initialize with empty array if no links found
-            setSocialMediaLinks([]);
-          }
-        } else {
-          // Initialize with empty array if no links found
-          setSocialMediaLinks([]);
-        }
-      } catch (error) {
-        console.error('Error in fetchSocialMediaLinks:', error);
-      }
-    };
-
-    fetchSocialMediaLinks();
-  }, []);
-
-  // Generate initial content structure if not present
-  useEffect(() => {
-    const missingSection = !websiteContent.services || 
-                           !websiteContent.deals || 
-                           !websiteContent.islands || 
-                           !websiteContent.asia;
-                           
-    if (missingSection) {
-      initializeContent(websiteContent, setWebsiteContent, setLoading);
+    if (error) {
+      toast({
+        title: isEnglish ? "Error" : "خطأ",
+        description: isEnglish 
+          ? `Failed to update ${section} content`
+          : `فشل تحديث محتوى ${section}`,
+        variant: "destructive"
+      });
+      return;
     }
-  }, [websiteContent, setWebsiteContent]);
 
-  // Update website content when a section is changed
-  const handleContentChange = (section: string, updatedContent: ContentSection) => {
-    setWebsiteContent({
-      ...websiteContent,
-      [section]: updatedContent
+    await supabase
+      .from('content_updates')
+      .insert({
+        section: section,
+        changes: contentToSave as unknown as Json,
+        updated_at: new Date().toISOString()
+      });
+
+    toast({
+      title: isEnglish ? "Success" : "تم بنجاح",
+      description: isEnglish 
+        ? `${section} content updated successfully`
+        : `تم تحديث محتوى ${section} بنجاح`
     });
   };
 
-  // Update social media links
-  const handleSocialMediaLinksChange = (updatedLinks: SocialMediaLink[]) => {
-    setSocialMediaLinks(updatedLinks);
-    // Also update in the website content
-    const updatedContent: WebsiteContent = {
-      ...websiteContent,
-      social_media: { links: updatedLinks }
-    };
-    setWebsiteContent(updatedContent);
+  const updateSectionContent = (
+    section: string,
+    field: string,
+    value: any
+  ) => {
+    const newContent = { ...websiteContent };
+    if (newContent[section]) {
+      newContent[section] = {
+        ...newContent[section],
+        [field]: value
+      };
+    }
+    setWebsiteContent(newContent);
   };
 
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center p-8">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
-      </div>
-    );
-  }
-
   return (
-    <Card className="p-6">
-      <h2 className="text-2xl font-bold font-tajawal mb-6">
-        {isEnglish ? "Homepage Content" : "محتوى الصفحة الرئيسية"}
-      </h2>
-      
-      <ContentTabs 
-        websiteContent={websiteContent}
-        socialMediaLinks={socialMediaLinks}
-        handleContentChange={handleContentChange}
-        handleSocialMediaLinksChange={handleSocialMediaLinksChange}
-      />
-    </Card>
+    <div className="space-y-6">
+      {Object.entries(websiteContent).map(([section, content]) => (
+        <ContentCard 
+          key={section} 
+          title={isEnglish ? section.replace('_', ' ').toUpperCase() : section.replace('_', ' ').toUpperCase()}
+        >
+          {content && content.title && (
+            <BilingualInput
+              label={isEnglish ? "Title" : "العنوان"}
+              valueEn={content.title.en}
+              valueAr={content.title.ar}
+              onChange={(language, value) => {
+                updateSectionContent(section, 'title', {
+                  ...content.title,
+                  [language]: value
+                });
+              }}
+              isEnglish={isEnglish}
+            />
+          )}
+
+          {content && content.packages && (
+            <DealPackageEditor
+              packages={content.packages}
+              onPackageChange={(packages) => {
+                updateSectionContent(section, 'packages', packages);
+              }}
+              onSave={() => handleSaveContent(section)}
+              isEnglish={isEnglish}
+            />
+          )}
+
+          {content && content.items && (
+            <ServiceItemEditor
+              items={content.items}
+              onItemsChange={(items) => {
+                updateSectionContent(section, 'items', items);
+              }}
+              onSave={() => handleSaveContent(section)}
+              isEnglish={isEnglish}
+            />
+          )}
+        </ContentCard>
+      ))}
+    </div>
   );
 }
