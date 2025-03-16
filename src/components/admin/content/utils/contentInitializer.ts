@@ -1,110 +1,96 @@
 
 import { supabase } from "@/integrations/supabase/client";
-import { ContentSection, JsonContentSection, WebsiteContent } from "@/types/admin";
+import { ContentSection, WebsiteContent } from "@/types/admin";
 import { Json } from "@/integrations/supabase/types";
 
-// Function to initialize content sections if they don't exist
+// Convert ContentSection to Json for storage
+export const contentSectionToJson = (section: ContentSection): Record<string, any> => {
+  return {
+    title: section.title || { en: "", ar: "" },
+    packages: section.packages || [],
+    items: section.items || [],
+    visible: section.visible !== false,
+  };
+};
+
+// Initialize website content structure
 export const initializeContent = async (
-  existingContent: WebsiteContent,
+  currentContent: WebsiteContent,
   setWebsiteContent: (content: WebsiteContent) => void,
   setLoading: (loading: boolean) => void
 ) => {
   setLoading(true);
   
   try {
-    // Sections that should exist in the database
-    const requiredSections = [
-      'services', 
-      'deals', 
-      'islands', 
-      'asia', 
-      'social_media'
-    ];
+    // Create basic structure for content sections if they don't exist
+    const newContent: WebsiteContent = { ...currentContent };
     
-    for (const section of requiredSections) {
-      if (!existingContent[section]) {
-        // Create default empty section structure
-        const defaultSection: ContentSection = {
-          title: { en: "", ar: "" },
-          items: section === 'social_media' ? [] : undefined,
-          packages: (section === 'deals' || section === 'asia') ? [] : undefined,
-          links: section === 'social_media' ? [] : undefined,
-          visible: true
-        };
-        
-        // Create JSON-compatible version for storage
-        const jsonSection = contentSectionToJson(defaultSection);
-        
-        // Check if section exists in database
-        const { data, error } = await supabase
-          .from('website_content')
-          .select('*')
-          .eq('section', section)
-          .single();
-        
-        if (error) {
-          // Section doesn't exist, create it
-          await supabase
-            .from('website_content')
-            .insert({
-              section,
-              content: jsonSection as Json
-            });
-        } else if (data && (!data.content || Object.keys(data.content).length === 0)) {
-          // Section exists but content is empty, update it
-          await supabase
-            .from('website_content')
-            .update({ content: jsonSection as Json })
-            .eq('section', section);
-        }
-        
-        // Update local state with the new section
-        const updatedContent = {
-          ...existingContent,
-          [section]: defaultSection
-        };
-        
-        setWebsiteContent(updatedContent);
-      }
+    // Initialize services section
+    if (!currentContent.services) {
+      newContent.services = {
+        title: { en: "Our Services", ar: "خدماتنا" },
+        items: [],
+        visible: true
+      };
+      
+      await createContentSection("services", newContent.services);
     }
+    
+    // Initialize deals section
+    if (!currentContent.deals) {
+      newContent.deals = {
+        title: { en: "Monthly Offers", ar: "العروض الشهرية" },
+        packages: [],
+        visible: true
+      };
+      
+      await createContentSection("deals", newContent.deals);
+    }
+    
+    // Initialize islands section
+    if (!currentContent.islands) {
+      newContent.islands = {
+        title: { en: "Paradise Islands", ar: "جزر الفردوس" },
+        items: [],
+        visible: true
+      };
+      
+      await createContentSection("islands", newContent.islands);
+    }
+    
+    // Initialize asia section
+    if (!currentContent.asia) {
+      newContent.asia = {
+        title: { en: "Asia Packages", ar: "باقات آسيا" },
+        packages: [],
+        visible: true
+      };
+      
+      await createContentSection("asia", newContent.asia);
+    }
+    
+    // Update state with the new content
+    setWebsiteContent(newContent);
   } catch (error) {
-    console.error('Error initializing content:', error);
+    console.error("Error initializing content:", error);
   } finally {
     setLoading(false);
   }
 };
 
-// Convert a ContentSection to a JSON-compatible format for Supabase storage
-export const contentSectionToJson = (
-  section: ContentSection
-): JsonContentSection => {
-  return {
-    title: section.title,
-    items: section.items,
-    packages: section.packages,
-    links: section.links,
-    visible: section.visible
-  };
-};
-
-// Convert a JSON object from Supabase to a ContentSection
-export const jsonToContentSection = (
-  jsonData: Json
-): ContentSection => {
-  if (!jsonData || typeof jsonData !== 'object') {
-    return {
-      title: { en: "", ar: "" },
-      items: []
-    };
+// Create a new content section in Supabase
+const createContentSection = async (section: string, content: ContentSection) => {
+  const jsonContent = contentSectionToJson(content);
+  
+  const { error } = await supabase
+    .from('website_content')
+    .insert({
+      section,
+      content: jsonContent as Json
+    });
+    
+  if (error) {
+    console.error(`Error creating ${section} section:`, error);
+    throw error;
   }
-  
-  const data = jsonData as JsonContentSection;
-  
-  return {
-    title: data.title || { en: "", ar: "" },
-    items: data.items || [],
-    packages: data.packages || [],
-    links: data.links || [],
-    visible: data.visible
-  };
 };
