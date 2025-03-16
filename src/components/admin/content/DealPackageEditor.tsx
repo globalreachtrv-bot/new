@@ -6,6 +6,9 @@ import { PackageCardForm } from "./dealPackage/PackageCardForm"
 import { EmptyPackagesView } from "./dealPackage/EmptyPackagesView"
 import { ActionButtons } from "./dealPackage/ActionButtons"
 import { validatePackage, ValidationErrors } from "./dealPackage/PackageValidation"
+import { Button } from "@/components/ui/button"
+import { ExternalLink } from "lucide-react"
+import { useNavigate } from "react-router-dom"
 
 interface DealPackageEditorProps {
   packages: DealPackage[];
@@ -23,6 +26,7 @@ export const DealPackageEditor = ({
   isSaving = false
 }: DealPackageEditorProps) => {
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [validationErrors, setValidationErrors] = useState<ValidationErrors>({});
 
   const addPackage = () => {
@@ -115,11 +119,26 @@ export const DealPackageEditor = ({
     onSave();
   };
 
+  const navigateToOffers = () => {
+    navigate("/packages2"); // Navigate to the offers page
+  };
+
   return (
     <div className="space-y-4">
-      <h4 className="text-lg font-bold font-tajawal">
-        {isEnglish ? "Hot Deals Cards" : "بطاقات العروض المميزة"}
-      </h4>
+      <div className="flex justify-between items-center">
+        <h4 className="text-lg font-bold font-tajawal">
+          {isEnglish ? "Hot Deals Cards" : "بطاقات العروض المميزة"}
+        </h4>
+        
+        <Button 
+          variant="secondary"
+          onClick={navigateToOffers}
+          className="font-tajawal"
+        >
+          <ExternalLink className="w-4 h-4 mr-2" />
+          {isEnglish ? "View Offers Page" : "العروض"}
+        </Button>
+      </div>
       
       {packages && packages.length > 0 ? (
         packages.map((pkg, index) => (

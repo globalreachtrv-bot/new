@@ -1,6 +1,6 @@
 
 import { Button } from "@/components/ui/button";
-import { Plus, Save, Loader2 } from "lucide-react";
+import { Plus, Save, Loader2, Tags } from "lucide-react";
 
 interface ActionButtonsProps {
   onAddPackage: () => void;
@@ -23,7 +23,7 @@ export const ActionButtons = ({
         className="font-tajawal"
       >
         <Plus className="w-4 h-4 mr-2" />
-        {isEnglish ? "Add Card" : "إضافة بطاقة"}
+        {isEnglish ? "Add Offer Card" : "إضافة بطاقة عرض"}
       </Button>
       
       <Button 
@@ -39,7 +39,7 @@ export const ActionButtons = ({
         ) : (
           <>
             <Save className="w-4 h-4 mr-2" />
-            {isEnglish ? "Save Changes" : "حفظ التغييرات"}
+            {isEnglish ? "Save Offers" : "حفظ العروض"}
           </>
         )}
       </Button>

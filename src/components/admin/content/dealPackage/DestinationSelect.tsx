@@ -19,6 +19,7 @@ export const DestinationSelect = ({ value, onChange, isEnglish }: DestinationSel
     { value: "/bali-magic", label: isEnglish ? "Bali Magic" : "سحر بالي" },
     { value: "/maldives-offer", label: isEnglish ? "Maldives Offer" : "عرض المالديف" },
     { value: "/seychelles-magic", label: isEnglish ? "Seychelles Magic" : "سحر سيشل" },
+    { value: "/packages2", label: isEnglish ? "All Offers" : "كل العروض" },
   ];
 
   return (
