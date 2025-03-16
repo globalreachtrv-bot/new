@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext, useState } from "react";
@@ -59,12 +58,12 @@ const CairoHotels = () => {
   const northCoastHotels = [
     {
       title: isEnglish ? "Regal Heights Hotel" : "فندق ريجال هايتس",
-      images: ["https://images.unsplash.com/photo-1566073771259-6a8506099945"],
-      price: isEnglish ? "5,200 SAR" : "5,200 ريال",
+      images: ["/lovable-uploads/c462f459-9111-45ca-b2ba-f2e87d56cba4.png"],
+      price: isEnglish ? "3,403 SAR" : "3,403 ريال",
       stars: 5,
       description: isEnglish 
-        ? "5 Days\nDeluxe Room\nAll meals included\nTax Included\nPrice: 5,200 SAR" 
-        : "٥ أيام\nغرفة ديلوكس\nشامل جميع الوجبات\nشامل الضريبة\nالسعر: 5,200 ريال"
+        ? "5 Days\nDeluxe Room\nAll meals included\nTax Included\nPrice: 3,403 SAR" 
+        : "٥ أيام\nغرفة ديلوكس\nشامل جميع الوجبات\nشامل الضريبة\nالسعر: 3,403 ريال"
     },
     {
       title: isEnglish ? "Al Alamein Hotel" : "فندق العلمين",
