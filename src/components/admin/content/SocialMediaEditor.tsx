@@ -142,7 +142,7 @@ export function SocialMediaEditor({ links, onLinksChange }: SocialMediaEditorPro
             onClick={handleAddLink}
             className="font-tajawal"
           >
-            <Plus className="w-4 h-4 ml-2" />
+            <Plus className="w-4 h-4 mr-2" />
             {isEnglish ? "Add Link" : "إضافة رابط"}
           </Button>
           
@@ -150,7 +150,7 @@ export function SocialMediaEditor({ links, onLinksChange }: SocialMediaEditorPro
             onClick={handleSaveLinks}
             className="font-tajawal"
           >
-            <Save className="w-4 h-4 ml-2" />
+            <Save className="w-4 h-4 mr-2" />
             {isEnglish ? "Save Changes" : "حفظ التغييرات"}
           </Button>
         </div>

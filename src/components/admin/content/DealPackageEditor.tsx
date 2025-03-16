@@ -27,7 +27,9 @@ export const DealPackageEditor = ({
       description_en: "",
       description_ar: "",
       image_url: "",
-      price: ""
+      price: "",
+      days: "",
+      destination: ""
     };
     onItemsChange([...items, newPackage]);
   };
@@ -54,7 +56,7 @@ export const DealPackageEditor = ({
           onClick={addPackage}
           className="font-tajawal"
         >
-          <Plus className="w-4 h-4 ml-2" />
+          <Plus className="w-4 h-4 mr-2" />
           {isEnglish ? "Add Package" : "إضافة باقة"}
         </Button>
       </div>
@@ -75,34 +77,51 @@ export const DealPackageEditor = ({
               </Button>
             </div>
 
-            <BilingualInput
-              label={isEnglish ? "Package Title" : "عنوان الباقة"}
-              valueEn={pkg.title_en}
-              valueAr={pkg.title_ar}
-              onChange={(language, value) => {
-                if (language === 'en') {
-                  updatePackage(index, 'title_en', value);
-                } else {
-                  updatePackage(index, 'title_ar', value);
-                }
-              }}
-              isEnglish={isEnglish}
-            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <Label className="font-tajawal">
+                  {isEnglish ? "Package Title (English)" : "عنوان الباقة (بالإنجليزية)"}
+                </Label>
+                <Input
+                  value={pkg.title_en}
+                  onChange={(e) => updatePackage(index, 'title_en', e.target.value)}
+                  className="font-tajawal mt-2"
+                />
+              </div>
+              <div>
+                <Label className="font-tajawal">
+                  {isEnglish ? "Package Title (Arabic)" : "عنوان الباقة (بالعربية)"}
+                </Label>
+                <Input
+                  value={pkg.title_ar}
+                  onChange={(e) => updatePackage(index, 'title_ar', e.target.value)}
+                  className="font-tajawal mt-2"
+                />
+              </div>
+            </div>
 
-            <BilingualInput
-              label={isEnglish ? "Description" : "الوصف"}
-              valueEn={pkg.description_en}
-              valueAr={pkg.description_ar}
-              onChange={(language, value) => {
-                if (language === 'en') {
-                  updatePackage(index, 'description_en', value);
-                } else {
-                  updatePackage(index, 'description_ar', value);
-                }
-              }}
-              isTextarea
-              isEnglish={isEnglish}
-            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <Label className="font-tajawal">
+                  {isEnglish ? "Description (English)" : "الوصف (بالإنجليزية)"}
+                </Label>
+                <Input
+                  value={pkg.description_en}
+                  onChange={(e) => updatePackage(index, 'description_en', e.target.value)}
+                  className="font-tajawal mt-2"
+                />
+              </div>
+              <div>
+                <Label className="font-tajawal">
+                  {isEnglish ? "Description (Arabic)" : "الوصف (بالعربية)"}
+                </Label>
+                <Input
+                  value={pkg.description_ar}
+                  onChange={(e) => updatePackage(index, 'description_ar', e.target.value)}
+                  className="font-tajawal mt-2"
+                />
+              </div>
+            </div>
 
             <div>
               <Label className="font-tajawal">
@@ -165,7 +184,7 @@ export const DealPackageEditor = ({
         onClick={onSave}
         className="font-tajawal"
       >
-        <Save className="w-4 h-4 ml-2" />
+        <Save className="w-4 h-4 mr-2" />
         {isEnglish ? "Save Changes" : "حفظ التغييرات"}
       </Button>
     </div>
