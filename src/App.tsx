@@ -30,6 +30,9 @@ import SeychellesMagic from "./pages/SeychellesMagic";
 import IndonesiaPackages from "./pages/IndonesiaPackages";
 import SingaporePackages from "./pages/SingaporePackages";
 import ParisOffer from "./pages/ParisOffer";
+import Admin from "./pages/Admin";
+import AdminHome from "./pages/AdminHome";
+import AdminBookings from "./pages/AdminBookings";
 
 // Create the context with default Arabic values
 export const LanguageContext = createContext({
@@ -78,6 +81,9 @@ function App() {
           <Route path="/indonesia-packages" element={<IndonesiaPackages />} />
           <Route path="/singapore-packages" element={<SingaporePackages />} />
           <Route path="/paris-offer" element={<ParisOffer />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="/admin/home" element={<AdminHome />} />
+          <Route path="/admin/bookings" element={<AdminBookings />} />
         </Routes>
       </BrowserRouter>
       <Toaster />
