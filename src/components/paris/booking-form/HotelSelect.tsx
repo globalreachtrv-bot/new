@@ -1,14 +1,8 @@
 
-import { FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form";
+import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
 import { UseFormReturn } from "react-hook-form";
-import { FormValues, hotels, hotelsAr } from "./types";
-import { useEffect, useContext } from "react";
-import { cairoHotelsContent } from "@/data/cairoHotelsContent";
-import { getSharmResorts } from "@/data/cairo/sharmElSheikhResorts";
-import { getNorthCoastHotels } from "@/data/cairo/northCoastHotels";
-import { LanguageContext } from "../../../App";
+import { FormValues } from "./types";
 
 interface HotelSelectProps {
   form: UseFormReturn<FormValues>;
@@ -16,105 +10,54 @@ interface HotelSelectProps {
   selectedHotel?: { title: string; price: string } | null;
 }
 
-export const HotelSelect = ({ form, isEnglish, selectedHotel }: HotelSelectProps) => {
-  const { isEnglish: langContextIsEnglish } = useContext(LanguageContext);
-  const hotelList = isEnglish ? hotels : hotelsAr;
-  
-  // Get all hotels from different locations
-  const currentLang = langContextIsEnglish ? 'en' : 'ar';
-  const cairoHotels = cairoHotelsContent[currentLang].hotels;
-  const sharmResorts = getSharmResorts(langContextIsEnglish);
-  const northCoastHotels = getNorthCoastHotels(langContextIsEnglish);
-  
-  // Combine all hotels
-  const allHotels = [
-    ...cairoHotels,
-    ...sharmResorts,
-    ...northCoastHotels
+export function HotelSelect({ form, isEnglish, selectedHotel }: HotelSelectProps) {
+  const hotels = [
+    { value: "Warwick Paris Hotel", label: isEnglish ? "Warwick Paris Hotel" : "فندق وارويك باريس", price: "4953" },
+    { value: "Grand Hotel Champs-Élysées Paris", label: isEnglish ? "Grand Hotel Champs-Élysées Paris" : "جراند أوتيل شانز إليزيه باريس", price: "4414" },
+    { value: "Maison Albar Hotels Le Champs-Élysées", label: isEnglish ? "Maison Albar Hotels Le Champs-Élysées" : "ميزون ألبار أوتيلز لو شانز إليزيه", price: "5266" },
+    { value: "Sofitel Paris Baltimore Tour Eiffel", label: isEnglish ? "Sofitel Paris Baltimore Tour Eiffel" : "سوفيتيل باريس بالتيمور تور إيفل", price: "6625" },
+    { value: "Hotel Royal Saint Michel", label: isEnglish ? "Hotel Royal Saint Michel" : "فندق رويال سانت ميشيل", price: "4473" },
+    { value: "Hotel Dame des Arts", label: isEnglish ? "Hotel Dame des Arts" : "فندق دام ديس آرتس", price: "7229" },
+    { value: "Hotel Elysee Secret", label: isEnglish ? "Hotel Elysee Secret" : "فندق إيليزي سيكريت", price: "5378" },
+    { value: "NH Paris Champs-Élysées Hotel", label: isEnglish ? "NH Paris Champs-Élysées Hotel" : "فندق إن إتش باريس شانز إليزيه", price: "5119" },
   ];
 
-  // Extract names and prices for dropdown
-  const additionalHotelOptions = allHotels.map(hotel => ({
-    name: hotel.title,
-    price: extractPriceFromDescription(hotel.description)
-  }));
-  
-  // Combine original hotels with additional ones
-  const combinedHotelOptions = [...hotelList, ...additionalHotelOptions];
-
-  const handleHotelChange = (value: string) => {
-    const selectedHotel = combinedHotelOptions.find(h => h.name === value);
-    form.setValue("hotel", value);
-    if (selectedHotel) {
-      form.setValue("price", selectedHotel.price);
-    }
-  };
-
-  // Helper function to extract price
-  const extractPriceFromDescription = (description: string) => {
-    const priceMatch = description.match(/(\d+,\d+)/);
-    return priceMatch ? priceMatch[0] : "";
-  };
-
-  // Update form when selectedHotel changes
-  useEffect(() => {
-    if (selectedHotel) {
-      // Find matching hotel from the list or add it if not found
-      const hotelName = selectedHotel.title;
-      const price = selectedHotel.price;
-      
-      form.setValue("hotel", hotelName);
-      form.setValue("price", price);
-    }
-  }, [selectedHotel, form]);
-
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <FormField
-        control={form.control}
-        name="hotel"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel className="font-tajawal">
-              {isEnglish ? "Select Hotel" : "اختر الفندق"}
-            </FormLabel>
-            <Select onValueChange={handleHotelChange} value={field.value}>
-              <FormControl>
-                <SelectTrigger className="bg-white font-tajawal">
-                  <SelectValue placeholder={isEnglish ? "Select Hotel" : "اختر الفندق"} />
-                </SelectTrigger>
-              </FormControl>
-              <SelectContent className="bg-white max-h-[400px] overflow-y-auto">
-                {combinedHotelOptions.map((hotel, index) => (
-                  <SelectItem key={`${hotel.name}-${index}`} value={hotel.name} className="font-tajawal">
-                    {hotel.name}
+    <FormField
+      control={form.control}
+      name="hotel"
+      render={({ field }) => (
+        <FormItem>
+          <FormLabel className="font-tajawal">
+            {isEnglish ? "Select Hotel" : "اختر الفندق"}
+          </FormLabel>
+          <FormControl>
+            <Select
+              onValueChange={(value) => {
+                field.onChange(value);
+                const selectedHotel = hotels.find(hotel => hotel.value === value);
+                if (selectedHotel) {
+                  form.setValue("price", selectedHotel.price);
+                }
+              }}
+              defaultValue={field.value}
+              value={field.value}
+            >
+              <SelectTrigger className="font-tajawal">
+                <SelectValue placeholder={isEnglish ? "Select a hotel" : "اختر فندق"} />
+              </SelectTrigger>
+              <SelectContent>
+                {hotels.map((hotel) => (
+                  <SelectItem key={hotel.value} value={hotel.value} className="font-tajawal">
+                    {hotel.label} - {hotel.price} {isEnglish ? "SAR" : "ريال"}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            <FormMessage className="font-tajawal" />
-          </FormItem>
-        )}
-      />
-
-      <FormField
-        control={form.control}
-        name="price"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel className="font-tajawal">
-              {isEnglish ? "Price (SAR)" : "السعر (ريال)"}
-            </FormLabel>
-            <FormControl>
-              <Input 
-                readOnly
-                value={field.value ? `${field.value} ${isEnglish ? "SAR" : "ريال"}` : ""}
-                className="font-tajawal bg-gray-100"
-              />
-            </FormControl>
-          </FormItem>
-        )}
-      />
-    </div>
+          </FormControl>
+          <FormMessage className="font-tajawal" />
+        </FormItem>
+      )}
+    />
   );
-};
+}

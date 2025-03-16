@@ -1,33 +1,26 @@
 
-import { FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { format } from "date-fns";
 import { Calendar as CalendarIcon } from "lucide-react";
+import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
-import { cn } from "@/lib/utils";
 import { UseFormReturn } from "react-hook-form";
 import { FormValues } from "./types";
-import { format, addDays } from "date-fns";
-import { ar } from "date-fns/locale";
-import { useEffect } from "react";
+import { cn } from "@/lib/utils";
 
 interface DatePickerProps {
   form: UseFormReturn<FormValues>;
   isEnglish: boolean;
 }
 
-export const DatePicker = ({ form, isEnglish }: DatePickerProps) => {
-  // Set checkout date to 5 days after check-in date whenever check-in date changes
-  useEffect(() => {
-    const checkInDate = form.watch("date");
-    if (checkInDate) {
-      const checkOutDate = addDays(new Date(checkInDate), 5);
-      form.setValue("checkOut", checkOutDate);
-    }
-  }, [form.watch("date")]);
+export function DatePicker({ form, isEnglish }: DatePickerProps) {
+  const today = new Date();
+  const inTwoMonths = new Date();
+  inTwoMonths.setMonth(today.getMonth() + 2);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <FormField
         control={form.control}
         name="date"
@@ -40,30 +33,28 @@ export const DatePicker = ({ form, isEnglish }: DatePickerProps) => {
               <PopoverTrigger asChild>
                 <FormControl>
                   <Button
-                    variant={"outline"}
+                    variant="outline"
                     className={cn(
-                      "w-full pl-3 text-left font-normal bg-white font-tajawal hover:bg-gray-100 transition-colors",
+                      "w-full pl-3 text-right rtl:text-right font-tajawal",
                       !field.value && "text-muted-foreground"
                     )}
                   >
                     {field.value ? (
-                      format(field.value, "PPP", { locale: isEnglish ? undefined : ar })
+                      format(field.value, "PPP")
                     ) : (
                       <span>{isEnglish ? "Select date" : "اختر التاريخ"}</span>
                     )}
-                    <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                    <CalendarIcon className="mr-auto h-4 w-4 opacity-50" />
                   </Button>
                 </FormControl>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0 bg-white" align="start">
+              <PopoverContent className="w-auto p-0" align="start">
                 <Calendar
                   mode="single"
                   selected={field.value}
                   onSelect={field.onChange}
-                  disabled={(date) => date < new Date()}
+                  disabled={(date) => date < today}
                   initialFocus
-                  locale={isEnglish ? undefined : ar}
-                  className="pointer-events-auto"
                 />
               </PopoverContent>
             </Popover>
@@ -78,37 +69,34 @@ export const DatePicker = ({ form, isEnglish }: DatePickerProps) => {
         render={({ field }) => (
           <FormItem className="flex flex-col">
             <FormLabel className="font-tajawal">
-              {isEnglish ? "Check-out Date (5 Days Per Offer)" : "تاريخ المغادرة في 5 أيام حسب العرض"}
+              {isEnglish ? "Check-out Date" : "تاريخ المغادرة"}
             </FormLabel>
             <Popover>
               <PopoverTrigger asChild>
                 <FormControl>
                   <Button
-                    variant={"outline"}
+                    variant="outline"
                     className={cn(
-                      "w-full pl-3 text-left font-normal bg-white font-tajawal hover:bg-gray-100 transition-colors",
+                      "w-full pl-3 text-right rtl:text-right font-tajawal",
                       !field.value && "text-muted-foreground"
                     )}
-                    disabled={true} // Disabled to enforce 5-day stay
                   >
                     {field.value ? (
-                      format(field.value, "PPP", { locale: isEnglish ? undefined : ar })
+                      format(field.value, "PPP")
                     ) : (
                       <span>{isEnglish ? "Select date" : "اختر التاريخ"}</span>
                     )}
-                    <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                    <CalendarIcon className="mr-auto h-4 w-4 opacity-50" />
                   </Button>
                 </FormControl>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0 bg-white" align="start">
+              <PopoverContent className="w-auto p-0" align="start">
                 <Calendar
                   mode="single"
                   selected={field.value}
                   onSelect={field.onChange}
-                  disabled={(date) => true} // Always disabled as we auto-calculate this
+                  disabled={(date) => date < form.getValues().date || date < today}
                   initialFocus
-                  locale={isEnglish ? undefined : ar}
-                  className="pointer-events-auto"
                 />
               </PopoverContent>
             </Popover>
@@ -118,4 +106,4 @@ export const DatePicker = ({ form, isEnglish }: DatePickerProps) => {
       />
     </div>
   );
-};
+}
