@@ -5,13 +5,45 @@ export interface MenuItem {
   name_ar: string;
   link: string;
   order_index: number;
+  created_at?: string;
+  updated_at?: string;
 }
 
 export interface HeaderSettings {
   id: string;
   company_name_en: string;
   company_name_ar: string;
-  logo_url: string;
+  logo_url?: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface WebsiteContent {
+  [key: string]: ContentSection;
+}
+
+export interface ContentSection {
+  title?: {
+    en: string;
+    ar: string;
+  };
+  items?: ServiceItem[];
+  packages?: DealPackage[];
+  links?: SocialMediaLink[];
+  visible?: boolean;
+}
+
+export interface ServiceItem {
+  title: {
+    en: string;
+    ar: string;
+  };
+  description: {
+    en: string;
+    ar: string;
+  };
+  link: string;
+  image?: string;
 }
 
 export interface DealPackage {
@@ -31,31 +63,16 @@ export interface DealPackage {
   link: string;
 }
 
-export interface ContentSection {
-  title: {
-    en: string;
-    ar: string;
-  };
-  packages?: DealPackage[];
-  items?: Array<{
-    title: {
-      en: string;
-      ar: string;
-    };
-    description: {
-      en: string;
-      ar: string;
-    };
-    link: string;
-  }>;
-}
-
-export interface WebsiteContent {
-  [key: string]: ContentSection;
+export interface SocialMediaLink {
+  name: string;
+  url: string;
+  icon: string;
 }
 
 export interface ExternalLink {
   id: string;
   key: string;
   url: string;
+  created_at?: string;
+  updated_at?: string;
 }
