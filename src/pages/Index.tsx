@@ -49,6 +49,10 @@ const Index = () => {
       navigate("/switzerland-tour");
     } else if (packageData.title.includes("اسبانيا") || packageData.title.toLowerCase().includes("spain")) {
       navigate("/spain-tour");
+    } else if (packageData.title.includes("إندونيسيا") || packageData.title.toLowerCase().includes("indonesia")) {
+      navigate("/indonesia-packages");
+    } else if (packageData.title.includes("سنغافورة") || packageData.title.toLowerCase().includes("singapore")) {
+      navigate("/singapore-packages");
     } else if (packageData.link) {
       navigate(packageData.link);
     } else {
