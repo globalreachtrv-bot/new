@@ -50,7 +50,7 @@ export const initializeContent = async (
     ];
 
     // Initialize sections concurrently
-    const updates = await Promise.all(
+    await Promise.all(
       sections.map(async (section) => {
         // Skip if section already exists in state
         if (websiteContent[section.key]) {
