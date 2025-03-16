@@ -1,14 +1,9 @@
 
-import { useState, useContext } from "react";
-import { Card } from "@/components/ui/card";
+import { useContext } from "react";
 import { LanguageContext } from "@/App";
-import { DealPackageEditor } from "./DealPackageEditor";
-import { BilingualInput } from "./BilingualInput";
-import { useToast } from "@/components/ui/use-toast";
-import { supabase } from "@/integrations/supabase/client";
+import { ServiceItemEditor } from "./ServiceItemEditor";
 import { ContentSection } from "@/types/admin";
-import { Json } from "@/integrations/supabase/types";
-import { contentSectionToJson } from "./utils/contentInitializer";
+import { ContentItemEditor } from "./ContentItemEditor";
 
 export function IslandsEditor({ 
   content, 
@@ -18,96 +13,15 @@ export function IslandsEditor({
   onContentChange: (updatedContent: ContentSection) => void
 }) {
   const { isEnglish } = useContext(LanguageContext);
-  const { toast } = useToast();
-  const [localContent, setLocalContent] = useState<ContentSection>(content);
-  const [isVisible, setIsVisible] = useState<boolean>(content.visible !== false);
-
-  const updateTitle = (language: 'en' | 'ar', value: string) => {
-    const updatedTitle = { 
-      ...localContent.title,
-      [language]: value 
-    };
-    setLocalContent({ ...localContent, title: updatedTitle });
-  };
-
-  const handlePackagesChange = (packages: any[]) => {
-    setLocalContent({ ...localContent, packages });
-  };
-
-  const saveChanges = async () => {
-    try {
-      const updatedContent: ContentSection = { 
-        ...localContent,
-        visible: isVisible 
-      };
-      
-      // Create a JSON-compatible version for storage
-      const jsonContent = contentSectionToJson(updatedContent);
-      
-      // Update content in Supabase
-      const { error } = await supabase
-        .from('website_content')
-        .update({ content: jsonContent as Json })
-        .eq('section', 'islands');
-
-      if (error) throw error;
-
-      // Update state in parent component
-      onContentChange(updatedContent);
-
-      toast({
-        title: isEnglish ? "Success" : "تم بنجاح",
-        description: isEnglish 
-          ? "Islands section has been updated successfully" 
-          : "تم تحديث قسم الجزر بنجاح"
-      });
-    } catch (error) {
-      console.error('Error saving islands content:', error);
-      
-      toast({
-        title: isEnglish ? "Error" : "خطأ",
-        description: isEnglish 
-          ? "Failed to update islands section" 
-          : "فشل تحديث قسم الجزر",
-        variant: "destructive"
-      });
-    }
-  };
-
+  
   return (
-    <Card className="p-6">
-      <div className="space-y-6">
-        <h2 className="text-2xl font-bold font-tajawal mb-4">
-          {isEnglish ? "Paradise Islands" : "جزر الفردوس"}
-        </h2>
-
-        <div className="flex items-center gap-4 mb-6">
-          <label className="font-tajawal flex items-center gap-2">
-            <input
-              type="checkbox"
-              checked={isVisible}
-              onChange={(e) => setIsVisible(e.target.checked)}
-              className="h-4 w-4"
-            />
-            {isEnglish ? "Show on Homepage" : "إظهار في الصفحة الرئيسية"}
-          </label>
-        </div>
-
-        <BilingualInput
-          label={isEnglish ? "Section Title" : "عنوان القسم"}
-          valueEn={localContent.title?.en || ""}
-          valueAr={localContent.title?.ar || ""}
-          onChange={updateTitle}
-          isEnglish={isEnglish}
-        />
-
-        <DealPackageEditor
-          packages={localContent.packages || []}
-          onPackageChange={handlePackagesChange}
-          onSave={saveChanges}
-          isEnglish={isEnglish}
-        />
-      </div>
-    </Card>
+    <ContentItemEditor
+      content={content}
+      onContentChange={onContentChange}
+      sectionName="islands"
+      title={isEnglish ? "Paradise Islands" : "جزر الجنة"}
+      editorComponent={ServiceItemEditor}
+      itemsKey="items"
+    />
   );
 }

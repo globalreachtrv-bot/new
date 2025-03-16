@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "@/App";
 import { Button } from "@/components/ui/button";
@@ -12,6 +11,14 @@ import { ContentSettings } from "@/components/admin/ContentSettings";
 import { ExternalLinksSettings } from "@/components/admin/ExternalLinksSettings";
 import { ServiceEditor } from "@/components/admin/ServiceEditor";
 import { useAdminData } from "@/hooks/useAdminData";
+import { supabase } from "@/lib/supabase";
+
+const ensureHeaderProps = (settings: any): HeaderSettings => {
+  return {
+    ...settings,
+    logo_url: settings.logo_url || ""
+  };
+};
 
 const AdminHome = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -45,6 +52,48 @@ const AdminHome = () => {
       </div>
     );
   }
+
+  const fetchWebsiteContent = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('website_content')
+        .select('*')
+        .single();
+
+      if (error) {
+        console.error('Error fetching website content:', error);
+        return;
+      }
+
+      setWebsiteContent(data);
+    } catch (error) {
+      console.error('Error in fetchWebsiteContent:', error);
+    }
+  };
+
+  const fetchCompanyInfo = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('company_info')
+        .select('*')
+        .single();
+
+      if (error) {
+        console.error('Error fetching company info:', error);
+        return;
+      }
+
+      const headerSettings = ensureHeaderProps(data);
+      setHeaderSettings(headerSettings);
+    } catch (error) {
+      console.error('Error in fetchCompanyInfo:', error);
+    }
+  };
+
+  useEffect(() => {
+    fetchWebsiteContent();
+    fetchCompanyInfo();
+  }, []);
 
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
