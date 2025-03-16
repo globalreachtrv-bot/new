@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useContext } from "react";
 import { LanguageContext } from "@/App";
-import { HomeIcon, Users, FileText, Settings } from "lucide-react";
+import { HomeIcon, Users, FileText, Settings, Calendar } from "lucide-react";
 
 const Admin = () => {
   const navigate = useNavigate();
@@ -39,6 +39,25 @@ const Admin = () => {
             >
               <HomeIcon className="w-5 h-5" />
               {isEnglish ? "Manage Homepage" : "إدارة الصفحة الرئيسية"}
+            </Button>
+          </Card>
+
+          {/* عروض الشهر Card - New Card */}
+          <Card className="p-6">
+            <h2 className="text-xl font-bold text-primary font-tajawal mb-4">
+              {isEnglish ? "Monthly Offers" : "عروض الشهر"}
+            </h2>
+            <p className="text-gray-600 mb-4 font-tajawal">
+              {isEnglish 
+                ? "Manage monthly offers and deals" 
+                : "إدارة العروض والصفقات الشهرية"}
+            </p>
+            <Button 
+              className="w-full font-tajawal flex items-center gap-2"
+              onClick={() => navigate("/admin/monthly-offers")}
+            >
+              <Calendar className="w-5 h-5" />
+              {isEnglish ? "Manage Offers" : "إدارة العروض"}
             </Button>
           </Card>
 
