@@ -28,7 +28,7 @@ export const CairoHotelCard = ({
 }: CairoHotelCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
 
-  // Extract price directly from the price property instead of from description
+  // Extract price from description
   const extractPriceFromDescription = (description: string) => {
     const priceMatch = description.match(/(\d+,\d+)/);
     return priceMatch ? priceMatch[0] : "";

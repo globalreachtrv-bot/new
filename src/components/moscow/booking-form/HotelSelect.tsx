@@ -10,6 +10,12 @@ import { getSharmResorts } from "@/data/cairo/sharmElSheikhResorts";
 import { getNorthCoastHotels } from "@/data/cairo/northCoastHotels";
 import { LanguageContext } from "../../../App";
 
+// Helper function to extract price from description
+const extractPriceFromDescription = (description: string) => {
+  const priceMatch = description.match(/(\d+,\d+)/);
+  return priceMatch ? priceMatch[0] : "";
+};
+
 interface HotelSelectProps {
   form: UseFormReturn<FormValues>;
   isEnglish: boolean;
@@ -48,12 +54,6 @@ export const HotelSelect = ({ form, isEnglish, selectedHotel }: HotelSelectProps
     if (selectedHotel) {
       form.setValue("price", selectedHotel.price);
     }
-  };
-
-  // Helper function to extract price
-  const extractPriceFromDescription = (description: string) => {
-    const priceMatch = description.match(/(\d+,\d+)/);
-    return priceMatch ? priceMatch[0] : "";
   };
 
   // Update form when selectedHotel changes
