@@ -1,3 +1,4 @@
+
 import { useContext, useState } from "react";
 import { LanguageContext } from "@/App";
 import { useToast } from "@/components/ui/use-toast";
@@ -8,6 +9,8 @@ import { DealPackageEditor } from "./content/DealPackageEditor";
 import { ServiceItemEditor } from "./content/ServiceItemEditor";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertCircle, Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { Json } from "@/integrations/supabase/types";
 
 interface ContentSettingsProps {
   websiteContent: WebsiteContent;
