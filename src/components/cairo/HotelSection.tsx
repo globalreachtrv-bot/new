@@ -9,6 +9,8 @@ interface HotelSectionProps {
   bookNowText: string;
   onBookNow: (hotel: { title: string; price: string }) => void;
   startIndex: number;
+  filteredHotels?: Hotel[];
+  isFiltering?: boolean;
 }
 
 export const HotelSection = ({ 
@@ -16,8 +18,16 @@ export const HotelSection = ({
   hotels, 
   bookNowText, 
   onBookNow,
-  startIndex
+  startIndex,
+  filteredHotels,
+  isFiltering = false
 }: HotelSectionProps) => {
+  const displayHotels = isFiltering ? filteredHotels || [] : hotels;
+  
+  if (isFiltering && displayHotels.length === 0) {
+    return null; // Hide section when filtering and no results
+  }
+
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
@@ -30,7 +40,7 @@ export const HotelSection = ({
         {title}
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-        {hotels.map((hotel, index) => (
+        {displayHotels.map((hotel, index) => (
           <CairoHotelCard
             key={`${title.toLowerCase().replace(/\s/g, '-')}-${index}`}
             title={hotel.title}

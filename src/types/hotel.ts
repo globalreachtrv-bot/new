@@ -4,6 +4,7 @@ export interface Hotel {
   stars: number;
   description: string;
   images: string[];
+  price?: string;
 }
 
 export interface CairoHotelsContent {
