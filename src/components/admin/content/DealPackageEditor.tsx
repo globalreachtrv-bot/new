@@ -1,34 +1,40 @@
 
-import { useToast } from "@/components/ui/use-toast"
-import { useState } from "react"
-import { DealPackage } from "@/types/admin"
-import { PackageCardForm } from "./dealPackage/PackageCardForm"
-import { EmptyPackagesView } from "./dealPackage/EmptyPackagesView"
-import { ActionButtons } from "./dealPackage/ActionButtons"
-import { validatePackage, ValidationErrors } from "./dealPackage/PackageValidation"
 import { Button } from "@/components/ui/button"
-import { ExternalLink } from "lucide-react"
-import { useNavigate } from "react-router-dom"
+import { Card } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Save, Plus, Trash2 } from "lucide-react"
+import { BilingualInput } from "./BilingualInput"
+
+interface DealPackage {
+  title: {
+    en: string;
+    ar: string;
+  };
+  description: {
+    en: string;
+    ar: string;
+  };
+  price: {
+    en: string;
+    ar: string;
+  };
+  image: string;
+  link: string;
+}
 
 interface DealPackageEditorProps {
   packages: DealPackage[];
   onPackageChange: (packages: DealPackage[]) => void;
   onSave: () => void;
   isEnglish: boolean;
-  isSaving?: boolean;
 }
 
 export const DealPackageEditor = ({
   packages,
   onPackageChange,
   onSave,
-  isEnglish,
-  isSaving = false
+  isEnglish
 }: DealPackageEditorProps) => {
-  const { toast } = useToast();
-  const navigate = useNavigate();
-  const [validationErrors, setValidationErrors] = useState<ValidationErrors>({});
-
   const addPackage = () => {
     onPackageChange([
       ...packages,
@@ -46,22 +52,12 @@ export const DealPackageEditor = ({
     const updatedPackages = [...packages];
     updatedPackages.splice(index, 1);
     onPackageChange(updatedPackages);
-    
-    // Remove validation errors for this package
-    const newValidationErrors = { ...validationErrors };
-    delete newValidationErrors[index];
-    setValidationErrors(newValidationErrors);
   };
 
   const updatePackage = (index: number, field: keyof DealPackage, value: any) => {
     const updatedPackages = [...packages];
     updatedPackages[index] = { ...updatedPackages[index], [field]: value };
     onPackageChange(updatedPackages);
-    
-    // Clear validation errors for this package
-    const newValidationErrors = { ...validationErrors };
-    delete newValidationErrors[index];
-    setValidationErrors(newValidationErrors);
   };
 
   const updateBilingualField = (
@@ -80,91 +76,94 @@ export const DealPackageEditor = ({
       }
     };
     onPackageChange(updatedPackages);
-    
-    // Clear validation errors for this package
-    const newValidationErrors = { ...validationErrors };
-    delete newValidationErrors[index];
-    setValidationErrors(newValidationErrors);
-  };
-
-  const handleSave = async () => {
-    // Validate all packages before saving
-    let hasErrors = false;
-    const newValidationErrors: ValidationErrors = {};
-    
-    packages.forEach((pkg, index) => {
-      const errors = validatePackage(pkg, isEnglish);
-      if (errors.length > 0) {
-        newValidationErrors[index] = errors;
-        hasErrors = true;
-      }
-    });
-    
-    if (hasErrors) {
-      setValidationErrors(newValidationErrors);
-      toast({
-        title: isEnglish ? "Validation Error" : "خطأ في التحقق",
-        description: isEnglish 
-          ? "Please fix the validation errors before saving" 
-          : "يرجى إصلاح أخطاء التحقق قبل الحفظ",
-        variant: "destructive",
-      });
-      return;
-    }
-    
-    // Clear validation errors
-    setValidationErrors({});
-    
-    // Call the save function
-    onSave();
-  };
-
-  const navigateToOffers = () => {
-    navigate("/packages2"); // Navigate to the offers page
   };
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-between items-center">
-        <h4 className="text-lg font-bold font-tajawal">
-          {isEnglish ? "Hot Deals Cards" : "بطاقات العروض المميزة"}
-        </h4>
-        
+      <h4 className="text-lg font-bold font-tajawal">
+        {isEnglish ? "Packages" : "الباقات"}
+      </h4>
+      
+      {packages.map((pkg, index) => (
+        <Card key={index} className="p-4">
+          <div className="flex justify-between items-center mb-4">
+            <h5 className="text-md font-bold font-tajawal">
+              {isEnglish ? `Package ${index + 1}` : `الباقة ${index + 1}`}
+            </h5>
+            <Button 
+              variant="destructive" 
+              size="icon" 
+              onClick={() => removePackage(index)}
+            >
+              <Trash2 className="h-4 w-4" />
+            </Button>
+          </div>
+          
+          <div className="space-y-4">
+            <BilingualInput
+              label={isEnglish ? "Title" : "العنوان"}
+              valueEn={pkg.title.en}
+              valueAr={pkg.title.ar}
+              onChange={(language, value) => updateBilingualField(index, 'title', language, value)}
+              isEnglish={isEnglish}
+            />
+
+            <BilingualInput
+              label={isEnglish ? "Description" : "الوصف"}
+              valueEn={pkg.description.en}
+              valueAr={pkg.description.ar}
+              onChange={(language, value) => updateBilingualField(index, 'description', language, value)}
+              isTextarea
+              isEnglish={isEnglish}
+            />
+
+            <BilingualInput
+              label={isEnglish ? "Price" : "السعر"}
+              valueEn={pkg.price.en}
+              valueAr={pkg.price.ar}
+              onChange={(language, value) => updateBilingualField(index, 'price', language, value)}
+              isEnglish={isEnglish}
+            />
+
+            <div>
+              <Input
+                placeholder={isEnglish ? "Image URL" : "رابط الصورة"}
+                value={pkg.image}
+                onChange={(e) => updatePackage(index, 'image', e.target.value)}
+                className="font-tajawal mt-2"
+              />
+            </div>
+
+            <div>
+              <Input
+                placeholder={isEnglish ? "Link" : "الرابط"}
+                value={pkg.link}
+                onChange={(e) => updatePackage(index, 'link', e.target.value)}
+                className="font-tajawal mt-2"
+              />
+            </div>
+          </div>
+        </Card>
+      ))}
+      
+      <div className="flex gap-2">
         <Button 
-          variant="secondary"
-          onClick={navigateToOffers}
+          variant="outline" 
+          onClick={addPackage}
           className="font-tajawal"
         >
-          <ExternalLink className="w-4 h-4 mr-2" />
-          {isEnglish ? "View Offers Page" : "العروض"}
+          <Plus className="w-4 h-4 ml-2" />
+          {isEnglish ? "Add Package" : "إضافة باقة"}
+        </Button>
+        
+        <Button 
+          onClick={onSave}
+          className="font-tajawal"
+        >
+          <Save className="w-4 h-4 ml-2" />
+          {isEnglish ? "Save Changes" : "حفظ التغييرات"}
         </Button>
       </div>
-      
-      {packages && packages.length > 0 ? (
-        packages.map((pkg, index) => (
-          <PackageCardForm
-            key={index}
-            packageIndex={index}
-            packageData={pkg}
-            onRemove={() => removePackage(index)}
-            onUpdateBilingualField={(field, language, value) => 
-              updateBilingualField(index, field, language, value)
-            }
-            onUpdateField={(field, value) => updatePackage(index, field, value)}
-            validationErrors={validationErrors[index]}
-            isEnglish={isEnglish}
-          />
-        ))
-      ) : (
-        <EmptyPackagesView isEnglish={isEnglish} />
-      )}
-      
-      <ActionButtons
-        onAddPackage={addPackage}
-        onSave={handleSave}
-        isSaving={isSaving}
-        isEnglish={isEnglish}
-      />
     </div>
-  );
-};
+  )
+}

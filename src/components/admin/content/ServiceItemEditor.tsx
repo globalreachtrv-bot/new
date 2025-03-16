@@ -1,11 +1,21 @@
 
-import { useState } from "react";
-import { Alert, AlertDescription } from "@/components/ui/alert"
-import { AlertCircle } from "lucide-react"
-import { ServiceItemCard } from "./serviceItem/ServiceItemCard";
-import { ServiceActionButtons } from "./serviceItem/ServiceActionButtons";
-import { EmptyServicesView } from "./serviceItem/EmptyServicesView";
-import { validateAllServiceItems, type ServiceItem } from "./serviceItem/ServiceItemValidation";
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Save } from "lucide-react"
+import { BilingualInput } from "./BilingualInput"
+
+interface ServiceItem {
+  title: {
+    en: string;
+    ar: string;
+  };
+  description: {
+    en: string;
+    ar: string;
+  };
+  link: string;
+}
 
 interface ServiceItemEditorProps {
   items: ServiceItem[];
@@ -20,9 +30,6 @@ export const ServiceItemEditor = ({
   onSave,
   isEnglish
 }: ServiceItemEditorProps) => {
-  const [isSaving, setIsSaving] = useState(false);
-  const [validationErrors, setValidationErrors] = useState<string[]>([]);
-
   const updateItem = (index: number, field: keyof ServiceItem, value: any) => {
     const updatedItems = [...items];
     updatedItems[index] = { ...updatedItems[index], [field]: value };
@@ -47,78 +54,51 @@ export const ServiceItemEditor = ({
     onItemsChange(updatedItems);
   };
 
-  const handleAddItem = () => {
-    const newItem: ServiceItem = {
-      title: {
-        en: "",
-        ar: ""
-      },
-      description: {
-        en: "",
-        ar: ""
-      },
-      link: ""
-    };
-    onItemsChange([...items, newItem]);
-  };
-
-  const handleSave = () => {
-    setValidationErrors([]);
-    const validation = validateAllServiceItems(items, isEnglish);
-    
-    if (!validation.valid) {
-      setValidationErrors(validation.errors);
-      return;
-    }
-    
-    setIsSaving(true);
-    try {
-      onSave();
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
   return (
     <div className="space-y-4">
       <h4 className="text-lg font-bold font-tajawal">
         {isEnglish ? "Services" : "الخدمات"}
       </h4>
       
-      {validationErrors.length > 0 && (
-        <Alert variant="destructive">
-          <AlertCircle className="h-4 w-4" />
-          <AlertDescription>
-            {validationErrors.map((error, index) => (
-              <div key={index}>{error}</div>
-            ))}
-          </AlertDescription>
-        </Alert>
-      )}
-      
-      {items.length === 0 ? (
-        <EmptyServicesView isEnglish={isEnglish} />
-      ) : (
-        <div className="space-y-4">
-          {items.map((item, index) => (
-            <ServiceItemCard 
-              key={index}
-              item={item}
-              index={index}
-              updateBilingualField={updateBilingualField}
-              updateItem={updateItem}
+      {items.map((item, index) => (
+        <Card key={index} className="p-4">
+          <div className="space-y-4">
+            <BilingualInput
+              label={isEnglish ? "Service Title" : "عنوان الخدمة"}
+              valueEn={item.title.en}
+              valueAr={item.title.ar}
+              onChange={(language, value) => updateBilingualField(index, 'title', language, value)}
               isEnglish={isEnglish}
             />
-          ))}
-        </div>
-      )}
 
-      <ServiceActionButtons 
-        onAddItem={handleAddItem}
-        onSave={handleSave}
-        isSaving={isSaving}
-        isEnglish={isEnglish}
-      />
+            <BilingualInput
+              label={isEnglish ? "Description" : "الوصف"}
+              valueEn={item.description.en}
+              valueAr={item.description.ar}
+              onChange={(language, value) => updateBilingualField(index, 'description', language, value)}
+              isTextarea
+              isEnglish={isEnglish}
+            />
+
+            <div>
+              <Input
+                value={item.link}
+                onChange={(e) => updateItem(index, 'link', e.target.value)}
+                className="font-tajawal mt-2"
+                placeholder="/example"
+              />
+            </div>
+          </div>
+        </Card>
+      ))}
+
+      <Button 
+        onClick={onSave}
+        className="font-tajawal"
+      >
+        <Save className="w-4 h-4 ml-2" />
+        {isEnglish ? "Save Changes" : "حفظ التغييرات"}
+      </Button>
     </div>
-  );
-};
+  )
+}

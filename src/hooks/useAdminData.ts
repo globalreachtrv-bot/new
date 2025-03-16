@@ -1,8 +1,7 @@
 
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { MenuItem, HeaderSettings, WebsiteContent, ExternalLink, ContentSection } from '@/types/admin';
-import { Json } from '@/integrations/supabase/types';
+import { MenuItem, HeaderSettings, WebsiteContent, ExternalLink } from '@/types/admin';
 
 export function useAdminData(isEnglish: boolean) {
   const [loading, setLoading] = useState(true);
@@ -12,12 +11,10 @@ export function useAdminData(isEnglish: boolean) {
   const [newsItems, setNewsItems] = useState<string[]>([]);
   const [websiteContent, setWebsiteContent] = useState<WebsiteContent>({});
   const [externalLinks, setExternalLinks] = useState<ExternalLink[]>([]);
-  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchAdminData = async () => {
       setLoading(true);
-      setError(null);
       try {
         // Fetch menu items
         const { data: menuData, error: menuError } = await supabase
@@ -55,22 +52,9 @@ export function useAdminData(isEnglish: boolean) {
         
         const contentObj: WebsiteContent = {};
         contentData?.forEach(item => {
-          try {
-            // Safely parse the content
-            const contentSection = item.content as unknown as ContentSection;
-            contentObj[item.section] = contentSection;
-          } catch (err) {
-            console.error(`Error parsing content for section ${item.section}:`, err);
-            // Provide a default structure if parsing fails
-            contentObj[item.section] = {
-              title: { en: '', ar: '' },
-              packages: [],
-              items: []
-            };
-          }
+          contentObj[item.section] = item.content;
         });
         
-        console.log('Fetched website content:', contentObj);
         setWebsiteContent(contentObj);
 
         // Fetch external links
@@ -81,9 +65,8 @@ export function useAdminData(isEnglish: boolean) {
         if (linksError) throw linksError;
         setExternalLinks(linksData || []);
 
-      } catch (error: any) {
+      } catch (error) {
         console.error('Error fetching admin data:', error);
-        setError(error.message || 'Error fetching data');
       } finally {
         setLoading(false);
       }
@@ -92,36 +75,8 @@ export function useAdminData(isEnglish: boolean) {
     fetchAdminData();
   }, [isEnglish]);
 
-  const saveContentSection = async (section: string, content: ContentSection) => {
-    try {
-      console.log('Saving content for section:', section, content);
-      
-      const { error } = await supabase
-        .from('website_content')
-        .update({ 
-          content: content as unknown as Json,
-          last_updated: new Date().toISOString()
-        })
-        .eq('section', section);
-
-      if (error) throw error;
-
-      // Update local state
-      setWebsiteContent(prev => ({
-        ...prev,
-        [section]: content
-      }));
-
-      return { success: true };
-    } catch (error: any) {
-      console.error('Error saving content section:', error);
-      return { success: false, error: error.message };
-    }
-  };
-
   return {
     loading,
-    error,
     menuItems,
     setMenuItems,
     headerSettings,
@@ -133,7 +88,6 @@ export function useAdminData(isEnglish: boolean) {
     websiteContent,
     setWebsiteContent,
     externalLinks,
-    setExternalLinks,
-    saveContentSection
+    setExternalLinks
   };
 }

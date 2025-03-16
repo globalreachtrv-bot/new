@@ -9,26 +9,29 @@ export const HotDealsSection = ({ text }: { text: any }) => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
 
-  const handleCardClick = (dealLink: string) => {
-    if (dealLink) {
-      navigate(dealLink);
-    }
+  const handleParisClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigate('/paris-offer');
   };
 
-  // Check if packages exist in the text object
-  const hasPackages = text && text.hotDeals && Array.isArray(text.hotDeals.packages) && text.hotDeals.packages.length > 0;
+  const handleCairoClick = () => {
+    navigate('/cairo-hotels');
+  };
 
-  if (!hasPackages) {
-    console.log('No hot deals packages found:', text);
-    return null;
-  }
+  const handleLondonClick = () => {
+    navigate('/london-tour');
+  };
+
+  const handleMoscowClick = () => {
+    navigate('/moscow-offers');
+  };
 
   return (
     <section className="py-16 px-4 bg-gradient-to-b from-transparent via-black/30 to-transparent backdrop-blur-sm">
       <div className="container mx-auto">
         <div className="flex items-center justify-center gap-6 mb-12">
           <h2 className="text-4xl font-tajawal font-bold text-white text-center">
-            {text.hotDeals.title || (isEnglish ? "Hot Deals" : "عروض مميزة")}
+            {text.hotDeals.title}
           </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -39,8 +42,18 @@ export const HotDealsSection = ({ text }: { text: any }) => {
               whileInView={{ opacity: 1, y: 0 }}
               whileHover={{ scale: 1.03 }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
-              className="bg-white/10 backdrop-blur-md rounded-xl overflow-hidden shadow-xl border border-white/10 cursor-pointer"
-              onClick={() => handleCardClick(deal.link)}
+              className="bg-white/10 backdrop-blur-md rounded-xl overflow-hidden shadow-xl border border-white/10"
+              onClick={
+                deal.title === (isEnglish ? "London Joy" : "متعة لندن") 
+                  ? handleLondonClick 
+                  : deal.title === (isEnglish ? "Paris Romance" : "رومانسية باريس") 
+                    ? handleParisClick 
+                    : deal.title === (isEnglish ? "Cairo Nights" : "ليالي القاهرة") 
+                      ? handleCairoClick 
+                      : deal.title === (isEnglish ? "Russia Beauty" : "جمال روسيا")
+                        ? handleMoscowClick
+                        : undefined
+              }
             >
               <div 
                 className="h-48 w-full"
@@ -51,23 +64,13 @@ export const HotDealsSection = ({ text }: { text: any }) => {
                 }}
               />
               <div className="p-4">
-                <h3 className="text-xl font-tajawal font-bold text-white mb-2">
-                  {isEnglish ? deal.title.en : deal.title.ar}
-                </h3>
-                <p className="text-gray-300 font-tajawal mb-3 text-sm">
-                  {isEnglish ? deal.description.en : deal.description.ar}
-                </p>
+                <h3 className="text-xl font-tajawal font-bold text-white mb-2">{deal.title}</h3>
+                <p className="text-gray-300 font-tajawal mb-3 text-sm">{deal.description}</p>
                 <div className="flex justify-between items-center">
-                  <p className="text-xl font-bold text-accent">
-                    {isEnglish ? deal.price.en : deal.price.ar}
-                  </p>
+                  <p className="text-xl font-bold text-accent">{deal.price}</p>
                   <Button 
                     variant="outline"
                     className="text-white hover:text-accent border-white hover:border-accent"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleCardClick(deal.link);
-                    }}
                   >
                     {isEnglish ? "Book Now" : "احجز الآن"}
                   </Button>
