@@ -50,17 +50,18 @@ export const HotDealsSection = ({ text }: { text: any }) => {
               whileHover={{ scale: 1.03 }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
               className="bg-white/10 backdrop-blur-md rounded-xl overflow-hidden shadow-xl border border-white/10"
-              onClick={
-                getLocalizedText(deal.title) === (isEnglish ? "London Joy" : "متعة لندن") 
-                  ? handleLondonClick 
-                  : getLocalizedText(deal.title) === (isEnglish ? "Paris Romance" : "رومانسية باريس") 
-                    ? handleParisClick 
-                    : getLocalizedText(deal.title) === (isEnglish ? "Egypt Nights" : "ليالي مصر") 
-                      ? handleCairoClick 
-                      : getLocalizedText(deal.title) === (isEnglish ? "Moscow Beauty" : "جمال موسكو")
-                        ? handleMoscowClick
-                        : undefined
-              }
+              onClick={() => {
+                const title = getLocalizedText(deal.title);
+                if (title === (isEnglish ? "London Joy" : "متعة لندن")) {
+                  handleLondonClick();
+                } else if (title === (isEnglish ? "Paris Romance" : "رومانسية باريس")) {
+                  handleParisClick(new MouseEvent('click') as any);
+                } else if (title === (isEnglish ? "Egypt Nights" : "ليالي مصر")) {
+                  handleCairoClick();
+                } else if (title === (isEnglish ? "Moscow Beauty" : "جمال موسكو")) {
+                  handleMoscowClick();
+                }
+              }}
             >
               <div 
                 className="h-48 w-full"
