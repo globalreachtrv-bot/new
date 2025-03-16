@@ -53,6 +53,8 @@ const Index = () => {
       navigate("/indonesia-packages");
     } else if (packageData.title.includes("سنغافورة") || packageData.title.toLowerCase().includes("singapore")) {
       navigate("/singapore-packages");
+    } else if (packageData.title.includes("باريس") || packageData.title.toLowerCase().includes("paris")) {
+      navigate("/paris-offer");
     } else if (packageData.link) {
       navigate(packageData.link);
     } else {
