@@ -40,7 +40,7 @@ export const getNorthCoastHotels = (isEnglish: boolean): Hotel[] => [
   },
   {
     title: isEnglish ? "Crystal Inn by Al Masa Alamein" : "كريستال إن بواسطة الماسة العلمين",
-    images: ["https://images.unsplash.com/photo-1586611292717-f828b167408c"],
+    images: ["/lovable-uploads/6971dba0-21c5-4f34-baad-9da386d5a593.png"],
     price: isEnglish ? "3,850 SAR" : "3,850 ريال",
     stars: 4,
     description: isEnglish 
@@ -75,3 +75,4 @@ export const getNorthCoastHotels = (isEnglish: boolean): Hotel[] => [
       : "٥ أيام\nغرفة ديلوكس\nشامل جميع الوجبات\nشامل الضريبة\nالسعر: 4,500 ريال"
   }
 ];
+
