@@ -16,14 +16,15 @@ export const ServiceActionButtons = ({
   isEnglish
 }: ServiceActionButtonsProps) => {
   return (
-    <div className="flex gap-2">
+    <div className="flex gap-2 mt-4">
       {onAddItem && (
         <Button 
           variant="outline" 
           onClick={onAddItem}
           className="font-tajawal"
+          size="lg"
         >
-          <Plus className="w-4 h-4 mr-2" />
+          <Plus className="w-5 h-5 mr-2" />
           {isEnglish ? "Add Service" : "إضافة خدمة"}
         </Button>
       )}
@@ -32,8 +33,10 @@ export const ServiceActionButtons = ({
         onClick={onSave}
         className="font-tajawal"
         disabled={isSaving}
+        size="lg"
+        variant="default"
       >
-        <Save className="w-4 h-4 mr-2" />
+        <Save className="w-5 h-5 mr-2" />
         {isEnglish ? "Save Changes" : "حفظ التغييرات"}
       </Button>
     </div>
