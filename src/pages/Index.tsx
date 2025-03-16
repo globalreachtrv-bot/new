@@ -17,6 +17,27 @@ const Index = () => {
   const { content, islandPackages } = useHomeContent();
 
   const handlePackageClick = (packageData: any) => {
+    // Special handling for island packages with predefined routes
+    if (packageData.title.includes("المالديف") || packageData.title.toLowerCase().includes("maldives")) {
+      navigate("/maldives-offer");
+      return;
+    }
+    
+    if (packageData.title.includes("بالي") || packageData.title.toLowerCase().includes("bali")) {
+      navigate("/bali-magic");
+      return;
+    }
+    
+    if (packageData.title.includes("سيشل") || packageData.title.toLowerCase().includes("seychelles")) {
+      navigate("/seychelles-magic");
+      return;
+    }
+    
+    if (packageData.title.includes("موريشيوس") || packageData.title.toLowerCase().includes("mauritius")) {
+      navigate("/mauritius-magic");
+      return;
+    }
+    
     // Handle different package destinations
     if (packageData.title.includes("فيتنام") || packageData.title.toLowerCase().includes("vietnam")) {
       navigate("/vietnam-tour");

@@ -24,6 +24,9 @@ import AustriaTour from "./pages/AustriaTour";
 import CzechTour from "./pages/CzechTour";
 import SpainTour from "./pages/SpainTour";
 import VietnamTour from "./pages/VietnamTour";
+import MaldivesOffer from "./pages/MaldivesOffer";
+import BaliMagic from "./pages/BaliMagic";
+import SeychellesMagic from "./pages/SeychellesMagic";
 
 // Create the context with default Arabic values
 export const LanguageContext = createContext({
@@ -66,6 +69,9 @@ function App() {
           <Route path="/czech-tour" element={<CzechTour />} />
           <Route path="/spain-tour" element={<SpainTour />} />
           <Route path="/vietnam-tour" element={<VietnamTour />} />
+          <Route path="/maldives-offer" element={<MaldivesOffer />} />
+          <Route path="/bali-magic" element={<BaliMagic />} />
+          <Route path="/seychelles-magic" element={<SeychellesMagic />} />
         </Routes>
       </BrowserRouter>
       <Toaster />
