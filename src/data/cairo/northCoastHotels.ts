@@ -58,7 +58,7 @@ export const getNorthCoastHotels = (isEnglish: boolean): Hotel[] => [
   },
   {
     title: isEnglish ? "Rixos Alamein" : "ريكسوس العلمين",
-    images: ["https://images.unsplash.com/photo-1520250497591-112f2f40a3f4"],
+    images: ["/lovable-uploads/c82d0d28-6a92-4d95-b8bc-d62dc3289e29.png"],
     price: isEnglish ? "6,200 SAR" : "6,200 ريال",
     stars: 5,
     description: isEnglish 
