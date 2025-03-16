@@ -49,7 +49,7 @@ export const getNorthCoastHotels = (isEnglish: boolean): Hotel[] => [
   },
   {
     title: isEnglish ? "Porto Marina Resort & Spa" : "فندق بورتو مارينا والسبا",
-    images: ["https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd"],
+    images: ["/lovable-uploads/6fc3c29c-5429-4513-91b2-15a17e23ca25.png"],
     price: isEnglish ? "5,750 SAR" : "5,750 ريال",
     stars: 5,
     description: isEnglish 
@@ -75,4 +75,3 @@ export const getNorthCoastHotels = (isEnglish: boolean): Hotel[] => [
       : "٥ أيام\nغرفة ديلوكس\nشامل جميع الوجبات\nشامل الضريبة\nالسعر: 4,500 ريال"
   }
 ];
-
