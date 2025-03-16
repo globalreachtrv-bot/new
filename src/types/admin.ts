@@ -5,124 +5,60 @@ export interface MenuItem {
   name_ar: string;
   link: string;
   order_index: number;
-  created_at?: string;
-  updated_at?: string;
+}
+
+export interface BilateralText {
+  en: string;
+  ar: string;
 }
 
 export interface HeaderSettings {
   id: string;
   company_name_en: string;
   company_name_ar: string;
-  logo_url?: string;
-  created_at?: string;
-  updated_at?: string;
+  logo_url: string;
+}
+
+export interface ContentItem {
+  id?: string;
+  title_en: string;
+  title_ar: string;
+  description_en: string;
+  description_ar: string;
+  image_url?: string;
+  price?: string;
+  link?: string;
+}
+
+export interface DealPackage {
+  id?: string;
+  title_en: string;
+  title_ar: string;
+  description_en: string;
+  description_ar: string;
+  image_url?: string;
+  price?: string;
+  days?: string;
+  includes?: string[];
+  destination?: string;
+}
+
+export interface ContentSection {
+  title?: BilateralText;
+  items?: ContentItem[];
+  packages?: DealPackage[];
+  visible?: boolean;
+  links?: SocialMediaLink[];
 }
 
 export interface WebsiteContent {
   [key: string]: ContentSection;
 }
 
-export interface ContentSection {
-  title?: {
-    en: string;
-    ar: string;
-  };
-  items?: ServiceItem[];
-  packages?: DealPackage[];
-  links?: SocialMediaLink[];
-  visible?: boolean;
-}
-
-// This interface represents the JSON-compatible version of ContentSection
-// that can be safely stored in and retrieved from Supabase
-export interface JsonContentSection {
-  title?: {
-    en: string;
-    ar: string;
-  };
-  items?: JsonServiceItem[];
-  packages?: JsonDealPackage[];
-  links?: JsonSocialMediaLink[];
-  visible?: boolean;
-  [key: string]: any;
-}
-
-export interface ServiceItem {
-  title: {
-    en: string;
-    ar: string;
-  };
-  description: {
-    en: string;
-    ar: string;
-  };
-  link: string;
-  image?: string;
-}
-
-// JSON-compatible version of ServiceItem
-export interface JsonServiceItem {
-  title: {
-    en: string;
-    ar: string;
-  };
-  description: {
-    en: string;
-    ar: string;
-  };
-  link: string;
-  image?: string;
-  [key: string]: any;
-}
-
-export interface DealPackage {
-  title: {
-    en: string;
-    ar: string;
-  };
-  description: {
-    en: string;
-    ar: string;
-  };
-  price: {
-    en: string;
-    ar: string;
-  };
-  image: string;
-  link: string;
-}
-
-// JSON-compatible version of DealPackage
-export interface JsonDealPackage {
-  title: {
-    en: string;
-    ar: string;
-  };
-  description: {
-    en: string;
-    ar: string;
-  };
-  price: {
-    en: string;
-    ar: string;
-  };
-  image: string;
-  link: string;
-  [key: string]: any;
-}
-
 export interface SocialMediaLink {
-  name: string;
+  platform: string;
   url: string;
   icon: string;
-}
-
-// JSON-compatible version of SocialMediaLink
-export interface JsonSocialMediaLink {
-  name: string;
-  url: string;
-  icon: string;
-  [key: string]: any;
 }
 
 export interface ExternalLink {

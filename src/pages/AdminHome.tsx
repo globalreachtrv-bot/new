@@ -15,13 +15,6 @@ import { useAdminData } from "@/hooks/useAdminData";
 import { supabase } from "@/integrations/supabase/client";
 import { ContentSection, HeaderSettings, WebsiteContent } from "@/types/admin";
 
-const ensureHeaderProps = (settings: any): HeaderSettings => {
-  return {
-    ...settings,
-    logo_url: settings.logo_url || ""
-  };
-};
-
 const AdminHome = () => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
@@ -59,18 +52,24 @@ const AdminHome = () => {
     try {
       const { data, error } = await supabase
         .from('website_content')
-        .select('*')
-        .single();
+        .select('*');
 
       if (error) {
         console.error('Error fetching website content:', error);
         return;
       }
 
-      if (data && typeof data.content === 'object') {
-        // Convert to ContentSection before setting state
-        const contentData = data.content as Record<string, ContentSection>;
-        setWebsiteContent(contentData as WebsiteContent);
+      if (data && data.length > 0) {
+        const contentMap: WebsiteContent = {};
+        
+        data.forEach(item => {
+          if (item.content && typeof item.content === 'object') {
+            // Convert to ContentSection before setting state
+            contentMap[item.section] = item.content as ContentSection;
+          }
+        });
+        
+        setWebsiteContent(contentMap);
       }
     } catch (error) {
       console.error('Error in fetchWebsiteContent:', error);
@@ -89,8 +88,16 @@ const AdminHome = () => {
         return;
       }
 
-      const headerSettings = ensureHeaderProps(data);
-      setHeaderSettings(headerSettings);
+      if (data) {
+        const headerData: HeaderSettings = {
+          id: data.id,
+          company_name_en: data.company_name_en,
+          company_name_ar: data.company_name_ar,
+          logo_url: data.logo_url || ""
+        };
+        
+        setHeaderSettings(headerData);
+      }
     } catch (error) {
       console.error('Error in fetchCompanyInfo:', error);
     }

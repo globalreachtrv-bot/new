@@ -12,6 +12,23 @@ export const useAdminData = (isEnglish: boolean) => {
   const [websiteContent, setWebsiteContent] = useState<WebsiteContent>({});
   const [externalLinks, setExternalLinks] = useState<ExternalLink[]>([]);
 
+  // Create storage bucket for logos if it doesn't exist
+  const createLogosBucket = async () => {
+    try {
+      const { data, error } = await supabase.storage.getBucket('logos');
+      
+      if (error && error.message.includes('does not exist')) {
+        await supabase.storage.createBucket('logos', {
+          public: true,
+          fileSizeLimit: 1024 * 1024 * 2 // 2MB
+        });
+        console.log('Created logos bucket');
+      }
+    } catch (error) {
+      console.error('Error checking/creating logos bucket:', error);
+    }
+  };
+
   const fetchExternalLinks = async () => {
     const { data, error } = await supabase
       .from('external_links')
@@ -62,7 +79,29 @@ export const useAdminData = (isEnglish: boolean) => {
       .single();
 
     if (error) {
-      console.error('Error fetching header settings:', error);
+      if (error.code === 'PGRST116') {
+        // No header settings found, create default
+        const defaultSettings = {
+          company_name_en: 'Travel Agency',
+          company_name_ar: 'وكالة سفر',
+          logo_url: ''
+        };
+
+        const { data: newData, error: insertError } = await supabase
+          .from('header_settings')
+          .insert(defaultSettings)
+          .select()
+          .single();
+
+        if (insertError) {
+          console.error('Error creating default header settings:', insertError);
+          return;
+        }
+
+        setHeaderSettings(newData);
+      } else {
+        console.error('Error fetching header settings:', error);
+      }
       return;
     }
 
@@ -82,44 +121,8 @@ export const useAdminData = (isEnglish: boolean) => {
     if (data) {
       const contentMap: WebsiteContent = {};
       data.forEach(item => {
-        if (!item.content || Object.keys(item.content).length === 0) {
-          if (item.section === 'deals') {
-            contentMap[item.section] = {
-              title: { en: "", ar: "" },
-              packages: []
-            };
-          } else {
-            contentMap[item.section] = {
-              title: { en: "", ar: "" },
-              items: []
-            };
-          }
-        } else {
-          const content = item.content as { [key: string]: unknown };
-          if (typeof content === 'object' && content !== null) {
-            const safeContent: ContentSection = {
-              title: {
-                en: typeof content.title === 'object' && content.title !== null 
-                  ? String((content.title as any).en || "") 
-                  : "",
-                ar: typeof content.title === 'object' && content.title !== null 
-                  ? String((content.title as any).ar || "") 
-                  : ""
-              },
-              packages: Array.isArray((content as any).packages) 
-                ? (content as any).packages 
-                : undefined,
-              items: Array.isArray((content as any).items) 
-                ? (content as any).items 
-                : undefined
-            };
-            contentMap[item.section] = safeContent;
-          } else {
-            contentMap[item.section] = {
-              title: { en: "", ar: "" },
-              items: []
-            };
-          }
+        if (item.content && typeof item.content === 'object') {
+          contentMap[item.section] = item.content as ContentSection;
         }
       });
       setWebsiteContent(contentMap);
@@ -129,6 +132,7 @@ export const useAdminData = (isEnglish: boolean) => {
   useEffect(() => {
     const fetchAllData = async () => {
       setLoading(true);
+      await createLogosBucket();
       await Promise.all([
         fetchCurrentNews(),
         fetchMenuItems(),
