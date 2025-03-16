@@ -6,7 +6,7 @@ import { ServiceItemEditor } from "./ServiceItemEditor";
 import { BilingualInput } from "./BilingualInput";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { ContentSection } from "@/types/admin";
+import { ContentSection, JsonContentSection } from "@/types/admin";
 
 export function ServicesEditor({ 
   content, 
@@ -34,15 +34,23 @@ export function ServicesEditor({
 
   const saveChanges = async () => {
     try {
-      const updatedContent = { 
+      const updatedContent: ContentSection = { 
         ...localContent,
         visible: isVisible 
+      };
+      
+      // Create a JSON-compatible version for storage
+      const jsonContent: JsonContentSection = {
+        ...updatedContent,
+        items: updatedContent.items,
+        packages: updatedContent.packages,
+        links: updatedContent.links,
       };
       
       // Update content in Supabase
       const { error } = await supabase
         .from('website_content')
-        .update({ content: updatedContent })
+        .update({ content: jsonContent })
         .eq('section', 'services');
 
       if (error) throw error;

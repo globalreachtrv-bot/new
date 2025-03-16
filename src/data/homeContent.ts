@@ -37,7 +37,7 @@ export const useHomeContent = () => {
             continue;
           }
           
-          if (data && data.content) {
+          if (data && data.content && typeof data.content === 'object') {
             content[section] = data.content;
           }
         }

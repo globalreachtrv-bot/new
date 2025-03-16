@@ -33,7 +33,34 @@ export interface ContentSection {
   visible?: boolean;
 }
 
+// This interface represents the JSON-compatible version of ContentSection
+// that can be safely stored in and retrieved from Supabase
+export interface JsonContentSection {
+  title?: {
+    en: string;
+    ar: string;
+  };
+  items?: JsonServiceItem[];
+  packages?: JsonDealPackage[];
+  links?: JsonSocialMediaLink[];
+  visible?: boolean;
+}
+
 export interface ServiceItem {
+  title: {
+    en: string;
+    ar: string;
+  };
+  description: {
+    en: string;
+    ar: string;
+  };
+  link: string;
+  image?: string;
+}
+
+// JSON-compatible version of ServiceItem
+export interface JsonServiceItem {
   title: {
     en: string;
     ar: string;
@@ -63,7 +90,32 @@ export interface DealPackage {
   link: string;
 }
 
+// JSON-compatible version of DealPackage
+export interface JsonDealPackage {
+  title: {
+    en: string;
+    ar: string;
+  };
+  description: {
+    en: string;
+    ar: string;
+  };
+  price: {
+    en: string;
+    ar: string;
+  };
+  image: string;
+  link: string;
+}
+
 export interface SocialMediaLink {
+  name: string;
+  url: string;
+  icon: string;
+}
+
+// JSON-compatible version of SocialMediaLink
+export interface JsonSocialMediaLink {
   name: string;
   url: string;
   icon: string;

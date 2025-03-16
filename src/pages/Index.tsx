@@ -44,8 +44,11 @@ const Index = () => {
           }
           
           // Update visibility state if the section has a visibility property
-          if (data && data.content && data.content.visible !== undefined) {
-            visibility[section as keyof typeof visibility] = data.content.visible;
+          if (data && data.content && typeof data.content === 'object') {
+            const content = data.content as any;
+            if (content.visible !== undefined) {
+              visibility[section as keyof typeof visibility] = content.visible;
+            }
           }
         }
         

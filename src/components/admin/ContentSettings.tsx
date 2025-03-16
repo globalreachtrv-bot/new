@@ -9,7 +9,7 @@ import { DealsEditor } from "./content/DealsEditor";
 import { IslandsEditor } from "./content/IslandsEditor";
 import { AsiaPackagesEditor } from "./content/AsiaPackagesEditor";
 import { SocialMediaEditor } from "./content/SocialMediaEditor";
-import { ContentSection, WebsiteContent } from "@/types/admin";
+import { ContentSection, WebsiteContent, SocialMediaLink, JsonContentSection } from "@/types/admin";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2 } from "lucide-react";
 
@@ -22,7 +22,7 @@ export function ContentSettings({
 }) {
   const { isEnglish } = useContext(LanguageContext);
   const [loading, setLoading] = useState(false);
-  const [socialMediaLinks, setSocialMediaLinks] = useState<any[]>([]);
+  const [socialMediaLinks, setSocialMediaLinks] = useState<SocialMediaLink[]>([]);
 
   useEffect(() => {
     // Fetch social media links
@@ -39,8 +39,14 @@ export function ContentSettings({
           return;
         }
 
-        if (data && data.content && data.content.links) {
-          setSocialMediaLinks(data.content.links);
+        if (data && data.content && typeof data.content === 'object') {
+          const content = data.content as any;
+          if (Array.isArray(content.links)) {
+            setSocialMediaLinks(content.links);
+          } else {
+            // Initialize with empty array if no links found
+            setSocialMediaLinks([]);
+          }
         } else {
           // Initialize with empty array if no links found
           setSocialMediaLinks([]);
@@ -66,7 +72,7 @@ export function ContentSettings({
           if (websiteContent[section]) continue;
           
           // Create default content based on section type
-          let defaultContent: ContentSection = {
+          let defaultContent: JsonContentSection = {
             title: { en: "", ar: "" },
             visible: true
           };
@@ -102,9 +108,9 @@ export function ContentSettings({
             console.error(`Error creating ${section} content:`, error);
           } else {
             // Update local state
-            setWebsiteContent(prev => ({
+            setWebsiteContent((prev) => ({
               ...prev,
-              [section]: defaultContent
+              [section]: defaultContent as ContentSection
             }));
           }
         }
@@ -135,7 +141,7 @@ export function ContentSettings({
   };
 
   // Update social media links
-  const handleSocialMediaLinksChange = (updatedLinks: any[]) => {
+  const handleSocialMediaLinksChange = (updatedLinks: SocialMediaLink[]) => {
     setSocialMediaLinks(updatedLinks);
     // Also update in the website content
     setWebsiteContent({

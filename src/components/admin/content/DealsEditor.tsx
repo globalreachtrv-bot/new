@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Save } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { ContentSection } from "@/types/admin";
+import { ContentSection, JsonContentSection } from "@/types/admin";
 
 export function DealsEditor({ 
   content, 
@@ -36,15 +36,23 @@ export function DealsEditor({
 
   const saveChanges = async () => {
     try {
-      const updatedContent = { 
+      const updatedContent: ContentSection = { 
         ...localContent,
         visible: isVisible 
+      };
+      
+      // Create a JSON-compatible version for storage
+      const jsonContent: JsonContentSection = {
+        ...updatedContent,
+        items: updatedContent.items,
+        packages: updatedContent.packages,
+        links: updatedContent.links,
       };
       
       // Update content in Supabase
       const { error } = await supabase
         .from('website_content')
-        .update({ content: updatedContent })
+        .update({ content: jsonContent })
         .eq('section', 'deals');
 
       if (error) throw error;
