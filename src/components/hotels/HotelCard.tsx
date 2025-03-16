@@ -64,6 +64,18 @@ export const HotelCard = ({
     );
   };
   
+  // Extract price from description
+  const extractPrice = (): string | null => {
+    const priceRegex = /(\d[\d,]+)\s*ريال/;
+    for (const paragraph of paragraphs) {
+      const match = paragraph.match(priceRegex);
+      if (match) {
+        return match[0];
+      }
+    }
+    return null;
+  };
+  
   const handleBookNow = () => {
     // If there's an onBookNow prop, use it
     if (onBookNow) {
@@ -76,6 +88,10 @@ export const HotelCard = ({
       }
     }
   };
+  
+  // Filter out price lines from the description for the main content display
+  const contentParagraphs = paragraphs.filter(p => !isPriceLine(p));
+  const priceDisplay = extractPrice();
   
   return (
     <div className="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col h-full">
@@ -98,21 +114,17 @@ export const HotelCard = ({
         </div>
         
         <div className="space-y-2 text-sm text-gray-700 font-tajawal">
-          {paragraphs.map((paragraph, i) => {
+          {contentParagraphs.map((paragraph, i) => {
             const icon = getIconForLine(paragraph);
             if (paragraph.trim() === "") return null;
             
-            // Check if this is the price line
-            const isPrice = isPriceLine(paragraph);
             // Check if this is a destination line
             const isDestination = isDestinationLine(paragraph);
             
             return (
               <div key={i} className="flex items-center gap-2">
                 {icon && <span className="flex-shrink-0">{icon}</span>}
-                {isPrice ? (
-                  <p className="text-red-600 font-bold text-lg">{paragraph}</p>
-                ) : isDestination ? (
+                {isDestination ? (
                   <p className="text-red-600 font-bold text-base">{paragraph}</p>
                 ) : (
                   <p>{paragraph}</p>
@@ -123,8 +135,13 @@ export const HotelCard = ({
         </div>
       </div>
       
-      <div className="px-4 pb-4 mt-auto">
-        <BookNowButton onClick={handleBookNow} />
+      <div className="border-t border-gray-200 mt-auto">
+        <div className="px-4 py-3 flex items-center justify-between bg-gray-50">
+          {priceDisplay && (
+            <p className="text-red-600 font-bold text-xl font-tajawal">{priceDisplay}</p>
+          )}
+          <BookNowButton onClick={handleBookNow} />
+        </div>
       </div>
     </div>
   );
