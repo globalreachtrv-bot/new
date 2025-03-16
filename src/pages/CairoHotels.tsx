@@ -76,7 +76,7 @@ const CairoHotels = () => {
     },
     {
       title: isEnglish ? "Tolip Sun Rise New Alamein Resort" : "منتجع توليب صن رايز العلمين الجديدة",
-      images: ["https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9"],
+      images: ["/lovable-uploads/58b3288b-aaaf-44e1-a613-d5135848bd33.png"],
       price: isEnglish ? "4,350 SAR" : "4,350 ريال",
       stars: 4,
       description: isEnglish 
