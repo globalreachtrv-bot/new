@@ -8,10 +8,7 @@ import { getNorthCoastHotels } from "@/data/cairo/northCoastHotels";
 import { PageBanner } from "@/components/cairo/PageBanner";
 import { HotelSection } from "@/components/cairo/HotelSection";
 import { BookingFormSection } from "@/components/cairo/BookingFormSection";
-import { HotelSearchFilter } from "@/components/cairo/HotelSearchFilter";
-import { useCairoHotelsFilter } from "@/hooks/useCairoHotelsFilter";
 import { CairoHotelsSection } from "@/components/cairo/CairoHotelsSection";
-import { SearchResultsSummary } from "@/components/cairo/SearchResultsSummary";
 
 const CairoHotels = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -23,22 +20,6 @@ const CairoHotels = () => {
   // Get hotel data
   const sharmResorts = getSharmResorts(isEnglish);
   const northCoastHotels = getNorthCoastHotels(isEnglish);
-
-  // Use the custom hook for filtering logic
-  const {
-    searchQuery,
-    setSearchQuery,
-    starFilter,
-    setStarFilter,
-    sortOption,
-    setSortOption,
-    filteredCairoHotels,
-    filteredSharmHotels,
-    filteredNorthCoastHotels,
-    isFiltering,
-    handleClearFilters,
-    filteredHotels
-  } = useCairoHotelsFilter(text.hotels, sharmResorts, northCoastHotels);
 
   const handleBookNow = (hotel: { title: string; price: string }) => {
     setSelectedHotel(hotel);
@@ -61,25 +42,12 @@ const CairoHotels = () => {
       />
 
       <main className="container mx-auto px-4 py-16">
-        {/* Search and Filter Component */}
-        <HotelSearchFilter 
-          onSearchChange={setSearchQuery}
-          onStarFilterChange={setStarFilter}
-          onSortChange={setSortOption}
-          onClearFilters={handleClearFilters}
-        />
-        
-        {/* Results summary if filtering is active */}
-        {isFiltering && (
-          <SearchResultsSummary resultsCount={filteredHotels.length} />
-        )}
-        
         {/* Cairo Hotels Section */}
         <CairoHotelsSection
           title={isEnglish ? "Cairo Luxury Hotels" : "فنادق القاهرة الفاخرة"}
           hotels={text.hotels}
-          filteredHotels={filteredCairoHotels}
-          isFiltering={isFiltering}
+          filteredHotels={text.hotels}
+          isFiltering={false}
           bookNowText={text.bookNow}
           onBookNow={handleBookNow}
         />
@@ -88,8 +56,8 @@ const CairoHotels = () => {
         <HotelSection 
           title={isEnglish ? "Sharm El Sheikh Resorts" : "منتجعات شرم الشيخ"}
           hotels={sharmResorts}
-          filteredHotels={filteredSharmHotels}
-          isFiltering={isFiltering}
+          filteredHotels={sharmResorts}
+          isFiltering={false}
           bookNowText={text.bookNow}
           onBookNow={handleBookNow}
           startIndex={text.hotels.length}
@@ -99,8 +67,8 @@ const CairoHotels = () => {
         <HotelSection 
           title={isEnglish ? "North Coast Hotels" : "فنادق الساحل الشمالي"}
           hotels={northCoastHotels}
-          filteredHotels={filteredNorthCoastHotels}
-          isFiltering={isFiltering}
+          filteredHotels={northCoastHotels}
+          isFiltering={false}
           bookNowText={text.bookNow}
           onBookNow={handleBookNow}
           startIndex={text.hotels.length + sharmResorts.length}
