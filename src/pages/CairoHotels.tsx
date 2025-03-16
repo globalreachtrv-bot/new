@@ -1,3 +1,4 @@
+
 import { Navbar } from "@/components/Navbar";
 import { motion } from "framer-motion";
 import { useContext, useState } from "react";
@@ -85,7 +86,7 @@ const CairoHotels = () => {
     },
     {
       title: isEnglish ? "Golden Ocean Marina" : "فندق جولدن أوشن مارينا",
-      images: ["https://images.unsplash.com/photo-1596394516093-501ba68a0ba6"],
+      images: ["/lovable-uploads/38e8e032-ca01-44a6-94d1-349ae0e16bc7.png"],
       price: isEnglish ? "4,100 SAR" : "4,100 ريال",
       stars: 4,
       description: isEnglish 
