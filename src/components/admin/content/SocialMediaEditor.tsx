@@ -23,7 +23,7 @@ export function SocialMediaEditor({ links, onLinksChange }: SocialMediaEditorPro
   
   const handleAddLink = () => {
     const newLink: SocialMediaLink = {
-      name: "",
+      platform: "",
       url: "",
       icon: ""
     };
@@ -45,7 +45,7 @@ export function SocialMediaEditor({ links, onLinksChange }: SocialMediaEditorPro
     try {
       // Convert to plain JavaScript object for Supabase
       const jsonLinks = localLinks.map(link => ({
-        name: link.name,
+        platform: link.platform,
         url: link.url,
         icon: link.icon
       }));
@@ -93,11 +93,11 @@ export function SocialMediaEditor({ links, onLinksChange }: SocialMediaEditorPro
           <div key={index} className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 border rounded-lg">
             <div>
               <Label className="font-tajawal">
-                {isEnglish ? "Platform Name" : "اسم المنصة"}
+                {isEnglish ? "Platform" : "المنصة"}
               </Label>
               <Input
-                value={link.name}
-                onChange={(e) => handleUpdateLink(index, 'name', e.target.value)}
+                value={link.platform}
+                onChange={(e) => handleUpdateLink(index, 'platform', e.target.value)}
                 className="font-tajawal mt-2"
                 placeholder={isEnglish ? "e.g. Facebook" : "مثال: فيسبوك"}
               />
