@@ -67,7 +67,7 @@ export const getNorthCoastHotels = (isEnglish: boolean): Hotel[] => [
   },
   {
     title: isEnglish ? "Golden Lake Marina" : "فندق جولدن ليك مارينا",
-    images: ["https://images.unsplash.com/photo-1564501049412-61c2a3083791"],
+    images: ["/lovable-uploads/b7880f10-48b3-486b-a084-91cbbd178773.png"],
     price: isEnglish ? "4,500 SAR" : "4,500 ريال",
     stars: 4,
     description: isEnglish 
