@@ -8,15 +8,15 @@ import { ImagePlus, Plus, Save, Trash2 } from "lucide-react"
 import { BilingualInput } from "./BilingualInput"
 
 interface DealPackageEditorProps {
-  packages: DealPackage[];
-  onPackageChange: (packages: DealPackage[]) => void;
+  items: DealPackage[];
+  onItemsChange: (items: DealPackage[]) => void;
   onSave: () => void;
   isEnglish: boolean;
 }
 
 export const DealPackageEditor = ({ 
-  packages, 
-  onPackageChange,
+  items, 
+  onItemsChange,
   onSave,
   isEnglish 
 }: DealPackageEditorProps) => {
@@ -28,18 +28,18 @@ export const DealPackageEditor = ({
       image: "",
       link: ""
     };
-    onPackageChange([...packages, newPackage]);
+    onItemsChange([...items, newPackage]);
   };
 
   const removePackage = (index: number) => {
-    const updatedPackages = packages.filter((_, i) => i !== index);
-    onPackageChange(updatedPackages);
+    const updatedPackages = items.filter((_, i) => i !== index);
+    onItemsChange(updatedPackages);
   };
 
   const updatePackage = (index: number, field: keyof DealPackage, value: any) => {
-    const updatedPackages = [...packages];
+    const updatedPackages = [...items];
     updatedPackages[index] = { ...updatedPackages[index], [field]: value };
-    onPackageChange(updatedPackages);
+    onItemsChange(updatedPackages);
   };
 
   const updateBilingualField = (
@@ -48,7 +48,7 @@ export const DealPackageEditor = ({
     language: 'en' | 'ar', 
     value: string
   ) => {
-    const updatedPackages = [...packages];
+    const updatedPackages = [...items];
     const currentValue = updatedPackages[index][field] as { en: string; ar: string };
     updatedPackages[index] = { 
       ...updatedPackages[index], 
@@ -57,7 +57,7 @@ export const DealPackageEditor = ({
         [language]: value 
       } 
     };
-    onPackageChange(updatedPackages);
+    onItemsChange(updatedPackages);
   };
 
   return (
@@ -76,7 +76,7 @@ export const DealPackageEditor = ({
         </Button>
       </div>
 
-      {packages.map((pkg, index) => (
+      {items.map((pkg, index) => (
         <Card key={index} className="p-4">
           <div className="space-y-4">
             <div className="flex justify-between items-center">

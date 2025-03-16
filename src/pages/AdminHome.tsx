@@ -1,4 +1,5 @@
-import { useContext } from "react";
+
+import { useContext, useEffect } from "react";
 import { LanguageContext } from "@/App";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -11,7 +12,8 @@ import { ContentSettings } from "@/components/admin/ContentSettings";
 import { ExternalLinksSettings } from "@/components/admin/ExternalLinksSettings";
 import { ServiceEditor } from "@/components/admin/ServiceEditor";
 import { useAdminData } from "@/hooks/useAdminData";
-import { supabase } from "@/lib/supabase";
+import { supabase } from "@/integrations/supabase/client";
+import { HeaderSettings } from "@/types/admin";
 
 const ensureHeaderProps = (settings: any): HeaderSettings => {
   return {
