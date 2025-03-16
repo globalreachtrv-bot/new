@@ -14,7 +14,6 @@ interface DealsGridProps {
   deals: Deal[];
   onDealClick: (title: string) => void;
   onBookNow?: (deal: { title: string; price: string }) => void;
-  showCornerLabels?: boolean;
   showSaleLabels?: boolean;
 }
 
@@ -22,7 +21,6 @@ export const DealsGrid = ({
   deals, 
   onDealClick, 
   onBookNow,
-  showCornerLabels = false,
   showSaleLabels = false
 }: DealsGridProps) => {
   const container = {
@@ -63,7 +61,6 @@ export const DealsGrid = ({
               index={index}
               onClick={() => onDealClick(deal.title)}
               onBookNow={onBookNow ? () => onBookNow(deal) : undefined}
-              showCornerLabel={showCornerLabels}
               showSaleLabel={showSaleLabels && index % 3 === 0} // Add sale labels to some cards
             />
           </motion.div>
