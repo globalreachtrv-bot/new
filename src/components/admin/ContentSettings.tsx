@@ -23,41 +23,46 @@ export function ContentSettings({
   const { toast } = useToast();
 
   const handleSaveContent = async (section: string) => {
-    const contentToSave = websiteContent[section];
-    
-    const { error } = await supabase
-      .from('website_content')
-      .update({ 
-        content: contentToSave as unknown as Json,
-        last_updated: new Date().toISOString()
-      })
-      .eq('section', section);
+    try {
+      const contentToSave = websiteContent[section];
+      
+      const { error } = await supabase
+        .from('website_content')
+        .update({ 
+          content: contentToSave as unknown as Json,
+          last_updated: new Date().toISOString()
+        })
+        .eq('section', section);
 
-    if (error) {
+      if (error) {
+        console.error("Error updating content:", error);
+        toast({
+          title: isEnglish ? "Error" : "خطأ",
+          description: isEnglish 
+            ? `Failed to update ${section} content`
+            : `فشل تحديث محتوى ${section}`,
+          variant: "destructive"
+        });
+        throw error;
+      }
+
+      await supabase
+        .from('content_updates')
+        .insert({
+          section: section,
+          changes: contentToSave as unknown as Json,
+          updated_at: new Date().toISOString()
+        });
+
       toast({
-        title: isEnglish ? "Error" : "خطأ",
+        title: isEnglish ? "Success" : "تم بنجاح",
         description: isEnglish 
-          ? `Failed to update ${section} content`
-          : `فشل تحديث محتوى ${section}`,
-        variant: "destructive"
+          ? `${section} content updated successfully`
+          : `تم تحديث محتوى ${section} بنجاح`
       });
-      return;
+    } catch (error) {
+      console.error("Save content error:", error);
     }
-
-    await supabase
-      .from('content_updates')
-      .insert({
-        section: section,
-        changes: contentToSave as unknown as Json,
-        updated_at: new Date().toISOString()
-      });
-
-    toast({
-      title: isEnglish ? "Success" : "تم بنجاح",
-      description: isEnglish 
-        ? `${section} content updated successfully`
-        : `تم تحديث محتوى ${section} بنجاح`
-    });
   };
 
   const updateSectionContent = (
@@ -84,7 +89,7 @@ export function ContentSettings({
         >
           {content && content.title && (
             <BilingualInput
-              label={isEnglish ? "Title" : "العنوان"}
+              label={isEnglish ? "Section Title" : "عنوان القسم"}
               valueEn={content.title.en}
               valueAr={content.title.ar}
               onChange={(language, value) => {
