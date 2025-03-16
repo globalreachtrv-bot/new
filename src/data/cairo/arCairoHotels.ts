@@ -2,8 +2,8 @@
 import { CairoHotelsContent } from "@/types/hotel";
 
 export const arCairoHotels: CairoHotelsContent = {
-  title: "فنادق القاهرة",
-  subtitle: "اكتشف أفضل عروض الفنادق في القاهرة",
+  title: "فنادق مصر",
+  subtitle: "اكتشف أفضل عروض الفنادق في مصر",
   bookNow: "احجز الآن",
   hotels: [
     {

@@ -2,8 +2,8 @@
 import { CairoHotelsContent } from "@/types/hotel";
 
 export const enCairoHotels: CairoHotelsContent = {
-  title: "Cairo Hotels",
-  subtitle: "Discover our best hotel deals in Cairo",
+  title: "Egypt Hotels",
+  subtitle: "Discover our best hotel deals in Egypt",
   bookNow: "Book Now",
   hotels: [
     {
