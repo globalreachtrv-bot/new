@@ -7,7 +7,7 @@ export const getHotDealsContent = (isEnglish: boolean) => ({
       price: isEnglish ? "Starting from 2,926 SAR" : "تبدأ من 2,926 ريال",
       description: isEnglish ? 
         "5 days\nThe best hotels in Cairo\nThe best resorts in Sharm El Sheikh\nThe best North Coast resorts\nBreakfast included" : 
-        "5 أيام\nأفضل فنادق القاهرة\nأفضل منتجعات شرم الشيخ\nافضال منتجعات الساحل الشمالي\nشامل الافطار",
+        "5 أيام\nأفضل فنادق القاهرة\nأفضل منتجعات شرم الشيخ\nمنتجعات الساحل الشمالي\nشامل الافطار",
       image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
       link: "/cairo-hotels"
     },
