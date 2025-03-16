@@ -3,7 +3,7 @@ import { FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/comp
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { UseFormReturn } from "react-hook-form";
-import { FormValues, hotels, hotelsAr } from "./types";
+import { FormValues } from "./types";
 import { useEffect, useContext } from "react";
 import { cairoHotelsContent } from "@/data/cairoHotelsContent";
 import { getSharmResorts } from "@/data/cairo/sharmElSheikhResorts";
@@ -57,7 +57,7 @@ export const HotelSelect = ({ form, isEnglish, selectedHotel }: HotelSelectProps
   useEffect(() => {
     if (selectedHotel) {
       const hotelName = selectedHotel.title;
-      const price = selectedHotel.price.replace(' SAR', '').replace(' ريال', '');
+      const price = selectedHotel.price;
       
       form.setValue("hotel", hotelName);
       form.setValue("price", price);
@@ -114,9 +114,3 @@ export const HotelSelect = ({ form, isEnglish, selectedHotel }: HotelSelectProps
     </div>
   );
 };
-
-// Helper function to extract price from description
-function extractPrice(description: string) {
-  const priceMatch = description.match(/(\d+,\d+)/);
-  return priceMatch ? priceMatch[0] : "";
-}
