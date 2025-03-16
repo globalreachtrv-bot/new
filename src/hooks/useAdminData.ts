@@ -1,8 +1,7 @@
 
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { MenuItem, HeaderSettings, WebsiteContent, ExternalLink, ContentSection } from '@/types/admin';
-import { Json } from '@/integrations/supabase/types';
+import { MenuItem, HeaderSettings, WebsiteContent, ExternalLink } from '@/types/admin';
 
 export function useAdminData(isEnglish: boolean) {
   const [loading, setLoading] = useState(true);
@@ -53,12 +52,7 @@ export function useAdminData(isEnglish: boolean) {
         
         const contentObj: WebsiteContent = {};
         contentData?.forEach(item => {
-          // Safely cast the JSON content to ContentSection type
-          const contentValue = item.content as Json;
-          // Make sure the content is not a string or null before treating it as an object
-          if (contentValue && typeof contentValue === 'object' && !Array.isArray(contentValue)) {
-            contentObj[item.section] = contentValue as unknown as ContentSection;
-          }
+          contentObj[item.section] = item.content;
         });
         
         setWebsiteContent(contentObj);

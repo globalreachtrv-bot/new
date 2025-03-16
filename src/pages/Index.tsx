@@ -18,61 +18,42 @@ const Index = () => {
 
   const handlePackageClick = (packageData: any) => {
     // Special handling for island packages with predefined routes
-    if (packageData.title.includes("المالديف") || 
-        (typeof packageData.title === 'object' && packageData.title.ar?.includes("المالديف")) || 
-        packageData.title.toLowerCase().includes("maldives") || 
-        (typeof packageData.title === 'object' && packageData.title.en?.toLowerCase().includes("maldives"))) {
+    if (packageData.title.includes("المالديف") || packageData.title.toLowerCase().includes("maldives")) {
       navigate("/maldives-offer");
       return;
     }
     
-    // Handle for Bali
-    if (packageData.title.includes("بالي") || 
-        (typeof packageData.title === 'object' && packageData.title.ar?.includes("بالي")) || 
-        packageData.title.toLowerCase().includes("bali") || 
-        (typeof packageData.title === 'object' && packageData.title.en?.toLowerCase().includes("bali"))) {
+    if (packageData.title.includes("بالي") || packageData.title.toLowerCase().includes("bali")) {
       navigate("/bali-magic");
       return;
     }
     
-    // Handle for Seychelles
-    if (packageData.title.includes("سيشل") || 
-        (typeof packageData.title === 'object' && packageData.title.ar?.includes("سيشل")) || 
-        packageData.title.toLowerCase().includes("seychelles") || 
-        (typeof packageData.title === 'object' && packageData.title.en?.toLowerCase().includes("seychelles"))) {
+    if (packageData.title.includes("سيشل") || packageData.title.toLowerCase().includes("seychelles")) {
       navigate("/seychelles-magic");
       return;
     }
     
-    // Handle for Mauritius
-    if (packageData.title.includes("موريشيوس") || 
-        (typeof packageData.title === 'object' && packageData.title.ar?.includes("موريشيوس")) || 
-        packageData.title.toLowerCase().includes("mauritius") || 
-        (typeof packageData.title === 'object' && packageData.title.en?.toLowerCase().includes("mauritius"))) {
+    if (packageData.title.includes("موريشيوس") || packageData.title.toLowerCase().includes("mauritius")) {
       navigate("/mauritius-magic");
       return;
     }
     
     // Handle different package destinations
-    const titleToCheck = typeof packageData.title === 'object' 
-      ? (isEnglish ? packageData.title.en : packageData.title.ar) 
-      : packageData.title;
-    
-    if (titleToCheck.includes(isEnglish ? "vietnam" : "فيتنام")) {
+    if (packageData.title.includes("فيتنام") || packageData.title.toLowerCase().includes("vietnam")) {
       navigate("/vietnam-tour");
-    } else if (titleToCheck.includes(isEnglish ? "austria" : "النمسا")) {
+    } else if (packageData.title.includes("النمسا") || packageData.title.toLowerCase().includes("austria")) {
       navigate("/austria-tour");
-    } else if (titleToCheck.includes(isEnglish ? "czech" : "التشيك")) {
+    } else if (packageData.title.includes("التشيك") || packageData.title.toLowerCase().includes("czech")) {
       navigate("/czech-tour");
-    } else if (titleToCheck.includes(isEnglish ? "switzerland" : "سويسرا")) {
+    } else if (packageData.title.includes("سويسرا") || packageData.title.toLowerCase().includes("switzerland")) {
       navigate("/switzerland-tour");
-    } else if (titleToCheck.includes(isEnglish ? "spain" : "اسبانيا")) {
+    } else if (packageData.title.includes("اسبانيا") || packageData.title.toLowerCase().includes("spain")) {
       navigate("/spain-tour");
-    } else if (titleToCheck.includes(isEnglish ? "indonesia" : "إندونيسيا")) {
+    } else if (packageData.title.includes("إندونيسيا") || packageData.title.toLowerCase().includes("indonesia")) {
       navigate("/indonesia-packages");
-    } else if (titleToCheck.includes(isEnglish ? "singapore" : "سنغافورة")) {
+    } else if (packageData.title.includes("سنغافورة") || packageData.title.toLowerCase().includes("singapore")) {
       navigate("/singapore-packages");
-    } else if (titleToCheck.includes(isEnglish ? "paris" : "باريس")) {
+    } else if (packageData.title.includes("باريس") || packageData.title.toLowerCase().includes("paris")) {
       navigate("/paris-offer");
     } else if (packageData.link) {
       navigate(packageData.link);

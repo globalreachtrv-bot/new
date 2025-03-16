@@ -1,25 +1,17 @@
 
 import { PackageCard } from "./PackageCard";
 import { motion } from "framer-motion";
-import { useContext } from "react";
-import { LanguageContext } from "../../App";
-
-// Updated interface to support bilingual content
-interface BilingualText {
-  en: string;
-  ar: string;
-}
 
 interface Package {
-  title: BilingualText | string;
-  description: BilingualText | string;
-  price?: BilingualText | string;
+  title: string;
+  description: string;
+  price?: string;
   image: string;
   link?: string;
 }
 
 interface PackageGridProps {
-  title: BilingualText | string;
+  title: string;
   packages: Package[];
   buttonText: string;
   className?: string;
@@ -37,14 +29,6 @@ export const PackageGrid = ({
   showCornerLabels = false,
   showSaleLabels = false
 }: PackageGridProps) => {
-  const { isEnglish } = useContext(LanguageContext);
-  
-  // Helper function to get localized text
-  const getLocalizedText = (text: BilingualText | string): string => {
-    if (typeof text === 'string') return text;
-    return isEnglish ? text.en : text.ar;
-  };
-
   const container = {
     hidden: { opacity: 0 },
     show: {
@@ -88,7 +72,7 @@ export const PackageGrid = ({
           className="mb-16 text-center"
         >
           <h2 className="text-4xl font-tajawal font-bold text-white inline-block mx-auto relative">
-            <span className="relative z-10">{getLocalizedText(title)}</span>
+            <span className="relative z-10">{title}</span>
             <motion.span 
               className="absolute inset-x-0 bottom-0 h-2 bg-gradient-to-r from-[#33C3F0] to-purple-500 rounded-full" 
               initial={{ scaleX: 0, originX: 0 }}
@@ -109,12 +93,7 @@ export const PackageGrid = ({
           {packages.map((pkg, index) => (
             <motion.div key={index} className="h-full" variants={item}>
               <PackageCard
-                package={{
-                  title: getLocalizedText(pkg.title),
-                  description: getLocalizedText(pkg.description),
-                  price: pkg.price ? getLocalizedText(pkg.price) : undefined,
-                  image: pkg.image
-                }}
+                package={pkg}
                 buttonText={buttonText}
                 onClick={() => onPackageClick?.(pkg)}
                 showCornerLabel={showCornerLabels}
