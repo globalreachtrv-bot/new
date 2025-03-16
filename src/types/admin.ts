@@ -44,6 +44,7 @@ export interface JsonContentSection {
   packages?: JsonDealPackage[];
   links?: JsonSocialMediaLink[];
   visible?: boolean;
+  [key: string]: any;
 }
 
 export interface ServiceItem {
@@ -71,6 +72,7 @@ export interface JsonServiceItem {
   };
   link: string;
   image?: string;
+  [key: string]: any;
 }
 
 export interface DealPackage {
@@ -106,6 +108,7 @@ export interface JsonDealPackage {
   };
   image: string;
   link: string;
+  [key: string]: any;
 }
 
 export interface SocialMediaLink {
@@ -119,6 +122,7 @@ export interface JsonSocialMediaLink {
   name: string;
   url: string;
   icon: string;
+  [key: string]: any;
 }
 
 export interface ExternalLink {

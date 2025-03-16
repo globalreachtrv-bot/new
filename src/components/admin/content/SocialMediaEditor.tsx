@@ -5,62 +5,69 @@ import { LanguageContext } from "@/App";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Save, Plus, Trash2 } from "lucide-react";
+import { Plus, Save, Trash2 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { SocialMediaLink, JsonSocialMediaLink } from "@/types/admin";
+import { SocialMediaLink } from "@/types/admin";
+import { Json } from "@/integrations/supabase/types";
 
-export function SocialMediaEditor({ 
-  links, 
-  onLinksChange 
-}: { 
-  links: SocialMediaLink[], 
-  onLinksChange: (updatedLinks: SocialMediaLink[]) => void 
-}) {
+interface SocialMediaEditorProps {
+  links: SocialMediaLink[];
+  onLinksChange: (links: SocialMediaLink[]) => void;
+}
+
+export function SocialMediaEditor({ links, onLinksChange }: SocialMediaEditorProps) {
   const { isEnglish } = useContext(LanguageContext);
   const { toast } = useToast();
-  const [localLinks, setLocalLinks] = useState<SocialMediaLink[]>(links || []);
-
-  const addLink = () => {
-    setLocalLinks([...localLinks, { name: "", url: "", icon: "" }]);
+  const [localLinks, setLocalLinks] = useState<SocialMediaLink[]>(links);
+  
+  const handleAddLink = () => {
+    const newLink: SocialMediaLink = {
+      name: "",
+      url: "",
+      icon: ""
+    };
+    setLocalLinks([...localLinks, newLink]);
   };
-
-  const removeLink = (index: number) => {
+  
+  const handleRemoveLink = (index: number) => {
     const updatedLinks = localLinks.filter((_, i) => i !== index);
     setLocalLinks(updatedLinks);
   };
-
-  const updateLink = (index: number, field: keyof SocialMediaLink, value: string) => {
+  
+  const handleUpdateLink = (index: number, field: keyof SocialMediaLink, value: string) => {
     const updatedLinks = [...localLinks];
     updatedLinks[index] = { ...updatedLinks[index], [field]: value };
     setLocalLinks(updatedLinks);
   };
-
-  const saveChanges = async () => {
+  
+  const handleSaveLinks = async () => {
     try {
-      // Create JSON-compatible version of links
-      const jsonLinks: JsonSocialMediaLink[] = localLinks.map(link => ({
+      // Convert to plain JavaScript object for Supabase
+      const jsonLinks = localLinks.map(link => ({
         name: link.name,
         url: link.url,
         icon: link.icon
       }));
-
-      // Update social media links in Supabase
+      
+      // Update content in Supabase
       const { error } = await supabase
         .from('website_content')
-        .update({ content: { links: jsonLinks } })
+        .update({ 
+          content: { links: jsonLinks } as Json 
+        })
         .eq('section', 'social_media');
 
       if (error) throw error;
 
-      // Update state in parent component
+      // Update parent component state
       onLinksChange(localLinks);
 
       toast({
         title: isEnglish ? "Success" : "تم بنجاح",
         description: isEnglish 
-          ? "Social media links have been updated successfully" 
-          : "تم تحديث روابط وسائل التواصل الاجتماعي بنجاح"
+          ? "Social media links updated successfully" 
+          : "تم تحديث روابط التواصل الاجتماعي بنجاح"
       });
     } catch (error) {
       console.error('Error saving social media links:', error);
@@ -69,7 +76,7 @@ export function SocialMediaEditor({
         title: isEnglish ? "Error" : "خطأ",
         description: isEnglish 
           ? "Failed to update social media links" 
-          : "فشل تحديث روابط وسائل التواصل الاجتماعي",
+          : "فشل تحديث روابط التواصل الاجتماعي",
         variant: "destructive"
       });
     }
@@ -79,66 +86,60 @@ export function SocialMediaEditor({
     <Card className="p-6">
       <div className="space-y-6">
         <h2 className="text-2xl font-bold font-tajawal mb-4">
-          {isEnglish ? "Social Media Links" : "روابط وسائل التواصل الاجتماعي"}
+          {isEnglish ? "Social Media Links" : "روابط التواصل الاجتماعي"}
         </h2>
-
+        
         {localLinks.map((link, index) => (
-          <div key={index} className="space-y-4 border-b border-gray-200 pb-4 mb-4">
-            <div className="flex justify-between items-center">
-              <h3 className="font-bold font-tajawal">
-                {isEnglish ? `Link ${index + 1}` : `الرابط ${index + 1}`}
-              </h3>
-              <Button
-                variant="destructive"
-                size="icon"
-                onClick={() => removeLink(index)}
-              >
-                <Trash2 className="w-4 h-4" />
-              </Button>
-            </div>
-            
+          <div key={index} className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 border rounded-lg">
             <div>
               <Label className="font-tajawal">
-                {isEnglish ? "Name" : "الاسم"}
+                {isEnglish ? "Platform Name" : "اسم المنصة"}
               </Label>
               <Input
                 value={link.name}
-                onChange={(e) => updateLink(index, 'name', e.target.value)}
+                onChange={(e) => handleUpdateLink(index, 'name', e.target.value)}
                 className="font-tajawal mt-2"
-                placeholder="Facebook"
+                placeholder={isEnglish ? "e.g. Facebook" : "مثال: فيسبوك"}
               />
             </div>
-            
             <div>
               <Label className="font-tajawal">
                 {isEnglish ? "URL" : "الرابط"}
               </Label>
               <Input
                 value={link.url}
-                onChange={(e) => updateLink(index, 'url', e.target.value)}
+                onChange={(e) => handleUpdateLink(index, 'url', e.target.value)}
                 className="font-tajawal mt-2"
-                placeholder="https://facebook.com/yourpage"
+                placeholder="https://..."
               />
             </div>
-            
-            <div>
+            <div className="flex flex-col">
               <Label className="font-tajawal">
-                {isEnglish ? "Icon (Lucide icon name)" : "الأيقونة (اسم أيقونة Lucide)"}
+                {isEnglish ? "Icon Name" : "اسم الأيقونة"}
               </Label>
-              <Input
-                value={link.icon}
-                onChange={(e) => updateLink(index, 'icon', e.target.value)}
-                className="font-tajawal mt-2"
-                placeholder="Facebook"
-              />
+              <div className="flex mt-2 gap-2">
+                <Input
+                  value={link.icon}
+                  onChange={(e) => handleUpdateLink(index, 'icon', e.target.value)}
+                  className="font-tajawal flex-1"
+                  placeholder={isEnglish ? "e.g. Facebook" : "مثال: فيسبوك"}
+                />
+                <Button
+                  variant="destructive"
+                  size="icon"
+                  onClick={() => handleRemoveLink(index)}
+                >
+                  <Trash2 className="w-4 h-4" />
+                </Button>
+              </div>
             </div>
           </div>
         ))}
-
+        
         <div className="flex gap-2">
           <Button 
             variant="outline" 
-            onClick={addLink}
+            onClick={handleAddLink}
             className="font-tajawal"
           >
             <Plus className="w-4 h-4 ml-2" />
@@ -146,7 +147,7 @@ export function SocialMediaEditor({
           </Button>
           
           <Button 
-            onClick={saveChanges}
+            onClick={handleSaveLinks}
             className="font-tajawal"
           >
             <Save className="w-4 h-4 ml-2" />

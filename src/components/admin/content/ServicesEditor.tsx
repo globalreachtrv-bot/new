@@ -7,6 +7,8 @@ import { BilingualInput } from "./BilingualInput";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { ContentSection, JsonContentSection } from "@/types/admin";
+import { Json } from "@/integrations/supabase/types";
+import { contentSectionToJson } from "./utils/contentInitializer";
 
 export function ServicesEditor({ 
   content, 
@@ -40,17 +42,12 @@ export function ServicesEditor({
       };
       
       // Create a JSON-compatible version for storage
-      const jsonContent: JsonContentSection = {
-        ...updatedContent,
-        items: updatedContent.items,
-        packages: updatedContent.packages,
-        links: updatedContent.links,
-      };
+      const jsonContent = contentSectionToJson(updatedContent);
       
       // Update content in Supabase
       const { error } = await supabase
         .from('website_content')
-        .update({ content: jsonContent })
+        .update({ content: jsonContent as Json })
         .eq('section', 'services');
 
       if (error) throw error;
