@@ -24,6 +24,7 @@ export const PackageCard = ({
   package: pkg,
   buttonText,
   onClick,
+  showCornerLabel = false,
   showSaleLabel = false
 }: PackageCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
@@ -60,6 +61,12 @@ export const PackageCard = ({
                 {isEnglish ? "SALE" : "تخفيض"}
               </span>
             </div>
+          </div>
+        )}
+
+        {showCornerLabel && (
+          <div className="absolute top-0 right-0 bg-gradient-to-br from-[#33C3F0] to-[#33C3F0]/80 text-white px-3 py-1 text-xs font-bold shadow-md">
+            {isEnglish ? "NEW" : "جديد"}
           </div>
         )}
         

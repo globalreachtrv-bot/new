@@ -97,6 +97,7 @@ export const PackageGrid = ({
                 buttonText={buttonText}
                 onClick={() => onPackageClick?.(pkg)}
                 showSaleLabel={showSaleLabels && index % 3 === 0}
+                showCornerLabel={showCornerLabels && index % 4 === 0}
               />
             </motion.div>
           ))}

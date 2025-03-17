@@ -121,6 +121,7 @@ const AdminHome = () => {
             <ExternalLinksSettings 
               links={externalLinks}
               setLinks={setExternalLinks}
+              refreshData={refreshData}
             />
           </TabsContent>
           
