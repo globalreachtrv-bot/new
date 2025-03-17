@@ -46,6 +46,7 @@ const AdminBookings = createLazyComponent(() => import("./pages/AdminBookings"))
 const KenyaPackages = createLazyComponent(() => import("./pages/KenyaPackages"));
 const VisaApplication = createLazyComponent(() => import("./pages/VisaApplication"));
 const CyprusPackages = createLazyComponent(() => import("./pages/CyprusPackages"));
+const AmericaPackages = createLazyComponent(() => import("./pages/AmericaPackages"));
 
 function App() {
   // Always set isEnglish to false and don't allow changing it
@@ -103,6 +104,7 @@ function App() {
               <Route path="/paris-offer" element={<ParisOffer />} />
               <Route path="/kenya-packages" element={<KenyaPackages />} />
               <Route path="/cyprus-packages" element={<CyprusPackages />} />
+              <Route path="/america-packages" element={<AmericaPackages />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
