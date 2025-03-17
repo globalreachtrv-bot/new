@@ -7,7 +7,7 @@ resetIdCounter();
 
 export const kenyaPackages: PackageItem[] = [
   createPackage(
-    "باكج كينيا",
+    "باكج كينيا سافاري",
     [
       "6 ايام",
       "شامل استقبال وتوديع",

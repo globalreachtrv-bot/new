@@ -4,7 +4,7 @@ import { PackageItem } from "./types";
 export const kenyaPackages: PackageItem[] = [
   {
     id: 106,
-    title: "باكج كينيا",
+    title: "باكج كينيا سافاري",
     description: [
       "6 ايام",
       "شامل استقبال وتوديع",
