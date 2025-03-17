@@ -1,6 +1,5 @@
-
 import { createContext, useState, lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 import { createLazyComponent } from "@/components/utils/LazyComponent";
 import NotFound from "./pages/NotFound";
@@ -45,6 +44,7 @@ const AdminHome = createLazyComponent(() => import("./pages/AdminHome"));
 const AdminBookings = createLazyComponent(() => import("./pages/AdminBookings"));
 const KenyaPackages = createLazyComponent(() => import("./pages/KenyaPackages"));
 const VisaApplication = createLazyComponent(() => import("./pages/VisaApplication"));
+const CyprusPackages = createLazyComponent(() => import("./pages/CyprusPackages"));
 
 function App() {
   // Always set isEnglish to false and don't allow changing it
@@ -65,50 +65,50 @@ function App() {
   );
 
   return (
-    <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
-      <BrowserRouter>
-        <Suspense fallback={fallback}>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/cairo-hotels" element={<CairoHotels />} />
-            <Route path="/mauritius-magic" element={<MauritiusMagic />} />
-            <Route path="/moscow-offers" element={<MoscowOffers />} />
-            <Route path="/london-tour" element={<LondonTour />} />
-            <Route path="/about-us" element={<AboutUs />} />
-            <Route path="/thailand-packages" element={<ThailandPackages />} />
-            <Route path="/russia-tour" element={<RussiaTour />} />
-            <Route path="/italy-tour" element={<ItalyTour />} />
-            <Route path="/contact-us" element={<ContactUs />} />
-            <Route path="/malaysia-packages" element={<MalaysiaPackages />} />
-            <Route path="/poland-tour" element={<PolandTour />} />
-            <Route path="/special-requests" element={<SpecialRequests />} />
-            <Route path="/visas" element={<Visas />} />
-            <Route path="/visas/:visaType" element={<VisaApplication />} />
-            <Route path="/cars" element={<Cars />} />
-            <Route path="/italy-cruise" element={<ItalyCruise />} />
-            <Route path="/package" element={<Packages />} />
-            <Route path="/cruise" element={<ItalyCruise />} />
-            <Route path="/switzerland-tour" element={<SwitzerlandTour />} />
-            <Route path="/austria-tour" element={<AustriaTour />} />
-            <Route path="/czech-tour" element={<CzechTour />} />
-            <Route path="/spain-tour" element={<SpainTour />} />
-            <Route path="/vietnam-tour" element={<VietnamTour />} />
-            <Route path="/maldives-offer" element={<MaldivesOffer />} />
-            <Route path="/bali-magic" element={<BaliMagic />} />
-            <Route path="/seychelles-magic" element={<SeychellesMagic />} />
-            <Route path="/indonesia-packages" element={<IndonesiaPackages />} />
-            <Route path="/singapore-packages" element={<SingaporePackages />} />
-            <Route path="/paris-offer" element={<ParisOffer />} />
-            <Route path="/kenya-packages" element={<KenyaPackages />} />
-            <Route path="/admin" element={<Admin />} />
-            <Route path="/admin/home" element={<AdminHome />} />
-            <Route path="/admin/bookings" element={<AdminBookings />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
-      </BrowserRouter>
-      <Toaster />
-    </LanguageContext.Provider>
+    <div className={`App ${globalFont}`}>
+      <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
+        <Router>
+          <Suspense fallback={fallback}>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/cairo-hotels" element={<CairoHotels />} />
+              <Route path="/mauritius-magic" element={<MauritiusMagic />} />
+              <Route path="/moscow-offers" element={<MoscowOffers />} />
+              <Route path="/london-tour" element={<LondonTour />} />
+              <Route path="/about-us" element={<AboutUs />} />
+              <Route path="/thailand-packages" element={<ThailandPackages />} />
+              <Route path="/russia-tour" element={<RussiaTour />} />
+              <Route path="/italy-tour" element={<ItalyTour />} />
+              <Route path="/contact-us" element={<ContactUs />} />
+              <Route path="/malaysia-packages" element={<MalaysiaPackages />} />
+              <Route path="/poland-tour" element={<PolandTour />} />
+              <Route path="/special-requests" element={<SpecialRequests />} />
+              <Route path="/visas" element={<Visas />} />
+              <Route path="/visas/:visaType" element={<VisaApplication />} />
+              <Route path="/cars" element={<Cars />} />
+              <Route path="/italy-cruise" element={<ItalyCruise />} />
+              <Route path="/package" element={<Packages />} />
+              <Route path="/cruise" element={<ItalyCruise />} />
+              <Route path="/switzerland-tour" element={<SwitzerlandTour />} />
+              <Route path="/austria-tour" element={<AustriaTour />} />
+              <Route path="/czech-tour" element={<CzechTour />} />
+              <Route path="/spain-tour" element={<SpainTour />} />
+              <Route path="/vietnam-tour" element={<VietnamTour />} />
+              <Route path="/maldives-offer" element={<MaldivesOffer />} />
+              <Route path="/bali-magic" element={<BaliMagic />} />
+              <Route path="/seychelles-magic" element={<SeychellesMagic />} />
+              <Route path="/indonesia-packages" element={<IndonesiaPackages />} />
+              <Route path="/singapore-packages" element={<SingaporePackages />} />
+              <Route path="/paris-offer" element={<ParisOffer />} />
+              <Route path="/kenya-packages" element={<KenyaPackages />} />
+              <Route path="/cyprus-packages" element={<CyprusPackages />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </Router>
+        <Toaster />
+      </LanguageContext.Provider>
+    </div>
   );
 }
 

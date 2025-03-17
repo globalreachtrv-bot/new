@@ -1,4 +1,3 @@
-
 import { ReactNode } from "react";
 import { CalendarDays, Hotel, Coffee, Plane, Map, MapPin, DollarSign, Check } from "lucide-react";
 
@@ -19,10 +18,12 @@ interface PackageDescriptionProps {
   type: 'bosnia' | 'istanbul' | 'azerbaijan' | 'northernTurkey' | 'georgia' | 'albania' | 'armenia' | 'serbia' | 'singapore' | 'ethiopia' | 'salalah' | 'ukraine' | 'dubai' | 'tanzania' | 'kenya' | 'default';
 }
 
-export const PackageDescription = ({ descriptionLines, type }: PackageDescriptionProps) => {
+export const PackageDescription = ({ descriptionLines, type = "hotel" }: { 
+  descriptionLines: string[],
+  type?: "hotel" | "africa" | "kenya" | "cyprus" | string
+}) => {
   const iconProps = { className: "h-5 w-5 text-primary" };
 
-  // Remove any existing bullet points from the description lines
   const cleanLines = descriptionLines.map(line => 
     line.trim().replace(/^[-•]?\s*/, '')
   );
@@ -49,7 +50,6 @@ export const PackageDescription = ({ descriptionLines, type }: PackageDescriptio
   const getLocationIcon = () => <MapPin {...iconProps} />;
   const getToursIcon = () => <Map {...iconProps} />;
 
-  // Find indices for specific content based on keywords
   const findIndex = (keywords: string[], lines: string[]) => {
     return lines.findIndex(line => 
       keywords.some(keyword => line.toLowerCase().includes(keyword.toLowerCase()))
@@ -74,7 +74,6 @@ export const PackageDescription = ({ descriptionLines, type }: PackageDescriptio
       {locationIndex >= 0 && <DescriptionItem icon={getLocationIcon()} text={cleanLines[locationIndex]} />}
       {taxIndex >= 0 && <DescriptionItem icon={getTaxIcon()} text={cleanLines[taxIndex]} />}
       
-      {/* Add remaining lines that weren't matched with specific icons */}
       {cleanLines
         .filter((_, i) => ![daysIndex, transferIndex, hotelIndex, breakfastIndex, taxIndex, toursIndex, locationIndex]
           .includes(i) && i >= 0)
