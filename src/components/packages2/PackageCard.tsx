@@ -36,7 +36,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({ packageItem, onClick }
         </CardHeader>
         <CardContent className="flex-grow pb-2">
           <ul className="text-sm space-y-1">
-            {packageItem.features.map((feature, idx) => (
+            {packageItem.description.map((feature, idx) => (
               <li key={idx} className="text-gray-300 flex items-center gap-2">
                 <span className="text-[#33C3F0]">•</span>
                 <span>{feature}</span>

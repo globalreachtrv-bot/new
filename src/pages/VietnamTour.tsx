@@ -84,9 +84,8 @@ const VietnamTour = () => {
               {vietnamPackages.map((pkg, index) => (
                 <div key={index} className="h-full">
                   <PackageCard
-                    package={pkg}
+                    packageItem={pkg}
                     onClick={() => setSelectedPackage(pkg)}
-                    isSelected={pkg.id === selectedPackage.id}
                   />
                 </div>
               ))}
