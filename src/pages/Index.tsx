@@ -61,12 +61,6 @@ const Index = () => {
       navigate("/salalah-packages");
     } else if (packageData.title.includes("اوكرنيا") || packageData.title.toLowerCase().includes("ukraine")) {
       navigate("/ukraine-packages");
-    } else if (packageData.title.includes("دبي") || packageData.title.toLowerCase().includes("dubai")) {
-      navigate("/dubai-packages");
-    } else if (packageData.title.includes("تنزانيا") || packageData.title.toLowerCase().includes("tanzania")) {
-      navigate("/tanzania-packages");
-    } else if (packageData.title.includes("كينيا") || packageData.title.toLowerCase().includes("kenya")) {
-      navigate("/kenya-packages");
     } else if (packageData.link) {
       navigate(packageData.link);
     } else {

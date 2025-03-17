@@ -9,10 +9,6 @@ import { europePackages } from "./europePackages";
 import { ethiopiaPackages } from "./ethiopiaPackages";
 import { salalahPackages } from "./salalahPackages";
 import { ukrainePackages } from "./ukrainePackages";
-import { dubaiPackages } from "./dubaiPackages";
-import { tanzaniaPackages } from "./tanzaniaPackages";
-import { kenyaPackages } from "./kenyaPackages";
-import { americaPackages } from "./americaPackages";
 
 // Define the order of packages as requested by the user
 export const packagesData: PackageItem[] = [
@@ -45,9 +41,6 @@ export const packagesData: PackageItem[] = [
   africaPackages[1], // باكج تونس
   africaPackages[2], // باكج الجزائر
   
-  // America packages
-  ...americaPackages,
-  
   // Additional packages
   ...europePackages,
   africaPackages[3], // باكج اليونان
@@ -58,9 +51,6 @@ export const packagesData: PackageItem[] = [
   ...ethiopiaPackages, // باكج اثيوبيا
   ...salalahPackages, // باكج صلالة
   ...ukrainePackages, // باكج اوكرنيا
-  ...dubaiPackages, // باكج دبي
-  ...tanzaniaPackages, // باكج تنزانيا
-  ...kenyaPackages, // باكج كينيا
 ];
 
 // For backward compatibility, export packages as an alias
@@ -79,9 +69,5 @@ export {
   europePackages,
   ethiopiaPackages,
   salalahPackages,
-  ukrainePackages,
-  dubaiPackages,
-  tanzaniaPackages,
-  kenyaPackages,
-  americaPackages
+  ukrainePackages
 };
