@@ -1,8 +1,9 @@
+
 import { PackageItem } from "./types";
 
 export const europePackages: PackageItem[] = [
   {
-    id: "europe-cyprus",
+    id: 1,
     title: "باكج قبرص",
     duration: "8 أيام / 7 ليالي",
     image: "public/lovable-uploads/4b562752-f179-435a-9bc8-7399a5adcc73.png",
@@ -20,7 +21,7 @@ export const europePackages: PackageItem[] = [
     highlights: ["نيقوسيا", "لارنكا", "أيا نابا", "ليماسول"]
   },
   {
-    id: "europe-austria",
+    id: 2,
     title: "باكج النمسا",
     duration: "7 أيام / 6 ليالي",
     image: "public/lovable-uploads/austria.jpg",
@@ -37,7 +38,7 @@ export const europePackages: PackageItem[] = [
     highlights: ["قصر شونبرون", "حدائق ميرابيل", "البلدة القديمة في إنسبروك"]
   },
   {
-    id: "europe-germany",
+    id: 3,
     title: "باكج ألمانيا",
     duration: "7 أيام / 6 ليالي",
     image: "public/lovable-uploads/germany.jpg",
@@ -54,7 +55,7 @@ export const europePackages: PackageItem[] = [
     highlights: ["بوابة براندنبورغ", "ساحة مارين", "ميناء هامبورغ"]
   },
   {
-    id: "europe-spain",
+    id: 4,
     title: "باكج إسبانيا",
     duration: "7 أيام / 6 ليالي",
     image: "public/lovable-uploads/spain.jpg",
@@ -71,7 +72,7 @@ export const europePackages: PackageItem[] = [
     highlights: ["متحف برادو", "ساغرادا فاميليا", "قصر إشبيلية"]
   },
   {
-    id: "europe-italy",
+    id: 5,
     title: "باكج إيطاليا",
     duration: "7 أيام / 6 ليالي",
     image: "public/lovable-uploads/italy.jpg",
@@ -88,7 +89,7 @@ export const europePackages: PackageItem[] = [
     highlights: ["الكولوسيوم", "معرض أوفيزي", "جسر ريالتو"]
   },
   {
-    id: "europe-france",
+    id: 6,
     title: "باكج فرنسا",
     duration: "7 أيام / 6 ليالي",
     image: "public/lovable-uploads/france.jpg",
@@ -105,7 +106,7 @@ export const europePackages: PackageItem[] = [
     highlights: ["برج إيفل", "شاطئ نيس", "المدينة القديمة في ليون"]
   },
   {
-    id: "europe-uk",
+    id: 7,
     title: "باكج المملكة المتحدة",
     duration: "7 أيام / 6 ليالي",
     image: "public/lovable-uploads/uk.jpg",

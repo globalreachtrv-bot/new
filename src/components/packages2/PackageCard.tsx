@@ -1,7 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { PackageItem } from "@/data/packages2Content";
+import { PackageItem } from "@/data/packages2/types";
 import { motion } from "framer-motion";
 import { CalendarDays, Hotel, Users, Car, MapPin, Check, DollarSign, Info } from "lucide-react";
 
