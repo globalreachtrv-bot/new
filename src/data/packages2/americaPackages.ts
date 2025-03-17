@@ -22,5 +22,20 @@ export const americaPackages: PackageItem[] = [
     destinations: ["نيويورك", "أورلاندو", "ميامي"],
     duration: "15 يوم / 14 ليلة",
     highlights: ["تمثال الحرية", "ديزني وورلد", "شواطئ ميامي", "مانهاتن"]
+  },
+  {
+    id: 105,
+    title: "باكج امريكا نيويورك",
+    description: [
+      "8 أيام",
+      "شامل استقبال وتوديع",
+      "فندق نيويورك",
+      "افطار لشخصين"
+    ],
+    price: "6200 ريال",
+    image: "/lovable-uploads/d45086e7-a411-4c0a-8999-98fe3b25722d.png",
+    destinations: ["نيويورك"],
+    duration: "8 أيام / 7 ليالي",
+    highlights: ["تمثال الحرية", "سنترال بارك", "مانهاتن", "برودواي"]
   }
 ];
