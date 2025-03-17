@@ -30,7 +30,8 @@ const AdminHome = () => {
     websiteContent,
     setWebsiteContent,
     externalLinks,
-    setExternalLinks
+    setExternalLinks,
+    refreshData
   } = useAdminData(isEnglish);
 
   if (loading) {
@@ -112,6 +113,7 @@ const AdminHome = () => {
             <ContentSettings 
               websiteContent={websiteContent}
               setWebsiteContent={setWebsiteContent}
+              refreshData={refreshData}
             />
           </TabsContent>
 

@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "@/App";
 import { Card } from "@/components/ui/card";
@@ -12,9 +11,10 @@ import { ExternalLink } from "@/types/admin";
 interface ExternalLinksSettingsProps {
   links: ExternalLink[];
   setLinks: (links: ExternalLink[]) => void;
+  refreshData?: () => Promise<void>;
 }
 
-export function ExternalLinksSettings({ links, setLinks }: ExternalLinksSettingsProps) {
+export function ExternalLinksSettings({ links, setLinks, refreshData }: ExternalLinksSettingsProps) {
   const { isEnglish } = useContext(LanguageContext);
   const { toast } = useToast();
 
@@ -47,6 +47,10 @@ export function ExternalLinksSettings({ links, setLinks }: ExternalLinksSettings
         ? "External links updated successfully"
         : "تم تحديث الروابط الخارجية بنجاح"
     });
+    
+    if (refreshData) {
+      refreshData();
+    }
   };
 
   const updateLink = (id: string, field: keyof ExternalLink, value: string) => {

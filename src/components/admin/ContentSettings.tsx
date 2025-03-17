@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "@/App";
 import { useToast } from "@/components/ui/use-toast";
@@ -13,11 +12,13 @@ import { Json } from "@/integrations/supabase/types";
 interface ContentSettingsProps {
   websiteContent: WebsiteContent;
   setWebsiteContent: (content: WebsiteContent) => void;
+  refreshData?: () => Promise<void>;
 }
 
 export function ContentSettings({
   websiteContent,
   setWebsiteContent,
+  refreshData,
 }: ContentSettingsProps) {
   const { isEnglish } = useContext(LanguageContext);
   const { toast } = useToast();
@@ -58,6 +59,10 @@ export function ContentSettings({
         ? `${section} content updated successfully`
         : `تم تحديث محتوى ${section} بنجاح`
     });
+    
+    if (refreshData) {
+      refreshData();
+    }
   };
 
   const updateSectionContent = (
