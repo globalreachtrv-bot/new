@@ -16,7 +16,7 @@ const DescriptionItem = ({ icon, text }: DescriptionItemProps) => (
 
 interface PackageDescriptionProps {
   descriptionLines: string[];
-  type: 'bosnia' | 'istanbul' | 'azerbaijan' | 'northernTurkey' | 'georgia' | 'albania' | 'armenia' | 'serbia' | 'singapore' | 'ethiopia' | 'default';
+  type: 'bosnia' | 'istanbul' | 'azerbaijan' | 'northernTurkey' | 'georgia' | 'albania' | 'armenia' | 'serbia' | 'singapore' | 'ethiopia' | 'salalah' | 'default';
 }
 
 export const PackageDescription = ({ descriptionLines, type }: PackageDescriptionProps) => {
@@ -57,12 +57,12 @@ export const PackageDescription = ({ descriptionLines, type }: PackageDescriptio
   };
 
   const daysIndex = findIndex(['days', 'nights', 'أيام', 'ليالي'], cleanLines);
-  const transferIndex = findIndex(['airport', 'pickup', 'transfer', 'drop-off', 'استقبال', 'توصيل', 'ترحيب', 'توديع'], cleanLines);
-  const hotelIndex = findIndex(['hotel', 'فندق', 'star', 'نجوم', 'regency', 'novotel', 'mercure', 'ميركيور', 'نوفوتيل', 'غراند', 'grand', 'park'], cleanLines);
+  const transferIndex = findIndex(['airport', 'pickup', 'transfer', 'drop-off', 'استقبال', 'توصيل', 'ترحيب', 'توديع', 'سيارة', 'المطار'], cleanLines);
+  const hotelIndex = findIndex(['hotel', 'فندق', 'star', 'نجوم', 'regency', 'novotel', 'mercure', 'ميركيور', 'نوفوتيل', 'غراند', 'grand', 'park', 'هيلتون', 'hilton', 'منتجع'], cleanLines);
   const breakfastIndex = findIndex(['breakfast', 'إفطار', 'فطور', 'مشمول', 'وجبة'], cleanLines);
   const taxIndex = findIndex(['tax', 'taxes', 'ضريبة', 'شامل الضريبة'], cleanLines);
   const toursIndex = findIndex(['tour', 'tours', 'sightseeing', 'جولات', 'سياحية'], cleanLines);
-  const locationIndex = findIndex(['tbilisi', 'batumi', 'baku', 'gabala', 'trabzon', 'rize', 'istanbul', 'bursa', 'yerevan', 'sevan', 'tirana', 'belgrade', 'novi', 'singapore', 'addis', 'ababa', 'ethiopia', 'سنغافورة', 'باكو', 'قبالا', 'طرابزون', 'تبليسي', 'باتومي', 'اسطنبول', 'بورصة', 'يريفان', 'تيرانا', 'بلغراد', 'اثيوبيا', 'اديس', 'ابابا'], cleanLines);
+  const locationIndex = findIndex(['tbilisi', 'batumi', 'baku', 'gabala', 'trabzon', 'rize', 'istanbul', 'bursa', 'yerevan', 'sevan', 'tirana', 'belgrade', 'novi', 'singapore', 'addis', 'ababa', 'ethiopia', 'salalah', 'صلالة', 'عمان', 'سنغافورة', 'باكو', 'قبالا', 'طرابزون', 'تبليسي', 'باتومي', 'اسطنبول', 'بورصة', 'يريفان', 'تيرانا', 'بلغراد', 'اثيوبيا', 'اديس', 'ابابا'], cleanLines);
 
   return (
     <div className="text-gray-600 font-tajawal mb-4 space-y-2">

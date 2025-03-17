@@ -9,6 +9,7 @@ import { vietnamPackages } from "./vietnamPackages";
 import { asiaPackages } from "./asiaPackages";
 import { portugalPackages } from "./portugalPackages";
 import { ethiopiaPackages } from "./ethiopiaPackages";
+import { salalahPackages } from "./salalahPackages";
 import { PackageItem } from "./types";
 
 // Combine all packages
@@ -22,7 +23,8 @@ export const packagesData: PackageItem[] = [
   ...vietnamPackages,
   ...asiaPackages,
   ...portugalPackages,
-  ...ethiopiaPackages
+  ...ethiopiaPackages,
+  ...salalahPackages
 ];
 
 export type { PackageItem } from "./types";

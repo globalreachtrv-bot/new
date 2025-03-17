@@ -57,6 +57,8 @@ const Index = () => {
       navigate("/paris-offer");
     } else if (packageData.title.includes("اثيوبيا") || packageData.title.toLowerCase().includes("ethiopia")) {
       navigate("/ethiopia-packages");
+    } else if (packageData.title.includes("صلالة") || packageData.title.toLowerCase().includes("salalah")) {
+      navigate("/salalah-packages");
     } else if (packageData.link) {
       navigate(packageData.link);
     } else {

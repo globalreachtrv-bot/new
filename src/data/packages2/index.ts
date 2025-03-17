@@ -7,6 +7,7 @@ import { asiaPackages } from "./asiaPackages";
 import { africaPackages } from "./africaPackages";
 import { europePackages } from "./europePackages";
 import { ethiopiaPackages } from "./ethiopiaPackages";
+import { salalahPackages } from "./salalahPackages";
 
 // Define the order of packages as requested by the user
 export const packagesData: PackageItem[] = [
@@ -47,6 +48,7 @@ export const packagesData: PackageItem[] = [
   asiaPackages[7], // باكج كوريا
   asiaPackages[8], // باكج اليابان
   ...ethiopiaPackages, // باكج اثيوبيا
+  ...salalahPackages, // باكج صلالة
 ];
 
 // For backward compatibility, export packages as an alias
@@ -63,5 +65,6 @@ export {
   asiaPackages,
   africaPackages,
   europePackages,
-  ethiopiaPackages
+  ethiopiaPackages,
+  salalahPackages
 };
