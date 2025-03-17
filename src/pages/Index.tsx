@@ -59,6 +59,8 @@ const Index = () => {
       navigate("/ethiopia-packages");
     } else if (packageData.title.includes("صلالة") || packageData.title.toLowerCase().includes("salalah")) {
       navigate("/salalah-packages");
+    } else if (packageData.title.includes("اوكرنيا") || packageData.title.toLowerCase().includes("ukraine")) {
+      navigate("/ukraine-packages");
     } else if (packageData.link) {
       navigate(packageData.link);
     } else {
