@@ -6,7 +6,7 @@ export const europePackages: PackageItem[] = [
     id: 1,
     title: "باكج قبرص",
     duration: "8 أيام / 7 ليالي",
-    image: "public/lovable-uploads/4b562752-f179-435a-9bc8-7399a5adcc73.png",
+    image: "/lovable-uploads/4b562752-f179-435a-9bc8-7399a5adcc73.png",
     price: "5,500 ريال",
     destinations: ["قبرص"],
     description: [
@@ -24,7 +24,7 @@ export const europePackages: PackageItem[] = [
     id: 2,
     title: "باكج النمسا",
     duration: "7 أيام / 6 ليالي",
-    image: "public/lovable-uploads/austria.jpg",
+    image: "/lovable-uploads/austria.jpg",
     price: "6,200 ريال",
     destinations: ["فيينا", "سالزبورغ", "إنسبروك"],
     description: [
@@ -41,7 +41,7 @@ export const europePackages: PackageItem[] = [
     id: 3,
     title: "باكج ألمانيا",
     duration: "7 أيام / 6 ليالي",
-    image: "public/lovable-uploads/germany.jpg",
+    image: "/lovable-uploads/germany.jpg",
     price: "6,500 ريال",
     destinations: ["برلين", "ميونخ", "هامبورغ"],
     description: [
@@ -58,7 +58,7 @@ export const europePackages: PackageItem[] = [
     id: 4,
     title: "باكج إسبانيا",
     duration: "7 أيام / 6 ليالي",
-    image: "public/lovable-uploads/spain.jpg",
+    image: "/lovable-uploads/spain.jpg",
     price: "6,800 ريال",
     destinations: ["مدريد", "برشلونة", "إشبيلية"],
     description: [
@@ -75,7 +75,7 @@ export const europePackages: PackageItem[] = [
     id: 5,
     title: "باكج إيطاليا",
     duration: "7 أيام / 6 ليالي",
-    image: "public/lovable-uploads/italy.jpg",
+    image: "/lovable-uploads/italy.jpg",
     price: "7,000 ريال",
     destinations: ["روما", "فلورنسا", "البندقية"],
     description: [
@@ -92,7 +92,7 @@ export const europePackages: PackageItem[] = [
     id: 6,
     title: "باكج فرنسا",
     duration: "7 أيام / 6 ليالي",
-    image: "public/lovable-uploads/france.jpg",
+    image: "/lovable-uploads/france.jpg",
     price: "7,200 ريال",
     destinations: ["باريس", "نيس", "ليون"],
     description: [
@@ -109,7 +109,7 @@ export const europePackages: PackageItem[] = [
     id: 7,
     title: "باكج المملكة المتحدة",
     duration: "7 أيام / 6 ليالي",
-    image: "public/lovable-uploads/uk.jpg",
+    image: "/lovable-uploads/uk.jpg",
     price: "7,500 ريال",
     destinations: ["لندن", "إدنبرة", "مانشستر"],
     description: [

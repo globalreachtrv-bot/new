@@ -17,6 +17,11 @@ export const PackageCard = ({ package: pkg, onClick, isSelected = false }: Packa
     show: { opacity: 1, y: 0 }
   };
 
+  // Format image path to remove 'public/' prefix if it exists
+  const formatImagePath = (path: string) => {
+    return path.startsWith('public/') ? path.replace('public/', '/') : path;
+  };
+
   // Determine which icon to use based on description content
   const getIconForDescription = (desc: string) => {
     const lowerDesc = desc.toLowerCase();
@@ -47,7 +52,7 @@ export const PackageCard = ({ package: pkg, onClick, isSelected = false }: Packa
       <Card className={`h-full flex flex-col overflow-hidden ${isSelected ? 'bg-white/20 ring-2 ring-[#33C3F0]' : 'bg-white/10'} backdrop-blur-sm border-white/20 text-white hover:bg-white/15 transition duration-300`}>
         <div className="relative h-48 overflow-hidden">
           <img 
-            src={pkg.image} 
+            src={formatImagePath(pkg.image)} 
             alt={pkg.title} 
             className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
           />

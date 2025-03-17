@@ -10,12 +10,12 @@ import { ethiopiaPackages } from "./ethiopiaPackages";
 import { salalahPackages } from "./salalahPackages";
 import { ukrainePackages } from "./ukrainePackages";
 
-// Find the Cyprus package in europePackages and update its image
+// Find the Cyprus package in europePackages and ensure the image path is correct
 const updatedEuropePackages = europePackages.map(pkg => {
   if (pkg.title.includes("قبرص") || pkg.title.toLowerCase().includes("cyprus")) {
     return {
       ...pkg,
-      image: "public/lovable-uploads/4b562752-f179-435a-9bc8-7399a5adcc73.png"
+      image: "/lovable-uploads/4b562752-f179-435a-9bc8-7399a5adcc73.png"
     };
   }
   return pkg;
