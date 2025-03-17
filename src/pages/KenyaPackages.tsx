@@ -144,7 +144,6 @@ const KenyaPackages = () => {
                   title: selectedPackage.title,
                   price: selectedPackage.price
                 }}
-                packageType="africa"
               />
             </motion.div>
           )}
