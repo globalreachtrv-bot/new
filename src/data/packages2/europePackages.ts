@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 
 export const europePackages: PackageItem[] = [
@@ -57,20 +58,18 @@ export const europePackages: PackageItem[] = [
   },
   {
     id: 4,
-    title: "باكج إسبانيا",
-    duration: "7 أيام / 6 ليالي",
-    image: "/lovable-uploads/spain.jpg",
-    price: "6,800 ريال",
-    destinations: ["مدريد", "برشلونة", "إشبيلية"],
+    title: "باكج اسبانيا",
+    duration: "5 أيام",
+    image: "/lovable-uploads/2f2ea3ef-7489-4a45-9d7d-c908dc6daa51.png",
+    price: "4,630 ريال",
+    destinations: ["برشلونة"],
     description: [
-      "7 أيام / 6 ليالي",
-      "فنادق 4 نجوم في قلب المدن",
-      "يشمل وجبة الإفطار",
-      "جولات في المواقع الأثرية والمعالم الفنية",
-      "تذاكر القطار السريع",
-      "خدمة عملاء متعددة اللغات"
+      "5 أيام",
+      "شامل استقبال وتوديع",
+      "فندق أوليفيا بلازا",
+      "افطار لشخصين"
     ],
-    highlights: ["متحف برادو", "ساغرادا فاميليا", "قصر إشبيلية"]
+    highlights: ["ساغرادا فاميليا", "بارك غويل", "لا رامبلا", "الحي القوطي"]
   },
   {
     id: 5,
