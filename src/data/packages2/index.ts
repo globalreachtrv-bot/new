@@ -9,6 +9,7 @@ import { europePackages } from "./europePackages";
 import { ethiopiaPackages } from "./ethiopiaPackages";
 import { salalahPackages } from "./salalahPackages";
 import { ukrainePackages } from "./ukrainePackages";
+import { dubaiPackages } from "./dubaiPackages";
 
 // Define the order of packages as requested by the user
 export const packagesData: PackageItem[] = [
@@ -51,6 +52,7 @@ export const packagesData: PackageItem[] = [
   ...ethiopiaPackages, // باكج اثيوبيا
   ...salalahPackages, // باكج صلالة
   ...ukrainePackages, // باكج اوكرنيا
+  ...dubaiPackages, // باكج دبي
 ];
 
 // For backward compatibility, export packages as an alias
@@ -69,5 +71,6 @@ export {
   europePackages,
   ethiopiaPackages,
   salalahPackages,
-  ukrainePackages
+  ukrainePackages,
+  dubaiPackages
 };

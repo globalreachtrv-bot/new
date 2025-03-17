@@ -61,6 +61,8 @@ const Index = () => {
       navigate("/salalah-packages");
     } else if (packageData.title.includes("اوكرنيا") || packageData.title.toLowerCase().includes("ukraine")) {
       navigate("/ukraine-packages");
+    } else if (packageData.title.includes("دبي") || packageData.title.toLowerCase().includes("dubai")) {
+      navigate("/dubai-packages");
     } else if (packageData.link) {
       navigate(packageData.link);
     } else {
