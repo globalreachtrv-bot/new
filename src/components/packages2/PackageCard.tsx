@@ -31,7 +31,9 @@ export const PackageCard = ({ package: pkg, onClick, isSelected = false }: Packa
       return <Car className="h-4 w-4 text-[#33C3F0] flex-shrink-0" />;
     } else if (lowerDesc.includes("ضريبة")) {
       return <DollarSign className="h-4 w-4 text-[#33C3F0] flex-shrink-0" />;
-    } else if (pkg.destinations.some(dest => lowerDesc.includes(dest.toLowerCase()))) {
+    } else if (lowerDesc.includes("طيران") || lowerDesc.includes("قطار") || lowerDesc.includes("رحلة")) {
+      return <MapPin className="h-4 w-4 text-[#33C3F0] flex-shrink-0" />;  
+    } else if (pkg.destinations && pkg.destinations.some(dest => lowerDesc.includes(dest.toLowerCase()))) {
       return <MapPin className="h-4 w-4 text-[#33C3F0] flex-shrink-0" />;
     } else {
       return <Check className="h-4 w-4 text-[#33C3F0] flex-shrink-0" />;
