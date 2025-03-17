@@ -12,8 +12,6 @@ import { ukrainePackages } from "./ukrainePackages";
 import { dubaiPackages } from "./dubaiPackages";
 import { tanzaniaPackages } from "./tanzaniaPackages";
 import { kenyaPackages } from "./kenyaPackages";
-import { cyprusPackages } from "./cyprusPackages";
-import { americaPackages } from "./americaPackages";
 
 // Define the order of packages as requested by the user
 export const packagesData: PackageItem[] = [
@@ -59,8 +57,6 @@ export const packagesData: PackageItem[] = [
   ...dubaiPackages, // باكج دبي
   ...tanzaniaPackages, // باكج تنزانيا
   ...kenyaPackages, // باكج كينيا
-  ...cyprusPackages, // باكج قبرص
-  ...americaPackages, // باكج امريكا
 ];
 
 // For backward compatibility, export packages as an alias
@@ -82,7 +78,5 @@ export {
   ukrainePackages,
   dubaiPackages,
   tanzaniaPackages,
-  kenyaPackages,
-  cyprusPackages,
-  americaPackages
+  kenyaPackages
 };

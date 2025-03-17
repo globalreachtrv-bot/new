@@ -5,9 +5,8 @@ import { LanguageContext } from "@/App";
 import { motion } from "framer-motion";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { PackagesGrid } from "@/components/packages2/PackagesGrid";
-import { packagesData } from "@/data/packages2/index";
+import { packagesData, PackageItem } from "@/data/packages2/index";
 import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
-import { PackageItem } from "@/data/packages2/types";
 
 const Packages = () => {
   const { isEnglish } = useContext(LanguageContext);

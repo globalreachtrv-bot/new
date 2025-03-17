@@ -1,6 +1,6 @@
 
 import { ReactNode } from "react";
-import { CalendarDays, Hotel, Coffee, Plane, Map, MapPin, DollarSign, Check, Train } from "lucide-react";
+import { CalendarDays, Hotel, Coffee, Plane, Map, MapPin, DollarSign, Check } from "lucide-react";
 
 interface DescriptionItemProps {
   icon: ReactNode;
@@ -14,12 +14,15 @@ const DescriptionItem = ({ icon, text }: DescriptionItemProps) => (
   </div>
 );
 
-export const PackageDescription = ({ descriptionLines, type = "hotel" }: { 
-  descriptionLines: string[],
-  type?: "hotel" | "africa" | "kenya" | "cyprus" | "america" | string
-}) => {
+interface PackageDescriptionProps {
+  descriptionLines: string[];
+  type: 'bosnia' | 'istanbul' | 'azerbaijan' | 'northernTurkey' | 'georgia' | 'albania' | 'armenia' | 'serbia' | 'singapore' | 'ethiopia' | 'salalah' | 'ukraine' | 'dubai' | 'tanzania' | 'kenya' | 'default';
+}
+
+export const PackageDescription = ({ descriptionLines, type }: PackageDescriptionProps) => {
   const iconProps = { className: "h-5 w-5 text-primary" };
 
+  // Remove any existing bullet points from the description lines
   const cleanLines = descriptionLines.map(line => 
     line.trim().replace(/^[-•]?\s*/, '')
   );
@@ -45,8 +48,8 @@ export const PackageDescription = ({ descriptionLines, type = "hotel" }: {
   const getTransferIcon = () => <Plane {...iconProps} />;
   const getLocationIcon = () => <MapPin {...iconProps} />;
   const getToursIcon = () => <Map {...iconProps} />;
-  const getTrainIcon = () => <Train {...iconProps} />;
 
+  // Find indices for specific content based on keywords
   const findIndex = (keywords: string[], lines: string[]) => {
     return lines.findIndex(line => 
       keywords.some(keyword => line.toLowerCase().includes(keyword.toLowerCase()))
@@ -59,15 +62,7 @@ export const PackageDescription = ({ descriptionLines, type = "hotel" }: {
   const breakfastIndex = findIndex(['breakfast', 'إفطار', 'فطور', 'مشمول', 'وجبة', 'افطار', 'لشخصين'], cleanLines);
   const taxIndex = findIndex(['tax', 'taxes', 'ضريبة', 'شامل الضريبة'], cleanLines);
   const toursIndex = findIndex(['tour', 'tours', 'sightseeing', 'جولات', 'سياحية', 'سفاري'], cleanLines);
-  const flightIndex = findIndex(['flight', 'طيران', 'داخلي'], cleanLines);
-  const trainIndex = findIndex(['train', 'قطار'], cleanLines);
-  const locationIndex = findIndex([
-    'tbilisi', 'batumi', 'baku', 'gabala', 'trabzon', 'rize', 'istanbul', 'bursa', 'yerevan', 'sevan', 'tirana', 'belgrade', 
-    'novi', 'singapore', 'addis', 'ababa', 'ethiopia', 'salalah', 'صلالة', 'عمان', 'سنغافورة', 'باكو', 'قبالا', 'طرابزون', 
-    'تبليسي', 'باتومي', 'اسطنبول', 'بورصة', 'يريفان', 'تيرانا', 'بلغراد', 'اثيوبيا', 'اديس', 'ابابا', 'كييف', 'لفيف', 
-    'بوكوفيل', 'اوكرنيا', 'دبي', 'الشيخ زايد', 'dubai', 'تنزانيا', 'tanzania', 'نيروبي', 'ماساي مارا', 'ناكورو', 'كينيا', 
-    'أمبوسيلي', 'kenya', 'ليماسول', 'قبرص', 'نيويورك', 'اورلاندو', 'أورلاندو', 'ميامي', 'new york', 'orlando', 'miami'
-  ], cleanLines);
+  const locationIndex = findIndex(['tbilisi', 'batumi', 'baku', 'gabala', 'trabzon', 'rize', 'istanbul', 'bursa', 'yerevan', 'sevan', 'tirana', 'belgrade', 'novi', 'singapore', 'addis', 'ababa', 'ethiopia', 'salalah', 'صلالة', 'عمان', 'سنغافورة', 'باكو', 'قبالا', 'طرابزون', 'تبليسي', 'باتومي', 'اسطنبول', 'بورصة', 'يريفان', 'تيرانا', 'بلغراد', 'اثيوبيا', 'اديس', 'ابابا', 'كييف', 'لفيف', 'بوكوفيل', 'اوكرنيا', 'دبي', 'الشيخ زايد', 'dubai', 'تنزانيا', 'tanzania', 'نيروبي', 'ماساي مارا', 'ناكورو', 'كينيا', 'أمبوسيلي', 'kenya'], cleanLines);
 
   return (
     <div className="text-gray-600 font-tajawal mb-4 space-y-2">
@@ -75,14 +70,13 @@ export const PackageDescription = ({ descriptionLines, type = "hotel" }: {
       {hotelIndex >= 0 && <DescriptionItem icon={getHotelIcon()} text={cleanLines[hotelIndex]} />}
       {breakfastIndex >= 0 && <DescriptionItem icon={getBreakfastIcon()} text={cleanLines[breakfastIndex]} />}
       {transferIndex >= 0 && <DescriptionItem icon={getTransferIcon()} text={cleanLines[transferIndex]} />}
-      {flightIndex >= 0 && <DescriptionItem icon={getTransferIcon()} text={cleanLines[flightIndex]} />}
-      {trainIndex >= 0 && <DescriptionItem icon={getTrainIcon()} text={cleanLines[trainIndex]} />}
       {toursIndex >= 0 && <DescriptionItem icon={getToursIcon()} text={cleanLines[toursIndex]} />}
       {locationIndex >= 0 && <DescriptionItem icon={getLocationIcon()} text={cleanLines[locationIndex]} />}
       {taxIndex >= 0 && <DescriptionItem icon={getTaxIcon()} text={cleanLines[taxIndex]} />}
       
+      {/* Add remaining lines that weren't matched with specific icons */}
       {cleanLines
-        .filter((_, i) => ![daysIndex, transferIndex, hotelIndex, breakfastIndex, taxIndex, toursIndex, locationIndex, flightIndex, trainIndex]
+        .filter((_, i) => ![daysIndex, transferIndex, hotelIndex, breakfastIndex, taxIndex, toursIndex, locationIndex]
           .includes(i) && i >= 0)
         .map((line, index) => (
           <DescriptionItem 
