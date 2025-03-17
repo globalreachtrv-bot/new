@@ -3,7 +3,7 @@ import { FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/comp
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { UseFormReturn } from "react-hook-form";
 import { FormValues, getPackageOptions } from "./types";
-import { PackageItem } from "@/data/packages2/index";
+import { PackageItem } from "@/data/packages2/types";
 
 interface PackageSelectProps {
   form: UseFormReturn<FormValues>;

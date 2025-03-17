@@ -7,7 +7,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { americaPackages } from "@/data/packages2/americaPackages";
 import { PackagesGrid } from "@/components/packages2/PackagesGrid";
 import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
-import { PackageItem } from "@/data/packages2/index";
+import { PackageItem } from "@/data/packages2/types";
 import { useState, useRef } from "react";
 
 const AmericaPackages = () => {
