@@ -88,20 +88,21 @@ export const europePackages: PackageItem[] = [
   },
   {
     id: 6,
-    title: "باكج فرنسا",
-    duration: "7 أيام / 6 ليالي",
-    image: "/lovable-uploads/france.jpg",
-    price: "7,200 ريال",
-    destinations: ["باريس", "نيس", "ليون"],
+    title: "باكج تنزانيا سفاري",
+    duration: "5 أيام",
+    image: "/lovable-uploads/7bfb4eb9-9539-4724-a2de-f559a45cdf4b.png",
+    price: "6,641 ريال",
+    destinations: ["أروشا", "تارانجير", "سيرينغيتي", "نغورونغورو"],
     description: [
-      "7 أيام / 6 ليالي",
-      "فنادق 4 نجوم بالقرب من مناطق الجذب",
-      "يشمل وجبة الإفطار",
-      "جولات في المعالم السياحية والمتاحف الفنية",
-      "تذاكر القطار فائق السرعة",
-      "دعم العملاء على مدار الساعة"
+      "5 أيام",
+      "شامل استقبال وتوديع",
+      "فندق Outpost Lodge",
+      "فندق Njia Panda Tented Lodge",
+      "مخيم Tukaone Weavers Camp",
+      "مخيم Njia Panda Tented Lodge",
+      "شامل جميع الوجبات"
     ],
-    highlights: ["برج إيفل", "شاطئ نيس", "المدينة القديمة في ليون"]
+    highlights: ["رحلات سفاري", "مشاهدة الحيوانات البرية", "فوهة نغورونغورو", "حديقة سيرينغيتي الوطنية"]
   },
   {
     id: 7,
