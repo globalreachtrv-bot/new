@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
 import { Send } from "lucide-react";
-import { PackageItem } from "@/data/packages2Content";
+import { PackageItem } from "@/data/packages2/index";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 interface Packages2BookingFormProps {

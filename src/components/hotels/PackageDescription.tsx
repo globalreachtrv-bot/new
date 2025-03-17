@@ -14,11 +14,6 @@ const DescriptionItem = ({ icon, text }: DescriptionItemProps) => (
   </div>
 );
 
-interface PackageDescriptionProps {
-  descriptionLines: string[];
-  type: 'bosnia' | 'istanbul' | 'azerbaijan' | 'northernTurkey' | 'georgia' | 'albania' | 'armenia' | 'serbia' | 'singapore' | 'ethiopia' | 'salalah' | 'ukraine' | 'dubai' | 'tanzania' | 'kenya' | 'default';
-}
-
 export const PackageDescription = ({ descriptionLines, type = "hotel" }: { 
   descriptionLines: string[],
   type?: "hotel" | "africa" | "kenya" | "cyprus" | "america" | string
