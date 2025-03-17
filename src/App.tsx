@@ -1,44 +1,50 @@
 
-import { createContext, useState } from "react";
+import { createContext, useState, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
-import CairoHotels from "./pages/CairoHotels";
-import MauritiusMagic from "./pages/MauritiusMagic";
-import MoscowOffers from "./pages/MoscowOffers";
-import LondonTour from "./pages/LondonTour";
-import AboutUs from "./pages/AboutUs";
-import ThailandPackages from "./pages/ThailandPackages";
-import RussiaTour from "./pages/RussiaTour";
-import ItalyTour from "./pages/ItalyTour";
-import MalaysiaPackages from "./pages/MalaysiaPackages";
-import PolandTour from "./pages/PolandTour";
-import SpecialRequests from "./pages/SpecialRequests";
-import Visas from "./pages/Visas";
-import Cars from "./pages/Cars";
-import ContactUs from "./pages/Contact";
-import ItalyCruise from "./pages/ItalyCruise";
-import Index from "./pages/Index";
-import Packages from "./pages/Packages";
-import SwitzerlandTour from "./pages/SwitzerlandTour";
-import AustriaTour from "./pages/AustriaTour";
-import CzechTour from "./pages/CzechTour";
-import SpainTour from "./pages/SpainTour";
-import VietnamTour from "./pages/VietnamTour";
-import MaldivesOffer from "./pages/MaldivesOffer";
-import BaliMagic from "./pages/BaliMagic";
-import SeychellesMagic from "./pages/SeychellesMagic";
-import IndonesiaPackages from "./pages/IndonesiaPackages";
-import SingaporePackages from "./pages/SingaporePackages";
-import ParisOffer from "./pages/ParisOffer";
-import Admin from "./pages/Admin";
-import AdminHome from "./pages/AdminHome";
-import AdminBookings from "./pages/AdminBookings";
+import { createLazyComponent } from "@/components/utils/LazyComponent";
+import NotFound from "./pages/NotFound";
 
 // Create the context with default Arabic values
 export const LanguageContext = createContext({
   isEnglish: false,
   setIsEnglish: (value: boolean) => {}
 });
+
+// Lazy load all page components
+const Index = createLazyComponent(() => import("./pages/Index"));
+const CairoHotels = createLazyComponent(() => import("./pages/CairoHotels"));
+const MauritiusMagic = createLazyComponent(() => import("./pages/MauritiusMagic"));
+const MoscowOffers = createLazyComponent(() => import("./pages/MoscowOffers"));
+const LondonTour = createLazyComponent(() => import("./pages/LondonTour"));
+const AboutUs = createLazyComponent(() => import("./pages/AboutUs"));
+const ThailandPackages = createLazyComponent(() => import("./pages/ThailandPackages"));
+const RussiaTour = createLazyComponent(() => import("./pages/RussiaTour"));
+const ItalyTour = createLazyComponent(() => import("./pages/ItalyTour"));
+const MalaysiaPackages = createLazyComponent(() => import("./pages/MalaysiaPackages"));
+const PolandTour = createLazyComponent(() => import("./pages/PolandTour"));
+const SpecialRequests = createLazyComponent(() => import("./pages/SpecialRequests"));
+const Visas = createLazyComponent(() => import("./pages/Visas"));
+const Cars = createLazyComponent(() => import("./pages/Cars"));
+const ContactUs = createLazyComponent(() => import("./pages/Contact"));
+const ItalyCruise = createLazyComponent(() => import("./pages/ItalyCruise"));
+const Packages = createLazyComponent(() => import("./pages/Packages"));
+const SwitzerlandTour = createLazyComponent(() => import("./pages/SwitzerlandTour"));
+const AustriaTour = createLazyComponent(() => import("./pages/AustriaTour"));
+const CzechTour = createLazyComponent(() => import("./pages/CzechTour"));
+const SpainTour = createLazyComponent(() => import("./pages/SpainTour"));
+const VietnamTour = createLazyComponent(() => import("./pages/VietnamTour"));
+const MaldivesOffer = createLazyComponent(() => import("./pages/MaldivesOffer"));
+const BaliMagic = createLazyComponent(() => import("./pages/BaliMagic"));
+const SeychellesMagic = createLazyComponent(() => import("./pages/SeychellesMagic"));
+const IndonesiaPackages = createLazyComponent(() => import("./pages/IndonesiaPackages"));
+const SingaporePackages = createLazyComponent(() => import("./pages/SingaporePackages"));
+const ParisOffer = createLazyComponent(() => import("./pages/ParisOffer"));
+const Admin = createLazyComponent(() => import("./pages/Admin"));
+const AdminHome = createLazyComponent(() => import("./pages/AdminHome"));
+const AdminBookings = createLazyComponent(() => import("./pages/AdminBookings"));
+const KenyaPackages = createLazyComponent(() => import("./pages/KenyaPackages"));
+const VisaApplication = createLazyComponent(() => import("./pages/VisaApplication"));
 
 function App() {
   // Always set isEnglish to false and don't allow changing it
@@ -48,43 +54,58 @@ function App() {
   document.documentElement.dir = 'rtl';
   document.documentElement.lang = 'ar';
 
+  // Common fallback for lazy loaded components
+  const fallback = (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-black/70 via-black/50 to-black/70">
+      <div className="animate-pulse text-center">
+        <div className="h-12 w-48 bg-gray-200/20 rounded-md mx-auto mb-4"></div>
+        <div className="h-6 w-64 bg-gray-200/20 rounded-md mx-auto"></div>
+      </div>
+    </div>
+  );
+
   return (
     <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/cairo-hotels" element={<CairoHotels />} />
-          <Route path="/mauritius-magic" element={<MauritiusMagic />} />
-          <Route path="/moscow-offers" element={<MoscowOffers />} />
-          <Route path="/london-tour" element={<LondonTour />} />
-          <Route path="/about-us" element={<AboutUs />} />
-          <Route path="/thailand-packages" element={<ThailandPackages />} />
-          <Route path="/russia-tour" element={<RussiaTour />} />
-          <Route path="/italy-tour" element={<ItalyTour />} />
-          <Route path="/contact-us" element={<ContactUs />} />
-          <Route path="/malaysia-packages" element={<MalaysiaPackages />} />
-          <Route path="/poland-tour" element={<PolandTour />} />
-          <Route path="/special-requests" element={<SpecialRequests />} />
-          <Route path="/visas" element={<Visas />} />
-          <Route path="/cars" element={<Cars />} />
-          <Route path="/italy-cruise" element={<ItalyCruise />} />
-          <Route path="/package" element={<Packages />} />
-          <Route path="/cruise" element={<ItalyCruise />} />
-          <Route path="/switzerland-tour" element={<SwitzerlandTour />} />
-          <Route path="/austria-tour" element={<AustriaTour />} />
-          <Route path="/czech-tour" element={<CzechTour />} />
-          <Route path="/spain-tour" element={<SpainTour />} />
-          <Route path="/vietnam-tour" element={<VietnamTour />} />
-          <Route path="/maldives-offer" element={<MaldivesOffer />} />
-          <Route path="/bali-magic" element={<BaliMagic />} />
-          <Route path="/seychelles-magic" element={<SeychellesMagic />} />
-          <Route path="/indonesia-packages" element={<IndonesiaPackages />} />
-          <Route path="/singapore-packages" element={<SingaporePackages />} />
-          <Route path="/paris-offer" element={<ParisOffer />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="/admin/home" element={<AdminHome />} />
-          <Route path="/admin/bookings" element={<AdminBookings />} />
-        </Routes>
+        <Suspense fallback={fallback}>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/cairo-hotels" element={<CairoHotels />} />
+            <Route path="/mauritius-magic" element={<MauritiusMagic />} />
+            <Route path="/moscow-offers" element={<MoscowOffers />} />
+            <Route path="/london-tour" element={<LondonTour />} />
+            <Route path="/about-us" element={<AboutUs />} />
+            <Route path="/thailand-packages" element={<ThailandPackages />} />
+            <Route path="/russia-tour" element={<RussiaTour />} />
+            <Route path="/italy-tour" element={<ItalyTour />} />
+            <Route path="/contact-us" element={<ContactUs />} />
+            <Route path="/malaysia-packages" element={<MalaysiaPackages />} />
+            <Route path="/poland-tour" element={<PolandTour />} />
+            <Route path="/special-requests" element={<SpecialRequests />} />
+            <Route path="/visas" element={<Visas />} />
+            <Route path="/visas/:visaType" element={<VisaApplication />} />
+            <Route path="/cars" element={<Cars />} />
+            <Route path="/italy-cruise" element={<ItalyCruise />} />
+            <Route path="/package" element={<Packages />} />
+            <Route path="/cruise" element={<ItalyCruise />} />
+            <Route path="/switzerland-tour" element={<SwitzerlandTour />} />
+            <Route path="/austria-tour" element={<AustriaTour />} />
+            <Route path="/czech-tour" element={<CzechTour />} />
+            <Route path="/spain-tour" element={<SpainTour />} />
+            <Route path="/vietnam-tour" element={<VietnamTour />} />
+            <Route path="/maldives-offer" element={<MaldivesOffer />} />
+            <Route path="/bali-magic" element={<BaliMagic />} />
+            <Route path="/seychelles-magic" element={<SeychellesMagic />} />
+            <Route path="/indonesia-packages" element={<IndonesiaPackages />} />
+            <Route path="/singapore-packages" element={<SingaporePackages />} />
+            <Route path="/paris-offer" element={<ParisOffer />} />
+            <Route path="/kenya-packages" element={<KenyaPackages />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/admin/home" element={<AdminHome />} />
+            <Route path="/admin/bookings" element={<AdminBookings />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </BrowserRouter>
       <Toaster />
     </LanguageContext.Provider>
