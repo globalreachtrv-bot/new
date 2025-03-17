@@ -10,6 +10,17 @@ import { ethiopiaPackages } from "./ethiopiaPackages";
 import { salalahPackages } from "./salalahPackages";
 import { ukrainePackages } from "./ukrainePackages";
 
+// Find the Cyprus package in europePackages and update its image
+const updatedEuropePackages = europePackages.map(pkg => {
+  if (pkg.title.includes("قبرص") || pkg.title.toLowerCase().includes("cyprus")) {
+    return {
+      ...pkg,
+      image: "public/lovable-uploads/4b562752-f179-435a-9bc8-7399a5adcc73.png"
+    };
+  }
+  return pkg;
+});
+
 // Define the order of packages as requested by the user
 export const packagesData: PackageItem[] = [
   // First row: Turkey and Bosnia packages
@@ -42,7 +53,7 @@ export const packagesData: PackageItem[] = [
   africaPackages[2], // باكج الجزائر
   
   // Additional packages
-  ...europePackages,
+  ...updatedEuropePackages,
   africaPackages[3], // باكج اليونان
   africaPackages[4], // باكج جنوب افريقيا
   asiaPackages[6], // باكج أوزبكستان
