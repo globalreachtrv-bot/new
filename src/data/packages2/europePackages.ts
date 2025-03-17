@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 
 export const europePackages: PackageItem[] = [
@@ -43,20 +42,18 @@ export const europePackages: PackageItem[] = [
   },
   {
     id: 3,
-    title: "باكج ألمانيا",
-    duration: "7 أيام / 6 ليالي",
-    image: "/lovable-uploads/germany.jpg",
-    price: "6,500 ريال",
-    destinations: ["برلين", "ميونخ", "هامبورغ"],
+    title: "باكج نيويورك امريكا",
+    duration: "8 أيام",
+    image: "/lovable-uploads/d73ef5cb-6531-46f6-a5e4-724f62bc230b.png",
+    price: "6,200 ريال",
+    destinations: ["نيويورك"],
     description: [
-      "7 أيام / 6 ليالي",
-      "فنادق 4 نجوم قريبة من المعالم السياحية",
-      "يشمل وجبة الإفطار",
-      "جولات في المعالم التاريخية والثقافية",
-      "تذاكر النقل العام",
-      "دعم على مدار الساعة"
+      "8 أيام",
+      "شامل استقبال وتوديع",
+      "فندق نيويورك",
+      "افطار لشخصين"
     ],
-    highlights: ["بوابة براندنبورغ", "ساحة مارين", "ميناء هامبورغ"]
+    highlights: ["تمثال الحرية", "مانهاتن", "سنترال بارك", "برودواي"]
   },
   {
     id: 4,
