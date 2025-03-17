@@ -13,6 +13,7 @@ import { salalahPackages } from "./salalahPackages";
 import { ukrainePackages } from "./ukrainePackages";
 import { dubaiPackages } from "./dubaiPackages";
 import { tanzaniaPackages } from "./tanzaniaPackages";
+import { kenyaPackages } from "./kenyaPackages";
 import { PackageItem } from "./types";
 
 // Combine all packages
@@ -30,7 +31,8 @@ export const packagesData: PackageItem[] = [
   ...salalahPackages,
   ...ukrainePackages,
   ...dubaiPackages,
-  ...tanzaniaPackages
+  ...tanzaniaPackages,
+  ...kenyaPackages
 ];
 
 export type { PackageItem } from "./types";
