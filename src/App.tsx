@@ -1,3 +1,4 @@
+
 import { createContext, useState, lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
@@ -65,7 +66,7 @@ function App() {
   );
 
   return (
-    <div className={`App ${globalFont}`}>
+    <div className="App">
       <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
         <Router>
           <Suspense fallback={fallback}>
