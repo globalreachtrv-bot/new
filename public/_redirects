@@ -1,5 +1,5 @@
 
-# Important: SPA routing rule - this must be the last rule
+# SPA routing - Redirect all paths to index.html with a 200 status code
 /*    /index.html   200
 
 # Force cache invalidation for HTML files

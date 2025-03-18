@@ -23,6 +23,18 @@ const NotFound = () => {
     console.log("Current pathname:", location.pathname);
     console.log("URL search params:", location.search);
     console.log("Browser user agent:", navigator.userAgent);
+    console.log("Available routes in App.tsx:", [
+      "/", "/cairo-hotels", "/mauritius-magic", "/moscow-offers", 
+      "/london-tour", "/about-us", "/thailand-packages", 
+      "/russia-tour", "/italy-tour", "/contact-us", 
+      "/malaysia-packages", "/poland-tour", "/special-requests", 
+      "/visas", "/cars", "/italy-cruise", "/barcelona-cruise", 
+      "/package", "/cruise", "/switzerland-tour", "/austria-tour", 
+      "/czech-tour", "/spain-tour", "/vietnam-tour", "/maldives-offer", 
+      "/bali-magic", "/seychelles-magic", "/indonesia-packages", 
+      "/singapore-packages", "/paris-offer", "/admin", "/admin/home", 
+      "/admin/bookings"
+    ]);
     
     // Auto-redirect to homepage after 5 seconds
     timerRef.current = setInterval(() => {
@@ -86,6 +98,12 @@ const NotFound = () => {
           >
             الرجوع للصفحة السابقة
           </Button>
+        </div>
+        <div className="mt-6 text-left bg-black/20 p-4 rounded text-xs text-gray-300 font-mono">
+          <p>Debug Info:</p>
+          <p>Path: {location.pathname}</p>
+          <p>Origin: {window.location.origin}</p>
+          <p>Deployment: {process.env.NODE_ENV}</p>
         </div>
       </div>
     </div>
