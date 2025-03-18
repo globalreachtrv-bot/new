@@ -23,39 +23,49 @@ const updatedEuropePackages = europePackages.map(pkg => {
 
 // Define the order of packages as requested by the user
 export const packagesData: PackageItem[] = [
-  // First row: Turkey and Bosnia packages
-  ...turkishPackages,
-  balkanPackages[0], // باكج البوسنة والهرسك
+  // First row: Turkey packages
+  turkishPackages[0], // باكج تركيا (إسطنبول - بورصة)
+  turkishPackages[1], // باكج شمال تركيا
+  europePackages[7], // باكج تركيا (اسطنبول)
   
-  // Second row: Azerbaijan and Georgia packages
+  // Second row: Bosnia and Azerbaijan packages
+  balkanPackages[0], // باكج البوسنة والهرسك
   caucasusPackages[0], // باكج أذربيجان
+  europePackages[9], // باكج اذربيجان (باكو)
+  
+  // Third row: Georgia and Armenia packages
   caucasusPackages[1], // باكج جورجيا القصيرة
   caucasusPackages[2], // باكج جورجيا الشاملة
-  
-  // Third row: Armenia, Albania, Serbia packages
   caucasusPackages[3], // باكج أرمينيا
-  balkanPackages[1], // باكج البانيا
-  balkanPackages[2], // باكج صربيا
   
-  // Fourth row: Sri Lanka, India, Kyrgyzstan packages
-  asiaPackages[0], // باكج سريلانكا
-  asiaPackages[1], // باكج الهند
-  asiaPackages[2], // باكج قيرغيزستان
+  // Fourth row: America and Greece packages
+  europePackages[1], // باكج امريكا
+  europePackages[2], // باكج نيويورك امريكا
+  africaPackages[3], // باكج اليونان
   
-  // Fifth row: Philippines, Vietnam, China packages
-  asiaPackages[3], // باكج الفلبين
-  asiaPackages[4], // باكج فيتنام
-  asiaPackages[5], // باكج الصين
+  // Fifth row: Africa safari packages
+  africaPackages[4], // باكج جنوب افريقيا
+  europePackages[6], // باكج كينيا سفاري
+  europePackages[5], // باكج تنزانيا سفاري
   
-  // Sixth row: Morocco, Tunisia, Algeria packages
+  // Sixth row: North Africa packages
   africaPackages[0], // باكج المغرب
   africaPackages[1], // باكج تونس
   africaPackages[2], // باكج الجزائر
   
-  // Additional packages
-  ...updatedEuropePackages,
-  africaPackages[3], // باكج اليونان
-  africaPackages[4], // باكج جنوب افريقيا
+  // Remaining packages
+  europePackages[0], // باكج قبرص
+  europePackages[3], // باكج اسبانيا
+  europePackages[4], // باكج إيطاليا
+  europePackages[8], // باكج ايطاليا (ميلانو)
+  balkanPackages[1], // باكج البانيا
+  balkanPackages[2], // باكج صربيا
+  asiaPackages[0], // باكج سريلانكا
+  asiaPackages[1], // باكج الهند
+  asiaPackages[2], // باكج قيرغيزستان
+  asiaPackages[3], // باكج الفلبين
+  asiaPackages[4], // باكج فيتنام
+  asiaPackages[5], // باكج الصين
   asiaPackages[6], // باكج أوزبكستان
   asiaPackages[7], // باكج كوريا
   asiaPackages[8], // باكج اليابان
