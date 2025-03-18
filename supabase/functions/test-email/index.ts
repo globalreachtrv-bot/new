@@ -1,6 +1,5 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.7.1'
 import nodemailer from "npm:nodemailer";
 
 const corsHeaders = {
@@ -25,24 +24,46 @@ serve(async (req) => {
       },
     });
 
-    // Test email configuration
-    const info = await transporter.sendMail({
+    // Test email to admin
+    const adminInfo = await transporter.sendMail({
       from: Deno.env.get("SMTP_USERNAME"),
       to: Deno.env.get("ADMIN_EMAIL"),
-      subject: "Test Email Configuration",
-      text: "If you receive this email, the SMTP configuration is working correctly.",
-      html: "<p>If you receive this email, the SMTP configuration is working correctly.</p>",
+      subject: "Test Email - Admin Notification",
+      html: `
+        <h2>This is a test email to admin</h2>
+        <p>If you're receiving this email, your admin notification system is working correctly.</p>
+        <p>Time: ${new Date().toLocaleString()}</p>
+      `,
     });
 
-    console.log("Email sent successfully:", info);
+    console.log("Admin test email sent successfully:", adminInfo);
+
+    // Test email to user (using admin email for test)
+    const userInfo = await transporter.sendMail({
+      from: Deno.env.get("SMTP_USERNAME"),
+      to: Deno.env.get("ADMIN_EMAIL"),
+      subject: "Test Email - User Confirmation",
+      html: `
+        <h2>This is a test email to user</h2>
+        <p>If you're receiving this email, your user confirmation system is working correctly.</p>
+        <p>Time: ${new Date().toLocaleString()}</p>
+      `,
+    });
+
+    console.log("User test email sent successfully:", userInfo);
 
     return new Response(
-      JSON.stringify({ message: "Test email sent successfully" }),
+      JSON.stringify({ 
+        success: true, 
+        message: "Test emails sent successfully", 
+        adminMessageId: adminInfo.messageId,
+        userMessageId: userInfo.messageId
+      }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200 }
     );
 
   } catch (error) {
-    console.error("Error sending test email:", error);
+    console.error("Error sending test emails:", error);
     return new Response(
       JSON.stringify({ error: error.message }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 500 }

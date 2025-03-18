@@ -14,22 +14,38 @@ serve(async (req) => {
   }
 
   try {
-    const formData = await req.formData();
-    const bookingData = JSON.parse(formData.get('bookingData') as string);
-    const attachments = [];
+    let bookingData;
+    let attachments = [];
 
-    // Handle file attachments if present
-    for (const [key, value] of formData.entries()) {
-      if (key.startsWith('file') && value instanceof File) {
-        attachments.push({
-          filename: value.name,
-          content: await value.arrayBuffer(),
-          contentType: value.type,
-        });
+    // Check if the request has a content type of multipart/form-data
+    const contentType = req.headers.get('content-type') || '';
+    if (contentType.includes('multipart/form-data')) {
+      const formData = await req.formData();
+      const bookingDataStr = formData.get('bookingData');
+      if (bookingDataStr) {
+        bookingData = JSON.parse(bookingDataStr as string);
+      } else {
+        throw new Error('Missing bookingData in form');
       }
+
+      // Handle file attachments if present
+      for (const [key, value] of formData.entries()) {
+        if (key.startsWith('file') && value instanceof File) {
+          attachments.push({
+            filename: value.name,
+            content: await value.arrayBuffer(),
+            contentType: value.type,
+          });
+        }
+      }
+    } else {
+      // Handle regular JSON request
+      bookingData = await req.json();
     }
 
-    // Create a transporter using Gmail SMTP
+    console.log("Processing booking data:", bookingData);
+
+    // Create a transporter using SMTP
     const transporter = nodemailer.createTransport({
       host: Deno.env.get("SMTP_HOSTNAME"),
       port: Number(Deno.env.get("SMTP_PORT")),
@@ -46,34 +62,58 @@ serve(async (req) => {
       .map(([key, value]) => `<strong>${key}:</strong> ${value}`)
       .join('<br>');
 
-    // Send email with attachments
-    const info = await transporter.sendMail({
+    // Send email to admin
+    const adminInfo = await transporter.sendMail({
       from: Deno.env.get("SMTP_USERNAME"),
       to: Deno.env.get("ADMIN_EMAIL"),
       subject: emailSubject,
       html: `
         <h2>${emailSubject}</h2>
         <div>${emailContent}</div>
+        <p><strong>Submission Time:</strong> ${new Date().toLocaleString()}</p>
       `,
       attachments: attachments,
     });
 
-    console.log("Email sent successfully:", info);
+    console.log("Admin notification email sent successfully:", adminInfo);
 
     // If user provided their email, send them a confirmation
     if (bookingData.email) {
-      const confirmationInfo = await transporter.sendMail({
+      const userSubject = bookingData.formType === 'Contact Form' 
+        ? `Thank you for contacting Fursan Travel & Tourism` 
+        : `Confirmation: Your ${bookingData.formType} Request Received`;
+
+      const userInfo = await transporter.sendMail({
         from: Deno.env.get("SMTP_USERNAME"),
         to: bookingData.email,
-        subject: `Confirmation: ${bookingData.formType} Received`,
+        subject: userSubject,
         html: `
-          <h2>Thank you for your submission!</h2>
-          <p>We have received your ${bookingData.formType} and will get back to you shortly.</p>
-          <p>Best regards,<br>Your Travel Team</p>
+          <h2>Dear ${bookingData.name || bookingData.fullName || 'Valued Customer'},</h2>
+          <p>Thank you for choosing Fursan Travel & Tourism. We have received your ${bookingData.formType.toLowerCase()} request and will process it shortly.</p>
+          
+          <h3>Request Details:</h3>
+          <p>${bookingData.formType === 'Contact Form' 
+              ? `<strong>Message:</strong> ${bookingData.message}` 
+              : bookingData.hotel || bookingData.packageType || bookingData.visaType 
+                ? `<strong>Type:</strong> ${bookingData.hotel || bookingData.packageType || bookingData.visaType}` 
+                : ''}
+          </p>
+          
+          <p>Our team will review your request and get back to you soon. If you have any immediate questions, please contact us:</p>
+          <ul>
+            <li>WhatsApp: +966535199242</li>
+            <li>Email: ${Deno.env.get("ADMIN_EMAIL")}</li>
+          </ul>
+          
+          <p>Best regards,<br/>Fursan Travel & Tourism Team</p>
         `,
       });
-      console.log("Confirmation email sent:", confirmationInfo);
+
+      console.log("User confirmation email sent successfully:", userInfo);
     }
+
+    // Log the submission to Supabase table if needed
+    // This can be added in the future
 
     return new Response(
       JSON.stringify({ message: "Form submitted successfully" }),
