@@ -56,22 +56,46 @@ serve(async (req) => {
       },
     });
 
-    // Prepare email content based on form type
-    const emailSubject = `New ${bookingData.formType} Submission`;
-    const emailContent = Object.entries(bookingData)
-      .map(([key, value]) => `<strong>${key}:</strong> ${value}`)
-      .join('<br>');
+    // Get customer name from various possible fields
+    const customerName = bookingData.name || bookingData.fullName || 'Valued Customer';
+    const formType = bookingData.formType || 'Booking';
+    const bookingDetails = getBookingDetails(bookingData);
+    
+    // Prepare admin email content 
+    const adminEmailSubject = `New ${formType} Submission: ${customerName}`;
+    const adminEmailContent = `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #ddd; padding: 20px; border-radius: 5px;">
+        <div style="text-align: center; margin-bottom: 20px;">
+          <img src="https://fursantravelsa.com/wp-content/uploads/2021/10/fursan-2-1-2.png" alt="Fursan Travel Logo" style="max-width: 150px;">
+          <h2 style="color: #333; margin-top: 10px;">${adminEmailSubject}</h2>
+        </div>
+        
+        <div style="background-color: #f7f7f7; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+          <h3 style="color: #333; margin-top: 0;">Customer Information:</h3>
+          <p style="margin: 5px 0;"><strong>Name:</strong> ${customerName}</p>
+          <p style="margin: 5px 0;"><strong>Email:</strong> ${bookingData.email || 'Not provided'}</p>
+          <p style="margin: 5px 0;"><strong>Phone:</strong> ${bookingData.phone || 'Not provided'}</p>
+          ${bookingData.guests ? `<p style="margin: 5px 0;"><strong>Number of Guests:</strong> ${bookingData.guests}</p>` : ''}
+          ${bookingData.notes ? `<p style="margin: 5px 0;"><strong>Notes:</strong> ${bookingData.notes}</p>` : ''}
+        </div>
+        
+        <div style="background-color: #f7f7f7; padding: 15px; border-radius: 5px;">
+          <h3 style="color: #333; margin-top: 0;">Booking Details:</h3>
+          ${bookingDetails}
+        </div>
+        
+        <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #ddd; color: #777; font-size: 12px;">
+          <p>Form submitted on: ${new Date().toLocaleString()}</p>
+        </div>
+      </div>
+    `;
 
     // Send email to admin
     const adminInfo = await transporter.sendMail({
       from: Deno.env.get("SMTP_USERNAME"),
       to: Deno.env.get("ADMIN_EMAIL"),
-      subject: emailSubject,
-      html: `
-        <h2>${emailSubject}</h2>
-        <div>${emailContent}</div>
-        <p><strong>Submission Time:</strong> ${new Date().toLocaleString()}</p>
-      `,
+      subject: adminEmailSubject,
+      html: adminEmailContent,
       attachments: attachments,
     });
 
@@ -88,32 +112,39 @@ serve(async (req) => {
         to: bookingData.email,
         subject: userSubject,
         html: `
-          <h2>Dear ${bookingData.name || bookingData.fullName || 'Valued Customer'},</h2>
-          <p>Thank you for choosing Fursan Travel & Tourism. We have received your ${bookingData.formType.toLowerCase()} request and will process it shortly.</p>
-          
-          <h3>Request Details:</h3>
-          <p>${bookingData.formType === 'Contact Form' 
-              ? `<strong>Message:</strong> ${bookingData.message}` 
-              : bookingData.hotel || bookingData.packageType || bookingData.visaType 
-                ? `<strong>Type:</strong> ${bookingData.hotel || bookingData.packageType || bookingData.visaType}` 
-                : ''}
-          </p>
-          
-          <p>Our team will review your request and get back to you soon. If you have any immediate questions, please contact us:</p>
-          <ul>
-            <li>WhatsApp: +966535199242</li>
-            <li>Email: ${Deno.env.get("ADMIN_EMAIL")}</li>
-          </ul>
-          
-          <p>Best regards,<br/>Fursan Travel & Tourism Team</p>
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #ddd; padding: 20px; border-radius: 5px;">
+            <div style="text-align: center; margin-bottom: 20px;">
+              <img src="https://fursantravelsa.com/wp-content/uploads/2021/10/fursan-2-1-2.png" alt="Fursan Travel Logo" style="max-width: 150px;">
+              <h2 style="color: #333; margin-top: 10px;">Thank You for Your ${formType}</h2>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+              <p>Dear ${customerName},</p>
+              <p>Thank you for choosing Fursan Travel & Tourism. We have received your ${formType.toLowerCase()} request and will process it shortly.</p>
+            </div>
+            
+            <div style="background-color: #f7f7f7; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+              <h3 style="color: #333; margin-top: 0;">Your Request Details:</h3>
+              ${bookingDetails}
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+              <p>Our team will review your request and get back to you soon. If you have any immediate questions, please contact us:</p>
+              <ul style="padding-left: 20px;">
+                <li>WhatsApp: +966535199242</li>
+                <li>Email: ${Deno.env.get("ADMIN_EMAIL")}</li>
+              </ul>
+            </div>
+            
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #ddd; text-align: center;">
+              <p style="font-weight: bold;">Best regards,<br/>Fursan Travel & Tourism Team</p>
+            </div>
+          </div>
         `,
       });
 
       console.log("User confirmation email sent successfully:", userInfo);
     }
-
-    // Log the submission to Supabase table if needed
-    // This can be added in the future
 
     return new Response(
       JSON.stringify({ message: "Form submitted successfully" }),
@@ -128,3 +159,58 @@ serve(async (req) => {
     );
   }
 });
+
+// Helper function to format booking details from various form types
+function getBookingDetails(bookingData) {
+  let details = '';
+  
+  // Package or hotel booking details
+  if (bookingData.packageType || bookingData.hotel || bookingData.resort) {
+    const packageName = bookingData.packageType || bookingData.hotel || bookingData.resort || 'Not specified';
+    details += `<p style="margin: 5px 0;"><strong>Package/Hotel:</strong> ${packageName}</p>`;
+  }
+  
+  // Price if available
+  if (bookingData.price) {
+    details += `<p style="margin: 5px 0;"><strong>Price:</strong> ${bookingData.price} SAR</p>`;
+  }
+  
+  // Dates
+  if (bookingData.date) {
+    const date = new Date(bookingData.date);
+    details += `<p style="margin: 5px 0;"><strong>Check-in Date:</strong> ${date.toLocaleDateString()}</p>`;
+  }
+  if (bookingData.checkOut) {
+    const checkOutDate = new Date(bookingData.checkOut);
+    details += `<p style="margin: 5px 0;"><strong>Check-out Date:</strong> ${checkOutDate.toLocaleDateString()}</p>`;
+  }
+  if (bookingData.travelDate) {
+    details += `<p style="margin: 5px 0;"><strong>Travel Date:</strong> ${bookingData.travelDate}</p>`;
+  }
+  
+  // Visa-specific information
+  if (bookingData.visaType) {
+    details += `<p style="margin: 5px 0;"><strong>Visa Type:</strong> ${bookingData.visaType}</p>`;
+  }
+  if (bookingData.nationality) {
+    details += `<p style="margin: 5px 0;"><strong>Nationality:</strong> ${bookingData.nationality}</p>`;
+  }
+  if (bookingData.numberOfTravellers) {
+    details += `<p style="margin: 5px 0;"><strong>Number of Travelers:</strong> ${bookingData.numberOfTravellers}</p>`;
+  }
+  
+  // Cruise-specific information
+  if (bookingData.cabinType) {
+    details += `<p style="margin: 5px 0;"><strong>Cabin Type:</strong> ${bookingData.cabinType}</p>`;
+  }
+  if (bookingData.numPersons) {
+    details += `<p style="margin: 5px 0;"><strong>Number of Persons:</strong> ${bookingData.numPersons}</p>`;
+  }
+  
+  // Contact form message
+  if (bookingData.message) {
+    details += `<p style="margin: 5px 0;"><strong>Message:</strong> ${bookingData.message}</p>`;
+  }
+  
+  return details || '<p>No specific details provided</p>';
+}

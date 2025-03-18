@@ -18,7 +18,9 @@ export const formSchema = z.object({
   phone: z.string().min(10, {
     message: "Phone number must be at least 10 digits",
   }),
-  email: z.string().email({ message: "Please enter a valid email" }).optional().or(z.literal("")),
+  email: z.string().email({ 
+    message: "Please enter a valid email address"
+  }),
 });
 
 export type FormValues = z.infer<typeof formSchema>;
