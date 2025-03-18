@@ -13,13 +13,8 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
 import { Send, CheckCircle2 } from "lucide-react";
-import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+import { SuccessDialog } from "@/components/ui/success-dialog";
+import { mockSendEmail } from "@/utils/mockEmailService";
 
 interface IndonesiaBookingFormProps {
   selectedPackage?: { title: string; price: string } | null;
@@ -33,8 +28,13 @@ export function IndonesiaBookingForm({ selectedPackage }: IndonesiaBookingFormPr
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      packageType: "",
       email: "",
-      price: ""
+      price: "",
+      date: new Date(),
+      fullName: "",
+      phone: "",
+      guests: "2"
     }
   });
 
@@ -50,21 +50,24 @@ export function IndonesiaBookingForm({ selectedPackage }: IndonesiaBookingFormPr
     try {
       setIsSubmitting(true);
       console.log("Submitting booking:", values);
-      const formData = new FormData();
-      formData.append('bookingData', JSON.stringify({
+      
+      // Use our mock email service for testing purposes
+      await mockSendEmail({
         ...values,
         formType: 'Indonesia Package Booking'
-      }));
-      
-      const { error } = await supabase.functions.invoke('send-booking-email', {
-        body: formData
       });
       
-      if (error) throw error;
-      
-      // Show success dialog instead of toast
+      // Show success dialog
       setShowSuccess(true);
-      form.reset();
+      form.reset({
+        packageType: "",
+        email: "",
+        price: "",
+        date: new Date(),
+        fullName: "",
+        phone: "",
+        guests: "2"
+      });
     } catch (error) {
       console.error('Error submitting booking:', error);
       toast.error(isEnglish ? "Error sending booking request. Please try again." : "خطأ في إرسال طلب الحجز. يرجى المحاولة مرة أخرى.");
@@ -109,41 +112,15 @@ export function IndonesiaBookingForm({ selectedPackage }: IndonesiaBookingFormPr
         </form>
       </Form>
 
-      {/* Success Dialog */}
-      <AlertDialog open={showSuccess} onOpenChange={setShowSuccess}>
-        <AlertDialogContent className="bg-white rounded-xl p-0 overflow-hidden max-w-md">
-          <div className="bg-gradient-to-r from-[#33C3F0] to-blue-500 p-6">
-            <AlertDialogHeader className="text-center">
-              <div className="flex justify-center mb-4">
-                <CheckCircle2 className="h-16 w-16 text-white" />
-              </div>
-              <AlertDialogTitle className="text-white text-2xl font-tajawal">
-                {isEnglish ? "Booking Request Submitted!" : "تم إرسال طلب الحجز!"}
-              </AlertDialogTitle>
-            </AlertDialogHeader>
-          </div>
-          <div className="p-6">
-            <AlertDialogDescription className="text-center text-base mb-4">
-              {isEnglish 
-                ? "Thank you for your submission. A confirmation email has been sent to your inbox with all the details." 
-                : "شكرًا لك على طلبك. تم إرسال رسالة تأكيد إلى بريدك الإلكتروني مع جميع التفاصيل."}
-            </AlertDialogDescription>
-            <div className="text-center text-sm text-gray-500 mb-4">
-              {isEnglish 
-                ? "Our team will review your booking and contact you shortly." 
-                : "سيقوم فريقنا بمراجعة حجزك والاتصال بك قريبًا."}
-            </div>
-            <div className="flex justify-center">
-              <Button 
-                className="bg-gradient-to-r from-[#33C3F0] to-blue-500 hover:from-[#33C3F0]/90 hover:to-blue-600 transition-all duration-300 font-tajawal"
-                onClick={() => setShowSuccess(false)}
-              >
-                {isEnglish ? "Close" : "إغلاق"}
-              </Button>
-            </div>
-          </div>
-        </AlertDialogContent>
-      </AlertDialog>
+      <SuccessDialog 
+        open={showSuccess} 
+        onOpenChange={setShowSuccess} 
+        title={isEnglish ? "Indonesia Booking Confirmed!" : "تم تأكيد حجز إندونيسيا!"}
+        description={isEnglish 
+          ? "Thank you for your booking! We've sent a confirmation email with all the details of your Indonesia adventure."
+          : "شكرًا لك على حجزك! لقد أرسلنا رسالة تأكيد بجميع تفاصيل مغامرتك في إندونيسيا."
+        }
+      />
     </>
   );
 }

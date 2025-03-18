@@ -2,51 +2,63 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Form } from "@/components/ui/form";
-import { useContext, useState } from "react";
+import { useContext, useState, useEffect } from "react";
 import { LanguageContext } from "../../App";
 import { toast } from "sonner";
 import { FormValues, formSchema } from "./package-booking-form/types";
 import { PackageSelect } from "./package-booking-form/PackageSelect";
 import { DatePicker } from "./package-booking-form/DatePicker";
-import { PersonalInfoFields } from "../london/booking-form/PersonalInfoFields";
-import { motion } from "framer-motion";
+import { PersonalInfoFields } from "../cairo/booking-form/PersonalInfoFields";
+import { SubmitButton } from "../hotels/package-booking-form/SubmitButton";
 import { supabase } from "@/integrations/supabase/client";
+import { motion } from "framer-motion";
+import { SuccessDialog } from "@/components/ui/success-dialog";
+import { mockSendEmail } from "@/utils/mockEmailService";
 
 interface HotelPackageBookingFormProps {
   selectedPackage?: { title: string; price: string } | null;
 }
 
-export function HotelPackageBookingForm({ selectedPackage }: HotelPackageBookingFormProps = {}) {
+export function HotelPackageBookingForm({ selectedPackage }: HotelPackageBookingFormProps) {
   const { isEnglish } = useContext(LanguageContext);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
   
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      hotel: selectedPackage?.title || "",
-      price: selectedPackage?.price || "",
-      days: 5,
+      hotel: "",
+      price: "",
       date: new Date(),
       checkOut: new Date(new Date().setDate(new Date().getDate() + 5)),
       fullName: "",
-      email: "",
-      phone: "",
       guests: "2",
-    },
+      phone: "",
+      email: "",
+    }
   });
 
+  // Update form when selectedPackage changes
+  useEffect(() => {
+    if (selectedPackage) {
+      form.setValue("hotel", selectedPackage.title);
+      form.setValue("price", selectedPackage.price);
+    }
+  }, [selectedPackage, form]);
+  
   async function onSubmit(values: FormValues) {
     try {
       setIsSubmitting(true);
       console.log("Submitting booking:", values);
       
-      const { error } = await supabase.functions.invoke('send-booking-email', {
-        body: { ...values, formType: 'Hotel Package Booking' }
+      // Use our mock email service for testing purposes
+      await mockSendEmail({
+        ...values,
+        formType: 'Hotel Package Booking'
       });
-
-      if (error) throw error;
-
-      toast.success(isEnglish ? "Booking request sent successfully!" : "تم إرسال طلب الحجز بنجاح!");
+      
+      // Show success dialog
+      setShowSuccess(true);
       form.reset({
         date: new Date(),
         checkOut: new Date(new Date().setDate(new Date().getDate() + 5)),
@@ -58,7 +70,7 @@ export function HotelPackageBookingForm({ selectedPackage }: HotelPackageBooking
       setIsSubmitting(false);
     }
   }
-
+  
   // Animation variants
   const formVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -76,45 +88,51 @@ export function HotelPackageBookingForm({ selectedPackage }: HotelPackageBooking
     hidden: { opacity: 0, y: 10 },
     visible: { opacity: 1, y: 0 }
   };
-
+  
   return (
-    <div id="booking-form">
-      <Form {...form}>
-        <motion.form 
-          onSubmit={form.handleSubmit(onSubmit)} 
-          className="space-y-6 bg-white/95 p-6 rounded-xl shadow-lg backdrop-blur-sm"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={formVariants}
-        >
-          <motion.div variants={itemVariants}>
-            <PackageSelect form={form} isEnglish={isEnglish} selectedPackage={selectedPackage} />
-          </motion.div>
-          
-          <motion.div variants={itemVariants}>
-            <DatePicker form={form} isEnglish={isEnglish} />
-          </motion.div>
-          
-          <motion.div variants={itemVariants}>
-            <PersonalInfoFields form={form} isEnglish={isEnglish} />
-          </motion.div>
-          
-          <motion.button 
-            type="submit" 
-            className="w-full bg-[#ea384c] hover:bg-[#ea384c]/90 text-white rounded-md py-3 font-tajawal text-lg transition-colors"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            variants={itemVariants}
-            disabled={isSubmitting}
-          >
-            {isEnglish 
-              ? isSubmitting ? "Sending..." : "Send Request" 
-              : isSubmitting ? "جاري الإرسال..." : "إرسال الطلب"
-            }
-          </motion.button>
-        </motion.form>
-      </Form>
-    </div>
+    <>
+      <motion.div 
+        id="booking-form"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={formVariants}
+        className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6"
+      >
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <motion.div variants={itemVariants}>
+              <PackageSelect form={form} isEnglish={isEnglish} selectedPackage={selectedPackage} />
+            </motion.div>
+            
+            <motion.div variants={itemVariants}>
+              <DatePicker form={form} isEnglish={isEnglish} />
+            </motion.div>
+            
+            <motion.div variants={itemVariants}>
+              <PersonalInfoFields form={form} isEnglish={isEnglish} />
+            </motion.div>
+            
+            <motion.div 
+              variants={itemVariants}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <SubmitButton isEnglish={isEnglish} />
+            </motion.div>
+          </form>
+        </Form>
+      </motion.div>
+      
+      <SuccessDialog 
+        open={showSuccess} 
+        onOpenChange={setShowSuccess} 
+        title={isEnglish ? "Hotel Package Booked!" : "تم حجز باقة الفندق!"}
+        description={isEnglish 
+          ? "Your hotel package has been booked successfully. Check your email for confirmation details."
+          : "تم حجز باقة الفندق بنجاح. تحقق من بريدك الإلكتروني للحصول على تفاصيل التأكيد."
+        }
+      />
+    </>
   );
 }

@@ -11,7 +11,7 @@ export function SubmitButton({ isEnglish, isLoading = false }: SubmitButtonProps
   return (
     <Button 
       type="submit" 
-      className="w-full font-tajawal text-lg"
+      className="w-full bg-gradient-to-r from-[#33C3F0] to-blue-500 hover:from-[#33C3F0]/90 hover:to-blue-600 text-white font-tajawal text-lg py-6"
       disabled={isLoading}
     >
       {isLoading ? (
