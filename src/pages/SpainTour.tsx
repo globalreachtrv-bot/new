@@ -1,3 +1,4 @@
+
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -26,7 +27,7 @@ const SpainTour = () => {
         stars: 4,
         description: "Madrid - Barcelona\n\nBarcelona Hotel\nMadrid Hotel\nBreakfast for two\nTrain tickets for two",
         price: "$180/night",
-        images: ["/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"]
+        images: ["/lovable-uploads/cf7cf58e-7d73-4b81-b2ea-4294bfb50a02.png"]
       }, {
         title: "Package 2",
         stars: 4,
@@ -85,7 +86,7 @@ const SpainTour = () => {
         stars: 4,
         description: "مدريد - برشلونا\n\nفندق برشلونا\nفندق مدريد\nافطار لشخصين\nتذاكر قطار لشخصين",
         price: "$180/ليلة",
-        images: ["/lovable-uploads/f988a8a5-9e28-4d50-92b8-c9f09da495a3.png"]
+        images: ["/lovable-uploads/cf7cf58e-7d73-4b81-b2ea-4294bfb50a02.png"]
       }, {
         title: "باكج 2",
         stars: 4,
