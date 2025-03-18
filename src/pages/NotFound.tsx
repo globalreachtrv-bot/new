@@ -21,6 +21,8 @@ const NotFound = () => {
     // Log additional debugging information
     console.log("Current URL:", window.location.href);
     console.log("Current pathname:", location.pathname);
+    console.log("URL search params:", location.search);
+    console.log("Browser user agent:", navigator.userAgent);
     
     // Auto-redirect to homepage after 5 seconds
     timerRef.current = setInterval(() => {

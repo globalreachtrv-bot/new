@@ -17,6 +17,7 @@ import Visas from "./pages/Visas";
 import Cars from "./pages/Cars";
 import ContactUs from "./pages/Contact";
 import ItalyCruise from "./pages/ItalyCruise";
+import BarcelonaCruise from "./pages/BarcelonaCruise";
 import Index from "./pages/Index";
 import Packages from "./pages/Packages";
 import SwitzerlandTour from "./pages/SwitzerlandTour";
@@ -69,6 +70,7 @@ function App() {
           <Route path="/visas" element={<Visas />} />
           <Route path="/cars" element={<Cars />} />
           <Route path="/italy-cruise" element={<ItalyCruise />} />
+          <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
           <Route path="/package" element={<Packages />} />
           <Route path="/cruise" element={<ItalyCruise />} />
           <Route path="/switzerland-tour" element={<SwitzerlandTour />} />
