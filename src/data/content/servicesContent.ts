@@ -32,8 +32,8 @@ export const getServicesContent = (isEnglish: boolean) => ({
   package: {
     title: isEnglish ? "Travel Packages" : "الباقات السياحية",
     desc: isEnglish 
-      ? "Travel packages to Turkey - Bosnia and Herzegovina - Azerbaijan - Albania - Serbia - Georgia - Armenia"
-      : "باقات سفر تركيا - البوسنة والهرسك - اذربيجان - البانيا - صربيا - جورجيا - ارمينيا",
+      ? "America, Europe, Africa, Safari packages, and worldwide travel packages"
+      : "باكجات: امريكا ,اوربا , افريقيا ,باقات سفاري  , باكجات حول العالم",
     image: "/lovable-uploads/df340693-3e54-4a39-b8e2-b208d98e8565.png"
   }
 });
