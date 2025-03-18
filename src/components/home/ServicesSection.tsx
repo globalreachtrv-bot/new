@@ -84,26 +84,18 @@ export const ServicesSection = ({ text }: { text: any }) => {
           viewport={{ once: true, amount: 0.1 }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10"
         >
+          {/* Reordered: Package (Travel Packages) first from right */}
           <motion.div variants={itemVariants}>
             <ServiceCard
-              title={text.services.hotel.title}
-              description={text.services.hotel.desc}
-              icon={<Hotel className="w-8 h-8 text-[#33C3F0]" />}
-              onClick={() => handleServiceClick('special-requests')}
-              image={text.services.hotel.image}
+              title={text.services.package.title}
+              description={text.services.package.desc}
+              icon={<Package className="w-8 h-8 text-[#33C3F0]" />}
+              onClick={() => handleServiceClick('packages')}
+              image={text.services.package.image}
             />
           </motion.div>
           
-          <motion.div variants={itemVariants}>
-            <ServiceCard
-              title={text.services.flight.title}
-              description={text.services.flight.desc}
-              icon={<Ship className="w-8 h-8 text-[#33C3F0]" />}
-              onClick={() => handleServiceClick('cruises')}
-              image={text.services.flight.image}
-            />
-          </motion.div>
-          
+          {/* Reordered: Visa (Visas) second from right */}
           <motion.div variants={itemVariants}>
             <ServiceCard
               title={text.services.visa.title}
@@ -114,6 +106,7 @@ export const ServicesSection = ({ text }: { text: any }) => {
             />
           </motion.div>
           
+          {/* Car rental remains in middle */}
           <motion.div variants={itemVariants}>
             <ServiceCard
               title={text.services.car.title}
@@ -124,13 +117,25 @@ export const ServicesSection = ({ text }: { text: any }) => {
             />
           </motion.div>
           
+          {/* Flight (Cruise) moved to 4th position */}
           <motion.div variants={itemVariants}>
             <ServiceCard
-              title={text.services.package.title}
-              description={text.services.package.desc}
-              icon={<Package className="w-8 h-8 text-[#33C3F0]" />}
-              onClick={() => handleServiceClick('packages')}
-              image={text.services.package.image}
+              title={text.services.flight.title}
+              description={text.services.flight.desc}
+              icon={<Ship className="w-8 h-8 text-[#33C3F0]" />}
+              onClick={() => handleServiceClick('cruises')}
+              image={text.services.flight.image}
+            />
+          </motion.div>
+          
+          {/* Hotel (Special Requests) moved to 5th position */}
+          <motion.div variants={itemVariants}>
+            <ServiceCard
+              title={text.services.hotel.title}
+              description={text.services.hotel.desc}
+              icon={<Hotel className="w-8 h-8 text-[#33C3F0]" />}
+              onClick={() => handleServiceClick('special-requests')}
+              image={text.services.hotel.image}
             />
           </motion.div>
         </motion.div>
