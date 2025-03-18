@@ -7,6 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Fursan Travel - وكالة فرسان للسفر</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Base path for routing -->
+    <base href="/" />
     <!-- Additional meta tags to prevent caching -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
@@ -18,5 +20,28 @@
     <!-- Lovable script tag -->
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Vercel SPA redirect helper -->
+    <script>
+      // This helps ensure direct URLs work correctly in SPA
+      (function() {
+        var redirect = sessionStorage.redirect;
+        delete sessionStorage.redirect;
+        if (redirect && redirect !== location.href) {
+          console.log('Redirecting from saved path:', redirect);
+          history.replaceState(null, null, redirect);
+        }
+        
+        // Handle common route issues
+        const pathname = window.location.pathname;
+        const knownRoutes = [
+          '/contact-us', '/cruise', '/cars', '/visas', '/package', 
+          '/cairo-hotels', '/paris-offer', '/london-tour', '/moscow-offers'
+        ];
+        
+        if (pathname !== '/' && !pathname.includes('.')) {
+          console.log('Direct route access:', pathname);
+        }
+      })();
+    </script>
   </body>
 </html>

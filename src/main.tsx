@@ -53,6 +53,14 @@ window.addEventListener('popstate', (event) => {
   });
 });
 
+// Debug routing on initial load
+console.log('App initialized with route:', {
+  pathname: window.location.pathname,
+  search: window.location.search,
+  hash: window.location.hash,
+  href: window.location.href
+});
+
 // Create a version.txt file with the current timestamp in the public folder
 const versionElement = document.createElement('div');
 versionElement.id = 'app-version';

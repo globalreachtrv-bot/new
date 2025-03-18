@@ -1,5 +1,5 @@
 
-# SPA routing for all hosting providers - Send all routes to index.html
+# SPA routing for all hosting providers - Send all routes to index.html with 200 status
 /*    /index.html   200
 
 # Force full cache invalidation for HTML files
@@ -15,3 +15,14 @@
 /*.svg     200  public,max-age=86400
 /*.woff    200  public,max-age=86400
 /*.woff2   200  public,max-age=86400
+
+# Critical route paths that need explicit handling
+/contact-us      /index.html   200
+/cruise          /index.html   200
+/cars            /index.html   200
+/visas           /index.html   200
+/package         /index.html   200
+/cairo-hotels    /index.html   200
+/paris-offer     /index.html   200
+/london-tour     /index.html   200
+/moscow-offers   /index.html   200

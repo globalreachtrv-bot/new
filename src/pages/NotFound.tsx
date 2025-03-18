@@ -12,6 +12,7 @@ const NotFound = () => {
   const [countdown, setCountdown] = useState(5);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const [debugInfo, setDebugInfo] = useState<Record<string, any>>({});
+  const [routeAttempts, setRouteAttempts] = useState<string[]>([]);
 
   useEffect(() => {
     const path = location.pathname.replace(/^\/+|\/+$/g, '') || '/';
@@ -19,6 +20,22 @@ const NotFound = () => {
       "404 Error: User attempted to access non-existent route:",
       path
     );
+    
+    // Try to manually fix common route issues
+    const cleanPath = path.toLowerCase();
+    if (cleanPath === 'contact-us' || 
+        cleanPath === 'cruise' || 
+        cleanPath === 'cars' || 
+        cleanPath === 'visas' || 
+        cleanPath === 'package' || 
+        cleanPath === 'cairo-hotels' || 
+        cleanPath === 'paris-offer' || 
+        cleanPath === 'london-tour' || 
+        cleanPath === 'moscow-offers') {
+      console.log("Detected known route, attempting redirect to", `/${cleanPath}`);
+      navigate(`/${cleanPath}`, { replace: true });
+      return;
+    }
     
     // Collect debug information
     const debugData = {
@@ -30,10 +47,14 @@ const NotFound = () => {
       windowLocationOrigin: window.location.origin,
       windowLocationHost: window.location.host,
       deploymentEnv: process.env.NODE_ENV,
-      referrer: document.referrer || 'N/A'
+      referrer: document.referrer || 'N/A',
+      routerBasename: document.querySelector('base')?.getAttribute('href') || 'none'
     };
     
     setDebugInfo(debugData);
+    
+    // Record routing attempt for debugging
+    setRouteAttempts(prev => [...prev, path]);
     
     // Try to detect a valid route from the current path
     let suggestedRoute = '/';
@@ -50,7 +71,6 @@ const NotFound = () => {
       "/admin/bookings"
     ];
     
-    const cleanPath = path.toLowerCase();
     for (const route of knownRoutes) {
       const cleanRoute = route.replace(/^\/+|\/+$/g, '').toLowerCase();
       if (cleanPath === cleanRoute) {
@@ -66,7 +86,7 @@ const NotFound = () => {
           if (timerRef.current) {
             clearInterval(timerRef.current);
           }
-          navigate(suggestedRoute);
+          navigate(suggestedRoute, { replace: true });
           return 0;
         }
         return prev - 1;
@@ -103,7 +123,7 @@ const NotFound = () => {
     if (timerRef.current) {
       clearInterval(timerRef.current);
     }
-    navigate("/");
+    navigate("/", { replace: true });
   };
 
   const handleGoBack = () => {
@@ -111,6 +131,15 @@ const NotFound = () => {
       clearInterval(timerRef.current);
     }
     navigate(-1);
+  };
+
+  const handleRetryRoute = (route: string) => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+    }
+    // Make sure route starts with /
+    const fixedRoute = route.startsWith('/') ? route : `/${route}`;
+    navigate(fixedRoute, { replace: true });
   };
 
   return (
@@ -142,6 +171,26 @@ const NotFound = () => {
             الرجوع للصفحة السابقة
           </Button>
         </div>
+        
+        {routeAttempts.length > 0 && (
+          <div className="mt-4 text-center">
+            <p className="text-sm text-gray-300 mb-2">روابط سريعة:</p>
+            <div className="flex flex-wrap gap-2 justify-center">
+              {['/contact-us', '/cruise', '/cars', '/visas', '/package', '/cairo-hotels'].map(route => (
+                <Button 
+                  key={route}
+                  size="sm" 
+                  variant="secondary"
+                  className="text-xs"
+                  onClick={() => handleRetryRoute(route)}
+                >
+                  {route}
+                </Button>
+              ))}
+            </div>
+          </div>
+        )}
+        
         <div className="mt-6 text-left bg-black/20 p-4 rounded text-xs text-gray-300 font-mono overflow-auto max-h-48">
           <p>Debug Info:</p>
           <p>Path: {location.pathname}</p>
@@ -150,6 +199,7 @@ const NotFound = () => {
           <p>Deployment: {process.env.NODE_ENV}</p>
           <p>Time: {new Date().toLocaleTimeString()}</p>
           <p>Referrer: {document.referrer || 'N/A'}</p>
+          <p>Route Attempts: {routeAttempts.join(', ')}</p>
         </div>
       </div>
     </div>
