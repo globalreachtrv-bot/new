@@ -18,9 +18,9 @@ const NotFound = () => {
       location.pathname
     );
     
-    // Attempt to clean and reconstruct a valid URL
-    const path = location.pathname.replace(/\/+/g, '/').replace(/^\/|\/$/g, '');
-    console.log("Cleaned path:", path);
+    // Log additional debugging information
+    console.log("Current URL:", window.location.href);
+    console.log("Current pathname:", location.pathname);
     
     // Auto-redirect to homepage after 5 seconds
     timerRef.current = setInterval(() => {

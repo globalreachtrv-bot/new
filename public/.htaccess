@@ -6,8 +6,7 @@ RewriteEngine On
 # and it's not for a static file, rewrite to index.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_URI} !\.(?:css|js|jpg|jpeg|png|gif|ico|svg|woff|woff2|ttf|eot|map)$ [NC]
-RewriteRule ^(.*)$ index.html [QSA,L]
+RewriteRule ^(.*)$ /index.html [L,QSA]
 
 # Set headers to prevent caching for HTML files
 <FilesMatch "\.html$">
