@@ -33,7 +33,7 @@ const SpainTour = () => {
         stars: 4,
         description: "Madrid - Valencia - Barcelona\n\nAirport car pickup\nMadrid Hotel\nValencia Hotel\nBarcelona Hotel\nBreakfast for two",
         price: "$165/night",
-        images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"]
+        images: ["/lovable-uploads/bc05f31f-5837-41b9-8de9-db2cf7d21212.png"]
       }, {
         title: "Package 3",
         stars: 4,
@@ -92,7 +92,7 @@ const SpainTour = () => {
         stars: 4,
         description: "مدريد - بالنسيا- برشلونا\n\nسياره من المطار\nفندق مدريد\nفندق بالنسيا\nفندق برشلونا\nافطار لشخصين",
         price: "$165/ليلة",
-        images: ["/lovable-uploads/af6d62f8-5f14-4737-a244-ff22f63db702.png"]
+        images: ["/lovable-uploads/bc05f31f-5837-41b9-8de9-db2cf7d21212.png"]
       }, {
         title: "باكج 3",
         stars: 4,
