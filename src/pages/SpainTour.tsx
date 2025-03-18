@@ -39,7 +39,7 @@ const SpainTour = () => {
         stars: 4,
         description: "Andalusia\nMadrid - Seville - Marbella - Granada\nAirport car pickup\nMadrid Hotel\nSeville Hotel\nMarbella Hotel\nGranada Hotel\nBreakfast for two",
         price: "$175/night",
-        images: ["/lovable-uploads/b2fc7451-0f46-4450-a39e-9043f7477bec.png"]
+        images: ["/lovable-uploads/5a5c2448-0b2d-4144-b842-a8093e092a4d.png"]
       }, {
         title: "Package 4",
         stars: 4,
@@ -98,7 +98,7 @@ const SpainTour = () => {
         stars: 4,
         description: "مدريد - اشبيليه - ماربيا - غرناطه\nسياره من المطار\nفندق مدريد\nفندق اشبيليه\nفندق ماربيا\nفندق غرناطه\nافطار لشخصين",
         price: "$175/ليلة",
-        images: ["/lovable-uploads/b2fc7451-0f46-4450-a39e-9043f7477bec.png"]
+        images: ["/lovable-uploads/5a5c2448-0b2d-4144-b842-a8093e092a4d.png"]
       }, {
         title: "باكج 4",
         stars: 4,
