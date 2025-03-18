@@ -33,6 +33,7 @@ import ParisOffer from "./pages/ParisOffer";
 import Admin from "./pages/Admin";
 import AdminHome from "./pages/AdminHome";
 import AdminBookings from "./pages/AdminBookings";
+import NotFound from "./pages/NotFound";
 
 // Create the context with default Arabic values
 export const LanguageContext = createContext({
@@ -84,6 +85,8 @@ function App() {
           <Route path="/admin" element={<Admin />} />
           <Route path="/admin/home" element={<AdminHome />} />
           <Route path="/admin/bookings" element={<AdminBookings />} />
+          {/* Add a catch-all route for 404 errors */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
       <Toaster />
