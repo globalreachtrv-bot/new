@@ -31,3 +31,15 @@ FileETag None
 
 # Enable Keep-Alive for better performance
 Header set Connection keep-alive
+
+# Additional rules for Rewriting URLs
+# Explicitly handle routes that were giving 404 errors
+RewriteRule ^contact-us/?$ /index.html [L]
+RewriteRule ^cruise/?$ /index.html [L]
+RewriteRule ^cars/?$ /index.html [L]
+RewriteRule ^visas/?$ /index.html [L]
+RewriteRule ^package/?$ /index.html [L]
+RewriteRule ^cairo-hotels/?$ /index.html [L]
+RewriteRule ^paris-offer/?$ /index.html [L]
+RewriteRule ^london-tour/?$ /index.html [L]
+RewriteRule ^moscow-offers/?$ /index.html [L]

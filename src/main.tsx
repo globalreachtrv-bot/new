@@ -17,9 +17,12 @@ if ('caches' in window) {
   });
 }
 
+// Clear localStorage items that might be causing issues
+localStorage.removeItem('react-router-location');
+
 // Add event listener to detect when new versions are available
 window.addEventListener('load', () => {
-  // Check every 2 minutes for new deployments
+  // Check every minute for new deployments
   setInterval(() => {
     fetch(`/version.txt?t=${new Date().getTime()}`, {
       cache: 'no-store',
@@ -38,7 +41,16 @@ window.addEventListener('load', () => {
         }
       })
       .catch(err => console.log('Version check error:', err));
-  }, 120000); // 2 minutes
+  }, 60000); // 1 minute
+});
+
+// Add debugging for routing issues
+window.addEventListener('popstate', (event) => {
+  console.log('Navigation occurred:', {
+    state: event.state,
+    location: window.location.href,
+    timestamp: new Date().toISOString()
+  });
 });
 
 // Create a version.txt file with the current timestamp in the public folder

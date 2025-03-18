@@ -1,11 +1,11 @@
 
-# SPA routing - Redirect all paths to index.html with a 200 status code
+# SPA routing for all hosting providers - Send all routes to index.html
 /*    /index.html   200
 
-# Force cache invalidation for HTML files
+# Force full cache invalidation for HTML files
 /*.html   /index.html   200   Cache-Control: no-store, no-cache, must-revalidate, max-age=0
 
-# Enable better caching for static assets
+# Enable caching for static assets
 /static/*  200  public,max-age=86400
 /assets/*  200  public,max-age=86400
 /*.js      200  public,max-age=86400
