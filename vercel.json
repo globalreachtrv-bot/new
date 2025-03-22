@@ -1,9 +1,28 @@
 
 {
+  "version": 2,
   "routes": [
     { "src": "/(.*\\.(js|css|png|jpg|jpeg|svg|woff|woff2))", "dest": "/$1", "headers": { "Cache-Control": "public, max-age=86400" } },
     { "src": "/(.*\\.(html))", "dest": "/$1", "headers": { "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0" } },
-    { "src": "/(.*)", "dest": "/index.html" }
+    { "handle": "filesystem" },
+    { "src": "/contact-us", "dest": "/index.html", "status": 200 },
+    { "src": "/cruise", "dest": "/index.html", "status": 200 },
+    { "src": "/cars", "dest": "/index.html", "status": 200 },
+    { "src": "/visas", "dest": "/index.html", "status": 200 },
+    { "src": "/package", "dest": "/index.html", "status": 200 },
+    { "src": "/cairo-hotels", "dest": "/index.html", "status": 200 },
+    { "src": "/paris-offer", "dest": "/index.html", "status": 200 },
+    { "src": "/london-tour", "dest": "/index.html", "status": 200 },
+    { "src": "/moscow-offers", "dest": "/index.html", "status": 200 },
+    { "src": "/mauritius-magic", "dest": "/index.html", "status": 200 },
+    { "src": "/about-us", "dest": "/index.html", "status": 200 },
+    { "src": "/thailand-packages", "dest": "/index.html", "status": 200 },
+    { "src": "/russia-tour", "dest": "/index.html", "status": 200 },
+    { "src": "/italy-tour", "dest": "/index.html", "status": 200 },
+    { "src": "/malaysia-packages", "dest": "/index.html", "status": 200 },
+    { "src": "/poland-tour", "dest": "/index.html", "status": 200 },
+    { "src": "/special-requests", "dest": "/index.html", "status": 200 },
+    { "src": "/(.*)", "dest": "/index.html", "status": 200 }
   ],
   "headers": [
     {

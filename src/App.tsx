@@ -1,6 +1,6 @@
 
-import { createContext, useState } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { createContext, useState, useEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 import CairoHotels from "./pages/CairoHotels";
 import MauritiusMagic from "./pages/MauritiusMagic";
@@ -36,6 +36,23 @@ import AdminHome from "./pages/AdminHome";
 import AdminBookings from "./pages/AdminBookings";
 import NotFound from "./pages/NotFound";
 
+// Route debugging component
+const RouteLogger = () => {
+  const location = useLocation();
+  
+  useEffect(() => {
+    console.log("Route changed:", {
+      pathname: location.pathname,
+      search: location.search,
+      hash: location.hash,
+      state: location.state,
+      timestamp: new Date().toISOString(),
+    });
+  }, [location]);
+  
+  return null;
+};
+
 // Create the context with default Arabic values
 export const LanguageContext = createContext({
   isEnglish: false,
@@ -49,10 +66,18 @@ function App() {
   // Set HTML direction to RTL for Arabic
   document.documentElement.dir = 'rtl';
   document.documentElement.lang = 'ar';
+  
+  // Add version information for debugging
+  useEffect(() => {
+    console.log("App version:", "1.0.6");
+    console.log("Environment:", process.env.NODE_ENV);
+    console.log("Base URL:", document.querySelector('base')?.getAttribute('href') || '/');
+  }, []);
 
   return (
     <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
       <BrowserRouter>
+        <RouteLogger />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/cairo-hotels" element={<CairoHotels />} />

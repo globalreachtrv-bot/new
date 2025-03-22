@@ -35,11 +35,23 @@
         const pathname = window.location.pathname;
         const knownRoutes = [
           '/contact-us', '/cruise', '/cars', '/visas', '/package', 
-          '/cairo-hotels', '/paris-offer', '/london-tour', '/moscow-offers'
+          '/cairo-hotels', '/paris-offer', '/london-tour', '/moscow-offers',
+          '/mauritius-magic', '/about-us', '/thailand-packages', '/russia-tour',
+          '/italy-tour', '/malaysia-packages', '/poland-tour', '/special-requests',
+          '/barcelona-cruise', '/switzerland-tour', '/austria-tour', '/czech-tour',
+          '/spain-tour', '/vietnam-tour', '/maldives-offer', '/bali-magic',
+          '/seychelles-magic', '/indonesia-packages', '/singapore-packages',
+          '/admin', '/admin/home', '/admin/bookings'
         ];
         
         if (pathname !== '/' && !pathname.includes('.')) {
           console.log('Direct route access:', pathname);
+          // Check if we need to normalize the route
+          if (!pathname.startsWith('/')) {
+            let normalizedPath = '/' + pathname;
+            console.log('Normalizing path to:', normalizedPath);
+            history.replaceState(null, null, normalizedPath);
+          }
         }
       })();
     </script>

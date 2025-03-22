@@ -3,10 +3,12 @@
 RewriteEngine On
 RewriteBase /
 
+# If the URL contains a period (likely a file), skip the rewrite
+RewriteCond %{REQUEST_URI} !\\.[a-zA-Z0-9]{2,4}$
 # If the request is not for an existing file or directory
-# then rewrite to index.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
+# Rewrite to index.html
 RewriteRule ^ index.html [L,QSA]
 
 # Set headers to prevent caching for HTML files
@@ -67,3 +69,9 @@ RewriteRule ^singapore-packages/?$ /index.html [L]
 RewriteRule ^admin/?$ /index.html [L]
 RewriteRule ^admin/home/?$ /index.html [L]
 RewriteRule ^admin/bookings/?$ /index.html [L]
+
+# If request is for root, serve index.html directly
+RewriteRule ^$ index.html [L]
+
+# Help user agents (browsers/crawlers) understand this is an SPA
+Header set Link "</index.html>; rel=preload; as=document"

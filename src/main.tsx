@@ -58,7 +58,8 @@ console.log('App initialized with route:', {
   pathname: window.location.pathname,
   search: window.location.search,
   hash: window.location.hash,
-  href: window.location.href
+  href: window.location.href,
+  baseUrl: document.querySelector('base')?.getAttribute('href')
 });
 
 // Create a version.txt file with the current timestamp in the public folder
@@ -67,6 +68,24 @@ versionElement.id = 'app-version';
 versionElement.style.display = 'none';
 versionElement.textContent = timestamp.toString();
 document.body.appendChild(versionElement);
+
+// Fix for history API and base tag issues
+const originalPushState = history.pushState;
+history.pushState = function(state, title, url) {
+  if (url && typeof url === 'string') {
+    // Add base path if needed
+    if (url.startsWith('/') && !url.startsWith('//')) {
+      // Make sure URL doesn't get double-slashed
+      const baseHref = document.querySelector('base')?.getAttribute('href') || '/';
+      const basePath = baseHref.endsWith('/') ? baseHref.slice(0, -1) : baseHref;
+      if (basePath !== '/') {
+        url = basePath + url;
+      }
+    }
+  }
+  console.log('pushState called with:', { state, title, url });
+  return originalPushState.call(this, state, title, url);
+};
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
