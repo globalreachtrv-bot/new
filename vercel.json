@@ -2,6 +2,7 @@
 {
   "version": 2,
   "routes": [
+    { "src": "/version.txt", "dest": "/version.txt", "headers": { "Cache-Control": "no-cache, no-store, must-revalidate, max-age=0" } },
     { "src": "/(.*\\.(js|css|png|jpg|jpeg|svg|woff|woff2))", "dest": "/$1", "headers": { "Cache-Control": "public, max-age=86400" } },
     { "src": "/(.*\\.(html))", "dest": "/$1", "headers": { "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0" } },
     { "handle": "filesystem" },
@@ -22,6 +23,20 @@
     { "src": "/malaysia-packages", "dest": "/index.html", "status": 200 },
     { "src": "/poland-tour", "dest": "/index.html", "status": 200 },
     { "src": "/special-requests", "dest": "/index.html", "status": 200 },
+    { "src": "/barcelona-cruise", "dest": "/index.html", "status": 200 },
+    { "src": "/switzerland-tour", "dest": "/index.html", "status": 200 },
+    { "src": "/austria-tour", "dest": "/index.html", "status": 200 },
+    { "src": "/czech-tour", "dest": "/index.html", "status": 200 },
+    { "src": "/spain-tour", "dest": "/index.html", "status": 200 },
+    { "src": "/vietnam-tour", "dest": "/index.html", "status": 200 },
+    { "src": "/maldives-offer", "dest": "/index.html", "status": 200 },
+    { "src": "/bali-magic", "dest": "/index.html", "status": 200 },
+    { "src": "/seychelles-magic", "dest": "/index.html", "status": 200 },
+    { "src": "/indonesia-packages", "dest": "/index.html", "status": 200 },
+    { "src": "/singapore-packages", "dest": "/index.html", "status": 200 },
+    { "src": "/admin", "dest": "/index.html", "status": 200 },
+    { "src": "/admin/home", "dest": "/index.html", "status": 200 },
+    { "src": "/admin/bookings", "dest": "/index.html", "status": 200 },
     { "src": "/(.*)", "dest": "/index.html", "status": 200 }
   ],
   "headers": [
@@ -51,6 +66,23 @@
           "value": "text/html"
         }
       ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, max-age=0"
+        },
+        {
+          "key": "Pragma",
+          "value": "no-cache"
+        },
+        {
+          "key": "Expires",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "source": "/version.txt",
       "headers": [
         {
           "key": "Cache-Control",

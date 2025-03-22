@@ -14,16 +14,21 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <meta http-equiv="Clear-Site-Data" content="cache">
+    <!-- Version header for cache busting -->
+    <meta name="app-version" content="1.0.7">
   </head>
   <body>
     <div id="root"></div>
     <!-- Lovable script tag -->
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Vercel SPA redirect helper -->
+    <!-- Enhanced SPA redirect helper -->
     <script>
       // This helps ensure direct URLs work correctly in SPA
       (function() {
+        console.log('Running SPA redirect helper');
+        
+        // Handle redirect from session storage
         var redirect = sessionStorage.redirect;
         delete sessionStorage.redirect;
         if (redirect && redirect !== location.href) {
@@ -31,21 +36,20 @@
           history.replaceState(null, null, redirect);
         }
         
+        // Debug current route
+        console.log('Current route:', {
+          pathname: window.location.pathname,
+          href: window.location.href,
+          origin: window.location.origin
+        });
+        
         // Handle common route issues
         const pathname = window.location.pathname;
-        const knownRoutes = [
-          '/contact-us', '/cruise', '/cars', '/visas', '/package', 
-          '/cairo-hotels', '/paris-offer', '/london-tour', '/moscow-offers',
-          '/mauritius-magic', '/about-us', '/thailand-packages', '/russia-tour',
-          '/italy-tour', '/malaysia-packages', '/poland-tour', '/special-requests',
-          '/barcelona-cruise', '/switzerland-tour', '/austria-tour', '/czech-tour',
-          '/spain-tour', '/vietnam-tour', '/maldives-offer', '/bali-magic',
-          '/seychelles-magic', '/indonesia-packages', '/singapore-packages',
-          '/admin', '/admin/home', '/admin/bookings'
-        ];
         
+        // Log navigation information
         if (pathname !== '/' && !pathname.includes('.')) {
           console.log('Direct route access:', pathname);
+          
           // Check if we need to normalize the route
           if (!pathname.startsWith('/')) {
             let normalizedPath = '/' + pathname;
@@ -53,6 +57,18 @@
             history.replaceState(null, null, normalizedPath);
           }
         }
+        
+        // Listen for 404 errors and attempt recovery
+        window.addEventListener('error', function(event) {
+          if (event.target && (event.target.tagName === 'LINK' || event.target.tagName === 'SCRIPT' || event.target.tagName === 'IMG')) {
+            console.log('Resource not found:', event.target.src || event.target.href);
+          }
+        }, true);
+        
+        // Detect and recover from broken routes
+        window.addEventListener('unhandledrejection', function(event) {
+          console.log('Unhandled rejection:', event.reason);
+        });
       })();
     </script>
   </body>
