@@ -84,6 +84,25 @@ versionElement.textContent = timestamp.toString();
 document.body.appendChild(versionElement);
 console.log('Version element added to DOM');
 
+// Define the normalizeRoute function on the window object
+window.normalizeRoute = function(path: string): string {
+  const baseHref = document.querySelector('base')?.getAttribute('href') || '/';
+  const basePath = baseHref.endsWith('/') ? baseHref.slice(0, -1) : baseHref;
+  
+  // Remove the base path if it's at the beginning of the route
+  if (basePath !== '/' && path.startsWith(basePath)) {
+    path = path.slice(basePath.length);
+  }
+  
+  // Ensure path starts with /
+  if (!path.startsWith('/')) {
+    path = '/' + path;
+  }
+  
+  console.log('Normalized route:', { original: window.location.pathname, normalized: path });
+  return path;
+};
+
 // Fix for history API and base tag issues
 const originalPushState = history.pushState;
 history.pushState = function(state, title, url) {
@@ -101,25 +120,6 @@ history.pushState = function(state, title, url) {
   }
   console.log('pushState called with:', { state, title, url });
   return originalPushState.call(this, state, title, url);
-};
-
-// Route normalization helper
-window.normalizeRoute = function(path) {
-  const baseHref = document.querySelector('base')?.getAttribute('href') || '/';
-  const basePath = baseHref.endsWith('/') ? baseHref.slice(0, -1) : baseHref;
-  
-  // Remove the base path if it's at the beginning of the route
-  if (basePath !== '/' && path.startsWith(basePath)) {
-    path = path.slice(basePath.length);
-  }
-  
-  // Ensure path starts with /
-  if (!path.startsWith('/')) {
-    path = '/' + path;
-  }
-  
-  console.log('Normalized route:', { original: window.location.pathname, normalized: path });
-  return path;
 };
 
 createRoot(document.getElementById("root")!).render(
