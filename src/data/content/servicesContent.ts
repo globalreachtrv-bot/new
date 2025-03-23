@@ -13,7 +13,7 @@ export const getServicesContent = (isEnglish: boolean) => ({
     desc: isEnglish 
       ? "Hotels in Mecca, Medina, Istanbul, Dubai"
       : "فنادق مكة, المدينة, اسطنبول, دبي",
-    image: "/lovable-uploads/bf2bd9be-44d7-4a86-81a5-14be3ea526b6.png"
+    image: "/lovable-uploads/d4b55e14-75ea-4967-aa62-40d520deb5ae.png"
   },
   flight: {
     title: isEnglish ? "Cruise Trips" : "رحلات كروز",
