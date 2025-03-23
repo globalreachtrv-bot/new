@@ -8,6 +8,13 @@ export const getServicesContent = (isEnglish: boolean) => ({
       : "فلل ماربيا - منتجعات - بيوت ريفيه - كوخ",
     image: "/lovable-uploads/617b5d93-d509-4ed2-ad63-77cfe55a110c.png"
   },
+  featuredHotels: {
+    title: isEnglish ? "Featured Hotels" : "فنادق مميزه",
+    desc: isEnglish 
+      ? "Hotels in Mecca, Medina, Istanbul, Dubai"
+      : "فنادق مكة, المدينة, اسطنبول, دبي",
+    image: "/lovable-uploads/bf2bd9be-44d7-4a86-81a5-14be3ea526b6.png"
+  },
   flight: {
     title: isEnglish ? "Cruise Trips" : "رحلات كروز",
     desc: isEnglish 
