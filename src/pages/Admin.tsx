@@ -42,7 +42,22 @@ const Admin = () => {
             </Button>
           </Card>
 
-          {/* Removed Bookings Management Card */}
+          <Card className="p-6">
+            <h2 className="text-xl font-bold text-primary font-tajawal mb-4">
+              {isEnglish ? "Bookings Management" : "إدارة الحجوزات"}
+            </h2>
+            <p className="text-gray-600 mb-4 font-tajawal">
+              {isEnglish 
+                ? "View and manage all booking requests" 
+                : "عرض وإدارة جميع طلبات الحجز"}
+            </p>
+            <Button 
+              className="w-full font-tajawal"
+              onClick={() => navigate("/admin/bookings")}
+            >
+              {isEnglish ? "View Bookings" : "عرض الحجوزات"}
+            </Button>
+          </Card>
 
           <Card className="p-6">
             <h2 className="text-xl font-bold text-primary font-tajawal mb-4">
