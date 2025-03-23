@@ -1,10 +1,9 @@
-
 import { useContext, useEffect, useState } from "react";
 import { LanguageContext } from "@/App";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Plus, Save, Trash2, AlertCircle, Info } from "lucide-react";
+import { Plus, Save, Trash2, AlertCircle, Info, Loader2 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
