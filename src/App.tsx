@@ -1,4 +1,3 @@
-
 import { createContext, useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
@@ -31,11 +30,11 @@ import SeychellesMagic from "./pages/SeychellesMagic";
 import IndonesiaPackages from "./pages/IndonesiaPackages";
 import SingaporePackages from "./pages/SingaporePackages";
 import ParisOffer from "./pages/ParisOffer";
+import FeaturedHotels from "./pages/FeaturedHotels";
 import Admin from "./pages/Admin";
 import AdminHome from "./pages/AdminHome";
 import NotFound from "./pages/NotFound";
 
-// Route debugging component
 const RouteLogger = () => {
   const location = useLocation();
   
@@ -52,21 +51,17 @@ const RouteLogger = () => {
   return null;
 };
 
-// Create the context with default Arabic values
 export const LanguageContext = createContext({
   isEnglish: false,
   setIsEnglish: (value: boolean) => {}
 });
 
 function App() {
-  // Always set isEnglish to false and don't allow changing it
   const [isEnglish, setIsEnglish] = useState(false);
 
-  // Set HTML direction to RTL for Arabic
   document.documentElement.dir = 'rtl';
   document.documentElement.lang = 'ar';
   
-  // Add version information for debugging
   useEffect(() => {
     console.log("App version:", "1.0.6");
     console.log("Environment:", process.env.NODE_ENV);
@@ -108,12 +103,11 @@ function App() {
           <Route path="/indonesia-packages" element={<IndonesiaPackages />} />
           <Route path="/singapore-packages" element={<SingaporePackages />} />
           <Route path="/paris-offer" element={<ParisOffer />} />
+          <Route path="/featured-hotels" element={<FeaturedHotels />} />
           
-          {/* Admin Routes */}
           <Route path="/admin" element={<Admin />} />
           <Route path="/admin/home" element={<AdminHome />} />
           
-          {/* Add a catch-all route for 404 errors */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
