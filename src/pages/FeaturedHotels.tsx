@@ -3,12 +3,13 @@ import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { PageBanner } from "@/components/cairo/PageBanner";
-import { HotelSection } from "@/components/cairo/HotelSection";
+import { FeaturedHotelSection } from "@/components/cairo/FeaturedHotelSection";
 import { BookingFormSection } from "@/components/cairo/BookingFormSection";
 import { FooterSection } from "@/components/home/FooterSection";
+import { FeaturedHotel } from "@/types/featuredHotel";
 
 // Hotel data
-const getMeccaHotels = (isEnglish: boolean) => [
+const getMeccaHotels = (isEnglish: boolean): FeaturedHotel[] => [
   {
     id: "mecca-1",
     title: isEnglish ? "Makkah Millennium Hotel" : "فندق ميلينيوم مكة",
@@ -50,7 +51,7 @@ const getMeccaHotels = (isEnglish: boolean) => [
   },
 ];
 
-const getMedinaHotels = (isEnglish: boolean) => [
+const getMedinaHotels = (isEnglish: boolean): FeaturedHotel[] => [
   {
     id: "medina-1",
     title: isEnglish ? "Dar Al Taqwa Hotel" : "فندق دار التقوى",
@@ -79,7 +80,7 @@ const getMedinaHotels = (isEnglish: boolean) => [
   },
 ];
 
-const getIstanbulHotels = (isEnglish: boolean) => [
+const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   {
     id: "istanbul-1",
     title: isEnglish ? "Four Seasons Bosphorus" : "فور سيزونز البوسفور",
@@ -121,7 +122,7 @@ const getIstanbulHotels = (isEnglish: boolean) => [
   },
 ];
 
-const getDubaiHotels = (isEnglish: boolean) => [
+const getDubaiHotels = (isEnglish: boolean): FeaturedHotel[] => [
   {
     id: "dubai-1",
     title: isEnglish ? "Burj Al Arab" : "برج العرب",
@@ -200,7 +201,7 @@ const FeaturedHotels = () => {
 
       <main className="container mx-auto px-4 py-16">
         {/* Mecca Hotels Section */}
-        <HotelSection 
+        <FeaturedHotelSection 
           title={isEnglish ? "Mecca Hotels" : "فنادق مكة المكرمة"}
           hotels={meccaHotels}
           filteredHotels={meccaHotels}
@@ -211,7 +212,7 @@ const FeaturedHotels = () => {
         />
         
         {/* Medina Hotels Section */}
-        <HotelSection 
+        <FeaturedHotelSection 
           title={isEnglish ? "Medina Hotels" : "فنادق المدينة المنورة"}
           hotels={medinaHotels}
           filteredHotels={medinaHotels}
@@ -222,7 +223,7 @@ const FeaturedHotels = () => {
         />
 
         {/* Istanbul Hotels Section */}
-        <HotelSection 
+        <FeaturedHotelSection 
           title={isEnglish ? "Istanbul Hotels" : "فنادق اسطنبول"}
           hotels={istanbulHotels}
           filteredHotels={istanbulHotels}
@@ -233,7 +234,7 @@ const FeaturedHotels = () => {
         />
 
         {/* Dubai Hotels Section */}
-        <HotelSection 
+        <FeaturedHotelSection 
           title={isEnglish ? "Dubai Hotels" : "فنادق دبي"}
           hotels={dubaiHotels}
           filteredHotels={dubaiHotels}

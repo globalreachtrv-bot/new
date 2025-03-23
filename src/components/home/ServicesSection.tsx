@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../../App";
@@ -16,8 +15,7 @@ export const ServicesSection = ({ text }: { text: any }) => {
         navigate('/special-requests');
         break;
       case 'featured-hotels':
-        // Open in a new tab
-        window.open('/cairo-hotels', '_blank');
+        navigate('/featured-hotels');
         break;
       case 'cruises':
         navigate('/barcelona-cruise');
@@ -88,7 +86,6 @@ export const ServicesSection = ({ text }: { text: any }) => {
           viewport={{ once: true, amount: 0.1 }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10"
         >
-          {/* Reordered: Package (Travel Packages) first from right */}
           <motion.div variants={itemVariants}>
             <ServiceCard
               title={text.services.package.title}
@@ -99,7 +96,6 @@ export const ServicesSection = ({ text }: { text: any }) => {
             />
           </motion.div>
           
-          {/* Reordered: Visa (Visas) second from right */}
           <motion.div variants={itemVariants}>
             <ServiceCard
               title={text.services.visa.title}
@@ -110,7 +106,6 @@ export const ServicesSection = ({ text }: { text: any }) => {
             />
           </motion.div>
           
-          {/* Car rental remains in middle */}
           <motion.div variants={itemVariants}>
             <ServiceCard
               title={text.services.car.title}
@@ -121,7 +116,6 @@ export const ServicesSection = ({ text }: { text: any }) => {
             />
           </motion.div>
           
-          {/* Flight (Cruise) moved to 4th position */}
           <motion.div variants={itemVariants}>
             <ServiceCard
               title={text.services.flight.title}
@@ -132,7 +126,6 @@ export const ServicesSection = ({ text }: { text: any }) => {
             />
           </motion.div>
           
-          {/* Featured Hotels new service card */}
           <motion.div variants={itemVariants}>
             <ServiceCard
               title={text.services.featuredHotels.title}
@@ -143,7 +136,6 @@ export const ServicesSection = ({ text }: { text: any }) => {
             />
           </motion.div>
           
-          {/* Hotel (Special Requests) moved to 6th position */}
           <motion.div variants={itemVariants}>
             <ServiceCard
               title={text.services.hotel.title}
