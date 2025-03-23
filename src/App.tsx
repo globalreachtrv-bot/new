@@ -33,7 +33,6 @@ import SingaporePackages from "./pages/SingaporePackages";
 import ParisOffer from "./pages/ParisOffer";
 import Admin from "./pages/Admin";
 import AdminHome from "./pages/AdminHome";
-import AdminBookings from "./pages/AdminBookings";
 import NotFound from "./pages/NotFound";
 
 // Route debugging component
@@ -109,9 +108,11 @@ function App() {
           <Route path="/indonesia-packages" element={<IndonesiaPackages />} />
           <Route path="/singapore-packages" element={<SingaporePackages />} />
           <Route path="/paris-offer" element={<ParisOffer />} />
+          
+          {/* Admin Routes */}
           <Route path="/admin" element={<Admin />} />
           <Route path="/admin/home" element={<AdminHome />} />
-          <Route path="/admin/bookings" element={<AdminBookings />} />
+          
           {/* Add a catch-all route for 404 errors */}
           <Route path="*" element={<NotFound />} />
         </Routes>

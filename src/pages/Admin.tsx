@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useContext } from "react";
 import { LanguageContext } from "@/App";
-import { HomeIcon, Users, FileText, Settings } from "lucide-react";
+import { HomeIcon, FileText, Settings, Database } from "lucide-react";
 
 const Admin = () => {
   const navigate = useNavigate();
@@ -24,7 +24,7 @@ const Admin = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Homepage Management Card */}
-          <Card className="p-6">
+          <Card className="p-6 hover:shadow-lg transition-shadow">
             <h2 className="text-xl font-bold text-primary font-tajawal mb-4">
               {isEnglish ? "Homepage Management" : "إدارة الصفحة الرئيسية"}
             </h2>
@@ -34,7 +34,7 @@ const Admin = () => {
                 : "إدارة محتوى وأقسام الصفحة الرئيسية"}
             </p>
             <Button 
-              className="w-full font-tajawal flex items-center gap-2"
+              className="w-full font-tajawal flex items-center gap-2 justify-center"
               onClick={() => navigate("/admin/home")}
             >
               <HomeIcon className="w-5 h-5" />
@@ -42,42 +42,27 @@ const Admin = () => {
             </Button>
           </Card>
 
-          <Card className="p-6">
+          <Card className="p-6 hover:shadow-lg transition-shadow">
             <h2 className="text-xl font-bold text-primary font-tajawal mb-4">
-              {isEnglish ? "Bookings Management" : "إدارة الحجوزات"}
+              {isEnglish ? "News Ticker Settings" : "إعدادات شريط الأخبار"}
             </h2>
             <p className="text-gray-600 mb-4 font-tajawal">
               {isEnglish 
-                ? "View and manage all booking requests" 
-                : "عرض وإدارة جميع طلبات الحجز"}
+                ? "Update news ticker content and settings" 
+                : "تحديث محتوى وإعدادات شريط الأخبار"}
             </p>
             <Button 
-              className="w-full font-tajawal"
-              onClick={() => navigate("/admin/bookings")}
+              className="w-full font-tajawal flex items-center gap-2 justify-center"
+              onClick={() => {
+                navigate("/admin/home", { state: { defaultTab: "news" } });
+              }}
             >
-              {isEnglish ? "View Bookings" : "عرض الحجوزات"}
+              <Database className="w-5 h-5" />
+              {isEnglish ? "News Ticker Settings" : "إعدادات شريط الأخبار"}
             </Button>
           </Card>
 
-          <Card className="p-6">
-            <h2 className="text-xl font-bold text-primary font-tajawal mb-4">
-              {isEnglish ? "User Management" : "إدارة المستخدمين"}
-            </h2>
-            <p className="text-gray-600 mb-4 font-tajawal">
-              {isEnglish 
-                ? "Manage user accounts and permissions" 
-                : "إدارة حسابات وصلاحيات المستخدمين"}
-            </p>
-            <Button 
-              className="w-full font-tajawal flex items-center gap-2"
-              onClick={() => navigate("/admin/users")}
-            >
-              <Users className="w-5 h-5" />
-              {isEnglish ? "Manage Users" : "إدارة المستخدمين"}
-            </Button>
-          </Card>
-
-          <Card className="p-6">
+          <Card className="p-6 hover:shadow-lg transition-shadow">
             <h2 className="text-xl font-bold text-primary font-tajawal mb-4">
               {isEnglish ? "Content Management" : "إدارة المحتوى"}
             </h2>
@@ -87,15 +72,17 @@ const Admin = () => {
                 : "تحديث محتوى الموقع والعروض"}
             </p>
             <Button 
-              className="w-full font-tajawal flex items-center gap-2"
-              onClick={() => navigate("/admin/content")}
+              className="w-full font-tajawal flex items-center gap-2 justify-center"
+              onClick={() => {
+                navigate("/admin/home", { state: { defaultTab: "content" } });
+              }}
             >
               <FileText className="w-5 h-5" />
               {isEnglish ? "Manage Content" : "إدارة المحتوى"}
             </Button>
           </Card>
 
-          <Card className="p-6">
+          <Card className="p-6 hover:shadow-lg transition-shadow">
             <h2 className="text-xl font-bold text-primary font-tajawal mb-4">
               {isEnglish ? "Settings" : "الإعدادات"}
             </h2>
@@ -105,8 +92,10 @@ const Admin = () => {
                 : "تكوين إعدادات وتفضيلات الموقع"}
             </p>
             <Button 
-              className="w-full font-tajawal flex items-center gap-2"
-              onClick={() => navigate("/admin/settings")}
+              className="w-full font-tajawal flex items-center gap-2 justify-center"
+              onClick={() => {
+                navigate("/admin/home", { state: { defaultTab: "header" } });
+              }}
             >
               <Settings className="w-5 h-5" />
               {isEnglish ? "Site Settings" : "إعدادات الموقع"}

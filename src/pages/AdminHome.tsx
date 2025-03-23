@@ -1,10 +1,10 @@
 
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { LanguageContext } from "@/App";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArrowLeft, Loader2 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { MenuSettings } from "@/components/admin/MenuSettings";
 import { CompanySettings } from "@/components/admin/CompanySettings";
 import { NewsSettings } from "@/components/admin/NewsSettings";
@@ -12,10 +12,14 @@ import { ContentSettings } from "@/components/admin/ContentSettings";
 import { ExternalLinksSettings } from "@/components/admin/ExternalLinksSettings";
 import { ServiceEditor } from "@/components/admin/ServiceEditor";
 import { useAdminData } from "@/hooks/useAdminData";
+import { useToast } from "@/components/ui/use-toast";
 
 const AdminHome = () => {
   const { isEnglish } = useContext(LanguageContext);
   const navigate = useNavigate();
+  const location = useLocation();
+  const { toast } = useToast();
+  const [activeTab, setActiveTab] = useState("menu");
   
   const {
     loading,
@@ -33,6 +37,24 @@ const AdminHome = () => {
     setExternalLinks,
     refreshData
   } = useAdminData(isEnglish);
+
+  // Set default tab from navigation state if available
+  useEffect(() => {
+    if (location.state?.defaultTab) {
+      setActiveTab(location.state.defaultTab);
+      
+      // Show a toast message when redirected to a specific tab
+      if (location.state.defaultTab === "news") {
+        toast({
+          title: isEnglish ? "News Settings" : "إعدادات الأخبار",
+          description: isEnglish 
+            ? "You can manage all news ticker content here" 
+            : "يمكنك إدارة جميع محتوى شريط الأخبار هنا",
+          duration: 3000
+        });
+      }
+    }
+  }, [location.state, isEnglish, toast]);
 
   if (loading) {
     return (
@@ -56,7 +78,7 @@ const AdminHome = () => {
           </h1>
           <Button 
             variant="outline" 
-            onClick={() => navigate(-1)}
+            onClick={() => navigate("/admin")}
             className="font-tajawal"
           >
             <ArrowLeft className="w-4 h-4 ml-2" />
@@ -64,7 +86,7 @@ const AdminHome = () => {
           </Button>
         </div>
 
-        <Tabs defaultValue="menu" className="space-y-4">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
           <TabsList className="font-tajawal">
             <TabsTrigger value="menu">
               {isEnglish ? "Menu Settings" : "إعدادات القائمة"}

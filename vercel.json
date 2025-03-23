@@ -36,7 +36,9 @@
     { "src": "/singapore-packages", "dest": "/index.html", "status": 200 },
     { "src": "/admin", "dest": "/index.html", "status": 200 },
     { "src": "/admin/home", "dest": "/index.html", "status": 200 },
-    { "src": "/admin/bookings", "dest": "/index.html", "status": 200 },
+    { "src": "/admin/users", "dest": "/index.html", "status": 200 },
+    { "src": "/admin/content", "dest": "/index.html", "status": 200 },
+    { "src": "/admin/settings", "dest": "/index.html", "status": 200 },
     { "src": "/(.*)", "dest": "/index.html", "status": 200 }
   ],
   "headers": [
@@ -106,6 +108,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "github": {
-    "silent": false
+    "silent": false,
+    "autoJobCancelation": true
   }
 }
