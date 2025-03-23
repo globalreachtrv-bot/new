@@ -1,66 +1,50 @@
 
 {
   "version": 2,
-  "routes": [
-    { "src": "/version.txt", "dest": "/version.txt", "headers": { "Cache-Control": "no-cache, no-store, must-revalidate, max-age=0" } },
-    { "src": "/(.*\\.(js|css|png|jpg|jpeg|svg|woff|woff2))", "dest": "/$1", "headers": { "Cache-Control": "public, max-age=86400" } },
-    { "src": "/(.*\\.(html))", "dest": "/$1", "headers": { "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0" } },
-    { "handle": "filesystem" },
-    { "src": "/contact-us", "dest": "/index.html", "status": 200 },
-    { "src": "/cruise", "dest": "/index.html", "status": 200 },
-    { "src": "/cars", "dest": "/index.html", "status": 200 },
-    { "src": "/visas", "dest": "/index.html", "status": 200 },
-    { "src": "/package", "dest": "/index.html", "status": 200 },
-    { "src": "/cairo-hotels", "dest": "/index.html", "status": 200 },
-    { "src": "/paris-offer", "dest": "/index.html", "status": 200 },
-    { "src": "/london-tour", "dest": "/index.html", "status": 200 },
-    { "src": "/moscow-offers", "dest": "/index.html", "status": 200 },
-    { "src": "/mauritius-magic", "dest": "/index.html", "status": 200 },
-    { "src": "/about-us", "dest": "/index.html", "status": 200 },
-    { "src": "/thailand-packages", "dest": "/index.html", "status": 200 },
-    { "src": "/russia-tour", "dest": "/index.html", "status": 200 },
-    { "src": "/italy-tour", "dest": "/index.html", "status": 200 },
-    { "src": "/malaysia-packages", "dest": "/index.html", "status": 200 },
-    { "src": "/poland-tour", "dest": "/index.html", "status": 200 },
-    { "src": "/special-requests", "dest": "/index.html", "status": 200 },
-    { "src": "/barcelona-cruise", "dest": "/index.html", "status": 200 },
-    { "src": "/switzerland-tour", "dest": "/index.html", "status": 200 },
-    { "src": "/austria-tour", "dest": "/index.html", "status": 200 },
-    { "src": "/czech-tour", "dest": "/index.html", "status": 200 },
-    { "src": "/spain-tour", "dest": "/index.html", "status": 200 },
-    { "src": "/vietnam-tour", "dest": "/index.html", "status": 200 },
-    { "src": "/maldives-offer", "dest": "/index.html", "status": 200 },
-    { "src": "/bali-magic", "dest": "/index.html", "status": 200 },
-    { "src": "/seychelles-magic", "dest": "/index.html", "status": 200 },
-    { "src": "/indonesia-packages", "dest": "/index.html", "status": 200 },
-    { "src": "/singapore-packages", "dest": "/index.html", "status": 200 },
-    { "src": "/admin", "dest": "/index.html", "status": 200 },
-    { "src": "/admin/home", "dest": "/index.html", "status": 200 },
-    { "src": "/admin/users", "dest": "/index.html", "status": 200 },
-    { "src": "/admin/content", "dest": "/index.html", "status": 200 },
-    { "src": "/admin/settings", "dest": "/index.html", "status": 200 },
-    { "src": "/(.*)", "dest": "/index.html", "status": 200 }
+  "rewrites": [
+    { "source": "/contact-us", "destination": "/index.html" },
+    { "source": "/cruise", "destination": "/index.html" },
+    { "source": "/cars", "destination": "/index.html" },
+    { "source": "/visas", "destination": "/index.html" },
+    { "source": "/package", "destination": "/index.html" },
+    { "source": "/cairo-hotels", "destination": "/index.html" },
+    { "source": "/paris-offer", "destination": "/index.html" },
+    { "source": "/london-tour", "destination": "/index.html" },
+    { "source": "/moscow-offers", "destination": "/index.html" },
+    { "source": "/mauritius-magic", "destination": "/index.html" },
+    { "source": "/about-us", "destination": "/index.html" },
+    { "source": "/thailand-packages", "destination": "/index.html" },
+    { "source": "/russia-tour", "destination": "/index.html" },
+    { "source": "/italy-tour", "destination": "/index.html" },
+    { "source": "/malaysia-packages", "destination": "/index.html" },
+    { "source": "/poland-tour", "destination": "/index.html" },
+    { "source": "/special-requests", "destination": "/index.html" },
+    { "source": "/barcelona-cruise", "destination": "/index.html" },
+    { "source": "/switzerland-tour", "destination": "/index.html" },
+    { "source": "/austria-tour", "destination": "/index.html" },
+    { "source": "/czech-tour", "destination": "/index.html" },
+    { "source": "/spain-tour", "destination": "/index.html" },
+    { "source": "/vietnam-tour", "destination": "/index.html" },
+    { "source": "/maldives-offer", "destination": "/index.html" },
+    { "source": "/bali-magic", "destination": "/index.html" },
+    { "source": "/seychelles-magic", "destination": "/index.html" },
+    { "source": "/indonesia-packages", "destination": "/index.html" },
+    { "source": "/singapore-packages", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/admin/home", "destination": "/index.html" },
+    { "source": "/admin/users", "destination": "/index.html" },
+    { "source": "/admin/content", "destination": "/index.html" },
+    { "source": "/admin/settings", "destination": "/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
-        },
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-XSS-Protection", "value": "1; mode=block" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
       ]
     },
     {
@@ -73,35 +57,29 @@
         }
       ],
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, no-cache, must-revalidate, max-age=0"
-        },
-        {
-          "key": "Pragma",
-          "value": "no-cache"
-        },
-        {
-          "key": "Expires",
-          "value": "0"
-        }
+        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, max-age=0" },
+        { "key": "Pragma", "value": "no-cache" },
+        { "key": "Expires", "value": "0" }
       ]
     },
     {
       "source": "/version.txt",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, no-cache, must-revalidate, max-age=0"
-        },
-        {
-          "key": "Pragma",
-          "value": "no-cache"
-        },
-        {
-          "key": "Expires",
-          "value": "0"
-        }
+        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, max-age=0" },
+        { "key": "Pragma", "value": "no-cache" },
+        { "key": "Expires", "value": "0" }
+      ]
+    },
+    {
+      "source": "/(.*\\.(js|css|png|jpg|jpeg|svg|woff|woff2))",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/(.*\\.(html))",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, max-age=0" }
       ]
     }
   ],
