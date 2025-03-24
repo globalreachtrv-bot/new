@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -94,7 +93,7 @@ const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   // New Hotel 4
   {
     id: "istanbul-7",
-    title: isEnglish ? "The Ritz-Carlton Istanbul" : "ذا ريتز كارلتون إسطنبول",
+    title: isEnglish ? "Delta Hotels Istanbul Levent" : "دلتا هوتيلز إسطنبول ليفنت",
     description: isEnglish 
       ? "Luxury hotel offering panoramic views of the Bosphorus"
       : "فندق فاخر يوفر إطلالات بانورامية على البوسفور",
