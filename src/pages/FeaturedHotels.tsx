@@ -28,8 +28,8 @@ const FeaturedHotels = () => {
 
   const title = isEnglish ? "Featured Hotels" : "فنادق مميزة";
   const subtitle = isEnglish 
-    ? "Discover our selection of premium hotels in Istanbul, Dubai, Trabzon and Bursa"
-    : "اكتشف مجموعتنا من الفنادق الفاخرة في اسطنبول ودبي وطرابزون وبورصة";
+    ? "Turkey Hotels - Istanbul - Bursa - Trabzon"
+    : "فنادق تركيا - اسطنبول - بورصة - طرابزون";
 
   // Get hotel data
   const istanbulHotels = getIstanbulHotels(isEnglish);
