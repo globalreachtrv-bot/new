@@ -17,7 +17,7 @@ export const getDubaiHotels = (isEnglish: boolean): FeaturedHotel[] => [
   },
   {
     id: "dubai-2",
-    title: isEnglish ? "CVK Park Dubai" : "سي في كيه بارك دبي",
+    title: isEnglish ? "CVK Park Bosphorus" : "سي في كيه بارك باسفور",
     description: isEnglish 
       ? "Luxury resort on the iconic Palm Jumeirah"
       : "منتجع فاخر على نخلة جميرا الشهيرة",
