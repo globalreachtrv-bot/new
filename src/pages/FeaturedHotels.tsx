@@ -54,7 +54,7 @@ const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
 const getDubaiHotels = (isEnglish: boolean): FeaturedHotel[] => [
   {
     id: "dubai-1",
-    title: isEnglish ? "Burj Al Arab" : "برج العرب",
+    title: isEnglish ? "Radisson Blu Hotel Istanbul, Sisli" : "فندق راديسون بلو إسطنبول، شيشلي",
     description: isEnglish 
       ? "Iconic 7-star luxury hotel on its own island"
       : "فندق أيقوني بـ 7 نجوم على جزيرته الخاصة",
