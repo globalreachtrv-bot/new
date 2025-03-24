@@ -114,15 +114,15 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   // New Hotel 6
   {
     id: "istanbul-9",
-    title: isEnglish ? "Sumahan on the Water" : "سوماهان على الماء",
+    title: isEnglish ? "Wyndham Istanbul Old City Hotel" : "ويندام إسطنبول المدينة القديمة",
     description: isEnglish 
-      ? "Boutique hotel in a restored Ottoman distillery on the Asian shore"
-      : "فندق بوتيك في مقطرة عثمانية مرممة على الشاطئ الآسيوي",
+      ? "Elegant hotel in the historic Sultanahmet district near major attractions" 
+      : "فندق أنيق في حي السلطان أحمد التاريخي بالقرب من المعالم السياحية الرئيسية",
     image: "/lovable-uploads/93ccb194-adbd-4192-b9b8-21145160620a.png",
     price: isEnglish ? "From $290/night" : "من ٢٩٠$ / ليلة",
     rating: 5,
     features: isEnglish 
-      ? ["Waterfront Rooms", "Private Boat Service", "Turkish Breakfast", "Family Owned"]
-      : ["غرف على الواجهة البحرية", "خدمة قارب خاصة", "إفطار تركي", "مملوك للعائلة"],
+      ? ["Sultanahmet Location", "Ottoman Architecture", "Turkish Breakfast", "Spa Services"]
+      : ["موقع في السلطان أحمد", "عمارة عثمانية", "إفطار تركي", "خدمات سبا"],
   },
 ];
