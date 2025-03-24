@@ -9,8 +9,13 @@ export const useScrollPosition = () => {
       setScrollPosition(window.scrollY);
     };
     
+    // Set initial position
+    updatePosition();
+    
+    // Add event listener
     window.addEventListener("scroll", updatePosition);
     
+    // Clean up
     return () => window.removeEventListener("scroll", updatePosition);
   }, []);
   
