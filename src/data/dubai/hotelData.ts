@@ -4,7 +4,7 @@ import { FeaturedHotel } from "@/types/featuredHotel";
 export const getDubaiHotels = (isEnglish: boolean): FeaturedHotel[] => [
   {
     id: "dubai-1",
-    title: isEnglish ? "Radisson Blu Hotel Istanbul, Sisli" : "فندق راديسون بلو إسطنبول، شيشلي",
+    title: isEnglish ? "Radisson Blu Hotel Dubai" : "فندق راديسون بلو دبي",
     description: isEnglish 
       ? "Iconic 7-star luxury hotel on its own island"
       : "فندق أيقوني بـ 7 نجوم على جزيرته الخاصة",
@@ -17,7 +17,7 @@ export const getDubaiHotels = (isEnglish: boolean): FeaturedHotel[] => [
   },
   {
     id: "dubai-2",
-    title: isEnglish ? "CVK Park Bosphorus Hotel Istanbul" : "فندق سي في كيه بارك البوسفور إسطنبول",
+    title: isEnglish ? "CVK Park Dubai" : "سي في كيه بارك دبي",
     description: isEnglish 
       ? "Luxury resort on the iconic Palm Jumeirah"
       : "منتجع فاخر على نخلة جميرا الشهيرة",
@@ -34,7 +34,7 @@ export const getDubaiHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Luxury hotel with stunning views of Burj Khalifa"
       : "فندق فاخر مع إطلالات خلابة على برج خليفة",
-    image: "/lovable-uploads/ec026ce6b-696c-42bc-af74-0bc8a17c871d.png",
+    image: "/lovable-uploads/df048967-9f78-49ff-b5a9-2f7c3a714b97.png",
     price: isEnglish ? "From $350/night" : "من ٣٥٠$ / ليلة",
     rating: 5,
     features: isEnglish 
