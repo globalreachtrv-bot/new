@@ -1,3 +1,4 @@
+
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -41,7 +42,7 @@ const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Modern luxury in the heart of Istanbul"
       : "فخامة عصرية في قلب اسطنبول",
-    image: "/lovable-uploads/5f204faa-a87d-4073-9ac1-52d6fa84ee02.png",
+    image: "/lovable-uploads/d9505715-41cb-4731-a7a3-252a08619acd.png",
     price: isEnglish ? "From $280/night" : "من ٢٨٠$ / ليلة",
     rating: 5,
     features: isEnglish 
