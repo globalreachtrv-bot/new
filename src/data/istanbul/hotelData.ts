@@ -44,10 +44,10 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   // New Hotel 1
   {
     id: "istanbul-4",
-    title: isEnglish ? "Four Seasons Istanbul at Sultanahmet" : "فور سيزونز إسطنبول في السلطان أحمد",
+    title: isEnglish ? "Ramada Plaza by Wyndham Istanbul" : "رمادا بلازا باي ويند هام إسطنبول",
     description: isEnglish 
-      ? "Elegant luxury hotel in a historic building near major attractions"
-      : "فندق فاخر أنيق في مبنى تاريخي بالقرب من المعالم الرئيسية",
+      ? "Elegant luxury hotel in Sultanahmet district near major attractions"
+      : "فندق فاخر أنيق في حي السلطان أحمد بالقرب من المعالم الرئيسية",
     image: "/lovable-uploads/81ad15d7-4e66-4ac9-b781-caae5db61d42.png",
     price: isEnglish ? "From $450/night" : "من ٤٥٠$ / ليلة",
     rating: 5,
