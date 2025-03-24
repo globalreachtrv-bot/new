@@ -38,7 +38,7 @@ const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   },
   {
     id: "istanbul-3",
-    title: isEnglish ? "Raffles Istanbul" : "رافلز اسطنبول",
+    title: isEnglish ? "Holmark Hotel & Spa Istanbul" : "فندق وسبا هولمارك إسطنبول",
     description: isEnglish 
       ? "Modern luxury in the heart of Istanbul"
       : "فخامة عصرية في قلب اسطنبول",
