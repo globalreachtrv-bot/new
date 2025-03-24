@@ -1,3 +1,4 @@
+
 import { FeaturedHotel } from "@/types/featuredHotel";
 
 export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
@@ -18,8 +19,8 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
     id: "istanbul-2",
     title: "Grand Aras Hotel & Suites",
     description: isEnglish 
-      ? "Ottoman imperial palace converted into a luxury hotel in the historic center"
-      : "قصر عثماني إمبراطوري تم تحويله إلى فندق فاخر في المركز التاريخي",
+      ? "Luxury hotel located in Sisli, near Cevahir Mall, in the heart of Istanbul"
+      : "فندق وأجنحة غراند أراس في شيشلي في القرب من مول جواهر في قلب اسطنبول",
     image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
     price: isEnglish ? "From $350/night" : "من ٣٥٠$ / ليلة",
     rating: 5,
