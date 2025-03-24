@@ -12,16 +12,16 @@ import { FeaturedHotel } from "@/types/featuredHotel";
 const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   {
     id: "istanbul-1",
-    title: isEnglish ? "Four Seasons Bosphorus" : "فور سيزونز البوسفور",
+    title: isEnglish ? "TRYP By Wyndham Istanbul Sisli" : "تريب باي ويندام إسطنبول شيشلي",
     description: isEnglish 
-      ? "Luxury hotel on the shores of the Bosphorus"
-      : "فندق فاخر على ضفاف البوسفور",
+      ? "Modern hotel in the vibrant Sisli district"
+      : "فندق عصري في حي شيشلي النابض بالحياة",
     image: "/lovable-uploads/152b3018-6bc8-439c-a3a4-f209a349639d.png",
     price: isEnglish ? "From $300/night" : "من ٣٠٠$ / ليلة",
     rating: 5,
     features: isEnglish 
-      ? ["Bosphorus View", "Spa", "Fine Dining", "Historic Building"]
-      : ["إطلالة على البوسفور", "سبا", "مطعم فاخر", "مبنى تاريخي"],
+      ? ["City View", "Spa", "Fine Dining", "Modern Building"]
+      : ["إطلالة على المدينة", "سبا", "مطعم فاخر", "مبنى عصري"],
   },
   {
     id: "istanbul-2",
