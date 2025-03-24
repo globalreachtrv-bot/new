@@ -50,6 +50,7 @@ const FeaturedHotels = () => {
           bookNowText={isEnglish ? "Book Now" : "احجز الآن"}
           onBookNow={handleBookNow}
           startIndex={0}
+          hidePrice={true}
         />
 
         {/* Dubai Hotels Section */}
@@ -59,6 +60,7 @@ const FeaturedHotels = () => {
           bookNowText={isEnglish ? "Book Now" : "احجز الآن"}
           onBookNow={handleBookNow}
           startIndex={istanbulHotels.length}
+          hidePrice={true}
         />
 
         <BookingFormSection 
