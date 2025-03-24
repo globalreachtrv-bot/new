@@ -80,7 +80,7 @@ const getDubaiHotels = (isEnglish: boolean): FeaturedHotel[] => [
   },
   {
     id: "dubai-3",
-    title: isEnglish ? "Address Downtown" : "العنوان وسط المدينة",
+    title: isEnglish ? "Novotel Istanbul Bosphorus Hotel" : "فندق نوفوتيل إسطنبول البوسفور",
     description: isEnglish 
       ? "Luxury hotel with stunning views of Burj Khalifa"
       : "فندق فاخر مع إطلالات خلابة على برج خليفة",
