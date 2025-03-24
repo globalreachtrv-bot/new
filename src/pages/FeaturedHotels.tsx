@@ -9,77 +9,6 @@ import { FooterSection } from "@/components/home/FooterSection";
 import { FeaturedHotel } from "@/types/featuredHotel";
 
 // Hotel data
-const getMeccaHotels = (isEnglish: boolean): FeaturedHotel[] => [
-  {
-    id: "mecca-1",
-    title: isEnglish ? "Makkah Millennium Hotel" : "فندق ميلينيوم مكة",
-    description: isEnglish 
-      ? "5-star luxury hotel near the Holy Haram"
-      : "فندق فاخر 5 نجوم بالقرب من الحرم الشريف",
-    image: "/lovable-uploads/87e0b31b-49b9-46b5-9ec2-febf3be81a98.png",
-    price: isEnglish ? "From $180/night" : "من ١٨٠$ / ليلة",
-    rating: 5,
-    features: isEnglish 
-      ? ["Close to Haram", "Free Breakfast", "WiFi", "Concierge Service"]
-      : ["قريب من الحرم", "إفطار مجاني", "واي فاي", "خدمة الاستقبال"],
-  },
-  {
-    id: "mecca-2",
-    title: isEnglish ? "Conrad Makkah" : "كونراد مكة",
-    description: isEnglish 
-      ? "Luxurious accommodation with Kaaba views"
-      : "إقامة فاخرة مع إطلالات على الكعبة",
-    image: "/lovable-uploads/6f36f050-2dbc-4852-bbcb-49880bd8556e.png",
-    price: isEnglish ? "From $210/night" : "من ٢١٠$ / ليلة",
-    rating: 5,
-    features: isEnglish 
-      ? ["Kaaba View", "Spa", "5 Restaurants", "Luxury Suites"]
-      : ["إطلالة على الكعبة", "سبا", "٥ مطاعم", "أجنحة فاخرة"],
-  },
-  {
-    id: "mecca-3",
-    title: isEnglish ? "Makkah Clock Royal Tower" : "برج الساعة الملكي مكة",
-    description: isEnglish 
-      ? "Iconic hotel with stunning views of the Holy Kaaba"
-      : "فندق مميز بإطلالات خلابة على الكعبة المشرفة",
-    image: "/lovable-uploads/336a624f-e9aa-464a-81ac-6aedd1bc8b95.png",
-    price: isEnglish ? "From $250/night" : "من ٢٥٠$ / ليلة",
-    rating: 5,
-    features: isEnglish 
-      ? ["Iconic Location", "Shopping Mall", "Buffet", "Luxury Spa"]
-      : ["موقع مميز", "مركز تسوق", "بوفيه", "سبا فاخر"],
-  },
-];
-
-const getMedinaHotels = (isEnglish: boolean): FeaturedHotel[] => [
-  {
-    id: "medina-1",
-    title: isEnglish ? "Dar Al Taqwa Hotel" : "فندق دار التقوى",
-    description: isEnglish 
-      ? "Luxurious hotel with view of the Prophet's Mosque"
-      : "فندق فاخر مع إطلالة على المسجد النبوي",
-    image: "/lovable-uploads/81a54cd0-79fb-48e7-8a8c-1195a4bae151.png",
-    price: isEnglish ? "From $170/night" : "من ١٧٠$ / ليلة",
-    rating: 5,
-    features: isEnglish 
-      ? ["View of Haram", "Free Breakfast", "Prayer Area", "Room Service"]
-      : ["إطلالة على الحرم", "إفطار مجاني", "منطقة صلاة", "خدمة الغرف"],
-  },
-  {
-    id: "medina-2",
-    title: isEnglish ? "Madinah Hilton Hotel" : "فندق هيلتون المدينة",
-    description: isEnglish 
-      ? "Classic elegance near the Prophet's Mosque"
-      : "أناقة كلاسيكية بالقرب من المسجد النبوي",
-    image: "/lovable-uploads/c32f7916-1d6e-4ce7-bc0c-8970a76a0f2d.png",
-    price: isEnglish ? "From $150/night" : "من ١٥٠$ / ليلة",
-    rating: 4,
-    features: isEnglish 
-      ? ["5 min to Haram", "Business Center", "Fitness Center", "Dining Options"]
-      : ["٥ دقائق للحرم", "مركز أعمال", "مركز لياقة", "خيارات طعام"],
-  },
-];
-
 const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   {
     id: "istanbul-1",
@@ -180,12 +109,10 @@ const FeaturedHotels = () => {
 
   const title = isEnglish ? "Featured Hotels" : "فنادق مميزة";
   const subtitle = isEnglish 
-    ? "Discover our selection of premium hotels in Mecca, Medina, Istanbul and Dubai"
-    : "اكتشف مجموعتنا من الفنادق الفاخرة في مكة المكرمة والمدينة المنورة واسطنبول ودبي";
+    ? "Discover our selection of premium hotels in Istanbul and Dubai"
+    : "اكتشف مجموعتنا من الفنادق الفاخرة في اسطنبول ودبي";
 
   // Get hotel data
-  const meccaHotels = getMeccaHotels(isEnglish);
-  const medinaHotels = getMedinaHotels(isEnglish);
   const istanbulHotels = getIstanbulHotels(isEnglish);
   const dubaiHotels = getDubaiHotels(isEnglish);
 
@@ -200,28 +127,6 @@ const FeaturedHotels = () => {
       />
 
       <main className="container mx-auto px-4 py-16">
-        {/* Mecca Hotels Section */}
-        <FeaturedHotelSection 
-          title={isEnglish ? "Mecca Hotels" : "فنادق مكة المكرمة"}
-          hotels={meccaHotels}
-          filteredHotels={meccaHotels}
-          isFiltering={false}
-          bookNowText={isEnglish ? "Book Now" : "احجز الآن"}
-          onBookNow={handleBookNow}
-          startIndex={0}
-        />
-        
-        {/* Medina Hotels Section */}
-        <FeaturedHotelSection 
-          title={isEnglish ? "Medina Hotels" : "فنادق المدينة المنورة"}
-          hotels={medinaHotels}
-          filteredHotels={medinaHotels}
-          isFiltering={false}
-          bookNowText={isEnglish ? "Book Now" : "احجز الآن"}
-          onBookNow={handleBookNow}
-          startIndex={meccaHotels.length}
-        />
-
         {/* Istanbul Hotels Section */}
         <FeaturedHotelSection 
           title={isEnglish ? "Istanbul Hotels" : "فنادق اسطنبول"}
@@ -230,7 +135,7 @@ const FeaturedHotels = () => {
           isFiltering={false}
           bookNowText={isEnglish ? "Book Now" : "احجز الآن"}
           onBookNow={handleBookNow}
-          startIndex={meccaHotels.length + medinaHotels.length}
+          startIndex={0}
         />
 
         {/* Dubai Hotels Section */}
@@ -241,7 +146,7 @@ const FeaturedHotels = () => {
           isFiltering={false}
           bookNowText={isEnglish ? "Book Now" : "احجز الآن"}
           onBookNow={handleBookNow}
-          startIndex={meccaHotels.length + medinaHotels.length + istanbulHotels.length}
+          startIndex={istanbulHotels.length}
         />
 
         <BookingFormSection 
