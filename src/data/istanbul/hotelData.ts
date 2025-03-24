@@ -4,7 +4,7 @@ import { FeaturedHotel } from "@/types/featuredHotel";
 export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   {
     id: "istanbul-1",
-    title: isEnglish ? "TRYP By Wyndham Istanbul Sisli" : "تريب باي ويندام إسطنبول شيشلي",
+    title: "TRYP By Wyndham Istanbul Sisli",
     description: isEnglish 
       ? "Modern hotel in the vibrant Sisli district"
       : "فندق عصري في حي شيشلي النابض بالحياة",
@@ -17,7 +17,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   },
   {
     id: "istanbul-2",
-    title: isEnglish ? "Grand Aras Hotel & Suites" : "جراند أراس للفنادق والأجنحة - شيشلي",
+    title: "Grand Aras Hotel & Suites",
     description: isEnglish 
       ? "Ottoman imperial palace converted into a luxury hotel"
       : "قصر عثماني إمبراطوري تم تحويله إلى فندق فاخر",
@@ -30,7 +30,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   },
   {
     id: "istanbul-3",
-    title: isEnglish ? "Holmark Hotel & Spa Istanbul" : "فندق وسبا هولمارك إسطنبول - شيشلي",
+    title: "Holmark Hotel & Spa Istanbul",
     description: isEnglish 
       ? "Modern luxury in the heart of Istanbul"
       : "فخامة عصرية في قلب اسطنبول",
@@ -44,7 +44,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   // New Hotel 1
   {
     id: "istanbul-4",
-    title: isEnglish ? "Ramada Plaza by Wyndham Istanbul" : "رمادا بلازا باي ويند هام إسطنبول",
+    title: "Ramada Plaza by Wyndham Istanbul",
     description: isEnglish 
       ? "Elegant luxury hotel in Sultanahmet district near major attractions"
       : "فندق فاخر أنيق في حي السلطان أحمد بالقرب من المعالم الرئيسية",
@@ -58,7 +58,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   // New Hotel 2
   {
     id: "istanbul-5",
-    title: isEnglish ? "Sura Hagia Sophia Hotel İstanbul" : "سورا آيا صوفيا هوتيل إسطنبول",
+    title: "Sura Hagia Sophia Hotel İstanbul",
     description: isEnglish 
       ? "Boutique hotel in the historic Fatih district"
       : "فندق بوتيك في منطقه الفاتح التاريخية",
@@ -72,7 +72,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   // New Hotel 3
   {
     id: "istanbul-6",
-    title: isEnglish ? "The Stay" : "ذا ستاي",
+    title: "The Stay",
     description: isEnglish 
       ? "Luxury boutique hotel in the upscale Nişantaşı area"
       : "فندق بوتيك فاخر في منطقة نيشان تشي الراقية",
@@ -86,7 +86,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   // New Hotel 4
   {
     id: "istanbul-7",
-    title: isEnglish ? "Delta Hotels Istanbul Levent" : "دلتا هوتيلز إسطنبول ليفنت",
+    title: "Delta Hotels Istanbul Levent",
     description: isEnglish 
       ? "Luxury hotel offering panoramic views of the Bosphorus"
       : "فندق فاخر يوفر إطلالات بانورامية على البوسفور",
@@ -100,7 +100,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   // New Hotel 5
   {
     id: "istanbul-8",
-    title: isEnglish ? "Arts Hotel Taksim" : "آرتس هوتيل تقسيم",
+    title: "Arts Hotel Taksim",
     description: isEnglish 
       ? "Waterfront luxury with Asian-inspired elegance"
       : "فخامة على الواجهة البحرية بأناقة مستوحاة من آسيا",
@@ -114,7 +114,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   // New Hotel 6
   {
     id: "istanbul-9",
-    title: isEnglish ? "Wyndham Istanbul Old City Hotel" : "ويندام إسطنبول المدينة القديمة",
+    title: "Wyndham Istanbul Old City Hotel",
     description: isEnglish 
       ? "Elegant hotel in the historic Sultanahmet district near major attractions" 
       : "فندق أنيق في حي السلطان أحمد التاريخي بالقرب من المعالم السياحية الرئيسية",
