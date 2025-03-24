@@ -21,7 +21,7 @@ export const getDubaiHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Luxury resort on the iconic Palm Jumeirah"
       : "منتجع فاخر على نخلة جميرا الشهيرة",
-    image: "/lovable-uploads/0e33c37e-10fd-4fba-81d2-79066fa72d08.png",
+    image: "/lovable-uploads/3eca64ab-2f9e-4650-b3cc-7633d569f2e4.png",
     price: isEnglish ? "From $400/night" : "من ٤٠٠$ / ليلة",
     rating: 5,
     features: isEnglish 
