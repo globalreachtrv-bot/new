@@ -32,7 +32,7 @@ export const FeaturedHotelSection = ({
   // List of featured hotel titles
   const featuredHotels = [
     "TRYP By Wyndham Istanbul Sisli",
-    "تريب باي ويندام إسطنبول شيشلي",
+    "Tryp by Wyndham Istanbul Sisli",
     "Holmark Hotel & Spa Istanbul",
     "Wyndham Istanbul Old City Hotel",
     "Istanbul Marriott Hotel - Sisli",
