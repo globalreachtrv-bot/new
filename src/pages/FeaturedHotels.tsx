@@ -8,6 +8,8 @@ import { FooterSection } from "@/components/home/FooterSection";
 import { HotelLocationSection } from "@/components/featured-hotels/HotelLocationSection";
 import { getIstanbulHotels } from "@/data/istanbul/hotelData";
 import { getDubaiHotels } from "@/data/dubai/hotelData";
+import { getTrabzonHotels } from "@/data/trabzon/hotelData";
+import { Separator } from "@/components/ui/separator";
 
 const FeaturedHotels = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -25,12 +27,13 @@ const FeaturedHotels = () => {
 
   const title = isEnglish ? "Featured Hotels" : "فنادق مميزة";
   const subtitle = isEnglish 
-    ? "Discover our selection of premium hotels in Istanbul and Dubai"
-    : "اكتشف مجموعتنا من الفنادق الفاخرة في اسطنبول ودبي";
+    ? "Discover our selection of premium hotels in Istanbul, Dubai and Trabzon"
+    : "اكتشف مجموعتنا من الفنادق الفاخرة في اسطنبول ودبي وطرابزون";
 
   // Get hotel data
   const istanbulHotels = getIstanbulHotels(isEnglish);
   const dubaiHotels = getDubaiHotels(isEnglish);
+  const trabzonHotels = getTrabzonHotels(isEnglish);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -60,6 +63,21 @@ const FeaturedHotels = () => {
           bookNowText={isEnglish ? "Book Now" : "احجز الآن"}
           onBookNow={handleBookNow}
           startIndex={istanbulHotels.length}
+          hidePrice={true}
+        />
+        
+        {/* Separator between Dubai and Trabzon hotels */}
+        <div className="my-12">
+          <Separator className="h-1 bg-gradient-to-r from-[#33C3F0]/20 via-[#33C3F0] to-[#33C3F0]/20 rounded-full" />
+        </div>
+        
+        {/* Trabzon Hotels Section */}
+        <HotelLocationSection 
+          title={isEnglish ? "Trabzon Hotels" : "فنادق طرابزون"}
+          hotels={trabzonHotels}
+          bookNowText={isEnglish ? "Book Now" : "احجز الآن"}
+          onBookNow={handleBookNow}
+          startIndex={istanbulHotels.length + dubaiHotels.length}
           hidePrice={true}
         />
 
