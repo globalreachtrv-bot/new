@@ -4,7 +4,7 @@ import { FeaturedHotel } from "@/types/featuredHotel";
 export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   {
     id: "istanbul-1",
-    title: "TRYP By Wyndham Istanbul Sisli",
+    title: isEnglish ? "TRYP By Wyndham Istanbul Sisli" : "تريب باي ويندام إسطنبول شيشلي",
     description: isEnglish 
       ? "Located in Sisli, one of Istanbul's commercial centers, and 250 meters from Cevahir Mall"
       : "يقع فندق راديسون بلو، إسطنبول شيشلي في شيشلي وهو أحد المراكز التجارية في إسطنبول، وعلى بعد 250 متر من جواهر مول",
@@ -122,7 +122,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   // إضافة الفنادق الجديدة
   {
     id: "istanbul-10",
-    title: "Istanbul Marriott Hotel - Sisli",
+    title: isEnglish ? "Istanbul Marriott Hotel - Sisli" : "فندق ماريوت إسطنبول - شيشلي",
     description: isEnglish 
       ? "Luxury hotel with modern amenities and panoramic city views in Sisli district"
       : "فندق فاخر مع مرافق عصرية وإطلالات بانورامية على المدينة في منطقة شيشلي",
@@ -135,7 +135,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   },
   {
     id: "istanbul-11",
-    title: "Holiday Inn Istanbul - Sisli",
+    title: isEnglish ? "Holiday Inn Istanbul - Sisli" : "هوليداي إن إسطنبول - شيشلي",
     description: isEnglish 
       ? "Contemporary comfort in the heart of Sisli with excellent business facilities"
       : "راحة معاصرة في قلب شيشلي مع مرافق أعمال ممتازة",
@@ -148,7 +148,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   },
   {
     id: "istanbul-12",
-    title: "Ramada Hotel & Suites - Sisli",
+    title: isEnglish ? "Ramada Hotel & Suites - Sisli" : "رامادا هوتيل آند سويتس - شيشلي",
     description: isEnglish 
       ? "Comfortable accommodations with modern amenities in the business district"
       : "إقامة مريحة مع مرافق عصرية في الحي التجاري",
@@ -161,7 +161,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   },
   {
     id: "istanbul-13",
-    title: "Mercure İstanbul - Sirkeci",
+    title: isEnglish ? "Mercure İstanbul - Sirkeci" : "ميركور إسطنبول - سيركجي",
     description: isEnglish 
       ? "Boutique hotel in the historic Sirkeci district, close to major attractions"
       : "فندق بوتيك في منطقة سيركجي التاريخية، قريب من أهم المعالم السياحية",
@@ -174,7 +174,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   },
   {
     id: "istanbul-14",
-    title: "Radisson Blu - Bosphorus",
+    title: isEnglish ? "Radisson Blu - Bosphorus" : "راديسون بلو - البوسفور",
     description: isEnglish 
       ? "Elegant hotel with stunning Bosphorus views and luxury amenities"
       : "فندق أنيق مع إطلالات خلابة على البوسفور ومرافق فاخرة",
@@ -187,7 +187,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   },
   {
     id: "istanbul-15",
-    title: "JW Marriott Istanbul - Bosphorus",
+    title: isEnglish ? "JW Marriott Istanbul - Bosphorus" : "جيه دبليو ماريوت إسطنبول - البوسفور",
     description: isEnglish 
       ? "Ultra-luxury hotel with extraordinary service and panoramic Bosphorus views"
       : "فندق فائق الفخامة مع خدمة استثنائية وإطلالات بانورامية على البوسفور",
