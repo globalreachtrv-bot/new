@@ -25,7 +25,7 @@ const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   },
   {
     id: "istanbul-2",
-    title: isEnglish ? "Çırağan Palace Kempinski" : "قصر شيراغان كمبينسكي",
+    title: isEnglish ? "Grand Aras Hotel & Suites" : "جراند أراس للفنادق والأجنحة",
     description: isEnglish 
       ? "Ottoman imperial palace converted into a luxury hotel"
       : "قصر عثماني إمبراطوري تم تحويله إلى فندق فاخر",
