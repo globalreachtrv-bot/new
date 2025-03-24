@@ -12,7 +12,7 @@ export const getServicesContent = (isEnglish: boolean) => ({
     title: isEnglish ? "Featured Hotels" : "فنادق مميزه",
     desc: isEnglish 
       ? "Hotels in Mecca, Medina, Istanbul, Dubai"
-      : "فنادق مكة, المدينة, اسطنبول, دبي",
+      : "فنادق مميزه في تركيا\nاسطنبول - طرابزون - بورصة",
     image: "/lovable-uploads/d4b55e14-75ea-4967-aa62-40d520deb5ae.png"
   },
   flight: {
