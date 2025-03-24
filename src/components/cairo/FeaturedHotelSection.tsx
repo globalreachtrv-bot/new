@@ -28,6 +28,23 @@ export const FeaturedHotelSection = ({
 }: FeaturedHotelSectionProps) => {
   const { isEnglish } = useContext(LanguageContext);
   const displayHotels = isFiltering ? filteredHotels || [] : hotels;
+  
+  // List of featured hotel titles
+  const featuredHotels = [
+    "TRYP By Wyndham Istanbul Sisli",
+    "تريب باي ويندام إسطنبول شيشلي",
+    "Holmark Hotel & Spa Istanbul",
+    "Wyndham Istanbul Old City Hotel",
+    "Istanbul Marriott Hotel - Sisli",
+    "فندق ماريوت إسطنبول - شيشلي", 
+    "Radisson Blu - Bosphorus",
+    "راديسون بلو - البوسفور",
+    "Novotel Trabzon",
+    "نوفوتيل طرابزون"
+  ];
+  
+  const isFeatured = (title: string) => featuredHotels.includes(title);
+  
   if (isFiltering && displayHotels.length === 0) {
     return null; // Hide section when filtering and no results
   }
@@ -48,8 +65,8 @@ export const FeaturedHotelSection = ({
             <div className="h-48 overflow-hidden relative">
               <img src={hotel.image} alt={hotel.title} className="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
               
-              {/* Add featured badge for TRYP By Wyndham Istanbul Sisli */}
-              {hotel.title.includes("TRYP By Wyndham Istanbul Sisli") && (
+              {/* Add featured badge for specified hotels */}
+              {isFeatured(hotel.title) && (
                 <div className="absolute top-0 right-0 bg-gradient-to-r from-[#ea384c] to-[#ea384c]/80 text-white px-3 py-1 rounded-bl-lg shadow-md">
                   <span className="font-bold text-sm">
                     {isEnglish ? "Most Popular" : "الأكثر طلباً"}
