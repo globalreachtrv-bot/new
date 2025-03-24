@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { FeaturedHotel } from "@/types/featuredHotel";
 import { CairoHotelCard } from "@/components/hotels/CairoHotelCard";
@@ -28,18 +29,28 @@ export const FeaturedHotelSection = ({
   const { isEnglish } = useContext(LanguageContext);
   const displayHotels = isFiltering ? filteredHotels || [] : hotels;
   
-  // List of featured hotel titles
-  const featuredHotels = [
+  // List of featured hotel titles (English versions)
+  const featuredHotelsEn = [
     "Tryp by Wyndham Istanbul Sisli",
     "Holmark Hotel & Spa Istanbul",
     "Wyndham Istanbul Old City Hotel",
     "Istanbul Marriott Hotel - Sisli",
-    "فندق ماريوت إسطنبول - شيشلي", 
     "Radisson Blu - Bosphorus",
+    "Novotel Trabzon"
+  ];
+  
+  // List of featured hotel titles (Arabic versions)
+  const featuredHotelsAr = [
+    "تريب باي ويندام إسطنبول شيشلي",
+    "هولمارك هوتيل آند سبا إسطنبول",
+    "ويندام إسطنبول أولد سيتي هوتل",
+    "فندق ماريوت إسطنبول - شيشلي",
     "راديسون بلو - البوسفور",
-    "Novotel Trabzon",
     "نوفوتيل طرابزون"
   ];
+  
+  // Combined list for checking
+  const featuredHotels = [...featuredHotelsEn, ...featuredHotelsAr];
   
   const isFeatured = (title: string) => featuredHotels.includes(title);
   
@@ -106,3 +117,4 @@ export const FeaturedHotelSection = ({
       </div>
     </motion.div>;
 };
+

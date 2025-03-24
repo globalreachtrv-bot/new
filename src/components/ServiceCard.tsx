@@ -25,6 +25,8 @@ export const ServiceCard = ({ title, description, icon, onClick, image }: Servic
       navigate('/package');
     } else if (title === "Car Rental" || title === "تأجير السيارات") {
       navigate('/cars');
+    } else if (title === "Featured Hotels" || title === "فنادق مميزه") {
+      navigate('/featured-hotels');
     } else {
       onClick?.();
     }
@@ -66,6 +68,8 @@ export const ServiceCard = ({ title, description, icon, onClick, image }: Servic
             ? (title === "Cruise Trips" ? "Explore Cruises" : "استكشف الرحلات")
             : title === "Visas" || title === "التأشيرات"
             ? (title === "Visas" ? "Apply Now" : "تقدم الآن")
+            : title === "Featured Hotels" || title === "فنادق مميزه"
+            ? (title === "Featured Hotels" ? "Browse Hotels" : "تصفح الفنادق")
             : title === "Travel Packages" || title === "الباقات السياحية"
             ? (title === "Travel Packages" ? "Explore Packages" : "استكشف الباقات")
             : ""}
@@ -74,3 +78,4 @@ export const ServiceCard = ({ title, description, icon, onClick, image }: Servic
     </motion.div>
   );
 };
+
