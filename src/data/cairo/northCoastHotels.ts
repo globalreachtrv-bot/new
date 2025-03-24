@@ -4,7 +4,7 @@ import { Hotel } from "@/types/hotel";
 export const getNorthCoastHotels = (isEnglish: boolean): Hotel[] => [
   {
     title: isEnglish ? "Regal Heights Hotel" : "فندق ريجال هايتس",
-    images: ["/lovable-uploads/c462f459-9111-45ca-b2ba-f2e87d56cba4.png"],
+    images: ["/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"],
     price: isEnglish ? "3,403 SAR" : "3,403 ريال",
     stars: 5,
     description: isEnglish 
@@ -13,7 +13,7 @@ export const getNorthCoastHotels = (isEnglish: boolean): Hotel[] => [
   },
   {
     title: isEnglish ? "Al Alamein Hotel" : "فندق العلمين",
-    images: ["https://images.unsplash.com/photo-1551882547-ff40c63fe5fa"],
+    images: ["/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"],
     price: isEnglish ? "4,980 SAR" : "4,980 ريال",
     stars: 5,
     description: isEnglish 
@@ -22,7 +22,7 @@ export const getNorthCoastHotels = (isEnglish: boolean): Hotel[] => [
   },
   {
     title: isEnglish ? "Tolip Sun Rise New Alamein Resort" : "منتجع توليب صن رايز العلمين الجديدة",
-    images: ["/lovable-uploads/58b3288b-aaaf-44e1-a613-d5135848bd33.png"],
+    images: ["/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"],
     price: isEnglish ? "4,350 SAR" : "4,350 ريال",
     stars: 4,
     description: isEnglish 
@@ -31,7 +31,7 @@ export const getNorthCoastHotels = (isEnglish: boolean): Hotel[] => [
   },
   {
     title: isEnglish ? "Golden Ocean Marina" : "فندق جولدن أوشن مارينا",
-    images: ["/lovable-uploads/38e8e032-ca01-44a6-94d1-349ae0e16bc7.png"],
+    images: ["/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"],
     price: isEnglish ? "4,100 SAR" : "4,100 ريال",
     stars: 4,
     description: isEnglish 
@@ -40,7 +40,7 @@ export const getNorthCoastHotels = (isEnglish: boolean): Hotel[] => [
   },
   {
     title: isEnglish ? "Crystal Inn by Al Masa Alamein" : "كريستال إن بواسطة الماسة العلمين",
-    images: ["/lovable-uploads/6971dba0-21c5-4f34-baad-9da386d5a593.png"],
+    images: ["/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"],
     price: isEnglish ? "3,850 SAR" : "3,850 ريال",
     stars: 4,
     description: isEnglish 
@@ -49,7 +49,7 @@ export const getNorthCoastHotels = (isEnglish: boolean): Hotel[] => [
   },
   {
     title: isEnglish ? "Porto Marina Resort & Spa" : "فندق بورتو مارينا والسبا",
-    images: ["/lovable-uploads/6fc3c29c-5429-4513-91b2-15a17e23ca25.png"],
+    images: ["/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"],
     price: isEnglish ? "5,750 SAR" : "5,750 ريال",
     stars: 5,
     description: isEnglish 
@@ -58,7 +58,7 @@ export const getNorthCoastHotels = (isEnglish: boolean): Hotel[] => [
   },
   {
     title: isEnglish ? "Rixos Alamein" : "ريكسوس العلمين",
-    images: ["/lovable-uploads/c82d0d28-6a92-4d95-b8bc-d62dc3289e29.png"],
+    images: ["/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"],
     price: isEnglish ? "6,200 SAR" : "6,200 ريال",
     stars: 5,
     description: isEnglish 
@@ -67,7 +67,7 @@ export const getNorthCoastHotels = (isEnglish: boolean): Hotel[] => [
   },
   {
     title: isEnglish ? "Golden Lake Marina" : "فندق جولدن ليك مارينا",
-    images: ["/lovable-uploads/b7880f10-48b3-486b-a084-91cbbd178773.png"],
+    images: ["/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"],
     price: isEnglish ? "4,500 SAR" : "4,500 ريال",
     stars: 4,
     description: isEnglish 

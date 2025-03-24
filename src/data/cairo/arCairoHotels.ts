@@ -16,8 +16,8 @@ export const arCairoHotels: CairoHotelsContent = {
       + "لمدة 5 أيام\n\n"
       + "السعر: 4,631 ريال",
       images: [
-        "/lovable-uploads/8328f71b-ab5b-4792-9db7-06db85f41e02.png",
-        "/lovable-uploads/e36ff51a-66d1-4db2-8a2b-eff17280f8e2.png"
+        "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+        "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"
       ]
     },
     {
@@ -30,8 +30,8 @@ export const arCairoHotels: CairoHotelsContent = {
       + "لمدة 5 أيام\n\n"
       + "السعر: 5,902 ريال",
       images: [
-        "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png",
-        "/lovable-uploads/73247845-519c-431d-be29-ff0e33c302ef.png"
+        "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+        "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"
       ]
     },
     {
@@ -44,8 +44,8 @@ export const arCairoHotels: CairoHotelsContent = {
       + "لمدة 5 أيام\n\n"
       + "السعر: 3,935 ريال",
       images: [
-        "/lovable-uploads/ee6c4306-aea2-4201-b176-0c797a1fc984.png",
-        "/lovable-uploads/628b7be9-f599-450d-867f-a98f177842e5.png"
+        "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+        "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"
       ]
     },
     {
@@ -58,8 +58,8 @@ export const arCairoHotels: CairoHotelsContent = {
       + "لمدة 5 أيام\n\n"
       + "السعر: 4,543 ريال",
       images: [
-        "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png",
-        "/lovable-uploads/c3f99d2a-1205-434e-b957-b737b882343e.png"
+        "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+        "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"
       ]
     },
     {
@@ -72,8 +72,8 @@ export const arCairoHotels: CairoHotelsContent = {
       + "لمدة 5 أيام\n\n"
       + "السعر: 4,191 ريال",
       images: [
-        "/lovable-uploads/6d25f5d7-d5ed-460e-bb59-fdd6c449802c.png",
-        "/lovable-uploads/6d25f5d7-d5ed-460e-bb59-fdd6c449802c.png"
+        "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+        "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"
       ]
     },
     {
@@ -86,8 +86,8 @@ export const arCairoHotels: CairoHotelsContent = {
       + "لمدة 5 أيام\n\n"
       + "السعر: 3,437 ريال",
       images: [
-        "/lovable-uploads/925646a8-330a-4ac9-b60b-0fe7cf6f6b29.png",
-        "/lovable-uploads/925646a8-330a-4ac9-b60b-0fe7cf6f6b29.png"
+        "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+        "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"
       ]
     },
     {
@@ -100,8 +100,8 @@ export const arCairoHotels: CairoHotelsContent = {
       + "لمدة 5 أيام\n\n"
       + "السعر: 7,368 ريال",
       images: [
-        "/lovable-uploads/f285e6d3-449f-4d58-bd22-68d8b5b0fc8b.png",
-        "/lovable-uploads/f285e6d3-449f-4d58-bd22-68d8b5b0fc8b.png"
+        "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+        "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"
       ]
     },
     {
@@ -114,8 +114,8 @@ export const arCairoHotels: CairoHotelsContent = {
       + "لمدة 5 أيام\n\n"
       + "السعر: 4,655 ريال",
       images: [
-        "/lovable-uploads/80e362da-f46b-4e9a-8637-1597e208d9f8.png",
-        "/lovable-uploads/80e362da-f46b-4e9a-8637-1597e208d9f8.png"
+        "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+        "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"
       ]
     }
   ]

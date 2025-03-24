@@ -4,7 +4,7 @@ import { Hotel } from "@/types/hotel";
 export const getSharmResorts = (isEnglish: boolean): Hotel[] => [
   {
     title: isEnglish ? "Rixos Premium Seagate" : "ريكسوس بريميوم سيجيت",
-    images: ["/lovable-uploads/46c409f2-0cec-4392-8350-9ff719792b78.png"],
+    images: ["/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"],
     price: isEnglish ? "8,042 SAR" : "8,042 ريال",
     stars: 5,
     description: isEnglish 
@@ -13,7 +13,7 @@ export const getSharmResorts = (isEnglish: boolean): Hotel[] => [
   },
   {
     title: isEnglish ? "Baron Resort Sharm El Sheikh" : "بارون ريزورت شرم الشيخ",
-    images: ["https://images.unsplash.com/photo-1582719508461-905c673771fd"],
+    images: ["/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"],
     price: isEnglish ? "3,387 SAR" : "3,387 ريال",
     stars: 5,
     description: isEnglish 
@@ -22,7 +22,7 @@ export const getSharmResorts = (isEnglish: boolean): Hotel[] => [
   },
   {
     title: isEnglish ? "Mövenpick Resort Sharm El Sheikh" : "منتجع موڤنبيك شرم الشيخ",
-    images: ["https://images.unsplash.com/photo-1540541338287-41700207dee6"],
+    images: ["/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"],
     price: isEnglish ? "3,013 SAR" : "3,013 ريال",
     stars: 5,
     description: isEnglish 
@@ -31,7 +31,7 @@ export const getSharmResorts = (isEnglish: boolean): Hotel[] => [
   },
   {
     title: isEnglish ? "Marriott Beach Resort Sharm El Sheikh" : "ماريوت الشاطىء شرم الشيخ",
-    images: ["/lovable-uploads/003d27cb-133b-4866-b1bc-de48a77d6670.png"],
+    images: ["/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png"],
     price: isEnglish ? "2,926 SAR" : "2,926 ريال",
     stars: 5,
     description: isEnglish 

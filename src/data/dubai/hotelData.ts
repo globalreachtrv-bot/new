@@ -8,7 +8,7 @@ export const getDubaiHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Iconic 7-star luxury hotel on its own island"
       : "فندق أيقوني بـ 7 نجوم على جزيرته الخاصة",
-    image: "/lovable-uploads/9fb7a89d-a3bb-43b0-83ae-d65366f73f7b.png",
+    image: "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
     price: isEnglish ? "From $1000/night" : "من ١٠٠٠$ / ليلة",
     rating: 5,
     features: isEnglish 
@@ -21,7 +21,7 @@ export const getDubaiHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Luxury resort on the iconic Palm Jumeirah"
       : "منتجع فاخر على نخلة جميرا الشهيرة",
-    image: "/lovable-uploads/3eca64ab-2f9e-4650-b3cc-7633d569f2e4.png",
+    image: "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
     price: isEnglish ? "From $400/night" : "من ٤٠٠$ / ليلة",
     rating: 5,
     features: isEnglish 
@@ -34,7 +34,7 @@ export const getDubaiHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Luxury hotel with stunning views of Burj Khalifa"
       : "فندق فاخر مع إطلالات خلابة على برج خليفة",
-    image: "/lovable-uploads/df048967-9f78-49ff-b5a9-2f7c3a714b97.png",
+    image: "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
     price: isEnglish ? "From $350/night" : "من ٣٥٠$ / ليلة",
     rating: 5,
     features: isEnglish 
