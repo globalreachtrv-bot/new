@@ -1,6 +1,10 @@
+
 import { motion } from "framer-motion";
 import { FeaturedHotel } from "@/types/featuredHotel";
 import { CairoHotelCard } from "@/components/hotels/CairoHotelCard";
+import { useContext } from "react";
+import { LanguageContext } from "../../App";
+
 interface FeaturedHotelSectionProps {
   title: string;
   hotels: FeaturedHotel[];
@@ -22,6 +26,7 @@ export const FeaturedHotelSection = ({
   filteredHotels,
   isFiltering = false
 }: FeaturedHotelSectionProps) => {
+  const { isEnglish } = useContext(LanguageContext);
   const displayHotels = isFiltering ? filteredHotels || [] : hotels;
   if (isFiltering && displayHotels.length === 0) {
     return null; // Hide section when filtering and no results
@@ -40,8 +45,17 @@ export const FeaturedHotelSection = ({
       
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
         {displayHotels.map((hotel, index) => <div key={`${hotel.id}-${index}`} className="bg-white rounded-lg shadow-lg overflow-hidden">
-            <div className="h-48 overflow-hidden">
+            <div className="h-48 overflow-hidden relative">
               <img src={hotel.image} alt={hotel.title} className="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
+              
+              {/* Add featured badge for TRYP By Wyndham Istanbul Sisli */}
+              {hotel.title.includes("TRYP By Wyndham Istanbul Sisli") && (
+                <div className="absolute top-0 right-0 bg-gradient-to-r from-[#ea384c] to-[#ea384c]/80 text-white px-3 py-1 rounded-bl-lg shadow-md">
+                  <span className="font-bold text-sm">
+                    {isEnglish ? "Most Popular" : "الأكثر طلباً"}
+                  </span>
+                </div>
+              )}
             </div>
             <div className="p-5">
               <h3 className="text-xl font-bold mb-2">{hotel.title}</h3>
