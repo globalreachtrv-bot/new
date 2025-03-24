@@ -58,10 +58,10 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   // New Hotel 2
   {
     id: "istanbul-5",
-    title: isEnglish ? "Pera Palace Hotel" : "فندق قصر بيرا",
+    title: isEnglish ? "Sura Hagia Sophia Hotel İstanbul" : "سورا آيا صوفيا هوتيل إسطنبول",
     description: isEnglish 
-      ? "Historic hotel with Belle Époque elegance and timeless luxury"
-      : "فندق تاريخي بأناقة البيل إيبوك وفخامة خالدة",
+      ? "Boutique hotel in the historic Fatih district"
+      : "فندق بوتيك في منطقه الفاتح التاريخية",
     image: "/lovable-uploads/a3e45b11-b443-4a4c-a19b-a9d2dfe5448b.png",
     price: isEnglish ? "From $320/night" : "من ٣٢٠$ / ليلة",
     rating: 5,
