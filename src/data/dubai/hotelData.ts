@@ -4,11 +4,11 @@ import { FeaturedHotel } from "@/types/featuredHotel";
 export const getDubaiHotels = (isEnglish: boolean): FeaturedHotel[] => [
   {
     id: "dubai-1",
-    title: isEnglish ? "Radisson Blu Hotel Dubai" : "فندق راديسون بلو دبي",
+    title: isEnglish ? "Radisson Blu Hotel, Istanbul Sisli" : "فندق راديسون بلو، إسطنبول شيشلي",
     description: isEnglish 
       ? "Iconic 7-star luxury hotel on its own island"
       : "فندق أيقوني بـ 7 نجوم على جزيرته الخاصة",
-    image: "/lovable-uploads/97d8acbf-c1f5-4398-88d9-67ad54ea3dae.png",
+    image: "/lovable-uploads/9fb7a89d-a3bb-43b0-83ae-d65366f73f7b.png",
     price: isEnglish ? "From $1000/night" : "من ١٠٠٠$ / ليلة",
     rating: 5,
     features: isEnglish 
