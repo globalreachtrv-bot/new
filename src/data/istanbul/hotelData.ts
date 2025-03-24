@@ -100,7 +100,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   // New Hotel 5
   {
     id: "istanbul-8",
-    title: isEnglish ? "Shangri-La Bosphorus" : "شانغريلا البوسفور",
+    title: isEnglish ? "Arts Hotel Taksim" : "آرتس هوتيل تقسيم",
     description: isEnglish 
       ? "Waterfront luxury with Asian-inspired elegance"
       : "فخامة على الواجهة البحرية بأناقة مستوحاة من آسيا",
