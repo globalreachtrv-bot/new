@@ -6,8 +6,8 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
     id: "istanbul-1",
     title: "TRYP By Wyndham Istanbul Sisli",
     description: isEnglish 
-      ? "Modern hotel located in the vibrant Sisli district, central Istanbul"
-      : "فندق عصري يقع في حي شيشلي النابض بالحياة، وسط اسطنبول",
+      ? "Located in Sisli, one of Istanbul's commercial centers, and 250 meters from Cevahir Mall"
+      : "يقع فندق راديسون بلو، إسطنبول شيشلي في شيشلي وهو أحد المراكز التجارية في إسطنبول، وعلى بعد 250 متر من جواهر مول",
     image: "/lovable-uploads/bb7290a5-caa1-4431-9f7f-f5ce07434801.png",
     price: isEnglish ? "From $300/night" : "من ٣٠٠$ / ليلة",
     rating: 5,
