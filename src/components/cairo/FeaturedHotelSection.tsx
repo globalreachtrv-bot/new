@@ -16,6 +16,7 @@ interface FeaturedHotelSectionProps {
   startIndex: number;
   filteredHotels?: FeaturedHotel[];
   isFiltering?: boolean;
+  location?: string; // Add location prop to identify the city
 }
 export const FeaturedHotelSection = ({
   title,
@@ -24,7 +25,8 @@ export const FeaturedHotelSection = ({
   onBookNow,
   startIndex,
   filteredHotels,
-  isFiltering = false
+  isFiltering = false,
+  location = "" // Default to empty string
 }: FeaturedHotelSectionProps) => {
   const { isEnglish } = useContext(LanguageContext);
   const displayHotels = isFiltering ? filteredHotels || [] : hotels;
@@ -57,6 +59,17 @@ export const FeaturedHotelSection = ({
   if (isFiltering && displayHotels.length === 0) {
     return null; // Hide section when filtering and no results
   }
+  
+  // Set background color based on location
+  let bgColorClass = "bg-white";
+  if (location === "istanbul") {
+    bgColorClass = "bg-gradient-to-r from-blue-50 to-white";
+  } else if (location === "bursa") {
+    bgColorClass = "bg-gradient-to-r from-green-50 to-white";
+  } else if (location === "trabzon") {
+    bgColorClass = "bg-gradient-to-r from-teal-50 to-white";
+  }
+  
   return <motion.div initial={{
     opacity: 0,
     y: 20
@@ -69,7 +82,7 @@ export const FeaturedHotelSection = ({
     once: true
   }} className="mt-16 mb-20">
       
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+      <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto p-6 rounded-lg ${bgColorClass}`}>
         {displayHotels.map((hotel, index) => <div key={`${hotel.id}-${index}`} className="bg-white rounded-lg shadow-lg overflow-hidden">
             <div className="h-48 overflow-hidden relative">
               <img src={hotel.image} alt={hotel.title} className="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
@@ -117,4 +130,3 @@ export const FeaturedHotelSection = ({
       </div>
     </motion.div>;
 };
-

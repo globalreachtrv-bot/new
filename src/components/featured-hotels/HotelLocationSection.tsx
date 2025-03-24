@@ -9,6 +9,7 @@ interface HotelLocationSectionProps {
   onBookNow: (hotel: { title: string; price: string }) => void;
   startIndex: number;
   hidePrice?: boolean;
+  location?: string; // Add location prop
 }
 
 export const HotelLocationSection = ({
@@ -17,7 +18,8 @@ export const HotelLocationSection = ({
   bookNowText,
   onBookNow,
   startIndex,
-  hidePrice = true
+  hidePrice = true,
+  location = "" // Default to empty string
 }: HotelLocationSectionProps) => {
   return (
     <FeaturedHotelSection 
@@ -34,6 +36,7 @@ export const HotelLocationSection = ({
       bookNowText={bookNowText}
       onBookNow={onBookNow}
       startIndex={startIndex}
+      location={location} // Pass location prop to FeaturedHotelSection
     />
   );
 };

@@ -48,6 +48,18 @@ const FeaturedHotels = () => {
       />
 
       <main className="container mx-auto px-4 py-16">
+        {/* Istanbul Section Header */}
+        <div className="relative my-8">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full border-t border-blue-300"></div>
+          </div>
+          <div className="relative flex justify-center">
+            <span className="bg-gradient-to-r from-blue-100 to-blue-50 px-6 py-3 text-2xl font-bold text-blue-800 rounded-xl shadow-sm">
+              {isEnglish ? "Istanbul Hotels" : "فنادق اسطنبول"}
+            </span>
+          </div>
+        </div>
+        
         {/* Istanbul Hotels Section */}
         <HotelLocationSection 
           title={isEnglish ? "Istanbul Hotels" : "فنادق اسطنبول"}
@@ -56,21 +68,19 @@ const FeaturedHotels = () => {
           onBookNow={handleBookNow}
           startIndex={0}
           hidePrice={true}
+          location="istanbul"
         />
 
-        {/* Dubai Hotels Section */}
-        <HotelLocationSection 
-          title={isEnglish ? "Dubai Hotels" : "فنادق دبي"}
-          hotels={dubaiHotels}
-          bookNowText={isEnglish ? "Book Now" : "احجز الآن"}
-          onBookNow={handleBookNow}
-          startIndex={istanbulHotels.length}
-          hidePrice={true}
-        />
-        
-        {/* Separator between Dubai and Trabzon hotels */}
-        <div className="my-12">
-          <Separator className="h-1 bg-gradient-to-r from-[#33C3F0]/20 via-[#33C3F0] to-[#33C3F0]/20 rounded-full" />
+        {/* Trabzon Section Header */}
+        <div className="relative my-12">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full border-t border-teal-300"></div>
+          </div>
+          <div className="relative flex justify-center">
+            <span className="bg-gradient-to-r from-teal-100 to-teal-50 px-6 py-3 text-2xl font-bold text-teal-800 rounded-xl shadow-sm">
+              {isEnglish ? "Trabzon Hotels" : "فنادق طرابزون"}
+            </span>
+          </div>
         </div>
         
         {/* Trabzon Hotels Section */}
@@ -81,11 +91,19 @@ const FeaturedHotels = () => {
           onBookNow={handleBookNow}
           startIndex={istanbulHotels.length + dubaiHotels.length}
           hidePrice={true}
+          location="trabzon"
         />
 
-        {/* Separator between Trabzon and Bursa hotels */}
-        <div className="my-12">
-          <Separator className="h-1 bg-gradient-to-r from-[#33C3F0]/20 via-[#33C3F0] to-[#33C3F0]/20 rounded-full" />
+        {/* Bursa Section Header */}
+        <div className="relative my-12">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full border-t border-green-300"></div>
+          </div>
+          <div className="relative flex justify-center">
+            <span className="bg-gradient-to-r from-green-100 to-green-50 px-6 py-3 text-2xl font-bold text-green-800 rounded-xl shadow-sm">
+              {isEnglish ? "Bursa Hotels" : "فنادق بورصة"}
+            </span>
+          </div>
         </div>
         
         {/* Bursa Hotels Section */}
@@ -96,7 +114,10 @@ const FeaturedHotels = () => {
           onBookNow={handleBookNow}
           startIndex={istanbulHotels.length + dubaiHotels.length + trabzonHotels.length}
           hidePrice={true}
+          location="bursa"
         />
+        
+        {/* Removed Dubai Hotels Section as it wasn't requested */}
 
         <BookingFormSection 
           selectedHotel={selectedHotel}
