@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -7,7 +6,7 @@ import { BookingFormSection } from "@/components/cairo/BookingFormSection";
 import { FooterSection } from "@/components/home/FooterSection";
 import { HotelLocationSection } from "@/components/featured-hotels/HotelLocationSection";
 import { getIstanbulHotels } from "@/data/istanbul/hotelData";
-import { getDubaiHotels } from "@/data/dubai/hotelData";
+import { getDubaiHotels } from "@/data/dubai";
 
 const FeaturedHotels = () => {
   const { isEnglish } = useContext(LanguageContext);
