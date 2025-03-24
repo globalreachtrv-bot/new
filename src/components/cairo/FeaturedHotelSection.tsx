@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import { FeaturedHotel } from "@/types/featuredHotel";
 import { CairoHotelCard } from "@/components/hotels/CairoHotelCard";
@@ -31,7 +30,6 @@ export const FeaturedHotelSection = ({
   
   // List of featured hotel titles
   const featuredHotels = [
-    "TRYP By Wyndham Istanbul Sisli",
     "Tryp by Wyndham Istanbul Sisli",
     "Holmark Hotel & Spa Istanbul",
     "Wyndham Istanbul Old City Hotel",

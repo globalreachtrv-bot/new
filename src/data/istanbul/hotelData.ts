@@ -1,10 +1,9 @@
-
 import { FeaturedHotel } from "@/types/featuredHotel";
 
 export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   {
     id: "istanbul-1",
-    title: isEnglish ? "TRYP By Wyndham Istanbul Sisli" : "تريب باي ويندام إسطنبول شيشلي",
+    title: isEnglish ? "Tryp by Wyndham Istanbul Sisli" : "تريب باي ويندام إسطنبول شيشلي",
     description: isEnglish 
       ? "Located in Sisli, one of Istanbul's commercial centers, and 250 meters from Cevahir Mall"
       : "يقع فندق راديسون بلو، إسطنبول شيشلي في شيشلي وهو أحد المراكز التجارية في إسطنبول، وعلى بعد 250 متر من جواهر مول",
