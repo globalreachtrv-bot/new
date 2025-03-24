@@ -8,7 +8,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Located in Sisli, one of Istanbul's commercial centers, and 250 meters from Cevahir Mall"
       : "يقع فندق راديسون بلو، إسطنبول شيشلي في شيشلي وهو أحد المراكز التجارية في إسطنبول، وعلى بعد 250 متر من جواهر مول",
-    image: "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
     price: isEnglish ? "From $300/night" : "من ٣٠٠$ / ليلة",
     rating: 5,
     features: isEnglish 
@@ -21,7 +21,7 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Ottoman imperial palace converted into a luxury hotel in the historic center"
       : "قصر عثماني إمبراطوري تم تحويله إلى فندق فاخر في المركز التاريخي",
-    image: "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
     price: isEnglish ? "From $350/night" : "من ٣٥٠$ / ليلة",
     rating: 5,
     features: isEnglish 
@@ -34,95 +34,168 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Modern luxury in the heart of Istanbul, near Taksim Square"
       : "فخامة عصرية في قلب اسطنبول، بالقرب من ميدان تقسيم",
-    image: "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
     price: isEnglish ? "From $280/night" : "من ٢٨٠$ / ليلة",
     rating: 5,
     features: isEnglish 
       ? ["Shopping Mall Access", "Spa", "Panoramic Views", "Butler Service"]
       : ["وصول إلى مركز تسوق", "سبا", "إطلالات بانورامية", "خدمة كبير الخدم"],
   },
-  // New Hotel 1
   {
     id: "istanbul-4",
     title: "Ramada Plaza by Wyndham Istanbul",
     description: isEnglish 
       ? "Elegant luxury hotel in the Sultanahmet district, walking distance to Hagia Sophia"
       : "فندق فاخر أنيق في حي السلطان أحمد، على مسافة قريبة سيرًا على الأقدام من آيا صوفيا",
-    image: "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
     price: isEnglish ? "From $450/night" : "من ٤٥٠$ / ليلة",
     rating: 5,
     features: isEnglish 
       ? ["Historic District", "Rooftop Terrace", "Turkish Bath", "Hagia Sophia View"]
       : ["حي تاريخي", "شرفة السطح", "حمام تركي", "إطلالة على آيا صوفيا"],
   },
-  // New Hotel 2
   {
     id: "istanbul-5",
     title: "Sura Hagia Sophia Hotel İstanbul",
     description: isEnglish 
       ? "Boutique hotel in the historic Fatih district, minutes from Blue Mosque"
       : "فندق بوتيك في منطقة الفاتح التاريخية، على بعد دقائق من المسجد الأزرق",
-    image: "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
     price: isEnglish ? "From $320/night" : "من ٣٢٠$ / ليلة",
     rating: 5,
     features: isEnglish 
       ? ["Heritage Building", "Agatha Christie Suite", "Orient Express History", "Afternoon Tea"]
       : ["مبنى تراثي", "جناح أجاثا كريستي", "تاريخ أورينت إكسبريس", "شاي بعد الظهر"],
   },
-  // New Hotel 3
   {
     id: "istanbul-6",
     title: "The Stay",
     description: isEnglish 
       ? "Luxury boutique hotel in the upscale Nişantaşı area, Istanbul's fashion district"
       : "فندق بوتيك فاخر في منطقة نيشان تشي الراقية، حي الأزياء في اسطنبول",
-    image: "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
     price: isEnglish ? "From $550/night" : "من ٥٥٠$ / ليلة",
     rating: 5,
     features: isEnglish 
       ? ["Designer Interiors", "Gourmet Restaurant", "Fashion District", "Premium Shopping"]
       : ["تصميمات داخلية مميزة", "مطعم فاخر", "حي الأزياء", "تسوق راقي"],
   },
-  // New Hotel 4
   {
     id: "istanbul-7",
     title: "Delta Hotels Istanbul Levent",
     description: isEnglish 
       ? "Luxury hotel offering panoramic views of the Bosphorus in the Levent business district"
       : "فندق فاخر يوفر إطلالات بانورامية على البوسفور في حي ليفنت التجاري",
-    image: "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
     price: isEnglish ? "From $420/night" : "من ٤٢٠$ / ليلة",
     rating: 5,
     features: isEnglish 
       ? ["Bosphorus View", "Rooftop Pool", "Spa with Turkish Bath", "Club Lounge"]
       : ["إطلالة على البوسفور", "مسبح على السطح", "سبا مع حمام تركي", "صالة النادي"],
   },
-  // New Hotel 5
   {
     id: "istanbul-8",
     title: "Arts Hotel Taksim",
     description: isEnglish 
       ? "Waterfront luxury with Asian-inspired elegance, near Taksim Square"
       : "فخامة على الواجهة البحرية بأناقة مستوحاة من آسيا، بالقرب من ميدان تقسيم",
-    image: "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
     price: isEnglish ? "From $400/night" : "من ٤٠٠$ / ليلة",
     rating: 5,
     features: isEnglish 
       ? ["Waterfront Location", "Chinese Restaurant", "CHI Spa", "Marble Bathrooms"]
       : ["موقع على الواجهة البحرية", "مطعم صيني", "سبا تشي", "حمامات رخامية"],
   },
-  // New Hotel 6
   {
     id: "istanbul-9",
     title: "Wyndham Istanbul Old City Hotel",
     description: isEnglish 
       ? "Elegant hotel in the historic Sultanahmet district, steps from Grand Bazaar" 
       : "فندق أنيق في حي السلطان أحمد التاريخي، على بعد خطوات من البازار الكبير",
-    image: "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
     price: isEnglish ? "From $290/night" : "من ٢٩٠$ / ليلة",
     rating: 5,
     features: isEnglish 
       ? ["Sultanahmet Location", "Ottoman Architecture", "Turkish Breakfast", "Spa Services"]
       : ["موقع في السلطان أحمد", "عمارة عثمانية", "إفطار تركي", "خدمات سبا"],
   },
+  // إضافة الفنادق الجديدة
+  {
+    id: "istanbul-10",
+    title: "Istanbul Marriott Hotel - Sisli",
+    description: isEnglish 
+      ? "Luxury hotel with modern amenities and panoramic city views in Sisli district"
+      : "فندق فاخر مع مرافق عصرية وإطلالات بانورامية على المدينة في منطقة شيشلي",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    price: isEnglish ? "From $380/night" : "من ٣٨٠$ / ليلة",
+    rating: 5,
+    features: isEnglish 
+      ? ["Business Center", "Rooftop Restaurant", "Fitness Center", "Conference Rooms"]
+      : ["مركز أعمال", "مطعم في السطح", "مركز لياقة بدنية", "قاعات مؤتمرات"],
+  },
+  {
+    id: "istanbul-11",
+    title: "Holiday Inn Istanbul - Sisli",
+    description: isEnglish 
+      ? "Contemporary comfort in the heart of Sisli with excellent business facilities"
+      : "راحة معاصرة في قلب شيشلي مع مرافق أعمال ممتازة",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    price: isEnglish ? "From $220/night" : "من ٢٢٠$ / ليلة",
+    rating: 4,
+    features: isEnglish 
+      ? ["Business Lounge", "Family Rooms", "City View", "Restaurant"]
+      : ["صالة أعمال", "غرف عائلية", "إطلالة على المدينة", "مطعم"],
+  },
+  {
+    id: "istanbul-12",
+    title: "Ramada Hotel & Suites - Sisli",
+    description: isEnglish 
+      ? "Comfortable accommodations with modern amenities in the business district"
+      : "إقامة مريحة مع مرافق عصرية في الحي التجاري",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    price: isEnglish ? "From $240/night" : "من ٢٤٠$ / ليلة",
+    rating: 4,
+    features: isEnglish 
+      ? ["Suites Available", "Business Center", "Restaurant", "Meeting Rooms"]
+      : ["أجنحة متاحة", "مركز أعمال", "مطعم", "غرف اجتماعات"],
+  },
+  {
+    id: "istanbul-13",
+    title: "Mercure İstanbul - Sirkeci",
+    description: isEnglish 
+      ? "Boutique hotel in the historic Sirkeci district, close to major attractions"
+      : "فندق بوتيك في منطقة سيركجي التاريخية، قريب من أهم المعالم السياحية",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    price: isEnglish ? "From $260/night" : "من ٢٦٠$ / ليلة",
+    rating: 4,
+    features: isEnglish 
+      ? ["Historic District", "Walking Tours", "Traditional Decor", "Restaurant"]
+      : ["منطقة تاريخية", "جولات سير", "ديكور تقليدي", "مطعم"],
+  },
+  {
+    id: "istanbul-14",
+    title: "Radisson Blu - Bosphorus",
+    description: isEnglish 
+      ? "Elegant hotel with stunning Bosphorus views and luxury amenities"
+      : "فندق أنيق مع إطلالات خلابة على البوسفور ومرافق فاخرة",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    price: isEnglish ? "From $420/night" : "من ٤٢٠$ / ليلة",
+    rating: 5,
+    features: isEnglish 
+      ? ["Bosphorus View", "Fine Dining", "Spa Services", "Luxury Suites"]
+      : ["إطلالة على البوسفور", "مطعم فاخر", "خدمات سبا", "أجنحة فاخرة"],
+  },
+  {
+    id: "istanbul-15",
+    title: "JW Marriott Istanbul - Bosphorus",
+    description: isEnglish 
+      ? "Ultra-luxury hotel with extraordinary service and panoramic Bosphorus views"
+      : "فندق فائق الفخامة مع خدمة استثنائية وإطلالات بانورامية على البوسفور",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    price: isEnglish ? "From $550/night" : "من ٥٥٠$ / ليلة",
+    rating: 5,
+    features: isEnglish 
+      ? ["Premium Suites", "Michelin Dining", "Luxury Spa", "Concierge Service"]
+      : ["أجنحة فاخرة", "مطعم ميشلان", "سبا فاخر", "خدمة كونسيرج"],
+  }
 ];
