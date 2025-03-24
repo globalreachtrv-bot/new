@@ -72,16 +72,16 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   // New Hotel 3
   {
     id: "istanbul-6",
-    title: isEnglish ? "Ciragan Palace Kempinski" : "قصر سيراجان كمبينسكي",
+    title: isEnglish ? "The Stay" : "ذا ستاي",
     description: isEnglish 
-      ? "Ottoman imperial palace on the shores of the Bosphorus"
-      : "قصر عثماني إمبراطوري على ضفاف البوسفور",
+      ? "Luxury boutique hotel in the upscale Nişantaşı area"
+      : "فندق بوتيك فاخر في منطقة نيشان تشي الراقية",
     image: "/lovable-uploads/a983bfde-fee8-417e-9133-e9397d7f2e1a.png",
     price: isEnglish ? "From $550/night" : "من ٥٥٠$ / ليلة",
     rating: 5,
     features: isEnglish 
-      ? ["Waterfront Palace", "Historic Suites", "Ottoman Spa", "Fine Dining"]
-      : ["قصر على الواجهة البحرية", "أجنحة تاريخية", "سبا عثماني", "مطاعم فاخرة"],
+      ? ["Designer Interiors", "Gourmet Restaurant", "Fashion District", "Premium Shopping"]
+      : ["تصميمات داخلية مميزة", "مطعم فاخر", "حي الأزياء", "تسوق راقي"],
   },
   // New Hotel 4
   {
