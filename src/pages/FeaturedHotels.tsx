@@ -67,7 +67,7 @@ const getDubaiHotels = (isEnglish: boolean): FeaturedHotel[] => [
   },
   {
     id: "dubai-2",
-    title: isEnglish ? "Atlantis The Palm" : "أتلانتس النخلة",
+    title: isEnglish ? "CVK Park Bosphorus Hotel Istanbul" : "فندق سي في كيه بارك البوسفور إسطنبول",
     description: isEnglish 
       ? "Luxury resort on the iconic Palm Jumeirah"
       : "منتجع فاخر على نخلة جميرا الشهيرة",
