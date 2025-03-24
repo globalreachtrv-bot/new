@@ -16,7 +16,7 @@ const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Modern hotel in the vibrant Sisli district"
       : "فندق عصري في حي شيشلي النابض بالحياة",
-    image: "/lovable-uploads/152b3018-6bc8-439c-a3a4-f209a349639d.png",
+    image: "/lovable-uploads/bb7290a5-caa1-4431-9f7f-f5ce07434801.png",
     price: isEnglish ? "From $300/night" : "من ٣٠٠$ / ليلة",
     rating: 5,
     features: isEnglish 
