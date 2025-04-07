@@ -1,4 +1,3 @@
-
 import { FeaturedHotel } from "@/types/featuredHotel";
 
 export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
@@ -197,5 +196,18 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
     features: isEnglish 
       ? ["Premium Suites", "Michelin Dining", "Luxury Spa", "Concierge Service"]
       : ["أجنحة فاخرة", "مطعم ميشلان", "سبا فاخر", "خدمة كونسيرج"],
+  },
+  {
+    id: "istanbul-16",
+    title: isEnglish ? "JW Marriott Hotel Istanbul Marmara Sea" : "جيه دبليو ماريوت إسطنبول مرمرة سي",
+    description: isEnglish 
+      ? "Exceptional hotel with two swimming pools (1 open), wellness center and spa, non-smoking rooms, and fitness center"
+      : "فندق استثنائي مسبحان (1 مفتوح)، مركز عافية وسبا، غرف لغير المدخنين، مركز للياقة البدنية",
+    image: "/lovable-uploads/970bacf8-fae4-494a-aa58-ffc68ae7bf02.png",
+    price: isEnglish ? "From $450/night" : "من ٤٥٠$ / ليلة",
+    rating: 5,
+    features: isEnglish 
+      ? ["Two Swimming Pools", "Wellness Center", "Spa Services", "Fitness Center"]
+      : ["مسبحان", "مركز عافية", "خدمات سبا", "مركز للياقة البدنية"],
   }
 ];
