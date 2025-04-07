@@ -9,9 +9,10 @@ interface HotelCardProps {
   description: string;
   images: string[];
   index: number;
+  onBookNow?: () => void;
 }
 
-export const HotelCard = ({ title, stars, description, images, index }: HotelCardProps) => {
+export const HotelCard = ({ title, stars, description, images, index, onBookNow }: HotelCardProps) => {
   const [imageSrc, setImageSrc] = useState(images[0]);
   
   const renderStars = () => {
@@ -43,6 +44,16 @@ export const HotelCard = ({ title, stars, description, images, index }: HotelCar
         <p className="text-white/80 whitespace-pre-line text-sm font-tajawal">
           {description}
         </p>
+        {onBookNow && (
+          <div className="mt-4">
+            <button 
+              onClick={onBookNow}
+              className="w-full py-2 px-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-medium rounded transition-colors"
+            >
+              Book Now
+            </button>
+          </div>
+        )}
       </CardContent>
     </Card>
   );
