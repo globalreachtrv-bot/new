@@ -60,7 +60,7 @@ export const getSisliHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Comfortable accommodations with modern amenities in the business district"
       : "إقامة مريحة مع مرافق عصرية في الحي التجاري",
-    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    image: "/lovable-uploads/709a79fb-9751-4873-8f2f-2d5c1cd53c1b.png",
     price: isEnglish ? "From $240/night" : "من ٢٤٠$ / ليلة",
     rating: 4,
     features: isEnglish 
