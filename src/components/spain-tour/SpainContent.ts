@@ -133,7 +133,7 @@ export const getSpainContent = (isEnglish: boolean) => {
         price: "$195/ليلة",
         images: ["/lovable-uploads/71599c6c-fdde-4ede-bcc3-02be1190697d.png"]
       }, {
-        title: "VIP اقامه مطوله <span class='font-bold text-red-600'>ماربيا</span>",
+        title: "VIP اقامه مطوله ماربيا",
         stars: 5,
         description: "ماربيا\n\nسياره من المطار\nمنتجع فندق كمبنسكي استيبونا\nافطار لشخصين",
         price: "$350/ليلة",
