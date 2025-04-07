@@ -8,7 +8,7 @@ export const getSisliHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Located in Sisli, one of Istanbul's commercial centers, and 250 meters from Cevahir Mall"
       : "يقع فندق راديسون بلو، إسطنبول شيشلي في شيشلي وهو أحد المراكز التجارية في إسطنبول، وعلى بعد 250 متر من جواهر مول",
-    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    image: "/lovable-uploads/ffdf23fb-476c-45b5-903a-1edae35f4cbb.png",
     price: isEnglish ? "From $300/night" : "من ٣٠٠$ / ليلة",
     rating: 5,
     features: isEnglish 
