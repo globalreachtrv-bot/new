@@ -1,25 +1,19 @@
 
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
-import { BookingForm } from "@/components/poland-tour/BookingForm";
+import { SpainBookingForm } from "./SpainBookingForm";
 import { BookingsTable } from "@/components/poland-tour/BookingsTable";
-
-interface FormLabels {
-  name: string;
-  people: string;
-  date: string;
-  mobile: string;
-  email: string;
-  submit: string;
-}
+import { useContext } from "react";
+import { LanguageContext } from "../../App";
 
 interface BookingSectionProps {
-  formLabels: FormLabels;
+  formLabels: any;
   isEnglish: boolean;
 }
 
 export const BookingSection = ({ formLabels, isEnglish }: BookingSectionProps) => {
   const [bookings, setBookings] = useState<any[]>([]);
+  const { isEnglish: contextIsEnglish } = useContext(LanguageContext);
 
   const handleSubmit = (formData: any) => {
     setBookings([...bookings, formData]);
@@ -32,7 +26,7 @@ export const BookingSection = ({ formLabels, isEnglish }: BookingSectionProps) =
           <h3 className="text-2xl font-bold text-white mb-6 text-center font-tajawal">
             {isEnglish ? "Book Your Trip" : "احجز رحلتك"}
           </h3>
-          <BookingForm formLabels={formLabels} onSubmit={handleSubmit} />
+          <SpainBookingForm onSubmit={handleSubmit} />
         </Card>
       </div>
 
