@@ -17,11 +17,11 @@ export const getLuxuryHotels = (isEnglish: boolean): FeaturedHotel[] => [
   },
   {
     id: "istanbul-4",
-    title: "Ramada Plaza by Wyndham Istanbul",
+    title: isEnglish ? "La Sagrada Istanbul Sisli" : "فندق لاساغرادا إسطنبول شيشلي",
     description: isEnglish 
-      ? "Elegant luxury hotel in the Sultanahmet district, walking distance to Hagia Sophia"
-      : "فندق فاخر أنيق في حي السلطان أحمد، على مسافة قريبة سيرًا على الأقدام من آيا صوفيا",
-    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+      ? "Located just steps away from Rumeli Street and Lotus Complex"
+      : "يقع على بعد خطوات من شارع رومل ومجمع لوتس",
+    image: "/lovable-uploads/28eeae83-7058-495f-83bd-da8c15e88967.png",
     price: isEnglish ? "From $450/night" : "من ٤٥٠$ / ليلة",
     rating: 5,
     features: isEnglish 
