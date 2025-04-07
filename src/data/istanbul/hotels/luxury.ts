@@ -30,16 +30,16 @@ export const getLuxuryHotels = (isEnglish: boolean): FeaturedHotel[] => [
   },
   {
     id: "istanbul-6",
-    title: "The Stay",
+    title: isEnglish ? "Ibis Hotel Sisli" : "فندق ايبيس شيشلي",
     description: isEnglish 
-      ? "Luxury boutique hotel in the upscale Nişantaşı area, Istanbul's fashion district"
-      : "فندق بوتيك فاخر في منطقة نيشان تشي الراقية، حي الأزياء في اسطنبول",
-    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
-    price: isEnglish ? "From $550/night" : "من ٥٥٠$ / ليلة",
-    rating: 5,
+      ? "Located in Sisli district on the main street, economical, family-friendly, close to markets with connecting rooms available"
+      : "في منطقه ششلي على الشارع الرئيسى، اقتصادي، عائلي، قريب من الاسواق، يتوفر غرف متصله",
+    image: "/lovable-uploads/1e412e38-73bd-42b9-8926-5592ea2f449f.png",
+    price: isEnglish ? "From $180/night" : "من ١٨٠$ / ليلة",
+    rating: 3,
     features: isEnglish 
-      ? ["Designer Interiors", "Gourmet Restaurant", "Fashion District", "Premium Shopping"]
-      : ["تصميمات داخلية مميزة", "مطعم فاخر", "حي الأزياء", "تسوق راقي"],
+      ? ["Economical", "Family-Friendly", "Close to Markets", "Connecting Rooms"]
+      : ["اقتصادي", "عائلي", "قريب من الاسواق", "غرف متصلة"],
   },
   {
     id: "istanbul-15",
