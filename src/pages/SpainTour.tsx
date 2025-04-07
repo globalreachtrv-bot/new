@@ -64,6 +64,12 @@ const SpainTour = () => {
         description: "Malaga - Marbella - Ronda\n\nAirport car pickup\nMalaga Hotel\nMarbella Hotel\nRonda Hotel\nBreakfast for two",
         price: "$195/night",
         images: ["/lovable-uploads/71599c6c-fdde-4ede-bcc3-02be1190697d.png"]
+      }, {
+        title: "VIP Extended Stay Marbella",
+        stars: 5,
+        description: "Marbella\n\nAirport car pickup\nKempinski Hotel Resort Estepona\nBreakfast for two",
+        price: "$350/night",
+        images: ["/lovable-uploads/21f65dae-a4ec-4697-b15b-42af7559253e.png"]
       }],
       hotels: [{
         title: "Madrid Royal Palace",
@@ -141,6 +147,12 @@ const SpainTour = () => {
         description: "ملقا - ماربيا - رندة\n\nسياره من المطار\nفندق ملقا\nفندق ماربيا\nفندق رندة\nافطار لشخصين",
         price: "$195/ليلة",
         images: ["/lovable-uploads/71599c6c-fdde-4ede-bcc3-02be1190697d.png"]
+      }, {
+        title: "VIP اقامه مطوله ماربيا",
+        stars: 5,
+        description: "ماربيا\n\nسياره من المطار\nمنتجع فندق كمبنسكي استيبونا\nافطار لشخصين",
+        price: "$350/ليلة",
+        images: ["/lovable-uploads/21f65dae-a4ec-4697-b15b-42af7559253e.png"]
       }],
       hotels: [{
         title: "قصر مدريد الملكي",
