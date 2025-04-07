@@ -46,6 +46,12 @@ const SpainTour = () => {
         description: "Malaga - Marbella - Seville\n\nAirport car pickup\nMalaga Hotel\nMarbella Hotel\nSeville Hotel\nBreakfast for two",
         price: "$170/night",
         images: ["/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png"]
+      }, {
+        title: "Package 5",
+        stars: 4,
+        description: "Madrid - Cordoba - Seville - Marbella - Granada\n\nAirport car pickup\nMadrid Hotel\nCordoba Hotel\nSeville Hotel\nMarbella Hotel\nGranada Hotel\nMadrid Hotel\nBreakfast for two",
+        price: "$185/night",
+        images: ["/lovable-uploads/1e78dff9-cc76-444e-8319-21a4375d8c87.png"]
       }],
       hotels: [{
         title: "Madrid Royal Palace",
@@ -105,6 +111,12 @@ const SpainTour = () => {
         description: "ملقا - ماربيا - اشبيليه\n\nسياره من المطار\nفندق ملقا\nفندق ماربيا\nفندق اشبيليه\nافطار لشخصين",
         price: "$170/ليلة",
         images: ["/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png"]
+      }, {
+        title: "باكج 5",
+        stars: 4,
+        description: "مدريد - قرطبة - اشبيلية - ماربيا - غرناطة\n\nسياره من المطار\nفندق مدريد\nفندق قرطبة\nفندق اشبيليه\nفندق ماربيا\nفندق غرناطة\nفندق مدريد\nافطار لشخصين",
+        price: "$185/ليلة",
+        images: ["/lovable-uploads/1e78dff9-cc76-444e-8319-21a4375d8c87.png"]
       }],
       hotels: [{
         title: "قصر مدريد الملكي",
