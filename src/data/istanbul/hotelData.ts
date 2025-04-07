@@ -1,3 +1,4 @@
+
 import { FeaturedHotel } from "@/types/featuredHotel";
 
 export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
@@ -222,5 +223,18 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
     features: isEnglish 
       ? ["Bosphorus View", "Outdoor Pool", "Wellness & Spa", "Fitness Center"]
       : ["إطلالة على البوسفور", "مسبح خارجي", "مركز عافية وسبا", "مركز للياقة البدنية"],
+  },
+  {
+    id: "istanbul-18",
+    title: isEnglish ? "Ramada Plaza by Wyndham Istanbul City Center" : "رمادا بلازا باي ويندهام إسطنبول سيتي سنتر",
+    description: isEnglish 
+      ? "This hotel is beyond description.. amazing location, outdoor pool, wellness center and spa, fitness center"
+      : "هذا الفندق فوق الوصف .. الموقع رهيب، مسبح خارجي، مركز عافية وسبا، مركز للياقة البدنية",
+    image: "/lovable-uploads/6f54f9fe-fa11-40eb-917f-b63ddb7a723e.png",
+    price: isEnglish ? "From $380/night" : "من ٣٨٠$ / ليلة",
+    rating: 5,
+    features: isEnglish 
+      ? ["Prime Location", "Outdoor Pool", "Wellness & Spa", "Fitness Center"]
+      : ["موقع ممتاز", "مسبح خارجي", "مركز عافية وسبا", "مركز للياقة البدنية"],
   }
 ];
