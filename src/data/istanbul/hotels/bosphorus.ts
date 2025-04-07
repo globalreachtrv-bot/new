@@ -21,7 +21,7 @@ export const getBosphorusHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Waterfront luxury with Asian-inspired elegance, near Taksim Square"
       : "فخامة على الواجهة البحرية بأناقة مستوحاة من آسيا، بالقرب من ميدان تقسيم",
-    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    image: "/lovable-uploads/6c60d8c5-6bcb-4729-b31c-bc23624c0f2b.png",
     price: isEnglish ? "From $400/night" : "من ٤٠٠$ / ليلة",
     rating: 5,
     features: isEnglish 
