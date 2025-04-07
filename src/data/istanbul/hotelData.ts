@@ -1,4 +1,3 @@
-
 import { FeaturedHotel } from "@/types/featuredHotel";
 
 export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
@@ -161,16 +160,16 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
   },
   {
     id: "istanbul-13",
-    title: isEnglish ? "Mercure İstanbul - Sirkeci" : "ميركور إسطنبول - سيركجي",
+    title: isEnglish ? "Delta Hotels by Marriott Istanbul Levent" : "دلتا هوتلز باي ماريوت إسطنبول ليفينت",
     description: isEnglish 
-      ? "Boutique hotel in the historic Sirkeci district, close to major attractions"
-      : "فندق بوتيك في منطقة سيركجي التاريخية، قريب من أهم المعالم السياحية",
-    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+      ? "One of the most beautiful hotels in Levent due to its proximity to markets and good services"
+      : "من اجمل الفنادق في ليفنت لقربه من الأسواق وخدماته الجيده",
+    image: "/lovable-uploads/a5b32e32-ab92-47ca-9088-81c1decc764d.png",
     price: isEnglish ? "From $260/night" : "من ٢٦٠$ / ليلة",
     rating: 4,
     features: isEnglish 
-      ? ["Historic District", "Walking Tours", "Traditional Decor", "Restaurant"]
-      : ["منطقة تاريخية", "جولات سير", "ديكور تقليدي", "مطعم"],
+      ? ["Indoor Pool", "Fitness Center", "Close to Markets", "Quality Services"]
+      : ["مسبح داخلي", "مركز للياقة البدنية", "قريب من الأسواق", "خدمات جيدة"],
   },
   {
     id: "istanbul-14",
