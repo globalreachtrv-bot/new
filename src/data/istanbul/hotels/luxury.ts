@@ -8,7 +8,7 @@ export const getLuxuryHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Luxury hotel located in Sisli, near Cevahir Mall, in the heart of Istanbul"
       : "فندق وأجنحة غراند أراس في شيشلي في القرب من مول جواهر في قلب اسطنبول",
-    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    image: "/lovable-uploads/72fd7e6d-c078-4015-b49d-a367ec27e4cd.png",
     price: isEnglish ? "From $350/night" : "من ٣٥٠$ / ليلة",
     rating: 5,
     features: isEnglish 
