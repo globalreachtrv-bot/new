@@ -77,6 +77,13 @@ const MaldivesOffer = () => {
           price: "53,250 SAR",
           image: "/lovable-uploads/9be3ef46-de87-4a6f-b1a8-f33f2a7fb5c5.png",
           stars: 5
+        },
+        {
+          title: "The Ritz-Carlton Maldives - VIP",
+          description: "5 Nights\nSeaplane transport\nArrival and departure included\n6 Days\nOverwater villa\nAll-inclusive for two\nTaxes included",
+          price: "46,125 SAR",
+          image: "/lovable-uploads/58cb9955-d527-4384-9c93-31347b04f9a9.png",
+          stars: 5
         }
       ],
       form: {
@@ -148,6 +155,13 @@ const MaldivesOffer = () => {
           description: "5 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\n6 أيام\nAqua Villa\nغرفه تحت اماء + فوق الماء\nشامل كل شي لشخصين\nشامل الضريبة",
           price: "53,250 ريال",
           image: "/lovable-uploads/9be3ef46-de87-4a6f-b1a8-f33f2a7fb5c5.png",
+          stars: 5
+        },
+        {
+          title: "منتجع The Ritz-Carlton Maldives - VIP",
+          description: "5 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\n6 أيام\nفيلاا مائية\nشامل كل شي لشخصين\nشامل الضريبة",
+          price: "46,125 ريال",
+          image: "/lovable-uploads/58cb9955-d527-4384-9c93-31347b04f9a9.png",
           stars: 5
         }
       ],

@@ -28,7 +28,7 @@ export const HotelCard = ({
   const getIconForLine = (line: string) => {
     if (line.includes("استقبال") || line.includes("توصيل") || line.includes("سياره من المطار")) {
       return <Car className="w-4 h-4 text-blue-500" />;
-    } else if (line.includes("فندق") || line.includes("Aqua Villa") || line.includes("Villa") || line.includes("غرفه")) {
+    } else if (line.includes("فندق") || line.includes("Aqua Villa") || line.includes("Villa") || line.includes("غرفه") || line.includes("فيلا")) {
       return <Hotel className="w-4 h-4 text-blue-500" />;
     } else if (line.includes("افطار") || line.includes("وجبات") || line.includes("شامل كل شي")) {
       return <Coffee className="w-4 h-4 text-blue-500" />;
@@ -74,7 +74,8 @@ export const HotelCard = ({
       text.includes("تحت اماء + فوق الماء") ||
       text.includes("Underwater & overwater room") ||
       text.includes("Aqua Villa") ||
-      text.includes("VIP")
+      text.includes("VIP") ||
+      text.includes("فيلاا مائية") // Special case for VIP water villas in Arabic
     );
   };
   
