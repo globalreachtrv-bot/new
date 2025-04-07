@@ -4,11 +4,13 @@ import { FeaturedHotel } from "@/types/featuredHotel";
 export const getBosphorusHotels = (isEnglish: boolean): FeaturedHotel[] => [
   {
     id: "istanbul-7",
-    title: "Delta Hotels Istanbul Levent",
+    title: isEnglish 
+      ? "Swissotel The Bosphorus" 
+      : "سويساوتيل ذا بوسفور",
     description: isEnglish 
       ? "Luxury hotel offering panoramic views of the Bosphorus in the Levent business district"
       : "فندق فاخر يوفر إطلالات بانورامية على البوسفور في حي ليفنت التجاري",
-    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    image: "/lovable-uploads/29b9cbee-802c-4e95-8f81-0f43e716e684.png",
     price: isEnglish ? "From $420/night" : "من ٤٢٠$ / ليلة",
     rating: 5,
     features: isEnglish 
