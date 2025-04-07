@@ -1,3 +1,4 @@
+
 import { FeaturedHotel } from "@/types/featuredHotel";
 
 export const getSisliHotels = (isEnglish: boolean): FeaturedHotel[] => [
@@ -33,7 +34,7 @@ export const getSisliHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Luxury hotel with modern amenities and panoramic city views in Sisli district"
       : "فندق فاخر مع مرافق عصرية وإطلالات بانورامية على المدينة في منطقة شيشلي",
-    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    image: "/lovable-uploads/d1666651-fd3e-4fcf-b2a2-b2fd9cb5a4af.png",
     price: isEnglish ? "From $380/night" : "من ٣٨٠$ / ليلة",
     rating: 5,
     features: isEnglish 
