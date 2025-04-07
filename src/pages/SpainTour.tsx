@@ -58,6 +58,12 @@ const SpainTour = () => {
         description: "Barcelona - Zaragoza - Madrid\n\nAirport car pickup\nBarcelona Hotel\nZaragoza Hotel\nMadrid Hotel\nBreakfast for two",
         price: "$190/night",
         images: ["/lovable-uploads/8e6b19aa-e01a-464d-9ea3-8be27931fcdd.png"]
+      }, {
+        title: "Package 7",
+        stars: 4,
+        description: "Malaga - Marbella - Ronda\n\nAirport car pickup\nMalaga Hotel\nMarbella Hotel\nRonda Hotel\nBreakfast for two",
+        price: "$195/night",
+        images: ["/lovable-uploads/71599c6c-fdde-4ede-bcc3-02be1190697d.png"]
       }],
       hotels: [{
         title: "Madrid Royal Palace",
@@ -129,6 +135,12 @@ const SpainTour = () => {
         description: "برشلونا - سرقسطة - مدريد\n\nسياره من المطار\nفندق برشلونا\nفندق سرقسطة\nفندق مدريد\nافطار لشخصين",
         price: "$190/ليلة",
         images: ["/lovable-uploads/8e6b19aa-e01a-464d-9ea3-8be27931fcdd.png"]
+      }, {
+        title: "باكج 7",
+        stars: 4,
+        description: "ملقا - ماربيا - رندة\n\nسياره من المطار\nفندق ملقا\nفندق ماربيا\nفندق رندة\nافطار لشخصين",
+        price: "$195/ليلة",
+        images: ["/lovable-uploads/71599c6c-fdde-4ede-bcc3-02be1190697d.png"]
       }],
       hotels: [{
         title: "قصر مدريد الملكي",
