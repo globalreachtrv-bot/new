@@ -9,11 +9,11 @@ export const getServicesContent = (isEnglish: boolean) => ({
     image: "/lovable-uploads/617b5d93-d509-4ed2-ad63-77cfe55a110c.png"
   },
   featuredHotels: {
-    title: isEnglish ? "Featured Hotels" : "فنادق مميزه",
+    title: isEnglish ? "Turkey Hotels" : "فنادق تركيا",
     desc: isEnglish 
-      ? "Hotels in Mecca, Medina, Istanbul, Dubai"
-      : "فنادق مميزه في تركيا\nاسطنبول - طرابزون - بورصة",
-    image: "/lovable-uploads/d4b55e14-75ea-4967-aa62-40d520deb5ae.png"
+      ? "Hotels in Istanbul - Trabzon - Bursa"
+      : "فنادق مميزه في اسطنبول - طرابزون - بورصة",
+    image: "/lovable-uploads/7039c7e5-a0c0-47fe-be95-528432e2db5e.png"
   },
   flight: {
     title: isEnglish ? "Cruise Trips" : "رحلات كروز",
