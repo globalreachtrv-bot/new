@@ -28,9 +28,9 @@ export const HotelCard = ({
   const getIconForLine = (line: string) => {
     if (line.includes("استقبال") || line.includes("توصيل") || line.includes("سياره من المطار")) {
       return <Car className="w-4 h-4 text-blue-500" />;
-    } else if (line.includes("فندق")) {
+    } else if (line.includes("فندق") || line.includes("Aqua Villa") || line.includes("Villa") || line.includes("غرفه")) {
       return <Hotel className="w-4 h-4 text-blue-500" />;
-    } else if (line.includes("افطار")) {
+    } else if (line.includes("افطار") || line.includes("وجبات") || line.includes("شامل كل شي")) {
       return <Coffee className="w-4 h-4 text-blue-500" />;
     } else if (line.includes("قطار")) {
       return <Train className="w-4 h-4 text-blue-500" />;
@@ -50,7 +50,7 @@ export const HotelCard = ({
     );
   };
   
-  // Function to check if the text is a destination/location line
+  // Function to check if the text is a destination/location line or special feature
   const isDestinationLine = (text: string): boolean => {
     // Check if the text matches patterns like "city1 - city2 - city3"
     return (
@@ -60,7 +60,21 @@ export const HotelCard = ({
       /كومو -.*/.test(text) ||
       text.includes("ايطاليا") ||
       // Check for patterns with cities connected by dashes
-      /كومو - وينجن - انترلاكن - ميلانو/.test(text)
+      /كومو - وينجن - انترلاكن - ميلانو/.test(text) ||
+      // Check for underwater/overwater features
+      text.includes("تحت اماء + فوق الماء") ||
+      text.includes("Underwater & overwater room") ||
+      text.includes("ماربيا") // Special case for Marbella in Arabic
+    );
+  };
+  
+  // Function to check if the text contains important VIP information
+  const isVipFeature = (text: string): boolean => {
+    return (
+      text.includes("تحت اماء + فوق الماء") ||
+      text.includes("Underwater & overwater room") ||
+      text.includes("Aqua Villa") ||
+      text.includes("VIP")
     );
   };
   
@@ -118,14 +132,17 @@ export const HotelCard = ({
             const icon = getIconForLine(paragraph);
             if (paragraph.trim() === "") return null;
             
-            // Check if this is a destination line
+            // Check if this is a destination line or VIP feature
             const isDestination = isDestinationLine(paragraph);
+            const isVip = isVipFeature(paragraph);
             
             return (
               <div key={i} className="flex items-center gap-2">
                 {icon && <span className="flex-shrink-0">{icon}</span>}
                 {isDestination ? (
                   <p className="text-red-600 font-bold text-base">{paragraph}</p>
+                ) : isVip ? (
+                  <p className="text-purple-600 font-bold text-base">{paragraph}</p>
                 ) : (
                   <p>{paragraph}</p>
                 )}

@@ -70,6 +70,13 @@ const MaldivesOffer = () => {
           price: "20,525 SAR",
           image: "/lovable-uploads/642da53b-ac92-43d9-8b58-3e3aebf4fa1d.png",
           stars: 5
+        },
+        {
+          title: "Pullman Maldives Maamutaa - VIP",
+          description: "5 Nights\nSeaplane transport\nArrival and departure included\n6 Days\nAqua Villa\nUnderwater & overwater room\nAll-inclusive for two\nTaxes included",
+          price: "53,250 SAR",
+          image: "/lovable-uploads/9be3ef46-de87-4a6f-b1a8-f33f2a7fb5c5.png",
+          stars: 5
         }
       ],
       form: {
@@ -134,6 +141,13 @@ const MaldivesOffer = () => {
           description: "4 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\nفيلا مائية\nشامل جميع الوجبات\nبرنامج شهر عسل متكامل",
           price: "20,525 ريال",
           image: "/lovable-uploads/642da53b-ac92-43d9-8b58-3e3aebf4fa1d.png",
+          stars: 5
+        },
+        {
+          title: "منتجع Pullman Maldives Maamutaa - VIP",
+          description: "5 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\n6 أيام\nAqua Villa\nغرفه تحت اماء + فوق الماء\nشامل كل شي لشخصين\nشامل الضريبة",
+          price: "53,250 ريال",
+          image: "/lovable-uploads/9be3ef46-de87-4a6f-b1a8-f33f2a7fb5c5.png",
           stars: 5
         }
       ],

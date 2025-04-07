@@ -21,7 +21,8 @@ export const ResortSelect = ({ form, isEnglish, selectedResort }: ResortSelectPr
         { name: "Nooe Maldives Resort", price: "18322" },
         { name: "Joy Island Resort", price: "20000" },
         { name: "Kandima Maldives Resort", price: "20375" },
-        { name: "Madifushi Resort", price: "20525" }
+        { name: "Madifushi Resort", price: "20525" },
+        { name: "Pullman Maldives Maamutaa - VIP", price: "53250" }
       ]
     : [
         { name: "منتجع وسبا هيداوي بيتش", price: "17300" },
@@ -31,7 +32,8 @@ export const ResortSelect = ({ form, isEnglish, selectedResort }: ResortSelectPr
         { name: "منتجع Nooe Maldives", price: "18322" },
         { name: "منتجع Joy Island", price: "20000" },
         { name: "منتجع Kandima Maldives", price: "20375" },
-        { name: "منتجع Madifushi Resort", price: "20525" }
+        { name: "منتجع Madifushi Resort", price: "20525" },
+        { name: "منتجع Pullman Maldives Maamutaa - VIP", price: "53250" }
       ];
 
   // Handle resort selection changes
