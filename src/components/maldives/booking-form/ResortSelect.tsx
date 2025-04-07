@@ -23,7 +23,8 @@ export const ResortSelect = ({ form, isEnglish, selectedResort }: ResortSelectPr
         { name: "Kandima Maldives Resort", price: "20375" },
         { name: "Madifushi Resort", price: "20525" },
         { name: "Pullman Maldives Maamutaa - VIP", price: "53250" },
-        { name: "The Ritz-Carlton Maldives - VIP", price: "46125" }
+        { name: "The Ritz-Carlton Maldives - VIP", price: "46125" },
+        { name: "Anantara Dhigu Maldives - VIP", price: "37623" }
       ]
     : [
         { name: "منتجع وسبا هيداوي بيتش", price: "17300" },
@@ -35,7 +36,8 @@ export const ResortSelect = ({ form, isEnglish, selectedResort }: ResortSelectPr
         { name: "منتجع Kandima Maldives", price: "20375" },
         { name: "منتجع Madifushi Resort", price: "20525" },
         { name: "منتجع Pullman Maldives Maamutaa - VIP", price: "53250" },
-        { name: "منتجع The Ritz-Carlton Maldives - VIP", price: "46125" }
+        { name: "منتجع The Ritz-Carlton Maldives - VIP", price: "46125" },
+        { name: "منتجع Anantara Dhigu Maldives - VIP", price: "37623" }
       ];
 
   // Handle resort selection changes

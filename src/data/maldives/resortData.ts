@@ -74,6 +74,13 @@ export const getMaldivesResortsContent = (isEnglish: boolean) => {
           price: "46,125 SAR",
           image: "/lovable-uploads/58cb9955-d527-4384-9c93-31347b04f9a9.png",
           stars: 5
+        },
+        {
+          title: "Anantara Dhigu Maldives - VIP",
+          description: "5 Nights\nSeaplane transport\nArrival and departure included\n6 Days\nOverwater villa\nAll-inclusive for two\nTaxes included",
+          price: "37,623 SAR",
+          image: "/lovable-uploads/c782a9d9-f5c5-4267-b7dd-4e22a7e8a3d7.png",
+          stars: 5
         }
       ],
       form: {
@@ -152,6 +159,13 @@ export const getMaldivesResortsContent = (isEnglish: boolean) => {
           description: "5 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\n6 أيام\nفيلاا مائية\nشامل كل شي لشخصين\nشامل الضريبة",
           price: "46,125 ريال",
           image: "/lovable-uploads/58cb9955-d527-4384-9c93-31347b04f9a9.png",
+          stars: 5
+        },
+        {
+          title: "منتجع Anantara Dhigu Maldives - VIP",
+          description: "5 ليالي\nتوصيل بطائره مائية\nشامل الاستقبال والتوديع\n6 أيام\nفيلاا مائية\nشامل كل شي لشخصين\nشامل الضريبة",
+          price: "37,623 ريال",
+          image: "/lovable-uploads/c782a9d9-f5c5-4267-b7dd-4e22a7e8a3d7.png",
           stars: 5
         }
       ],
