@@ -8,7 +8,7 @@ export const getHistoricHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Boutique hotel in the historic Fatih district, minutes from Blue Mosque"
       : "فندق بوتيك في منطقة الفاتح التاريخية، على بعد دقائق من المسجد الأزرق",
-    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    image: "/lovable-uploads/4d99679e-5200-49b9-9c8b-04f15c719093.png",
     price: isEnglish ? "From $320/night" : "من ٣٢٠$ / ليلة",
     rating: 5,
     features: isEnglish 
