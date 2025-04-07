@@ -209,5 +209,18 @@ export const getIstanbulHotels = (isEnglish: boolean): FeaturedHotel[] => [
     features: isEnglish 
       ? ["Two Swimming Pools", "Wellness Center", "Spa Services", "Fitness Center"]
       : ["مسبحان", "مركز عافية", "خدمات سبا", "مركز للياقة البدنية"],
+  },
+  {
+    id: "istanbul-17",
+    title: isEnglish ? "Opera Hotel Bosphorus" : "فندق أوبرا البوسفور",
+    description: isEnglish 
+      ? "Exceptional hotel with excellent location close to Taksim and the sea, outdoor pool, wellness center and spa, fitness center"
+      : "فندق استثنائي الموقع ممتاز وقريبة لتقسيم والبحر، مسبح خارجي، مركز عافية وسبا، مركز للياقة البدنية",
+    image: "/lovable-uploads/469bace9-f8c5-47b3-9f7c-9eece16c9c01.png",
+    price: isEnglish ? "From $420/night" : "من ٤٢٠$ / ليلة",
+    rating: 5,
+    features: isEnglish 
+      ? ["Bosphorus View", "Outdoor Pool", "Wellness & Spa", "Fitness Center"]
+      : ["إطلالة على البوسفور", "مسبح خارجي", "مركز عافية وسبا", "مركز للياقة البدنية"],
   }
 ];
