@@ -34,7 +34,7 @@ export const getBosphorusHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Elegant hotel with stunning Bosphorus views and luxury amenities"
       : "فندق أنيق مع إطلالات خلابة على البوسفور ومرافق فاخرة",
-    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    image: "/lovable-uploads/e11f25ad-c871-493d-a8bf-f56d99facb44.png",
     price: isEnglish ? "From $420/night" : "من ٤٢٠$ / ليلة",
     rating: 5,
     features: isEnglish 
