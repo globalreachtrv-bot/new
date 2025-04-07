@@ -1,0 +1,70 @@
+
+import { FeaturedHotel } from "@/types/featuredHotel";
+
+export const getLuxuryHotels = (isEnglish: boolean): FeaturedHotel[] => [
+  {
+    id: "istanbul-2",
+    title: "Grand Aras Hotel & Suites",
+    description: isEnglish 
+      ? "Luxury hotel located in Sisli, near Cevahir Mall, in the heart of Istanbul"
+      : "فندق وأجنحة غراند أراس في شيشلي في القرب من مول جواهر في قلب اسطنبول",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    price: isEnglish ? "From $350/night" : "من ٣٥٠$ / ليلة",
+    rating: 5,
+    features: isEnglish 
+      ? ["Historic Palace", "Infinity Pool", "Ottoman Cuisine", "Luxury Spa"]
+      : ["قصر تاريخي", "مسبح لا نهائي", "مطبخ عثماني", "سبا فاخر"],
+  },
+  {
+    id: "istanbul-4",
+    title: "Ramada Plaza by Wyndham Istanbul",
+    description: isEnglish 
+      ? "Elegant luxury hotel in the Sultanahmet district, walking distance to Hagia Sophia"
+      : "فندق فاخر أنيق في حي السلطان أحمد، على مسافة قريبة سيرًا على الأقدام من آيا صوفيا",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    price: isEnglish ? "From $450/night" : "من ٤٥٠$ / ليلة",
+    rating: 5,
+    features: isEnglish 
+      ? ["Historic District", "Rooftop Terrace", "Turkish Bath", "Hagia Sophia View"]
+      : ["حي تاريخي", "شرفة السطح", "حمام تركي", "إطلالة على آيا صوفيا"],
+  },
+  {
+    id: "istanbul-6",
+    title: "The Stay",
+    description: isEnglish 
+      ? "Luxury boutique hotel in the upscale Nişantaşı area, Istanbul's fashion district"
+      : "فندق بوتيك فاخر في منطقة نيشان تشي الراقية، حي الأزياء في اسطنبول",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    price: isEnglish ? "From $550/night" : "من ٥٥٠$ / ليلة",
+    rating: 5,
+    features: isEnglish 
+      ? ["Designer Interiors", "Gourmet Restaurant", "Fashion District", "Premium Shopping"]
+      : ["تصميمات داخلية مميزة", "مطعم فاخر", "حي الأزياء", "تسوق راقي"],
+  },
+  {
+    id: "istanbul-15",
+    title: isEnglish ? "JW Marriott Istanbul - Bosphorus" : "جيه دبليو ماريوت إسطنبول - البوسفور",
+    description: isEnglish 
+      ? "Ultra-luxury hotel with extraordinary service and panoramic Bosphorus views"
+      : "فندق فائق الفخامة مع خدمة استثنائية وإطلالات بانورامية على البوسفور",
+    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    price: isEnglish ? "From $550/night" : "من ٥٥٠$ / ليلة",
+    rating: 5,
+    features: isEnglish 
+      ? ["Premium Suites", "Michelin Dining", "Luxury Spa", "Concierge Service"]
+      : ["أجنحة فاخرة", "مطعم ميشلان", "سبا فاخر", "خدمة كونسيرج"],
+  },
+  {
+    id: "istanbul-16",
+    title: isEnglish ? "JW Marriott Hotel Istanbul Marmara Sea" : "جيه دبليو ماريوت إسطنبول مرمرة سي",
+    description: isEnglish 
+      ? "Exceptional hotel with two swimming pools (1 open), wellness center and spa, non-smoking rooms, and fitness center"
+      : "فندق استثنائي مسبحان (1 مفتوح)، مركز عافية وسبا، غرف لغير المدخنين، مركز للياقة البدنية",
+    image: "/lovable-uploads/970bacf8-fae4-494a-aa58-ffc68ae7bf02.png",
+    price: isEnglish ? "From $450/night" : "من ٤٥٠$ / ليلة",
+    rating: 5,
+    features: isEnglish 
+      ? ["Two Swimming Pools", "Wellness Center", "Spa Services", "Fitness Center"]
+      : ["مسبحان", "مركز عافية", "خدمات سبا", "مركز للياقة البدنية"],
+  }
+];
