@@ -1,4 +1,3 @@
-
 import { FeaturedHotel } from "@/types/featuredHotel";
 
 export const getSisliHotels = (isEnglish: boolean): FeaturedHotel[] => [
@@ -21,7 +20,7 @@ export const getSisliHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Modern luxury in the heart of Istanbul, near Taksim Square"
       : "فخامة عصرية في قلب اسطنبول، بالقرب من ميدان تقسيم",
-    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    image: "/lovable-uploads/ab61dbac-c14e-431d-a4db-21c200b31c8c.png",
     price: isEnglish ? "From $280/night" : "من ٢٨٠$ / ليلة",
     rating: 5,
     features: isEnglish 
