@@ -21,7 +21,7 @@ export const getHistoricHotels = (isEnglish: boolean): FeaturedHotel[] => [
     description: isEnglish 
       ? "Elegant hotel in the historic Sultanahmet district, steps from Grand Bazaar" 
       : "فندق أنيق في حي السلطان أحمد التاريخي، على بعد خطوات من البازار الكبير",
-    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png",
+    image: "/lovable-uploads/8904dd39-0686-434b-aa7b-6c7804d60844.png",
     price: isEnglish ? "From $290/night" : "من ٢٩٠$ / ليلة",
     rating: 5,
     features: isEnglish 
