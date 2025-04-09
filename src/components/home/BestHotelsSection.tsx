@@ -4,10 +4,11 @@ import { LanguageContext } from "../../App";
 import { motion } from "framer-motion";
 import { getBestHotels } from "@/data/bestHotels";
 import { HotelDestinationCard } from "./HotelDestinationCard";
+import { useNavigate } from "react-router-dom";
 
 interface BestHotelsSectionProps {
   title: string;
-  onHotelClick: () => void;
+  onHotelClick: (destination: string) => void;
 }
 
 export const BestHotelsSection = ({ title, onHotelClick }: BestHotelsSectionProps) => {
@@ -81,7 +82,7 @@ export const BestHotelsSection = ({ title, onHotelClick }: BestHotelsSectionProp
                 destination={hotel.destination}
                 image={hotel.image}
                 hotelCount={hotel.hotelCount}
-                onClick={onHotelClick}
+                onClick={() => onHotelClick(hotel.destination)}
               />
             </motion.div>
           ))}

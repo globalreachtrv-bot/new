@@ -69,6 +69,17 @@ const Index = () => {
     }
   };
 
+  // Handle clicking on hotel destinations
+  const handleHotelDestinationClick = (destination: string) => {
+    // Check if it's Turkey Hotels and navigate to Featured Hotels page
+    if (destination.includes("تركيا") || destination.toLowerCase().includes("turkey")) {
+      navigate("/featured-hotels");
+    } else {
+      // For other hotels, we can also navigate to featured-hotels or implement different behavior later
+      navigate("/featured-hotels");
+    }
+  };
+
   return (
     <div 
       className="min-h-screen relative overflow-hidden"
@@ -98,7 +109,7 @@ const Index = () => {
         {/* Best Hotels Section */}
         <BestHotelsSection
           title={isEnglish ? "Best Hotels" : "أفضل الفنادق"}
-          onHotelClick={() => navigate("/featured-hotels")}
+          onHotelClick={handleHotelDestinationClick}
         />
 
         <PackageGrid

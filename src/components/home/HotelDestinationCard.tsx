@@ -76,6 +76,10 @@ export const HotelDestinationCard = ({
             <Button 
               size="sm" 
               className="bg-gradient-to-r from-[#33C3F0]/80 to-[#33C3F0]/60 hover:from-[#33C3F0] hover:to-[#33C3F0]/80 text-white border-none font-tajawal w-full"
+              onClick={(e) => {
+                e.stopPropagation(); // Prevent double firing with card click
+                onClick();
+              }}
             >
               {isEnglish ? "Explore Hotels" : "استكشف الفنادق"}
             </Button>
