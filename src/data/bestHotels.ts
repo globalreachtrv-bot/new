@@ -23,7 +23,7 @@ export const getBestHotels = (isEnglish: boolean): HotelDestination[] => [
   },
   {
     destination: isEnglish ? "Phuket Hotels" : "فنادق بوكت",
-    image: "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png",
+    image: "/lovable-uploads/3fad6850-c01b-4992-945e-703d7425b8af.png",
     hotelCount: isEnglish ? "15+ Hotels" : "+15 فندق"
   },
   {
