@@ -83,6 +83,10 @@ const Index = () => {
     else if (destination.includes("قطر") || destination.toLowerCase().includes("qatar")) {
       navigate("/qatarhotels");
     }
+    // Check if it's Kuwait Hotels and navigate to Kuwait Hotels page
+    else if (destination.includes("الكويت") || destination.toLowerCase().includes("kuwait")) {
+      navigate("/kuwaithotels");
+    }
     else {
       // For other hotels, we can also navigate to featured-hotels or implement different behavior later
       navigate("/featured-hotels");

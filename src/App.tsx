@@ -34,6 +34,7 @@ import ParisOffer from "./pages/ParisOffer";
 import FeaturedHotels from "./pages/FeaturedHotels";
 import DubaiHotels from "./pages/DubaiHotels";
 import QatarHotels from "./pages/QatarHotels";
+import KuwaitHotels from "./pages/KuwaitHotels";
 import Admin from "./pages/Admin";
 import AdminHome from "./pages/AdminHome";
 import NotFound from "./pages/NotFound";
@@ -109,6 +110,7 @@ function App() {
           <Route path="/featured-hotels" element={<FeaturedHotels />} />
           <Route path="/dubaihotels" element={<DubaiHotels />} />
           <Route path="/qatarhotels" element={<QatarHotels />} />
+          <Route path="/kuwaithotels" element={<KuwaitHotels />} />
           
           <Route path="/admin" element={<Admin />} />
           <Route path="/admin/home" element={<AdminHome />} />
