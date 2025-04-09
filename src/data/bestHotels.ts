@@ -13,7 +13,7 @@ export const getBestHotels = (isEnglish: boolean): HotelDestination[] => [
   },
   {
     destination: isEnglish ? "Turkey Hotels" : "فنادق تركيا",
-    image: "/lovable-uploads/b001d055-d95e-4649-b73d-373df6069d5d.png",
+    image: "/lovable-uploads/aa50d44b-4c31-454d-b966-6bb2117e01ff.png",
     hotelCount: isEnglish ? "35+ Hotels" : "+35 فندق"
   },
   {
