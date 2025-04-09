@@ -1,8 +1,9 @@
+
 import { useContext } from "react";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../../App";
 import { ServiceCard } from "../ServiceCard";
-import { Hotel, Ship, FileText, Car, Package, Building } from "lucide-react";
+import { Hotel, Ship, FileText, Car, Package } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export const ServicesSection = ({ text }: { text: any }) => {
@@ -13,9 +14,6 @@ export const ServicesSection = ({ text }: { text: any }) => {
     switch (service) {
       case 'special-requests':
         navigate('/special-requests');
-        break;
-      case 'featured-hotels':
-        navigate('/featured-hotels');
         break;
       case 'cruises':
         navigate('/barcelona-cruise');
@@ -84,7 +82,7 @@ export const ServicesSection = ({ text }: { text: any }) => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10"
         >
           <motion.div variants={itemVariants}>
             <ServiceCard
@@ -123,16 +121,6 @@ export const ServicesSection = ({ text }: { text: any }) => {
               icon={<Ship className="w-8 h-8 text-[#33C3F0]" />}
               onClick={() => handleServiceClick('cruises')}
               image={text.services.flight.image}
-            />
-          </motion.div>
-          
-          <motion.div variants={itemVariants}>
-            <ServiceCard
-              title={text.services.featuredHotels.title}
-              description={text.services.featuredHotels.desc}
-              icon={<Building className="w-8 h-8 text-[#33C3F0]" />}
-              onClick={() => handleServiceClick('featured-hotels')}
-              image={text.services.featuredHotels.image}
             />
           </motion.div>
           
