@@ -18,7 +18,7 @@ export const getBestHotels = (isEnglish: boolean): HotelDestination[] => [
   },
   {
     destination: isEnglish ? "Bangkok Hotels" : "فنادق بانكوك",
-    image: "/lovable-uploads/27dc16d8-d3a3-448e-a201-4d2b79c05a4a.png", 
+    image: "/lovable-uploads/fff9cae9-5698-4d95-bbab-820ad2284c8a.png", 
     hotelCount: isEnglish ? "18+ Hotels" : "+18 فندق"
   },
   {
