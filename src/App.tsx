@@ -35,6 +35,7 @@ import FeaturedHotels from "./pages/FeaturedHotels";
 import DubaiHotels from "./pages/DubaiHotels";
 import BangkokHotels from "./pages/BangkokHotels";
 import PhuketHotels from "./pages/PhuketHotels";
+import MakkahHotels from "./pages/MakkahHotels";
 import Admin from "./pages/Admin";
 import AdminHome from "./pages/AdminHome";
 import NotFound from "./pages/NotFound";
@@ -111,6 +112,7 @@ function App() {
           <Route path="/dubaihotels" element={<DubaiHotels />} />
           <Route path="/bangkokhotels" element={<BangkokHotels />} />
           <Route path="/phukethotels" element={<PhuketHotels />} />
+          <Route path="/maccahotels" element={<MakkahHotels />} />
           
           <Route path="/admin" element={<Admin />} />
           <Route path="/admin/home" element={<AdminHome />} />

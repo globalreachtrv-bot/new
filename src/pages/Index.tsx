@@ -89,7 +89,7 @@ const Index = () => {
     }
     // Check if it's Makkah & Madinah Hotels
     else if (destination.includes("مكة و المدينة") || destination.toLowerCase().includes("makkah & madinah")) {
-      navigate("/featured-hotels"); // For now, navigate to featured hotels
+      navigate("/maccahotels");
     }
     else {
       // For other hotels, we can also navigate to featured-hotels or implement different behavior later
