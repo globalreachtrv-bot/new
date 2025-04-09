@@ -10,6 +10,7 @@ import { FooterSection } from "@/components/home/FooterSection";
 import { useNavigate } from "react-router-dom";
 import { PackageGrid } from "@/components/home/PackageGrid";
 import { useHomeContent } from "@/data/homeContent";
+import { BestHotelsSection } from "@/components/home/BestHotelsSection";
 
 const Index = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -92,6 +93,12 @@ const Index = () => {
           className="bg-gradient-to-br from-black/40 to-[#33C3F0]/10"
           onPackageClick={handlePackageClick}
           showSaleLabels={true}
+        />
+        
+        {/* Best Hotels Section */}
+        <BestHotelsSection
+          title={isEnglish ? "Best Hotels" : "أفضل الفنادق"}
+          onHotelClick={() => navigate("/featured-hotels")}
         />
 
         <PackageGrid
