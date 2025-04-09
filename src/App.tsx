@@ -1,3 +1,4 @@
+
 import { createContext, useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
@@ -31,6 +32,7 @@ import IndonesiaPackages from "./pages/IndonesiaPackages";
 import SingaporePackages from "./pages/SingaporePackages";
 import ParisOffer from "./pages/ParisOffer";
 import FeaturedHotels from "./pages/FeaturedHotels";
+import DubaiHotels from "./pages/DubaiHotels";
 import Admin from "./pages/Admin";
 import AdminHome from "./pages/AdminHome";
 import NotFound from "./pages/NotFound";
@@ -104,6 +106,7 @@ function App() {
           <Route path="/singapore-packages" element={<SingaporePackages />} />
           <Route path="/paris-offer" element={<ParisOffer />} />
           <Route path="/featured-hotels" element={<FeaturedHotels />} />
+          <Route path="/dubaihotels" element={<DubaiHotels />} />
           
           <Route path="/admin" element={<Admin />} />
           <Route path="/admin/home" element={<AdminHome />} />
