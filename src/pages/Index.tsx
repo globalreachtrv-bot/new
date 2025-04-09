@@ -85,7 +85,7 @@ const Index = () => {
     }
     // Check if it's Phuket Hotels (previously Kuwait Hotels)
     else if (destination.includes("بوكت") || destination.toLowerCase().includes("phuket")) {
-      navigate("/featured-hotels"); // For now, navigate to featured hotels
+      navigate("/phukethotels");
     }
     // Check if it's Bahrain Hotels
     else if (destination.includes("البحرين") || destination.toLowerCase().includes("bahrain")) {
