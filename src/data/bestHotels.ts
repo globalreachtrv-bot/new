@@ -8,7 +8,7 @@ interface HotelDestination {
 export const getBestHotels = (isEnglish: boolean): HotelDestination[] => [
   {
     destination: isEnglish ? "Dubai Hotels" : "فنادق دبي",
-    image: "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
+    image: "/lovable-uploads/c3090b1b-16ae-4ca0-adce-3f40f07c43e0.png",
     hotelCount: isEnglish ? "25+ Hotels" : "+25 فندق"
   },
   {
