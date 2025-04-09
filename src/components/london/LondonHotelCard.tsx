@@ -62,9 +62,6 @@ export const LondonHotelCard = ({
             src={image}
             alt={title}
             className="w-full h-full object-cover transition-transform group-hover:scale-110 duration-700"
-            onError={(e) => {
-              e.currentTarget.src = "/lovable-uploads/e9ecebbb-e96b-4d9c-a494-b5cf104045c7.png";
-            }}
           />
           <div className="absolute top-2 left-2 bg-white/90 backdrop-blur-sm rounded-full px-2 py-1 flex items-center shadow-md">
             {Array.from({ length: stars }).map((_, i) => (
