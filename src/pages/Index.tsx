@@ -81,7 +81,15 @@ const Index = () => {
     }
     // Check if it's Bangkok Hotels (previously Qatar Hotels)
     else if (destination.includes("بانكوك") || destination.toLowerCase().includes("bangkok")) {
-      navigate("/featured-hotels"); // For now, navigate to featured hotels until a Bangkok hotels page is created
+      navigate("/bangkokhotels");
+    }
+    // Check if it's Kuwait Hotels
+    else if (destination.includes("الكويت") || destination.toLowerCase().includes("kuwait")) {
+      navigate("/featured-hotels"); // For now, navigate to featured hotels
+    }
+    // Check if it's Bahrain Hotels
+    else if (destination.includes("البحرين") || destination.toLowerCase().includes("bahrain")) {
+      navigate("/featured-hotels"); // For now, navigate to featured hotels
     }
     else {
       // For other hotels, we can also navigate to featured-hotels or implement different behavior later
