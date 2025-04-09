@@ -83,12 +83,12 @@ const Index = () => {
     else if (destination.includes("بانكوك") || destination.toLowerCase().includes("bangkok")) {
       navigate("/bangkokhotels");
     }
-    // Check if it's Phuket Hotels (previously Kuwait Hotels)
+    // Check if it's Phuket Hotels
     else if (destination.includes("بوكت") || destination.toLowerCase().includes("phuket")) {
       navigate("/phukethotels");
     }
-    // Check if it's Bahrain Hotels
-    else if (destination.includes("البحرين") || destination.toLowerCase().includes("bahrain")) {
+    // Check if it's Makkah & Madinah Hotels
+    else if (destination.includes("مكة و المدينة") || destination.toLowerCase().includes("makkah & madinah")) {
       navigate("/featured-hotels"); // For now, navigate to featured hotels
     }
     else {

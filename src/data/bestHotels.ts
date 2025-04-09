@@ -27,7 +27,7 @@ export const getBestHotels = (isEnglish: boolean): HotelDestination[] => [
     hotelCount: isEnglish ? "15+ Hotels" : "+15 فندق"
   },
   {
-    destination: isEnglish ? "Bahrain Hotels" : "فنادق البحرين",
+    destination: isEnglish ? "Makkah & Madinah Hotels" : "فنادق مكة و المدينة",
     image: "/lovable-uploads/d4b55e14-75ea-4967-aa62-40d520deb5ae.png",
     hotelCount: isEnglish ? "20+ Hotels" : "+20 فندق"
   }
