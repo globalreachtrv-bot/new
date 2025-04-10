@@ -2,7 +2,6 @@
 import { useState, useContext, useEffect } from "react";
 import { LanguageContext } from "../App";
 import { motion, AnimatePresence } from "framer-motion";
-import { useScrollPosition } from "../hooks/use-scroll";
 import { DesktopNavigation } from "./navbar/DesktopNavigation";
 import { MobileMenuButton } from "./navbar/MobileMenuButton";
 import { NavbarLogo } from "./navbar/NavbarLogo";
@@ -14,7 +13,7 @@ export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { isEnglish } = useContext(LanguageContext);
   
-  // To prevent hydration errors, initialize scrollPosition server-side as 0
+  // Safely track scroll position with state
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
 

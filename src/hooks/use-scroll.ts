@@ -2,14 +2,11 @@
 import { useState, useEffect } from 'react';
 
 export const useScrollPosition = () => {
-  // Only initialize the hook if we're in a browser environment
-  if (typeof window === 'undefined') {
-    return 0;
-  }
-  
+  // Only run this logic in browser environment
   const [scrollPosition, setScrollPosition] = useState(0);
   
   useEffect(() => {
+    // This effect only runs in the browser
     const updatePosition = () => {
       setScrollPosition(window.scrollY);
     };
