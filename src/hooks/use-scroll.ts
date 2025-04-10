@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 
 export const useScrollPosition = () => {
-  // Only run this logic in browser environment
+  // Initialize with 0 for server-side rendering
   const [scrollPosition, setScrollPosition] = useState(0);
   
   useEffect(() => {
