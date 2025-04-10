@@ -213,12 +213,12 @@ export function ToastProvider({
 
   return (
     <ToastContext.Provider value={{
-        toasts: state.toasts,
-        addToast,
-        updateToast,
-        dismissToast,
-        removeToast,
-      }}>
+      toasts: state.toasts,
+      addToast,
+      updateToast,
+      dismissToast,
+      removeToast,
+    }}>
       {children}
     </ToastContext.Provider>
   )
