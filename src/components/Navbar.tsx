@@ -13,9 +13,26 @@ import { useLocation } from "react-router-dom";
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { isEnglish } = useContext(LanguageContext);
-  const scrollPosition = useScrollPosition();
-  const isScrolled = scrollPosition > 20;
+  
+  // To prevent hydration errors, initialize scrollPosition server-side as 0
+  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
+
+  // Use useEffect to safely apply the scroll position hook in client-side only
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    
+    // Set initial value
+    handleScroll();
+    
+    // Add event listener
+    window.addEventListener("scroll", handleScroll);
+    
+    // Cleanup
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   // Close mobile menu when changing routes
   useEffect(() => {
