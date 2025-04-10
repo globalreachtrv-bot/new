@@ -4,12 +4,12 @@ import { FeaturedHotel } from "@/types/featuredHotel";
 export const getDubaiHotels = (isEnglish: boolean): FeaturedHotel[] => [
   {
     id: "dubai-1",
-    title: isEnglish ? "Burj Al Arab Jumeirah" : "برج العرب جميرا",
+    title: isEnglish ? "Dusit Thani Dubai" : "دوسيت ثاني دبي",
     description: isEnglish 
-      ? "Iconic 7-star luxury hotel on its own island"
-      : "فندق أيقوني بـ 7 نجوم على جزيرته الخاصة",
-    image: "/lovable-uploads/7d062b60-4e22-4092-bd6e-e4475c4b367f.png",
-    price: isEnglish ? "From $1000/night" : "من ١٠٠٠$ / ليلة",
+      ? "Located on Sheikh Zayed Road near Dubai Mall"
+      : "شارع الشيخ زايد بلقرب من دبي مول",
+    image: "/lovable-uploads/824fc3b1-3711-4a96-9796-797108bf3049.png",
+    price: isEnglish ? "From 600 SAR/night" : "من 600 SAR / ليلة",
     rating: 5,
     features: isEnglish 
       ? ["Private Beach", "Butler Service", "Underwater Restaurant", "Gold Interiors"]
@@ -68,3 +68,4 @@ export const getDubaiHotels = (isEnglish: boolean): FeaturedHotel[] => [
       : ["شاطئ خاص", "سبا جيرلان", "مطعم ميشلان ستار", "فلل فاخرة"],
   },
 ];
+
