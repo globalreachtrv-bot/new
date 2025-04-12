@@ -115,6 +115,9 @@ const reducer = (state: State, action: Action): State => {
   }
 }
 
+// Create a single toast instance to be used across the app
+let toastInstance: ReturnType<typeof useToast> | undefined = undefined
+
 // Check if window is defined (client-side) before creating context
 const ToastContext = React.createContext<{
   toasts: ToasterToast[]
@@ -122,12 +125,14 @@ const ToastContext = React.createContext<{
   updateToast: (toast: ToasterToast) => void
   dismissToast: (toastId?: string) => void
   removeToast: (toastId?: string) => void
+  toast: (props: Omit<ToasterToast, "id">) => { id: string; dismiss: () => void; update: (props: ToasterToast) => void }
 }>({
   toasts: [],
   addToast: () => {},
   updateToast: () => {},
   dismissToast: () => {},
   removeToast: () => {},
+  toast: () => ({ id: "", dismiss: () => {}, update: () => {} }),
 })
 
 export const useToast = () => {
@@ -140,20 +145,25 @@ export const useToast = () => {
   return context
 }
 
-export const toast = ({ ...props }: Omit<ToasterToast, "id">) => {
+export function toast(props: Omit<ToasterToast, "id">) {
   // If we're not in a browser context, don't try to use the toast
   if (typeof window === "undefined") {
     console.warn("Toast was called outside of browser context")
-    return
+    return { id: "", dismiss: () => {}, update: () => {} }
+  }
+
+  // Ensure we have a toast instance
+  if (!toastInstance) {
+    console.warn("Toast called before ToastProvider was initialized")
+    return { id: "", dismiss: () => {}, update: () => {} }
   }
 
   const id = genId()
 
-  const update = (props: ToasterToast) =>
-    useToast().updateToast({ ...props, id })
-  const dismiss = () => useToast().dismissToast(id)
+  const update = (props: ToasterToast) => toastInstance?.updateToast({ ...props, id })
+  const dismiss = () => toastInstance?.dismissToast(id)
 
-  useToast().addToast({
+  toastInstance.addToast({
     ...props,
     id,
     open: true,
@@ -211,14 +221,52 @@ export function ToastProvider({
     dispatch({ type: actionTypes.REMOVE_TOAST, toastId })
   }, [])
 
-  return (
-    <ToastContext.Provider value={{
+  // Create a toast helper function that uses the context
+  const handleToast = React.useCallback((props: Omit<ToasterToast, "id">) => {
+    const id = genId()
+
+    const update = (props: ToasterToast) => updateToast({ ...props, id })
+    const dismiss = () => dismissToast(id)
+
+    addToast({
+      ...props,
+      id,
+      open: true,
+      onOpenChange: (open) => {
+        if (!open) dismiss()
+      },
+    })
+
+    return {
+      id,
+      dismiss,
+      update,
+    }
+  }, [addToast, updateToast, dismissToast])
+
+  // Set the toast instance for the global toast function
+  React.useEffect(() => {
+    toastInstance = {
       toasts: state.toasts,
       addToast,
       updateToast,
       dismissToast,
       removeToast,
-    }}>
+      toast: handleToast
+    }
+  }, [state.toasts, addToast, updateToast, dismissToast, removeToast, handleToast])
+
+  return (
+    <ToastContext.Provider
+      value={{
+        toasts: state.toasts,
+        addToast,
+        updateToast,
+        dismissToast,
+        removeToast,
+        toast: handleToast
+      }}
+    >
       {children}
     </ToastContext.Provider>
   )
