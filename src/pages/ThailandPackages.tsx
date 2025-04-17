@@ -1,3 +1,4 @@
+
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -72,6 +73,29 @@ const ThailandPackages = () => {
         "جابالا"
       ],
       price: isEnglish ? "3,662 SAR" : "3,662 ريال"
+    },
+    {
+      id: 4,
+      title: isEnglish ? "Azerbaijan Package" : "باكج اذربيجان",
+      duration: "6 " + (isEnglish ? "Days" : "أيام"),
+      destinations: ["Baku", "Gabala"],
+      description: [
+        "شامل استقبال وتوديع",
+        "فندق بوليفارد ماريوت باكو",
+        "فندق قافغاز ريفرسايد جابالا",
+        "وجبة فطور يومية",
+        "جولات سياحية",
+        "مرشد سياحي",
+        "شامل الضريبة"
+      ],
+      image: "/lovable-uploads/4fb63f4b-1c0f-491b-b124-c602c9d50706.png",
+      highlights: [
+        "مدينة باكو القديمة",
+        "أبراج اللهب",
+        "مركز حيدر علييف",
+        "جابالا"
+      ],
+      price: isEnglish ? "3,287 SAR" : "3,287 ريال"
     }
   ];
   
