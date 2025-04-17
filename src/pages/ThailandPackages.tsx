@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -30,7 +29,6 @@ const ThailandPackages = () => {
     setBookings([...bookings, formData]);
   };
 
-  // Packages based on Thailand content
   const packages = [
     {
       id: 1,
@@ -38,7 +36,7 @@ const ThailandPackages = () => {
       duration: "10 " + (isEnglish ? "Days" : "أيام"),
       destinations: ["Bangkok", "Phuket"],
       description: text.features,
-      image: "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png", // Thailand package image
+      image: "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png",
       highlights: text.additionalFeatures,
       price: isEnglish ? "9,500 SAR" : "9,500 ريال"
     },
@@ -48,9 +46,32 @@ const ThailandPackages = () => {
       duration: "10 " + (isEnglish ? "Days" : "أيام"),
       destinations: ["Phuket", "Krabi", "Bangkok"],
       description: text.features,
-      image: "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png", // Thailand package image
+      image: "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png",
       highlights: text.additionalFeatures,
       price: isEnglish ? "10,500 SAR" : "10,500 ريال"
+    },
+    {
+      id: 3,
+      title: isEnglish ? "Azerbaijan Package" : "باكج اذربيجان",
+      duration: "8 " + (isEnglish ? "Days" : "أيام"),
+      destinations: ["Baku", "Gabala"],
+      description: [
+        "شامل استقبال وتوديع",
+        "فندق بوليفارد ماريوت باكو",
+        "فندق قافغاز ريفرسايد جابالا",
+        "وجبة فطور يومية",
+        "جولات سياحية",
+        "مرشد سياحي",
+        "شامل الضريبة"
+      ],
+      image: "/lovable-uploads/7ce72950-3fbe-41de-bbb1-b8921e779a7e.png",
+      highlights: [
+        "مدينة باكو القديمة",
+        "أبراج اللهب",
+        "مركز حيدر علييف",
+        "جابالا"
+      ],
+      price: isEnglish ? "3,662 SAR" : "3,662 ريال"
     }
   ];
   
@@ -77,7 +98,6 @@ const ThailandPackages = () => {
             />
           </motion.div>
           
-          {/* Packages container */}
           <motion.div
             initial="hidden"
             animate="show"
@@ -95,10 +115,8 @@ const ThailandPackages = () => {
 
           <Separator className="h-px bg-gradient-to-r from-transparent via-white/30 to-transparent my-16" />
 
-          {/* Call to action before booking form */}
           <ThailandCallToAction isEnglish={isEnglish} />
           
-          {/* Booking section */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -120,4 +138,3 @@ const ThailandPackages = () => {
 };
 
 export default ThailandPackages;
-
