@@ -37,6 +37,15 @@ export const getAsiaPackagesContent = (isEnglish: boolean) => ({
         : "جولات يومية\nبرامج متعددة\nفنادق مميزة\nيشمل المواصلات\nإفطار\nيشمل الضرائب",
       image: "/lovable-uploads/54cd758a-9fe8-4d1f-b2ff-11679f61fc83.png",
       link: "/singapore-packages"
+    },
+    {
+      title: isEnglish ? "Azerbaijan Package" : "باكج اذربيجان",
+      price: isEnglish ? "3,662 SAR" : "3,662 ريال",
+      description: isEnglish 
+        ? "Meet and Greet\nBoulevard Marriott Baku Hotel\nQafqaz Riverside Gabala Hotel\nDaily Breakfast\nTourist Trips\nTourist Guide\nTax Included" 
+        : "استقبال وتوديع\nفندق بوليفارد ماريوت باكو\nفندق قافغاز ريفرسايد جابالا\nوجبة فطور يومية\nجولات سياحية\nمرشد سياحي\nشامل الضريبة",
+      image: "/lovable-uploads/7ce72950-3fbe-41de-bbb1-b8921e779a7e.png",
+      link: "/azerbaijan-packages"
     }
   ]
 });

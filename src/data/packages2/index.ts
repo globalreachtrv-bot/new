@@ -1,94 +1,114 @@
 
 import { PackageItem } from "./types";
-import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
-import { caucasusPackages } from "./caucasusPackages";
-import { asiaPackages } from "./asiaPackages";
-import { africaPackages } from "./africaPackages";
+import { caucasusPackages } from "./balkanPackages";
+import { turkishPackages } from "./turkishPackages";
 import { europePackages } from "./europePackages";
 import { ethiopiaPackages } from "./ethiopiaPackages";
 import { salalahPackages } from "./salalahPackages";
 import { ukrainePackages } from "./ukrainePackages";
 
-// Find the Cyprus package in europePackages and ensure the image path is correct
-const updatedEuropePackages = europePackages.map(pkg => {
-  if (pkg.title.includes("قبرص") || pkg.title.toLowerCase().includes("cyprus")) {
-    return {
-      ...pkg,
-      image: "/lovable-uploads/4b562752-f179-435a-9bc8-7399a5adcc73.png"
-    };
+// Add Azerbaijan packages
+const azerbaijanPackages: PackageItem[] = [
+  {
+    id: "azerbaijan-package-1",
+    title: "Azerbaijan Package",
+    titleAr: "باكج اذربيجان",
+    duration: "8 Days",
+    durationAr: "٨ أيام",
+    description: "Explore the beautiful cities of Baku and Gabala with all-inclusive services",
+    descriptionAr: "استكشف مدن باكو وجابالا الجميلة مع خدمات شاملة",
+    price: "3,662",
+    image: "/lovable-uploads/7ce72950-3fbe-41de-bbb1-b8921e779a7e.png",
+    includes: [
+      "Meet and Greet",
+      "Boulevard Marriott Baku Hotel",
+      "Qafqaz Riverside Gabala Hotel",
+      "Daily Breakfast",
+      "Tourist Trips",
+      "Tourist Guide",
+      "Tax Included"
+    ],
+    includesAr: [
+      "استقبال وتوديع",
+      "فندق بوليفارد ماريوت باكو",
+      "فندق قافغاز ريفرسايد جابالا",
+      "وجبة فطور يومية",
+      "جولات سياحية",
+      "مرشد سياحي",
+      "شامل الضريبة"
+    ],
+    highlights: [
+      "Old City of Baku",
+      "Flame Towers", 
+      "Heydar Aliyev Center",
+      "Gabala"
+    ],
+    highlightsAr: [
+      "مدينة باكو القديمة",
+      "أبراج اللهب",
+      "مركز حيدر علييف",
+      "جابالا"
+    ],
+    destination: "Azerbaijan",
+    destinationAr: "أذربيجان"
+  },
+  {
+    id: "azerbaijan-package-2",
+    title: "Azerbaijan Short Package",
+    titleAr: "باكج اذربيجان",
+    duration: "6 Days",
+    durationAr: "٦ أيام",
+    description: "Experience a shorter but comprehensive tour of Azerbaijan's highlights",
+    descriptionAr: "تجربة أقصر ولكن شاملة لأهم معالم أذربيجان",
+    price: "3,287",
+    image: "/lovable-uploads/4fb63f4b-1c0f-491b-b124-c602c9d50706.png",
+    includes: [
+      "Meet and Greet",
+      "Boulevard Marriott Baku Hotel",
+      "Qafqaz Riverside Gabala Hotel",
+      "Daily Breakfast",
+      "Tourist Trips",
+      "Tourist Guide",
+      "Tax Included"
+    ],
+    includesAr: [
+      "استقبال وتوديع",
+      "فندق بوليفارد ماريوت باكو",
+      "فندق قافغاز ريفرسايد جابالا",
+      "وجبة فطور يومية",
+      "جولات سياحية",
+      "مرشد سياحي",
+      "شامل الضريبة"
+    ],
+    highlights: [
+      "Old City of Baku",
+      "Flame Towers", 
+      "Heydar Aliyev Center",
+      "Gabala"
+    ],
+    highlightsAr: [
+      "مدينة باكو القديمة",
+      "أبراج اللهب",
+      "مركز حيدر علييف",
+      "جابالا"
+    ],
+    destination: "Azerbaijan",
+    destinationAr: "أذربيجان"
   }
-  return pkg;
-});
-
-// Define the order of packages as requested by the user
-export const packagesData: PackageItem[] = [
-  // First row: Turkey packages
-  turkishPackages[0], // باكج تركيا (إسطنبول - بورصة)
-  turkishPackages[1], // باكج شمال تركيا
-  europePackages[7], // باكج تركيا (اسطنبول)
-  
-  // Second row: Bosnia and Azerbaijan packages
-  balkanPackages[0], // باكج البوسنة والهرسك
-  caucasusPackages[0], // باكج أذربيجان
-  europePackages[9], // باكج اذربيجان (باكو)
-  
-  // Third row: Georgia and Armenia packages
-  caucasusPackages[1], // باكج جورجيا القصيرة
-  caucasusPackages[2], // باكج جورجيا الشاملة
-  caucasusPackages[3], // باكج أرمينيا
-  
-  // Fourth row: America and Greece packages
-  europePackages[1], // باكج امريكا
-  europePackages[2], // باكج نيويورك امريكا
-  africaPackages[3], // باكج اليونان
-  
-  // Fifth row: Africa safari packages
-  africaPackages[4], // باكج جنوب افريقيا
-  europePackages[6], // باكج كينيا سفاري
-  europePackages[5], // باكج تنزانيا سفاري
-  
-  // Sixth row: North Africa packages
-  africaPackages[0], // باكج المغرب
-  africaPackages[1], // باكج تونس
-  africaPackages[2], // باكج الجزائر
-  
-  // Remaining packages
-  europePackages[0], // باكج قبرص
-  europePackages[3], // باكج اسبانيا
-  europePackages[4], // باكج إيطاليا
-  europePackages[8], // باكج ايطاليا (ميلانو)
-  balkanPackages[1], // باكج البانيا
-  balkanPackages[2], // باكج صربيا
-  asiaPackages[0], // باكج سريلانكا
-  asiaPackages[1], // باكج الهند
-  asiaPackages[2], // باكج قيرغيزستان
-  asiaPackages[3], // باكج الفلبين
-  asiaPackages[4], // باكج فيتنام
-  asiaPackages[5], // باكج الصين
-  asiaPackages[6], // باكج أوزبكستان
-  asiaPackages[7], // باكج كوريا
-  asiaPackages[8], // باكج اليابان
-  ...ethiopiaPackages, // باكج اثيوبيا
-  ...salalahPackages, // باكج صلالة
-  ...ukrainePackages, // باكج اوكرنيا
 ];
 
-// For backward compatibility, export packages as an alias
-export const packages = packagesData;
+export const allPackages: PackageItem[] = [
+  ...balkanPackages,
+  ...caucasusPackages,
+  ...turkishPackages,
+  ...europePackages,
+  ...ethiopiaPackages,
+  ...salalahPackages,
+  ...ukrainePackages,
+  ...azerbaijanPackages
+];
 
-// Export the PackageItem type
-export type { PackageItem } from "./types";
-
-// Export all individual package collections
-export {
-  turkishPackages,
-  balkanPackages,
-  caucasusPackages,
-  asiaPackages,
-  africaPackages,
-  europePackages,
-  ethiopiaPackages,
-  salalahPackages,
-  ukrainePackages
-};
+// Export package types and utilities
+export * from "./types";
+export * from "./utils";

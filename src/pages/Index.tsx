@@ -62,6 +62,8 @@ const Index = () => {
       navigate("/salalah-packages");
     } else if (packageData.title.includes("اوكرنيا") || packageData.title.toLowerCase().includes("ukraine")) {
       navigate("/ukraine-packages");
+    } else if (packageData.title.includes("اذربيجان") || packageData.title.toLowerCase().includes("azerbaijan")) {
+      navigate("/thailand-packages"); // Redirect Azerbaijan packages to the Thailand Packages page
     } else if (packageData.link) {
       navigate(packageData.link);
     } else {
