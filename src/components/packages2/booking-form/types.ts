@@ -1,6 +1,6 @@
 
 import { z } from "zod";
-import { packagesData, PackageItem } from "@/data/packages2/index";
+import { packagesData } from "@/data/packages2/index";
 
 // Form validation schema
 export const formSchema = z.object({

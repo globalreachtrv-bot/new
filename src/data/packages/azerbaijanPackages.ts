@@ -3,7 +3,7 @@ import { PackageItem } from "./types";
 
 export const azerbaijanPackages: PackageItem[] = [
   {
-    id: "azerbaijan-package-1",
+    id: 1,
     title: "Azerbaijan Package",
     titleAr: "باكج اذربيجان",
     duration: "8 Days",
@@ -46,7 +46,7 @@ export const azerbaijanPackages: PackageItem[] = [
     destinationAr: "أذربيجان"
   },
   {
-    id: "azerbaijan-package-2",
+    id: 2,
     title: "Azerbaijan Short Package",
     titleAr: "باكج اذربيجان",
     duration: "6 Days",
