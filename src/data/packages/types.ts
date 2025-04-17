@@ -12,4 +12,5 @@ export interface PackageItem {
   durationAr?: string;
   highlights: string[];
   highlightsAr?: string[];
+  includes?: string[];
 }
