@@ -12,6 +12,7 @@ export const azerbaijanPackages: PackageItem[] = [
     descriptionAr: ["استكشف مدن باكو وجابالا الجميلة مع خدمات شاملة"],
     price: "3,662",
     image: "/lovable-uploads/7ce72950-3fbe-41de-bbb1-b8921e779a7e.png",
+    destinations: ["Baku", "Gabala"],
     includes: [
       "Meet and Greet",
       "Boulevard Marriott Baku Hotel",
@@ -21,29 +22,12 @@ export const azerbaijanPackages: PackageItem[] = [
       "Tourist Guide",
       "Tax Included"
     ],
-    includesAr: [
-      "استقبال وتوديع",
-      "فندق بوليفارد ماريوت باكو",
-      "فندق قافغاز ريفرسايد جابالا",
-      "وجبة فطور يومية",
-      "جولات سياحية",
-      "مرشد سياحي",
-      "شامل الضريبة"
-    ],
     highlights: [
       "Old City of Baku",
       "Flame Towers", 
       "Heydar Aliyev Center",
       "Gabala"
     ],
-    highlightsAr: [
-      "مدينة باكو القديمة",
-      "أبراج اللهب",
-      "مركز حيدر علييف",
-      "جابالا"
-    ],
-    destination: "Azerbaijan",
-    destinationAr: "أذربيجان"
   },
   {
     id: 2,
@@ -55,6 +39,7 @@ export const azerbaijanPackages: PackageItem[] = [
     descriptionAr: ["تجربة أقصر ولكن شاملة لأهم معالم أذربيجان"],
     price: "3,287",
     image: "/lovable-uploads/4fb63f4b-1c0f-491b-b124-c602c9d50706.png",
+    destinations: ["Baku", "Gabala"],
     includes: [
       "Meet and Greet",
       "Boulevard Marriott Baku Hotel",
@@ -64,28 +49,11 @@ export const azerbaijanPackages: PackageItem[] = [
       "Tourist Guide",
       "Tax Included"
     ],
-    includesAr: [
-      "استقبال وتوديع",
-      "فندق بوليفارد ماريوت باكو",
-      "فندق قافغاز ريفرسايد جابالا",
-      "وجبة فطور يومية",
-      "جولات سياحية",
-      "مرشد سياحي",
-      "شامل الضريبة"
-    ],
     highlights: [
       "Old City of Baku",
       "Flame Towers", 
       "Heydar Aliyev Center",
       "Gabala"
     ],
-    highlightsAr: [
-      "مدينة باكو القديمة",
-      "أبراج اللهب",
-      "مركز حيدر علييف",
-      "جابالا"
-    ],
-    destination: "Azerbaijan",
-    destinationAr: "أذربيجان"
   }
 ];
