@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -33,27 +32,7 @@ export const packagesData: PackageItem[] = [
   caucasusPackages[0], // باكج أذربيجان
   europePackages[9], // باكج اذربيجان (باكو)
   
-  // Third row: Georgia and Armenia packages
-  caucasusPackages[1], // باكج جورجيا القصيرة
-  caucasusPackages[2], // باكج جورجيا الشاملة
-  caucasusPackages[3], // باكج أرمينيا
-  
-  // Fourth row: America and Greece packages
-  europePackages[1], // باكج امريكا
-  europePackages[2], // باكج نيويورك امريكا
-  africaPackages[3], // باكج اليونان
-  
-  // Fifth row: Africa safari packages
-  africaPackages[4], // باكج جنوب افريقيا
-  europePackages[6], // باكج كينيا سفاري
-  europePackages[5], // باكج تنزانيا سفاري
-  
-  // Sixth row: North Africa packages
-  africaPackages[0], // باكج المغرب
-  africaPackages[1], // باكج تونس
-  africaPackages[2], // باكج الجزائر
-  
-  // Remaining packages
+  // Remaining packages (keep the same order)
   europePackages[0], // باكج قبرص
   europePackages[3], // باكج اسبانيا
   europePackages[4], // باكج إيطاليا

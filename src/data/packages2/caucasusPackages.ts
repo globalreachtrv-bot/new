@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 import { createPackage, resetIdCounter } from "./utils";
 
@@ -6,23 +5,30 @@ import { createPackage, resetIdCounter } from "./utils";
 resetIdCounter();
 
 export const caucasusPackages: PackageItem[] = [
-  createPackage(
-    "باكج أذربيجان",
-    [
-      "7 أيام",
+  {
+    id: 1,
+    title: "باكج أذربيجان",
+    description: [
+      "6 أيام",
       "شامل استقبال وتوديع",
-      "فندق ونتر لاند باكو",
-      "فندق قفقاز بلاس قبالا",
+      "فندق بوليفارد ماريوت باكو",
+      "فندق قافغاز ريفرسايد جابالا",
       "وجبة فطور يومية",
-      "جولات سياحية",
-      "مرشد سياحي"
+      "جولات سياحية", 
+      "مرشد سياحي",
+      "شامل الضريبة"
     ],
-    "6400 ريال",
-    "/lovable-uploads/bd2fd0fe-20e0-442b-b379-359bce9b3045.png",
-    ["باكو", "قبالا"],
-    "7 أيام",
-    ["مدينة باكو القديمة", "أبراج اللهب", "مركز حيدر علييف"]
-  ),
+    price: "3,287 ريال",
+    image: "/lovable-uploads/4343c527-cb88-4b0b-898b-964be1a5968f.png",
+    destinations: ["باكو", "جابالا"],
+    duration: "6 أيام",
+    highlights: [
+      "مدينة باكو القديمة",
+      "أبراج اللهب",
+      "مركز حيدر علييف",
+      "جابالا"
+    ]
+  },
   createPackage(
     "باكج جورجيا القصيرة",
     [
