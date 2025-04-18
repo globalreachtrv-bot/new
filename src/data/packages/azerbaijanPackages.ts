@@ -1,4 +1,5 @@
 
+// This file has been deprecated in favor of caucasusPackages.ts in packages2 directory
 import { PackageItem } from "./types";
 
 export const azerbaijanPackages: PackageItem[] = [
