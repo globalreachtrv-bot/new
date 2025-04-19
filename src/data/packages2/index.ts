@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -26,20 +27,25 @@ const updatedEuropePackages = europePackages.map(pkg => {
   return pkg;
 });
 
+// Helper function to safely add packages (prevents undefined entries)
+const safelyAddPackage = (pkg: PackageItem | undefined): PackageItem[] => {
+  return pkg ? [pkg] : [];
+};
+
 export const packagesData: PackageItem[] = [
   // Turkey packages in the specified order
   turkishPackages[0],     // باكج تركيا (إسطنبول - بورصة)
   turkishPackages[1],     // باكج شمال تركيا
   
   // Additional Turkish packages (if needed)
-  europePackages.find(pkg => pkg.title.includes("تركيا (اسطنبول)")),  // باكج تركيا (اسطنبول)
+  ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("تركيا (اسطنبول)"))),  // باكج تركيا (اسطنبول)
   
   // Trabzon package
   ...trabzonPackages,     // باكج طربزون
   
   // Azerbaijan packages
-  caucasusPackages.find(pkg => pkg.title.includes("أذربيجان الشاملة")),  // باكج أذربيجان الشاملة
-  caucasusPackages.find(pkg => pkg.title.includes("باكو")),  // باكج اذربيجان (باكو)
+  ...safelyAddPackage(caucasusPackages.find(pkg => pkg.title.includes("أذربيجان الشاملة"))),  // باكج أذربيجان الشاملة
+  ...safelyAddPackage(caucasusPackages.find(pkg => pkg.title.includes("باكو"))),  // باكج اذربيجان (باكو)
   
   // Bosnia and Herzegovina package
   balkanPackages[0],  // باكج البوسنة والهرسك
@@ -49,9 +55,9 @@ export const packagesData: PackageItem[] = [
   ...russiaPackages,  // باكج روسيا
 
   // Additional packages (Spain, Italy)
-  europePackages.find(pkg => pkg.title.includes("إسبانيا") || pkg.title.includes("Spain")),  // باكج اسبانيا
-  europePackages.find(pkg => pkg.title.includes("إيطاليا") || pkg.title.includes("Italy")),  // باكج إيطاليا
-  europePackages.find(pkg => pkg.title.includes("ميلانو") || pkg.title.includes("Milan")),  // باكج ايطاليا (ميلانو)
+  ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("إسبانيا") || pkg.title.includes("Spain"))),  // باكج اسبانيا
+  ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("إيطاليا") || pkg.title.includes("Italy"))),  // باكج إيطاليا
+  ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("ميلانو") || pkg.title.includes("Milan"))),  // باكج ايطاليا (ميلانو)
 
   // Remaining original packages
   europePackages[0],

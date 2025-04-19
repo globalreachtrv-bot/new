@@ -29,6 +29,9 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
     }
   };
 
+  // Ensure we only render valid packages
+  const validPackages = Array.isArray(packages) ? packages.filter(pkg => pkg && pkg.id) : [];
+
   return (
     <motion.div
       variants={container}
@@ -36,7 +39,7 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
       animate="show"
       className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
     >
-      {packages.map((pkg, index) => (
+      {validPackages.map((pkg, index) => (
         <PackageCard 
           key={`${pkg.id}-${index}`}
           package={pkg} 

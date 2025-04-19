@@ -16,10 +16,10 @@ const Packages = () => {
   const [packages, setPackages] = useState<PackageItem[]>([]);
   
   useEffect(() => {
-    // Set packages data to ensure it's refreshed
-    setPackages(packagesData);
-    // Debug: Log available packages to ensure they're loading
-    console.log("Available packages:", packagesData);
+    // Set packages data to ensure it's refreshed and filter out any undefined values
+    const validPackages = packagesData.filter(pkg => pkg && pkg.id);
+    setPackages(validPackages);
+    console.log("Available packages:", validPackages.length);
   }, []);
   
   const handlePackageSelect = (pkg: PackageItem) => {
@@ -53,7 +53,15 @@ const Packages = () => {
             </p>
           </motion.div>
           
-          <PackagesGrid packages={packages.length > 0 ? packages : packagesData} onPackageSelect={handlePackageSelect} />
+          {packages.length > 0 ? (
+            <PackagesGrid packages={packages} onPackageSelect={handlePackageSelect} />
+          ) : (
+            <div className="text-center py-8">
+              <p className="text-lg text-gray-300">
+                {isEnglish ? "Loading packages..." : "جاري تحميل الباقات..."}
+              </p>
+            </div>
+          )}
           
           <div ref={bookingFormRef} className={`${isMobile ? 'mt-8' : 'mt-20'}`}>
             <Packages2BookingForm selectedPackage={selectedPackage} />
