@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -84,15 +83,13 @@ console.log("Package collections loaded:", {
   thailand: thailandPackages?.length
 });
 
-// Ensure each package has a valid ID
-export const packagesData: PackageItem[] = [
-  // Add Thailand packages at the beginning to make them visible
+// Create a full array of all available packages
+const allPackages: PackageItem[] = [
+  // Thailand packages
   ...thailandPackages,
   
-  // Turkey packages in the specified order
-  ...(Array.isArray(turkishPackages) && turkishPackages.length >= 2 
-    ? [turkishPackages[0], turkishPackages[1]] 
-    : []),
+  // Turkey packages
+  ...(Array.isArray(turkishPackages) ? turkishPackages : []),
   
   // Additional Turkish packages
   ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("تركيا (اسطنبول)"))),
@@ -104,7 +101,7 @@ export const packagesData: PackageItem[] = [
   ...safelyAddPackage(caucasusPackages.find(pkg => pkg.title.includes("باكو"))),
   
   // Bosnia and Herzegovina package
-  ...(Array.isArray(balkanPackages) && balkanPackages.length > 0 ? [balkanPackages[0]] : []),
+  ...(Array.isArray(balkanPackages) ? balkanPackages : []),
   
   // Poland and Russia packages
   ...(Array.isArray(polandPackages) ? polandPackages : []),
@@ -117,30 +114,41 @@ export const packagesData: PackageItem[] = [
   
   // Malaysia package
   ...(Array.isArray(malaysiaPackages) ? malaysiaPackages : []),
+  
+  // Mauritius packages
+  ...(Array.isArray(mauritiusPackages) ? mauritiusPackages : []),
 
-  // Remaining packages from various collections
-  ...(Array.isArray(europePackages) && europePackages.length >= 9 
-    ? [europePackages[0], europePackages[3], europePackages[4], europePackages[8]] 
-    : []),
+  // Europe packages
+  ...(Array.isArray(europePackages) ? europePackages : []),
   
-  ...(Array.isArray(balkanPackages) && balkanPackages.length >= 3 
-    ? [balkanPackages[1], balkanPackages[2]] 
-    : []),
+  // Balkan packages
+  ...(Array.isArray(balkanPackages) ? balkanPackages : []),
   
-  ...(Array.isArray(asiaPackages) && asiaPackages.length >= 9
-    ? [
-        asiaPackages[0], asiaPackages[1], asiaPackages[2], asiaPackages[3],
-        asiaPackages[4], asiaPackages[5], asiaPackages[6], asiaPackages[7],
-        asiaPackages[8]
-      ] 
-    : []),
+  // Asia packages
+  ...(Array.isArray(asiaPackages) ? asiaPackages : []),
   
+  // Other packages
   ...(Array.isArray(ethiopiaPackages) ? ethiopiaPackages : []),
   ...(Array.isArray(salalahPackages) ? salalahPackages : []),
   ...(Array.isArray(ukrainePackages) ? ukrainePackages : []),
+  ...(Array.isArray(vietnamPackages) ? vietnamPackages : []),
 ];
 
-// Filter out any undefined or invalid packages
+// Filter out any undefined or invalid packages and assign unique IDs
+export const packagesData: PackageItem[] = allPackages
+  .filter(pkg => pkg && typeof pkg === 'object' && 'id' in pkg)
+  .map((pkg, index) => {
+    // If package has no ID or ID is null, assign a new one
+    if (!pkg.id) {
+      return {
+        ...pkg,
+        id: 2000 + index // Start from 2000 to avoid conflicts
+      };
+    }
+    return pkg;
+  });
+
+// Filter out any remaining undefined or invalid packages
 export const packages = packagesData.filter(pkg => pkg && typeof pkg === 'object' && 'id' in pkg);
 
 // Export the PackageItem type

@@ -13,14 +13,27 @@ const Packages = () => {
   const [selectedPackage, setSelectedPackage] = useState<PackageItem | null>(null);
   const bookingFormRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
-  const [displayPackages, setDisplayPackages] = useState<PackageItem[]>([]);
+  const [allPackages, setAllPackages] = useState<PackageItem[]>([]);
   const [loading, setLoading] = useState(true);
   
   useEffect(() => {
     try {
-      // Make sure we're using the exported "packages" which has been filtered already
       console.log("Total packages available:", packages.length);
-      setDisplayPackages(packages);
+      setAllPackages(packages);
+      
+      // Debug available packages
+      if (packages.length > 0) {
+        const destinations = packages.map(p => p.destinations || []).flat();
+        const uniqueDestinations = [...new Set(destinations)];
+        console.log("Available destinations:", uniqueDestinations);
+        
+        // Debug Thailand packages specifically
+        const thailandPackages = packages.filter(p => 
+          p.destinations?.some(d => d.includes("تايلاند") || d.includes("بانكوك") || d.includes("بوكيت")) ||
+          p.title.includes("تايلاند") || p.title.includes("Bangkok") || p.title.includes("Thailand")
+        );
+        console.log("Thailand packages:", thailandPackages.length);
+      }
     } catch (error) {
       console.error("Error loading packages:", error);
     } finally {
@@ -70,8 +83,8 @@ const Packages = () => {
                 {isEnglish ? "Loading packages..." : "جاري تحميل الباقات..."}
               </p>
             </div>
-          ) : displayPackages.length > 0 ? (
-            <PackagesGrid packages={displayPackages} onPackageSelect={handlePackageSelect} />
+          ) : allPackages.length > 0 ? (
+            <PackagesGrid packages={allPackages} onPackageSelect={handlePackageSelect} />
           ) : (
             <div className="text-center py-16">
               <p className="text-lg text-gray-300">
