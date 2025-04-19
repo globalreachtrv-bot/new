@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../../App";
@@ -23,7 +24,7 @@ export const ServicesSection = ({ text }: { text: any }) => {
         navigate('/indonesia-packages');
         break;
       default:
-        navigate('/contact');
+        navigate('/contact-us');
     }
   };
 

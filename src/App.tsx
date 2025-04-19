@@ -1,3 +1,4 @@
+
 import { createContext, useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
@@ -14,8 +15,9 @@ import MalaysiaPackages from "./pages/MalaysiaPackages";
 import PolandTour from "./pages/PolandTour";
 import SpecialRequests from "./pages/SpecialRequests";
 import Visas from "./pages/Visas";
+import VisaApplication from "./pages/VisaApplication";
 import Cars from "./pages/Cars";
-import ContactUs from "./pages/Contact";
+import Contact from "./pages/Contact";
 import Index from "./pages/Index";
 import Packages from "./pages/Packages";
 import SwitzerlandTour from "./pages/SwitzerlandTour";
@@ -66,7 +68,7 @@ function App() {
   document.documentElement.lang = 'ar';
   
   useEffect(() => {
-    console.log("App version:", "1.0.6");
+    console.log("App version:", "1.0.7");
     console.log("Environment:", process.env.NODE_ENV);
     console.log("Base URL:", document.querySelector('base')?.getAttribute('href') || '/');
   }, []);
@@ -86,11 +88,12 @@ function App() {
             <Route path="/thailand-packages" element={<ThailandPackages />} />
             <Route path="/russia-tour" element={<RussiaTour />} />
             <Route path="/italy-tour" element={<ItalyTour />} />
-            <Route path="/contact-us" element={<ContactUs />} />
+            <Route path="/contact-us" element={<Contact />} />
             <Route path="/malaysia-packages" element={<MalaysiaPackages />} />
             <Route path="/poland-tour" element={<PolandTour />} />
             <Route path="/special-requests" element={<SpecialRequests />} />
             <Route path="/visas" element={<Visas />} />
+            <Route path="/visas/:visaType" element={<VisaApplication />} />
             <Route path="/cars" element={<Cars />} />
             <Route path="/package" element={<Packages />} />
             <Route path="/switzerland-tour" element={<SwitzerlandTour />} />

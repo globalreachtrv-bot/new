@@ -17,7 +17,6 @@ export const NavigationBar = () => {
       { name: "عروض الشهر", path: "#monthly-offers" },
       { name: "التأشيرات", path: "/visas" },
       { name: "السيارات", path: "/cars" },
-      { name: "كروز", path: "/cruise" },
       { name: "اتصل بنا", path: "/contact-us" }
     ]
   };
