@@ -7,34 +7,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Fursan Travel - وكالة فرسان للسفر</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-    <!-- Base path for routing -->
-    <base href="/" />
-    <!-- Additional meta tags to prevent caching -->
+    
+    <!-- Prevent caching -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <meta http-equiv="Clear-Site-Data" content="cache">
-    <!-- Version header for cache busting -->
-    <meta name="app-version" content="1.1.1">
+    
+    <!-- Routing and SPA support -->
+    <base href="/" />
+    <script>
+      // Enhanced SPA routing support
+      (function() {
+        console.log('🌐 Initializing SPA Routing Helper');
+        if (window.history && window.history.pushState) {
+          console.log('✅ History API supported');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <!-- Lovable script tag -->
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- Enhanced SPA redirect helper -->
-    <script>
-      // This helps ensure direct URLs work correctly in SPA
-      (function() {
-        console.log('Running SPA redirect helper');
-        
-        // Log navigation information
-        console.log('Current route:', {
-          pathname: window.location.pathname,
-          href: window.location.href,
-          origin: window.location.origin
-        });
-      })();
-    </script>
   </body>
 </html>
