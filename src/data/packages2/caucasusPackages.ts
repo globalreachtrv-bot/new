@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 import { createPackage, resetIdCounter } from "./utils";
 
@@ -43,7 +44,7 @@ export const caucasusPackages: PackageItem[] = [
       "شامل الضريبة"
     ],
     price: "3,287 ريال",
-    image: "/lovable-uploads/9394710f-aa16-4bc8-8f35-830e906a00a6.png",
+    image: "/lovable-uploads/83010af8-9532-4818-b3a9-bd85cd196851.png",
     destinations: ["باكو", "جابالا"],
     duration: "6 أيام",
     highlights: [
@@ -67,7 +68,7 @@ export const caucasusPackages: PackageItem[] = [
       "شامل الضريبة"
     ],
     price: "3,662 ريال",
-    image: "/lovable-uploads/7b32f345-2a04-4cad-9ab4-4be210a6624e.png",
+    image: "/lovable-uploads/d9f8d1b3-15f7-4c7d-b26c-f0eaeb0799f5.png",
     destinations: ["باكو", "جابالا"],
     duration: "8 أيام",
     highlights: [
