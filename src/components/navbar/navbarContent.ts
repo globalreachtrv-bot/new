@@ -1,3 +1,4 @@
+
 export const navbarContent = {
   en: {
     logo: "Fursan Najd Travel & Tourism",
