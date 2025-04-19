@@ -8,7 +8,7 @@ import { europePackages } from "./europePackages";
 import { ethiopiaPackages } from "./ethiopiaPackages";
 import { salalahPackages } from "./salalahPackages";
 import { ukrainePackages } from "./ukrainePackages";
-import { vietnamPackages } from "../packages/vietnamPackages";
+import { vietnamPackages } from "./vietnamPackages";
 
 // Find the Cyprus package in europePackages and ensure the image path is correct
 const updatedEuropePackages = europePackages.map(pkg => {
