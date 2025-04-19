@@ -38,11 +38,11 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
         variants={container}
         initial="hidden"
         animate="show"
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8 w-full"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 lg:gap-8 w-full"
       >
         {validPackages.map((pkg, index) => (
           <motion.div
-            key={`${pkg.id}-${index}`}
+            key={pkg.id}
             className="h-full flex"
             variants={{
               hidden: { opacity: 0, y: 20 },
