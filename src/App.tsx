@@ -33,7 +33,6 @@ import ParisOffer from "./pages/ParisOffer";
 import FeaturedHotels from "./pages/FeaturedHotels";
 import DubaiHotels from "./pages/DubaiHotels";
 import BangkokHotels from "./pages/BangkokHotels";
-import PhuketHotels from "./pages/PhuketHotels";
 import MakkahHotels from "./pages/MakkahHotels";
 import Admin from "./pages/Admin";
 import AdminHome from "./pages/AdminHome";
