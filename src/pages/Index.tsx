@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -76,14 +77,6 @@ const Index = () => {
     if (destination.includes("تركيا") || destination.toLowerCase().includes("turkey")) {
       navigate("/featured-hotels");
     } 
-    // Check if it's Dubai Hotels and navigate to Dubai Hotels page
-    else if (destination.includes("دبي") || destination.toLowerCase().includes("dubai")) {
-      navigate("/dubaihotels");
-    }
-    // Check if it's Bangkok Hotels
-    else if (destination.includes("بانكوك") || destination.toLowerCase().includes("bangkok")) {
-      navigate("/bangkokhotels");
-    }
     // Check if it's Makkah & Madinah Hotels
     else if (destination.includes("مكة و المدينة") || destination.toLowerCase().includes("makkah & madinah")) {
       navigate("/maccahotels");
