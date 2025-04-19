@@ -29,8 +29,13 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
     }
   };
 
-  // Ensure we only render valid packages
-  const validPackages = Array.isArray(packages) ? packages.filter(pkg => pkg && pkg.id) : [];
+  // Deduplicate packages based on title
+  const uniquePackages = Array.isArray(packages) 
+    ? packages.filter((pkg, index, self) => 
+        pkg && pkg.id && 
+        index === self.findIndex(p => p.title === pkg.title)
+      )
+    : [];
 
   return (
     <div className="w-full pb-8">
@@ -40,7 +45,7 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
         animate="show"
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 lg:gap-8 w-full"
       >
-        {validPackages.map((pkg, index) => (
+        {uniquePackages.map((pkg, index) => (
           <motion.div
             key={pkg.id}
             className="h-full flex"
@@ -65,7 +70,7 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
         ))}
       </motion.div>
       
-      {validPackages.length === 0 && (
+      {uniquePackages.length === 0 && (
         <div className="w-full py-12 text-center">
           <p className="text-gray-300 text-lg">لا توجد باقات متاحة حالياً</p>
         </div>
