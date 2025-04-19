@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -42,8 +43,7 @@ export const packagesData: PackageItem[] = [
   // Trabzon package
   ...trabzonPackages,     // باكج طربزون
   
-  // Azerbaijan packages
-  ...safelyAddPackage(caucasusPackages.find(pkg => pkg.title.includes("أذربيجان الشاملة"))),  // باكج أذربيجان الشاملة
+  // Azerbaijan package (باكو only, removed الشاملة)
   ...safelyAddPackage(caucasusPackages.find(pkg => pkg.title.includes("باكو"))),  // باكج اذربيجان (باكو)
   
   // Bosnia and Herzegovina package
@@ -57,7 +57,7 @@ export const packagesData: PackageItem[] = [
   ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("إسبانيا") || pkg.title.includes("Spain"))),  // باكج اسبانيا
   ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("إيطاليا") || pkg.title.includes("Italy"))),  // باكج إيطاليا
   ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("ميلانو") || pkg.title.includes("Milan"))),  // باكج ايطاليا (ميلانو)
-
+  
   // Add Malaysia package
   ...malaysiaPackages,
 
@@ -73,7 +73,7 @@ export const packagesData: PackageItem[] = [
   asiaPackages[2],
   asiaPackages[3],
   asiaPackages[4],
-  asiaPackages[5],
+  asiaPackages[5],  
   asiaPackages[6],
   asiaPackages[7],
   asiaPackages[8],
