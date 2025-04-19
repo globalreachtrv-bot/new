@@ -1,3 +1,4 @@
+
 import { useToast } from "@/components/ui/use-toast";
 import { toast as sonnerToast } from "sonner";
 import { ActionButtons } from "@/components/not-found/ActionButtons";
@@ -16,31 +17,57 @@ const NotFound = () => {
   const { handleRedirectHome, handleGoBack, handleRetryRoute } = useNotFoundRouting();
 
   useEffect(() => {
-    toast({
-      title: "الصفحة غير موجودة",
-      description: "سيتم توجيهك إلى الصفحة الرئيسية",
-      variant: "destructive",
-    });
-    
-    sonnerToast.error("الصفحة غير موجودة", {
-      description: `سيتم توجيهك إلى الصفحة الرئيسية خلال ${countdown} ثواني`,
-      duration: 5000,
-    });
+    // Show notification using both toast systems for redundancy
+    try {
+      toast({
+        title: "الصفحة غير موجودة",
+        description: "سيتم توجيهك إلى الصفحة الرئيسية",
+        variant: "destructive",
+      });
+      
+      sonnerToast.error("الصفحة غير موجودة", {
+        description: `سيتم توجيهك إلى الصفحة الرئيسية خلال ${countdown} ثواني`,
+        duration: 5000,
+      });
+      
+      // Log error for debugging
+      console.log("404 Error: NotFound component mounted", { pathname: window.location.pathname });
+    } catch (err) {
+      console.error("Error in NotFound toast notification:", err);
+    }
   }, [toast, countdown]);
 
   const onRedirectHome = () => {
-    clearTimer();
-    handleRedirectHome();
+    try {
+      clearTimer();
+      handleRedirectHome();
+    } catch (err) {
+      console.error("Error redirecting home:", err);
+      // Fallback direct navigation
+      window.location.href = "/";
+    }
   };
 
   const onGoBack = () => {
-    clearTimer();
-    handleGoBack();
+    try {
+      clearTimer();
+      handleGoBack();
+    } catch (err) {
+      console.error("Error going back:", err);
+      // Fallback
+      window.history.back();
+    }
   };
 
   const onRetryRoute = (route: string) => {
-    clearTimer();
-    handleRetryRoute(route);
+    try {
+      clearTimer();
+      handleRetryRoute(route);
+    } catch (err) {
+      console.error("Error retrying route:", err, route);
+      // Fallback direct navigation
+      window.location.href = route.startsWith('/') ? route : `/${route}`;
+    }
   };
 
   return (
