@@ -8,6 +8,7 @@ import { europePackages } from "./europePackages";
 import { ethiopiaPackages } from "./ethiopiaPackages";
 import { salalahPackages } from "./salalahPackages";
 import { ukrainePackages } from "./ukrainePackages";
+import { vietnamPackages } from "../packages/vietnamPackages";
 
 // Find the Cyprus package in europePackages and ensure the image path is correct
 const updatedEuropePackages = europePackages.map(pkg => {
@@ -31,6 +32,9 @@ export const packagesData: PackageItem[] = [
   balkanPackages[0], // باكج البوسنة والهرسك
   caucasusPackages[0], // باكج أذربيجان الشاملة
   europePackages[9], // باكج اذربيجان (باكو)
+  
+  // Vietnam packages
+  ...vietnamPackages,
   
   // Remaining packages (keep the same order)
   europePackages[0], // باكج قبرص
@@ -69,5 +73,6 @@ export {
   europePackages,
   ethiopiaPackages,
   salalahPackages,
-  ukrainePackages
+  ukrainePackages,
+  vietnamPackages
 };

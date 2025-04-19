@@ -13,8 +13,11 @@ const Packages = () => {
   const [selectedPackage, setSelectedPackage] = useState<PackageItem | null>(null);
   const bookingFormRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
+  const [packages, setPackages] = useState<PackageItem[]>([]);
   
   useEffect(() => {
+    // Set packages data to ensure it's refreshed
+    setPackages(packagesData);
     // Debug: Log available packages to ensure they're loading
     console.log("Available packages:", packagesData);
   }, []);
@@ -50,7 +53,7 @@ const Packages = () => {
             </p>
           </motion.div>
           
-          <PackagesGrid packages={packagesData} onPackageSelect={handlePackageSelect} />
+          <PackagesGrid packages={packages.length > 0 ? packages : packagesData} onPackageSelect={handlePackageSelect} />
           
           <div ref={bookingFormRef} className={`${isMobile ? 'mt-8' : 'mt-20'}`}>
             <Packages2BookingForm selectedPackage={selectedPackage} />
