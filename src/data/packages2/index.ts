@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -8,6 +9,13 @@ import { europePackages } from "./europePackages";
 import { ethiopiaPackages } from "./ethiopiaPackages";
 import { salalahPackages } from "./salalahPackages";
 import { ukrainePackages } from "./ukrainePackages";
+
+// Ensure that the caucasusPackages has all the data correctly loaded
+console.log("Turkish packages loaded:", turkishPackages.length);
+console.log("Balkan packages loaded:", balkanPackages.length);
+console.log("Caucasus packages loaded:", caucasusPackages.length);
+console.log("Asia packages loaded:", asiaPackages.length);
+console.log("Europe packages loaded:", europePackages.length);
 
 // Find the Cyprus package in europePackages and ensure the image path is correct
 const updatedEuropePackages = europePackages.map(pkg => {

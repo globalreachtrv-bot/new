@@ -7,15 +7,17 @@ import { MobileMenuButton } from "./navbar/MobileMenuButton";
 import { NavbarLogo } from "./navbar/NavbarLogo";
 import { MobileMenu } from "./navbar/MobileMenu";
 import { navbarContent } from "./navbar/navbarContent";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { isEnglish } = useContext(LanguageContext);
-  
+  const location = useLocation();
+  const navigate = useNavigate();
+
   // Safely track scroll position with state
   const [isScrolled, setIsScrolled] = useState(false);
-  const location = useLocation();
 
   // Use useEffect to safely apply the scroll position hook in client-side only
   useEffect(() => {
@@ -40,6 +42,17 @@ export const Navbar = () => {
 
   const currentLang = 'ar';
   const text = navbarContent[currentLang];
+
+  // Function to handle navigation
+  const handleNavigation = (path: string) => {
+    console.log("Navigating to:", path);
+    try {
+      navigate(path);
+    } catch (error) {
+      console.error("Navigation error:", error);
+      toast.error(isEnglish ? "Navigation error" : "خطأ في التنقل");
+    }
+  };
 
   const navbarVariants = {
     hidden: { opacity: 0, y: -20 },

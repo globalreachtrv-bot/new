@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/lovable-uploads/141a3478-0592-4bd5-b6a3-9c4bbb9462a6.png" />
@@ -15,7 +15,7 @@
     <meta http-equiv="Expires" content="0">
     <meta http-equiv="Clear-Site-Data" content="cache">
     <!-- Version header for cache busting -->
-    <meta name="app-version" content="1.1.0">
+    <meta name="app-version" content="1.1.1">
   </head>
   <body>
     <div id="root"></div>
@@ -28,46 +28,11 @@
       (function() {
         console.log('Running SPA redirect helper');
         
-        // Handle redirect from session storage
-        var redirect = sessionStorage.redirect;
-        delete sessionStorage.redirect;
-        if (redirect && redirect !== location.href) {
-          console.log('Redirecting from saved path:', redirect);
-          history.replaceState(null, null, redirect);
-        }
-        
-        // Debug current route
+        // Log navigation information
         console.log('Current route:', {
           pathname: window.location.pathname,
           href: window.location.href,
           origin: window.location.origin
-        });
-        
-        // Handle common route issues
-        const pathname = window.location.pathname;
-        
-        // Log navigation information
-        if (pathname !== '/' && !pathname.includes('.')) {
-          console.log('Direct route access:', pathname);
-          
-          // Check if we need to normalize the route
-          if (!pathname.startsWith('/')) {
-            let normalizedPath = '/' + pathname;
-            console.log('Normalizing path to:', normalizedPath);
-            history.replaceState(null, null, normalizedPath);
-          }
-        }
-        
-        // Listen for 404 errors and attempt recovery
-        window.addEventListener('error', function(event) {
-          if (event.target && (event.target.tagName === 'LINK' || event.target.tagName === 'SCRIPT' || event.target.tagName === 'IMG')) {
-            console.log('Resource not found:', event.target.src || event.target.href);
-          }
-        }, true);
-        
-        // Detect and recover from broken routes
-        window.addEventListener('unhandledrejection', function(event) {
-          console.log('Unhandled rejection:', event.reason);
         });
       })();
     </script>

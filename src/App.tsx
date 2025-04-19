@@ -1,4 +1,3 @@
-
 import { createContext, useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
@@ -37,10 +36,9 @@ import DubaiHotels from "./pages/DubaiHotels";
 import BangkokHotels from "./pages/BangkokHotels";
 import PhuketHotels from "./pages/PhuketHotels";
 import MakkahHotels from "./pages/MakkahHotels";
-import Admin from "./pages/Admin";
-import AdminHome from "./pages/AdminHome";
 import NotFound from "./pages/NotFound";
 
+// Route logger component to track navigation
 const RouteLogger = () => {
   const location = useLocation();
   
@@ -57,6 +55,7 @@ const RouteLogger = () => {
   return null;
 };
 
+// Create language context for the entire app
 export const LanguageContext = createContext({
   isEnglish: false,
   setIsEnglish: (value: boolean) => {}
@@ -65,13 +64,18 @@ export const LanguageContext = createContext({
 function App() {
   const [isEnglish, setIsEnglish] = useState(false);
 
+  // Set document direction and language
   document.documentElement.dir = 'rtl';
   document.documentElement.lang = 'ar';
   
   useEffect(() => {
-    console.log("App version:", "1.0.6");
+    console.log("App version:", "1.0.7");
     console.log("Environment:", process.env.NODE_ENV);
     console.log("Base URL:", document.querySelector('base')?.getAttribute('href') || '/');
+    
+    // Clear any cached routes to prevent navigation issues
+    sessionStorage.removeItem('redirect');
+    localStorage.removeItem('react-router-location');
   }, []);
 
   return (
@@ -80,45 +84,49 @@ function App() {
         <BrowserRouter>
           <RouteLogger />
           <Routes>
+            {/* Core Routes */}
             <Route path="/" element={<Index />} />
-            <Route path="/cairo-hotels" element={<CairoHotels />} />
-            <Route path="/mauritius-magic" element={<MauritiusMagic />} />
-            <Route path="/moscow-offers" element={<MoscowOffers />} />
-            <Route path="/london-tour" element={<LondonTour />} />
-            <Route path="/about-us" element={<AboutUs />} />
-            <Route path="/thailand-packages" element={<ThailandPackages />} />
-            <Route path="/russia-tour" element={<RussiaTour />} />
-            <Route path="/italy-tour" element={<ItalyTour />} />
+            <Route path="/package" element={<Packages />} />
             <Route path="/contact-us" element={<ContactUs />} />
-            <Route path="/malaysia-packages" element={<MalaysiaPackages />} />
-            <Route path="/poland-tour" element={<PolandTour />} />
-            <Route path="/special-requests" element={<SpecialRequests />} />
             <Route path="/visas" element={<Visas />} />
             <Route path="/cars" element={<Cars />} />
-            <Route path="/italy-cruise" element={<ItalyCruise />} />
-            <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
-            <Route path="/package" element={<Packages />} />
             <Route path="/cruise" element={<ItalyCruise />} />
-            <Route path="/switzerland-tour" element={<SwitzerlandTour />} />
-            <Route path="/austria-tour" element={<AustriaTour />} />
-            <Route path="/czech-tour" element={<CzechTour />} />
-            <Route path="/spain-tour" element={<SpainTour />} />
-            <Route path="/vietnam-tour" element={<VietnamTour />} />
+            
+            {/* Tours */}
             <Route path="/maldives-offer" element={<MaldivesOffer />} />
             <Route path="/bali-magic" element={<BaliMagic />} />
             <Route path="/seychelles-magic" element={<SeychellesMagic />} />
+            <Route path="/mauritius-magic" element={<MauritiusMagic />} />
+            <Route path="/vietnam-tour" element={<VietnamTour />} />
+            <Route path="/austria-tour" element={<AustriaTour />} />
+            <Route path="/czech-tour" element={<CzechTour />} />
+            <Route path="/switzerland-tour" element={<SwitzerlandTour />} />
+            <Route path="/spain-tour" element={<SpainTour />} />
             <Route path="/indonesia-packages" element={<IndonesiaPackages />} />
             <Route path="/singapore-packages" element={<SingaporePackages />} />
             <Route path="/paris-offer" element={<ParisOffer />} />
+            <Route path="/thailand-packages" element={<ThailandPackages />} />
+            <Route path="/russia-tour" element={<RussiaTour />} />
+            <Route path="/italy-tour" element={<ItalyTour />} />
+            <Route path="/malaysia-packages" element={<MalaysiaPackages />} />
+            <Route path="/poland-tour" element={<PolandTour />} />
+            <Route path="/london-tour" element={<LondonTour />} />
+            <Route path="/moscow-offers" element={<MoscowOffers />} />
+            <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
+            
+            {/* Hotels */}
             <Route path="/featured-hotels" element={<FeaturedHotels />} />
             <Route path="/dubaihotels" element={<DubaiHotels />} />
             <Route path="/bangkokhotels" element={<BangkokHotels />} />
             <Route path="/phukethotels" element={<PhuketHotels />} />
             <Route path="/maccahotels" element={<MakkahHotels />} />
+            <Route path="/cairo-hotels" element={<CairoHotels />} />
             
-            <Route path="/admin" element={<Admin />} />
-            <Route path="/admin/home" element={<AdminHome />} />
+            {/* Other Pages */}
+            <Route path="/about-us" element={<AboutUs />} />
+            <Route path="/special-requests" element={<SpecialRequests />} />
             
+            {/* Catch-all for 404s */}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
