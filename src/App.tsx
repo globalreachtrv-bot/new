@@ -31,8 +31,6 @@ import IndonesiaPackages from "./pages/IndonesiaPackages";
 import SingaporePackages from "./pages/SingaporePackages";
 import ParisOffer from "./pages/ParisOffer";
 import FeaturedHotels from "./pages/FeaturedHotels";
-import DubaiHotels from "./pages/DubaiHotels";
-import BangkokHotels from "./pages/BangkokHotels";
 import MakkahHotels from "./pages/MakkahHotels";
 import Admin from "./pages/Admin";
 import AdminHome from "./pages/AdminHome";
@@ -107,8 +105,6 @@ function App() {
             <Route path="/singapore-packages" element={<SingaporePackages />} />
             <Route path="/paris-offer" element={<ParisOffer />} />
             <Route path="/featured-hotels" element={<FeaturedHotels />} />
-            <Route path="/dubaihotels" element={<DubaiHotels />} />
-            <Route path="/bangkokhotels" element={<BangkokHotels />} />
             <Route path="/maccahotels" element={<MakkahHotels />} />
             
             <Route path="/admin" element={<Admin />} />
