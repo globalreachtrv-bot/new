@@ -12,6 +12,7 @@ import { vietnamPackages } from "./vietnamPackages";
 import { polandPackages } from "./polandPackages";
 import { russiaPackages } from "./russiaPackages";
 import { mauritiusPackages } from "./mauritiusPackages";
+import { malaysiaPackages } from "./malaysiaPackages";
 
 // Find the Cyprus package in europePackages and ensure the image path is correct
 const updatedEuropePackages = europePackages.map(pkg => {
@@ -47,6 +48,9 @@ export const packagesData: PackageItem[] = [
   
   // Mauritius packages
   ...mauritiusPackages,
+  
+  // Malaysia packages
+  ...malaysiaPackages,
   
   // Remaining packages (keep the same order)
   europePackages[0],
@@ -89,5 +93,6 @@ export {
   vietnamPackages,
   polandPackages,
   russiaPackages,
-  mauritiusPackages
+  mauritiusPackages,
+  malaysiaPackages
 };
