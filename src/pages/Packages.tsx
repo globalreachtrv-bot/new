@@ -7,7 +7,6 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { PackagesGrid } from "@/components/packages2/PackagesGrid";
 import { packagesData, PackageItem } from "@/data/packages2/index";
 import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
-import { toast } from "sonner";
 
 const Packages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -18,13 +17,7 @@ const Packages = () => {
   useEffect(() => {
     // Debug: Log available packages to ensure they're loading
     console.log("Available packages:", packagesData);
-    console.log("Number of packages:", packagesData.length);
-    
-    // Show a toast if no packages are loaded
-    if (!packagesData || packagesData.length === 0) {
-      toast.error(isEnglish ? "Error loading packages" : "خطأ في تحميل الباقات");
-    }
-  }, [isEnglish]);
+  }, []);
   
   const handlePackageSelect = (pkg: PackageItem) => {
     setSelectedPackage(pkg);
@@ -57,15 +50,7 @@ const Packages = () => {
             </p>
           </motion.div>
           
-          {packagesData && packagesData.length > 0 ? (
-            <PackagesGrid packages={packagesData} onPackageSelect={handlePackageSelect} />
-          ) : (
-            <div className="text-center py-10">
-              <p className="text-xl text-gray-400">
-                {isEnglish ? "Loading packages..." : "جاري تحميل الباقات..."}
-              </p>
-            </div>
-          )}
+          <PackagesGrid packages={packagesData} onPackageSelect={handlePackageSelect} />
           
           <div ref={bookingFormRef} className={`${isMobile ? 'mt-8' : 'mt-20'}`}>
             <Packages2BookingForm selectedPackage={selectedPackage} />

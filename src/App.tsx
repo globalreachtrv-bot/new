@@ -1,36 +1,62 @@
 
 import { createContext, useState, useEffect } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
 import { ToastProvider } from "@/hooks/use-toast";
-
-// Import core pages
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
-import Packages from "./pages/Packages";
-import ContactUs from "./pages/Contact";
+import CairoHotels from "./pages/CairoHotels";
+import MauritiusMagic from "./pages/MauritiusMagic";
+import MoscowOffers from "./pages/MoscowOffers";
+import LondonTour from "./pages/LondonTour";
 import AboutUs from "./pages/AboutUs";
+import ThailandPackages from "./pages/ThailandPackages";
+import RussiaTour from "./pages/RussiaTour";
+import ItalyTour from "./pages/ItalyTour";
+import MalaysiaPackages from "./pages/MalaysiaPackages";
+import PolandTour from "./pages/PolandTour";
 import SpecialRequests from "./pages/SpecialRequests";
 import Visas from "./pages/Visas";
 import Cars from "./pages/Cars";
-
-// Import tour pages
-import MaldivesOffer from "./pages/MaldivesOffer";
-import BaliMagic from "./pages/BaliMagic";
-import SeychellesMagic from "./pages/SeychellesMagic";
-import MauritiusMagic from "./pages/MauritiusMagic";
-import VietnamTour from "./pages/VietnamTour";
+import ContactUs from "./pages/Contact";
+import ItalyCruise from "./pages/ItalyCruise";
+import BarcelonaCruise from "./pages/BarcelonaCruise";
+import Index from "./pages/Index";
+import Packages from "./pages/Packages";
+import SwitzerlandTour from "./pages/SwitzerlandTour";
 import AustriaTour from "./pages/AustriaTour";
 import CzechTour from "./pages/CzechTour";
 import SpainTour from "./pages/SpainTour";
-import SwitzerlandTour from "./pages/SwitzerlandTour";
-
-// Import cruises and hotels
-import ItalyCruise from "./pages/ItalyCruise";
-import BarcelonaCruise from "./pages/BarcelonaCruise";
+import VietnamTour from "./pages/VietnamTour";
+import MaldivesOffer from "./pages/MaldivesOffer";
+import BaliMagic from "./pages/BaliMagic";
+import SeychellesMagic from "./pages/SeychellesMagic";
+import IndonesiaPackages from "./pages/IndonesiaPackages";
+import SingaporePackages from "./pages/SingaporePackages";
+import ParisOffer from "./pages/ParisOffer";
 import FeaturedHotels from "./pages/FeaturedHotels";
+import DubaiHotels from "./pages/DubaiHotels";
+import BangkokHotels from "./pages/BangkokHotels";
+import PhuketHotels from "./pages/PhuketHotels";
+import MakkahHotels from "./pages/MakkahHotels";
+import Admin from "./pages/Admin";
+import AdminHome from "./pages/AdminHome";
+import NotFound from "./pages/NotFound";
 
-// Create language context for the entire app
+const RouteLogger = () => {
+  const location = useLocation();
+  
+  useEffect(() => {
+    console.log("Route changed:", {
+      pathname: location.pathname,
+      search: location.search,
+      hash: location.hash,
+      state: location.state,
+      timestamp: new Date().toISOString(),
+    });
+  }, [location]);
+  
+  return null;
+};
+
 export const LanguageContext = createContext({
   isEnglish: false,
   setIsEnglish: (value: boolean) => {}
@@ -38,57 +64,65 @@ export const LanguageContext = createContext({
 
 function App() {
   const [isEnglish, setIsEnglish] = useState(false);
-  const [routeDebug, setRouteDebug] = useState<string | null>(null);
 
+  document.documentElement.dir = 'rtl';
+  document.documentElement.lang = 'ar';
+  
   useEffect(() => {
-    console.log('🔍 App Routing Debug:', {
-      currentPath: window.location.pathname,
-      search: window.location.search,
-      isEnglish: isEnglish,
-      timestamp: new Date().toISOString()
-    });
-
-    if (import.meta.env.VITE_APP_DEBUG === 'true') {
-      setRouteDebug(window.location.pathname);
-    }
-  }, [isEnglish]);
+    console.log("App version:", "1.0.6");
+    console.log("Environment:", process.env.NODE_ENV);
+    console.log("Base URL:", document.querySelector('base')?.getAttribute('href') || '/');
+  }, []);
 
   return (
     <ToastProvider>
       <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
         <BrowserRouter>
+          <RouteLogger />
           <Routes>
-            {/* Core Routes */}
             <Route path="/" element={<Index />} />
-            <Route path="/package" element={<Packages />} />
-            <Route path="/contact-us" element={<ContactUs />} />
+            <Route path="/cairo-hotels" element={<CairoHotels />} />
+            <Route path="/mauritius-magic" element={<MauritiusMagic />} />
+            <Route path="/moscow-offers" element={<MoscowOffers />} />
+            <Route path="/london-tour" element={<LondonTour />} />
             <Route path="/about-us" element={<AboutUs />} />
+            <Route path="/thailand-packages" element={<ThailandPackages />} />
+            <Route path="/russia-tour" element={<RussiaTour />} />
+            <Route path="/italy-tour" element={<ItalyTour />} />
+            <Route path="/contact-us" element={<ContactUs />} />
+            <Route path="/malaysia-packages" element={<MalaysiaPackages />} />
+            <Route path="/poland-tour" element={<PolandTour />} />
             <Route path="/special-requests" element={<SpecialRequests />} />
             <Route path="/visas" element={<Visas />} />
             <Route path="/cars" element={<Cars />} />
-
-            {/* Tours */}
-            <Route path="/maldives-offer" element={<MaldivesOffer />} />
-            <Route path="/bali-magic" element={<BaliMagic />} />
-            <Route path="/seychelles-magic" element={<SeychellesMagic />} />
-            <Route path="/mauritius-magic" element={<MauritiusMagic />} />
-            <Route path="/vietnam-tour" element={<VietnamTour />} />
+            <Route path="/italy-cruise" element={<ItalyCruise />} />
+            <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
+            <Route path="/package" element={<Packages />} />
+            <Route path="/cruise" element={<ItalyCruise />} />
+            <Route path="/switzerland-tour" element={<SwitzerlandTour />} />
             <Route path="/austria-tour" element={<AustriaTour />} />
             <Route path="/czech-tour" element={<CzechTour />} />
             <Route path="/spain-tour" element={<SpainTour />} />
-            <Route path="/switzerland-tour" element={<SwitzerlandTour />} />
-
-            {/* Cruises and Hotels */}
-            <Route path="/cruise" element={<ItalyCruise />} />
-            <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
+            <Route path="/vietnam-tour" element={<VietnamTour />} />
+            <Route path="/maldives-offer" element={<MaldivesOffer />} />
+            <Route path="/bali-magic" element={<BaliMagic />} />
+            <Route path="/seychelles-magic" element={<SeychellesMagic />} />
+            <Route path="/indonesia-packages" element={<IndonesiaPackages />} />
+            <Route path="/singapore-packages" element={<SingaporePackages />} />
+            <Route path="/paris-offer" element={<ParisOffer />} />
             <Route path="/featured-hotels" element={<FeaturedHotels />} />
-
-            {/* 404 Route */}
+            <Route path="/dubaihotels" element={<DubaiHotels />} />
+            <Route path="/bangkokhotels" element={<BangkokHotels />} />
+            <Route path="/phukethotels" element={<PhuketHotels />} />
+            <Route path="/maccahotels" element={<MakkahHotels />} />
+            
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/admin/home" element={<AdminHome />} />
+            
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
         <Toaster />
-        {routeDebug && <div className="fixed bottom-0 left-0 bg-red-500 text-white p-2">Current Route: {routeDebug}</div>}
       </LanguageContext.Provider>
     </ToastProvider>
   );

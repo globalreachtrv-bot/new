@@ -1,33 +1,75 @@
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/lovable-uploads/141a3478-0592-4bd5-b6a3-9c4bbb9462a6.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Fursan Travel - وكالة فرسان للسفر</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Prevent caching -->
+    <!-- Base path for routing -->
+    <base href="/" />
+    <!-- Additional meta tags to prevent caching -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    
-    <!-- Routing and SPA support -->
-    <base href="/" />
-    <script>
-      // Enhanced SPA routing support
-      (function() {
-        console.log('🌐 Initializing SPA Routing Helper');
-        if (window.history && window.history.pushState) {
-          console.log('✅ History API supported');
-        }
-      })();
-    </script>
+    <meta http-equiv="Clear-Site-Data" content="cache">
+    <!-- Version header for cache busting -->
+    <meta name="app-version" content="1.1.0">
   </head>
   <body>
     <div id="root"></div>
+    <!-- Lovable script tag -->
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Enhanced SPA redirect helper -->
+    <script>
+      // This helps ensure direct URLs work correctly in SPA
+      (function() {
+        console.log('Running SPA redirect helper');
+        
+        // Handle redirect from session storage
+        var redirect = sessionStorage.redirect;
+        delete sessionStorage.redirect;
+        if (redirect && redirect !== location.href) {
+          console.log('Redirecting from saved path:', redirect);
+          history.replaceState(null, null, redirect);
+        }
+        
+        // Debug current route
+        console.log('Current route:', {
+          pathname: window.location.pathname,
+          href: window.location.href,
+          origin: window.location.origin
+        });
+        
+        // Handle common route issues
+        const pathname = window.location.pathname;
+        
+        // Log navigation information
+        if (pathname !== '/' && !pathname.includes('.')) {
+          console.log('Direct route access:', pathname);
+          
+          // Check if we need to normalize the route
+          if (!pathname.startsWith('/')) {
+            let normalizedPath = '/' + pathname;
+            console.log('Normalizing path to:', normalizedPath);
+            history.replaceState(null, null, normalizedPath);
+          }
+        }
+        
+        // Listen for 404 errors and attempt recovery
+        window.addEventListener('error', function(event) {
+          if (event.target && (event.target.tagName === 'LINK' || event.target.tagName === 'SCRIPT' || event.target.tagName === 'IMG')) {
+            console.log('Resource not found:', event.target.src || event.target.href);
+          }
+        }, true);
+        
+        // Detect and recover from broken routes
+        window.addEventListener('unhandledrejection', function(event) {
+          console.log('Unhandled rejection:', event.reason);
+        });
+      })();
+    </script>
   </body>
 </html>
