@@ -1,5 +1,5 @@
 
-import { useContext, useState, useRef } from "react";
+import { useContext, useState, useRef, useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { LanguageContext } from "@/App";
 import { motion } from "framer-motion";
@@ -14,8 +14,14 @@ const Packages = () => {
   const bookingFormRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   
+  useEffect(() => {
+    // Debug: Log available packages to ensure they're loading
+    console.log("Available packages:", packagesData);
+  }, []);
+  
   const handlePackageSelect = (pkg: PackageItem) => {
     setSelectedPackage(pkg);
+    console.log("Selected package:", pkg);
     // Scroll to booking form
     if (bookingFormRef.current) {
       bookingFormRef.current.scrollIntoView({

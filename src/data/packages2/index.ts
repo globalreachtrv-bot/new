@@ -29,7 +29,7 @@ export const packagesData: PackageItem[] = [
   
   // Second row: Bosnia and Azerbaijan packages
   balkanPackages[0], // باكج البوسنة والهرسك
-  caucasusPackages[0], // باكج أذربيجان
+  caucasusPackages[0], // باكج أذربيجان الشاملة
   europePackages[9], // باكج اذربيجان (باكو)
   
   // Remaining packages (keep the same order)
