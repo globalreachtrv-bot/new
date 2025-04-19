@@ -26,37 +26,34 @@ const updatedEuropePackages = europePackages.map(pkg => {
   return pkg;
 });
 
-// Define the order of packages as requested by the user
 export const packagesData: PackageItem[] = [
-  // First row: Turkey packages
-  turkishPackages[0],
-  turkishPackages[1],
-  europePackages[7],
+  // Turkey packages in the specified order
+  turkishPackages[0],     // باكج تركيا (إسطنبول - بورصة)
+  turkishPackages[1],     // باكج شمال تركيا
   
-  // Second row: Bosnia and Azerbaijan packages
-  balkanPackages[0],
-  caucasusPackages[0],
-  europePackages[9],
+  // Additional Turkish packages (if needed)
+  europePackages.find(pkg => pkg.title.includes("تركيا (اسطنبول)")),  // باكج تركيا (اسطنبول)
   
-  // Vietnam packages
-  ...vietnamPackages,
+  // Trabzon package
+  ...trabzonPackages,     // باكج طربزون
   
-  // Poland packages
-  ...polandPackages,
+  // Azerbaijan packages
+  caucasusPackages.find(pkg => pkg.title.includes("أذربيجان الشاملة")),  // باكج أذربيجان الشاملة
+  caucasusPackages.find(pkg => pkg.title.includes("باكو")),  // باكج اذربيجان (باكو)
   
-  // Russia packages
-  ...russiaPackages,
+  // Bosnia and Herzegovina package
+  balkanPackages[0],  // باكج البوسنة والهرسك
   
-  // Mauritius packages
-  ...mauritiusPackages,
-  
-  // Malaysia packages
-  ...malaysiaPackages,
-  
-  // Trabzon packages
-  ...trabzonPackages,
-  
-  // Remaining packages (keep the same order)
+  // Other packages in the specified order
+  ...polandPackages,  // باكج بولندا
+  ...russiaPackages,  // باكج روسيا
+
+  // Additional packages (Spain, Italy)
+  europePackages.find(pkg => pkg.title.includes("إسبانيا") || pkg.title.includes("Spain")),  // باكج اسبانيا
+  europePackages.find(pkg => pkg.title.includes("إيطاليا") || pkg.title.includes("Italy")),  // باكج إيطاليا
+  europePackages.find(pkg => pkg.title.includes("ميلانو") || pkg.title.includes("Milan")),  // باكج ايطاليا (ميلانو)
+
+  // Remaining original packages
   europePackages[0],
   europePackages[3],
   europePackages[4],
