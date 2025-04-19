@@ -48,7 +48,7 @@ function App() {
       timestamp: new Date().toISOString()
     });
 
-    if (process.env.APP_DEBUG === 'true') {
+    if (import.meta.env.VITE_APP_DEBUG === 'true') {
       setRouteDebug(window.location.pathname);
     }
   }, [isEnglish]);

@@ -7,7 +7,7 @@ import './index.css'
 // Enhanced debugging for application initialization
 console.log('🚀 Initializing Fursan Travel App', {
   timestamp: new Date().toISOString(),
-  debug: process.env.APP_DEBUG === 'true'
+  debug: import.meta.env.VITE_APP_DEBUG === 'true'
 });
 
 // Clear cache and localStorage to prevent routing issues
