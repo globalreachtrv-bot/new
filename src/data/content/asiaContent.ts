@@ -13,10 +13,10 @@ export const getAsiaPackagesContent = (isEnglish: boolean) => ({
     },
     {
       title: isEnglish ? "Thailand Adventure" : "تايلند",
-      price: isEnglish ? "9,500 SAR" : "9,500 ريال",
+      price: isEnglish ? "From 7,216 SAR" : "ابتداء من 7,216 ريال",
       description: isEnglish 
-        ? "Resorts and Hotels\nFeatured hotels\nTransportation included\nInbound flights\nBreakfast\nTaxes included" 
-        : "منتجعات وفنادق\nفنادق مميزة\nيشمل المواصلات\nرحلات داخلية\nإفطار\nيشمل الضرائب",
+        ? "10 days, 9 nights\nAirport pickup and drop-off\nLuxury hotels\nInternal flights\nBreakfast for two\nMultiple packages to choose from\nTaxes included" 
+        : "10 أيام، 9 ليالي\nشامل استقبال وتوديع\nفنادق فاخرة\nرحلات داخلية\nإفطار لشخصين\nباقات متعددة للاختيار\nشامل الضرائب",
       image: "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png",
       link: "/thailand-packages"
     },
