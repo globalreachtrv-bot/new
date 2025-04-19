@@ -9,6 +9,7 @@ import { ethiopiaPackages } from "./ethiopiaPackages";
 import { salalahPackages } from "./salalahPackages";
 import { ukrainePackages } from "./ukrainePackages";
 import { vietnamPackages } from "./vietnamPackages";
+import { polandPackages } from "./polandPackages";
 
 // Find the Cyprus package in europePackages and ensure the image path is correct
 const updatedEuropePackages = europePackages.map(pkg => {
@@ -24,37 +25,40 @@ const updatedEuropePackages = europePackages.map(pkg => {
 // Define the order of packages as requested by the user
 export const packagesData: PackageItem[] = [
   // First row: Turkey packages
-  turkishPackages[0], // باكج تركيا (إسطنبول - بورصة)
-  turkishPackages[1], // باكج شمال تركيا
-  europePackages[7], // باكج تركيا (اسطنبول)
+  turkishPackages[0],
+  turkishPackages[1],
+  europePackages[7],
   
   // Second row: Bosnia and Azerbaijan packages
-  balkanPackages[0], // باكج البوسنة والهرسك
-  caucasusPackages[0], // باكج أذربيجان الشاملة
-  europePackages[9], // باكج اذربيجان (باكو)
+  balkanPackages[0],
+  caucasusPackages[0],
+  europePackages[9],
   
   // Vietnam packages
   ...vietnamPackages,
   
+  // Poland packages
+  ...polandPackages,
+  
   // Remaining packages (keep the same order)
-  europePackages[0], // باكج قبرص
-  europePackages[3], // باكج اسبانيا
-  europePackages[4], // باكج إيطاليا
-  europePackages[8], // باكج ايطاليا (ميلانو)
-  balkanPackages[1], // باكج البانيا
-  balkanPackages[2], // باكج صربيا
-  asiaPackages[0], // باكج سريلانكا
-  asiaPackages[1], // باكج الهند
-  asiaPackages[2], // باكج قيرغيزستان
-  asiaPackages[3], // باكج الفلبين
-  asiaPackages[4], // باكج فيتنام
-  asiaPackages[5], // باكج الصين
-  asiaPackages[6], // باكج أوزبكستان
-  asiaPackages[7], // باكج كوريا
-  asiaPackages[8], // باكج اليابان
-  ...ethiopiaPackages, // باكج اثيوبيا
-  ...salalahPackages, // باكج صلالة
-  ...ukrainePackages, // باكج اوكرنيا
+  europePackages[0],
+  europePackages[3],
+  europePackages[4],
+  europePackages[8],
+  balkanPackages[1],
+  balkanPackages[2],
+  asiaPackages[0],
+  asiaPackages[1],
+  asiaPackages[2],
+  asiaPackages[3],
+  asiaPackages[4],
+  asiaPackages[5],
+  asiaPackages[6],
+  asiaPackages[7],
+  asiaPackages[8],
+  ...ethiopiaPackages,
+  ...salalahPackages,
+  ...ukrainePackages,
 ];
 
 // For backward compatibility, export packages as an alias
@@ -74,5 +78,6 @@ export {
   ethiopiaPackages,
   salalahPackages,
   ukrainePackages,
-  vietnamPackages
+  vietnamPackages,
+  polandPackages
 };
