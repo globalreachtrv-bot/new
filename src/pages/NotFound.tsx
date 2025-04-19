@@ -1,66 +1,21 @@
-
-import { useLocation, useNavigate } from "react-router-dom";
-import { useEffect, useState, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { useToast } from "@/components/ui/use-toast";
 import { toast as sonnerToast } from "sonner";
 import { ActionButtons } from "@/components/not-found/ActionButtons";
 import { QuickLinks } from "@/components/not-found/QuickLinks";
 import { DebugInfo } from "@/components/not-found/DebugInfo";
+import { useCountdownRedirect } from "@/components/not-found/hooks/useCountdownRedirect";
+import { useRouteDebug } from "@/components/not-found/hooks/useRouteDebug";
+import { useEffect } from "react";
 
 const NotFound = () => {
-  const location = useLocation();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const [countdown, setCountdown] = useState(5);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
-  const [debugInfo, setDebugInfo] = useState<Record<string, any>>({});
-  const [routeAttempts, setRouteAttempts] = useState<string[]>([]);
+  const { countdown, clearTimer } = useCountdownRedirect(5);
+  const { debugInfo, routeAttempts } = useRouteDebug();
 
+  // Show notifications on mount
   useEffect(() => {
-    const path = location.pathname.replace(/^\/+|\/+$/g, '') || '/';
-    console.error("404 Error: User attempted to access non-existent route:", path);
-    
-    // Try to manually fix common route issues
-    const cleanPath = path.toLowerCase();
-    if (cleanPath === 'contact-us' || cleanPath === 'cruise' || cleanPath === 'cars' || 
-        cleanPath === 'visas' || cleanPath === 'package' || cleanPath === 'cairo-hotels') {
-      console.log("Detected known route, attempting redirect to", `/${cleanPath}`);
-      navigate(`/${cleanPath}`, { replace: true });
-      return;
-    }
-    
-    // Collect debug information
-    const debugData = {
-      currentURL: window.location.href,
-      currentPathname: location.pathname,
-      urlSearchParams: location.search,
-      browserUserAgent: navigator.userAgent,
-      timestamp: new Date().toISOString(),
-      windowLocationOrigin: window.location.origin,
-      windowLocationHost: window.location.host,
-      deploymentEnv: process.env.NODE_ENV,
-      referrer: document.referrer || 'N/A',
-      routerBasename: document.querySelector('base')?.getAttribute('href') || 'none'
-    };
-    
-    setDebugInfo(debugData);
-    setRouteAttempts(prev => [...prev, path]);
-
-    // Auto-redirect countdown
-    timerRef.current = setInterval(() => {
-      setCountdown((prev) => {
-        if (prev <= 1) {
-          if (timerRef.current) {
-            clearInterval(timerRef.current);
-          }
-          navigate('/', { replace: true });
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    // Show notifications
     toast({
       title: "الصفحة غير موجودة",
       description: "سيتم توجيهك إلى الصفحة الرئيسية",
@@ -71,26 +26,20 @@ const NotFound = () => {
       description: `سيتم توجيهك إلى الصفحة الرئيسية خلال ${countdown} ثواني`,
       duration: 5000,
     });
-
-    return () => {
-      if (timerRef.current) {
-        clearInterval(timerRef.current);
-      }
-    };
-  }, [location.pathname, navigate, toast, countdown]);
+  }, [toast, countdown]);
 
   const handleRedirectHome = () => {
-    if (timerRef.current) clearInterval(timerRef.current);
+    clearTimer();
     navigate("/", { replace: true });
   };
 
   const handleGoBack = () => {
-    if (timerRef.current) clearInterval(timerRef.current);
+    clearTimer();
     navigate(-1);
   };
 
   const handleRetryRoute = (route: string) => {
-    if (timerRef.current) clearInterval(timerRef.current);
+    clearTimer();
     const fixedRoute = route.startsWith('/') ? route : `/${route}`;
     navigate(fixedRoute, { replace: true });
   };
