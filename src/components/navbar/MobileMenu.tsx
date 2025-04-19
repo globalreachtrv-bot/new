@@ -10,7 +10,6 @@ interface MobileMenuProps {
       monthlyOffers: string;
       visas: string;
       cars: string;
-      cruise: string;
       call: string;
     };
     offersDropdown: {
@@ -110,15 +109,6 @@ export const MobileMenu = ({ text, isEnglish, onClose, currentPath }: MobileMenu
             onClick={onClose}
           >
             {text.menu.cars}
-          </Link>
-          
-          {/* الرحلات البحرية */}
-          <Link 
-            to="/cruise" 
-            className={`px-4 py-2 hover:bg-gray-100 ${isActive("/cruise") ? "text-primary" : ""}`}
-            onClick={onClose}
-          >
-            {text.menu.cruise}
           </Link>
           
           {/* اتصل بنا */}
