@@ -39,6 +39,7 @@ import MakkahHotels from "./pages/MakkahHotels";
 import Admin from "./pages/Admin";
 import AdminHome from "./pages/AdminHome";
 import NotFound from "./pages/NotFound";
+import { Layout } from "./components/layout/Layout";
 
 const RouteLogger = () => {
   const location = useLocation();
@@ -68,7 +69,7 @@ function App() {
   document.documentElement.lang = 'ar';
   
   useEffect(() => {
-    console.log("App version:", "1.0.7");
+    console.log("App version:", "1.0.8");
     console.log("Environment:", process.env.NODE_ENV);
     console.log("Base URL:", document.querySelector('base')?.getAttribute('href') || '/');
   }, []);

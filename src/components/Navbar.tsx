@@ -38,6 +38,11 @@ export const Navbar = () => {
     setIsOpen(false);
   }, [location.pathname]);
 
+  // Debug route changes
+  useEffect(() => {
+    console.log('Navbar - Current path:', location.pathname);
+  }, [location.pathname]);
+
   const currentLang = 'ar';
   const text = navbarContent[currentLang];
 
