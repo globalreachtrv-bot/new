@@ -1,4 +1,3 @@
-
 import { Menu, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -15,7 +14,6 @@ interface MenuItems {
   monthlyOffers: string;
   visas: string;
   cars: string;
-  cruise: string;
   call: string;
 }
 
@@ -106,14 +104,6 @@ export const DesktopNavigation = ({
         className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/cars") ? "text-primary" : ""}`}
       >
         {menuItems.cars}
-      </Link>
-      
-      {/* الرحلات البحرية */}
-      <Link 
-        to="/cruise" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/cruise") ? "text-primary" : ""}`}
-      >
-        {menuItems.cruise}
       </Link>
       
       {/* اتصل بنا */}
