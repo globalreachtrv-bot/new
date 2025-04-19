@@ -34,3 +34,4 @@ export const getHotDealsContent = (isEnglish: boolean) => ({
     }
   ]
 });
+

@@ -1,4 +1,3 @@
-
 import { Navbar } from "@/components/Navbar";
 import { useContext, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
