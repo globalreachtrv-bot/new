@@ -5,7 +5,7 @@ import { LanguageContext } from "@/App";
 import { motion } from "framer-motion";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { PackagesGrid } from "@/components/packages2/PackagesGrid";
-import { packagesData, PackageItem } from "@/data/packages2/index";
+import { packages, PackageItem } from "@/data/packages2/index";
 import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
 
 const Packages = () => {
@@ -13,18 +13,14 @@ const Packages = () => {
   const [selectedPackage, setSelectedPackage] = useState<PackageItem | null>(null);
   const bookingFormRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
-  const [packages, setPackages] = useState<PackageItem[]>([]);
+  const [displayPackages, setDisplayPackages] = useState<PackageItem[]>([]);
   const [loading, setLoading] = useState(true);
   
   useEffect(() => {
     try {
-      // Set packages data to ensure it's refreshed and filter out any undefined values
-      const validPackages = Array.isArray(packagesData) 
-        ? packagesData.filter(pkg => pkg && typeof pkg === 'object' && 'id' in pkg && pkg.id) 
-        : [];
-      
-      console.log("Packages loaded:", validPackages.length);
-      setPackages(validPackages);
+      // Make sure we're using the exported "packages" which has been filtered already
+      console.log("Total packages available:", packages.length);
+      setDisplayPackages(packages);
     } catch (error) {
       console.error("Error loading packages:", error);
     } finally {
@@ -74,8 +70,8 @@ const Packages = () => {
                 {isEnglish ? "Loading packages..." : "جاري تحميل الباقات..."}
               </p>
             </div>
-          ) : packages.length > 0 ? (
-            <PackagesGrid packages={packages} onPackageSelect={handlePackageSelect} />
+          ) : displayPackages.length > 0 ? (
+            <PackagesGrid packages={displayPackages} onPackageSelect={handlePackageSelect} />
           ) : (
             <div className="text-center py-16">
               <p className="text-lg text-gray-300">
