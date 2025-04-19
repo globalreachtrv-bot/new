@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 import { createPackage, resetIdCounter } from "./utils";
 
@@ -180,7 +179,7 @@ export const asiaPackages: PackageItem[] = [
       "شامل الضريبة"
     ],
     "7,216 ريال",
-    "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png",
+    "/lovable-uploads/98db6758-fa2f-482d-811d-72cca004241b.png",
     ["بانكوك", "بوكيت"],
     "10 ايام",
     [
