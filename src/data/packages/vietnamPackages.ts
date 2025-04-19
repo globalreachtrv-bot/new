@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 
 export const vietnamPackages: PackageItem[] = [
@@ -20,5 +19,24 @@ export const vietnamPackages: PackageItem[] = [
       "شامل الضريبة"
     ],
     highlights: ["خليج هالونغ", "المدينة القديمة", "مدرجات الأرز", "الكهوف الطبيعية"]
+  },
+  {
+    id: 4,
+    title: "باكج فيتنام",
+    duration: "9 أيام",
+    price: "6625 ريال",
+    image: "/lovable-uploads/4dc1a526-6836-41ce-810c-d4dcc0b2971d.png",
+    destinations: ["هانوي", "خليج هالونغ", "دانانغ"],
+    description: [
+      "هانوي - خليج هالونغ - دانانغ - هانوي",
+      "9 أيام",
+      "استقبال وتوديع",
+      "فندق 4 نجوم",
+      "وجبة إفطار لشخصين",
+      "جولات سياحية يومية",
+      "مرشد سياحي",
+      "شامل الضريبة"
+    ],
+    highlights: ["جسر الأيدي الذهبية", "خليج هالونغ", "المدينة القديمة", "المعابد التاريخية"]
   }
 ];
