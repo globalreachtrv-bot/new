@@ -5,17 +5,17 @@ import { Form } from "@/components/ui/form";
 import { useContext, useState, useEffect } from "react";
 import { LanguageContext } from "../../App";
 import { toast } from "sonner";
-import { FormValues, formSchema } from "./booking-form/types";
+import { FormValues, formSchema, defaultValues } from "./booking-form/types";
 import { PackageSelect } from "./booking-form/PackageSelect";
 import { DatePicker } from "./booking-form/DatePicker";
 import { PersonalInfoFields } from "../cairo/booking-form/PersonalInfoFields";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
 import { motion } from "framer-motion";
 import { Send } from "lucide-react";
-import { PackageItem } from "@/data/packages2Content";
+import { PackageItem } from "@/data/packages2/types";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { SuccessDialog } from "@/components/ui/success-dialog";
+import { packagesData } from "@/data/packages2";
 
 interface Packages2BookingFormProps {
   selectedPackage?: PackageItem | null;
@@ -33,21 +33,13 @@ export function Packages2BookingForm({
   
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      packageType: "",
-      price: "",
-      date: new Date(),
-      fullName: "",
-      email: "",
-      phone: "",
-      guests: "2"
-    }
+    defaultValues: defaultValues
   });
 
   // Update form when a package is selected
   useEffect(() => {
     if (selectedPackage) {
-      form.setValue("packageType", selectedPackage.title);
+      form.setValue("packageId", selectedPackage.id.toString());
       form.setValue("price", selectedPackage.price);
     }
   }, [selectedPackage, form]);
@@ -90,7 +82,12 @@ export function Packages2BookingForm({
               {isEnglish ? "Book Your Package" : "احجز الباقة السياحية"}
             </h2>
             <div className={`bg-white/10 backdrop-blur-md rounded-xl border border-white/20 space-y-6 ${isMobile ? 'p-4 mx-2' : 'py-[32px] mx-[143px] px-[160px]'}`}>
-              <PackageSelect form={form} isEnglish={isEnglish} selectedPackage={selectedPackage} />
+              <PackageSelect 
+                form={form} 
+                isEnglish={isEnglish} 
+                selectedPackage={selectedPackage} 
+                packages={packagesData}
+              />
               <DatePicker form={form} isEnglish={isEnglish} />
               <PersonalInfoFields form={form} isEnglish={isEnglish} />
               <Button 

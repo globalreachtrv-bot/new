@@ -11,16 +11,17 @@ import {
 import { Label } from "@/components/ui/label";
 import { PackageItem } from "@/data/packages2/types";
 import { UseFormReturn } from "react-hook-form";
-import { BookingForm } from "./types";
+import { FormValues } from "./types";
 import { FormControl, FormField, FormItem, FormLabel } from "@/components/ui/form";
 
 interface PackageSelectProps {
-  packages: PackageItem[];
-  form: UseFormReturn<BookingForm>;
+  packages?: PackageItem[];
+  form: UseFormReturn<FormValues>;
   selectedPackage?: PackageItem | null;
+  isEnglish?: boolean; // Added the isEnglish prop
 }
 
-export const PackageSelect = ({ packages, form, selectedPackage }: PackageSelectProps) => {
+export const PackageSelect = ({ packages, form, selectedPackage, isEnglish }: PackageSelectProps) => {
   const [packageOptions, setPackageOptions] = useState<PackageItem[]>([]);
   
   useEffect(() => {
@@ -42,7 +43,9 @@ export const PackageSelect = ({ packages, form, selectedPackage }: PackageSelect
         name="packageId"
         render={({ field }) => (
           <FormItem>
-            <FormLabel className="font-tajawal text-base">اختر الباقة</FormLabel>
+            <FormLabel className="font-tajawal text-base">
+              {isEnglish ? "Choose Package" : "اختر الباقة"}
+            </FormLabel>
             <FormControl>
               <Select 
                 onValueChange={field.onChange} 
@@ -50,7 +53,7 @@ export const PackageSelect = ({ packages, form, selectedPackage }: PackageSelect
                 value={field.value}
               >
                 <SelectTrigger className="w-full bg-white/10 border-white/20 text-white">
-                  <SelectValue placeholder="اختر الباقة" />
+                  <SelectValue placeholder={isEnglish ? "Choose Package" : "اختر الباقة"} />
                 </SelectTrigger>
                 <SelectContent className="bg-[#2d3748] border-white/20 text-white">
                   <SelectGroup>
