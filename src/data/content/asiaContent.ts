@@ -18,7 +18,7 @@ export const getAsiaPackagesContent = (isEnglish: boolean) => ({
         ? "10 days, 9 nights\nAirport pickup and drop-off\nLuxury hotels\nInternal flights\nBreakfast for two\nMultiple packages to choose from\nTaxes included" 
         : "10 أيام، 9 ليالي\nشامل استقبال وتوديع\nفنادق فاخرة\nرحلات داخلية\nإفطار لشخصين\nباقات متعددة للاختيار\nشامل الضرائب",
       image: "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png",
-      link: "/thailand-packages"
+      link: "/package"
     },
     {
       title: isEnglish ? "Malaysia Experience" : "ماليزيا",
