@@ -13,26 +13,40 @@ const Packages = () => {
   const [selectedPackage, setSelectedPackage] = useState<PackageItem | null>(null);
   const bookingFormRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
-  const [allPackages, setAllPackages] = useState<PackageItem[]>([]);
+  const [displayPackages, setDisplayPackages] = useState<PackageItem[]>([]);
   const [loading, setLoading] = useState(true);
   
   useEffect(() => {
     try {
+      // Log the total packages for debugging
       console.log("Total packages available:", packages.length);
-      setAllPackages(packages);
       
-      // Debug available packages
-      if (packages.length > 0) {
-        const destinations = packages.map(p => p.destinations || []).flat();
+      // Filter out any duplicate packages by ID
+      const uniquePackages = packages.reduce((acc, current) => {
+        const duplicateIndex = acc.findIndex(item => item.id === current.id);
+        if (duplicateIndex === -1) {
+          acc.push(current);
+        }
+        return acc;
+      }, [] as PackageItem[]);
+      
+      console.log("Unique packages filtered:", uniquePackages.length);
+      
+      // Set the packages to display
+      setDisplayPackages(uniquePackages);
+      
+      // Debug available destinations
+      if (uniquePackages.length > 0) {
+        const destinations = uniquePackages.map(p => p.destinations || []).flat();
         const uniqueDestinations = [...new Set(destinations)];
         console.log("Available destinations:", uniqueDestinations);
         
         // Debug Thailand packages specifically
-        const thailandPackages = packages.filter(p => 
+        const thailandPackages = uniquePackages.filter(p => 
           p.destinations?.some(d => d.includes("تايلاند") || d.includes("بانكوك") || d.includes("بوكيت")) ||
           p.title.includes("تايلاند") || p.title.includes("Bangkok") || p.title.includes("Thailand")
         );
-        console.log("Thailand packages:", thailandPackages.length);
+        console.log("Thailand packages:", thailandPackages.length, "items:", thailandPackages);
       }
     } catch (error) {
       console.error("Error loading packages:", error);
@@ -83,8 +97,8 @@ const Packages = () => {
                 {isEnglish ? "Loading packages..." : "جاري تحميل الباقات..."}
               </p>
             </div>
-          ) : allPackages.length > 0 ? (
-            <PackagesGrid packages={allPackages} onPackageSelect={handlePackageSelect} />
+          ) : displayPackages.length > 0 ? (
+            <PackagesGrid packages={displayPackages} onPackageSelect={handlePackageSelect} />
           ) : (
             <div className="text-center py-16">
               <p className="text-lg text-gray-300">
