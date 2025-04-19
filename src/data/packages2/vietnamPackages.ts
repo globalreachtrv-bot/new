@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 import { createPackage, resetIdCounter } from "./utils";
 
@@ -6,6 +5,24 @@ import { createPackage, resetIdCounter } from "./utils";
 resetIdCounter();
 
 export const vietnamPackages: PackageItem[] = [
+  {
+    id: 1,
+    title: "باكج فيتنام",
+    duration: "7 أيام",
+    price: "5,500 ريال",
+    image: "/lovable-uploads/48336d50-bdfe-4623-9983-4e0aae742138.png",
+    destinations: ["هانوي", "خليج هالونغ", "سابا", "نينه بينه"],
+    description: [
+      "7 أيام",
+      "استقبال وتوديع",
+      "فندق 4 نجوم",
+      "وجبة إفطار لشخصين",
+      "جولات سياحية يومية",
+      "مرشد سياحي",
+      "شامل الضريبة"
+    ],
+    highlights: ["خليج هالونغ", "المدينة القديمة", "مدرجات الأرز", "المعابد التقليدية"]
+  },
   {
     id: 1,
     title: "باكج فيتنام",
