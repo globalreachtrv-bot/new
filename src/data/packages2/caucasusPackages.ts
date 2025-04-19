@@ -43,7 +43,7 @@ export const caucasusPackages: PackageItem[] = [
       "شامل الضريبة"
     ],
     price: "3,287 ريال",
-    image: "/lovable-uploads/83010af8-9532-4818-b3a9-bd85cd196851.png",
+    image: "/lovable-uploads/9394710f-aa16-4bc8-8f35-830e906a00a6.png",
     destinations: ["باكو", "جابالا"],
     duration: "6 أيام",
     highlights: [
