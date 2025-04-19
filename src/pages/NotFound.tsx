@@ -48,8 +48,8 @@ const NotFound = () => {
       timestamp: new Date().toISOString(),
       windowLocationOrigin: window.location.origin,
       windowLocationHost: window.location.host,
-      deploymentEnv: process.env.NODE_ENV,
-      appDebug: process.env.APP_DEBUG,
+      deploymentEnv: import.meta.env.MODE,
+      appDebug: import.meta.env.VITE_APP_DEBUG,
       referrer: document.referrer || 'N/A',
       routerBasename: document.querySelector('base')?.getAttribute('href') || 'none',
       availableLocalStorage: (() => {
