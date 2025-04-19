@@ -29,8 +29,12 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
     }
   };
 
-  // Ensure we only render valid packages
-  const validPackages = Array.isArray(packages) ? packages.filter(pkg => pkg && pkg.id) : [];
+  // Ensure we only render valid packages with proper validation
+  const validPackages = Array.isArray(packages) 
+    ? packages.filter(pkg => pkg && typeof pkg === 'object' && 'id' in pkg && pkg.id) 
+    : [];
+  
+  console.log("Valid packages count:", validPackages.length);
 
   return (
     <div className="w-full pb-8">

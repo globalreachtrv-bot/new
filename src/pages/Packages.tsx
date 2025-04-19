@@ -17,16 +17,24 @@ const Packages = () => {
   const [loading, setLoading] = useState(true);
   
   useEffect(() => {
-    // Set packages data to ensure it's refreshed and filter out any undefined values
-    const validPackages = packagesData.filter(pkg => pkg && pkg.id);
-    setPackages(validPackages);
-    console.log("Available packages:", validPackages.length);
-    setLoading(false);
+    try {
+      // Set packages data to ensure it's refreshed and filter out any undefined values
+      const validPackages = Array.isArray(packagesData) 
+        ? packagesData.filter(pkg => pkg && typeof pkg === 'object' && 'id' in pkg && pkg.id) 
+        : [];
+      
+      console.log("Packages loaded:", validPackages.length);
+      setPackages(validPackages);
+    } catch (error) {
+      console.error("Error loading packages:", error);
+    } finally {
+      setLoading(false);
+    }
   }, []);
   
   const handlePackageSelect = (pkg: PackageItem) => {
     setSelectedPackage(pkg);
-    console.log("Selected package:", pkg);
+    console.log("Selected package:", pkg.title, pkg.id);
     // Scroll to booking form
     if (bookingFormRef.current) {
       bookingFormRef.current.scrollIntoView({

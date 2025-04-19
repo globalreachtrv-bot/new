@@ -32,58 +32,70 @@ const safelyAddPackage = (pkg: PackageItem | undefined): PackageItem[] => {
   return pkg ? [pkg] : [];
 };
 
+// Make sure all package collections are properly imported and filtered
+// Console log to debug
+console.log("Package collections loaded:", {
+  turkish: turkishPackages?.length,
+  balkan: balkanPackages?.length,
+  caucasus: caucasusPackages?.length,
+  asia: asiaPackages?.length
+});
+
+// Ensure each package has a valid ID
 export const packagesData: PackageItem[] = [
   // Turkey packages in the specified order
-  turkishPackages[0],     // باكج تركيا (إسطنبول - بورصة)
-  turkishPackages[1],     // باكج شمال تركيا
+  ...(Array.isArray(turkishPackages) && turkishPackages.length >= 2 
+    ? [turkishPackages[0], turkishPackages[1]] 
+    : []),
   
-  // Additional Turkish packages (if needed)
-  ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("تركيا (اسطنبول)"))),  // باكج تركيا (اسطنبول)
+  // Additional Turkish packages
+  ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("تركيا (اسطنبول)"))),
   
   // Trabzon package
-  ...trabzonPackages,     // باكج طربزون
+  ...(Array.isArray(trabzonPackages) ? trabzonPackages : []),
   
-  // Azerbaijan package (باكو only, removed الشاملة)
-  ...safelyAddPackage(caucasusPackages.find(pkg => pkg.title.includes("باكو"))),  // باكج اذربيجان (باكو)
+  // Azerbaijan package
+  ...safelyAddPackage(caucasusPackages.find(pkg => pkg.title.includes("باكو"))),
   
   // Bosnia and Herzegovina package
-  balkanPackages[0],  // باكج البوسنة والهرسك
+  ...(Array.isArray(balkanPackages) && balkanPackages.length > 0 ? [balkanPackages[0]] : []),
   
-  // Other packages in the specified order
-  ...polandPackages,  // باكج بولندا
-  ...russiaPackages,  // باكج روسيا
+  // Poland and Russia packages
+  ...(Array.isArray(polandPackages) ? polandPackages : []),
+  ...(Array.isArray(russiaPackages) ? russiaPackages : []),
 
-  // Additional packages (Spain, Italy)
-  ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("إسبانيا") || pkg.title.includes("Spain"))),  // باكج اسبانيا
-  ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("إيطاليا") || pkg.title.includes("Italy"))),  // باكج إيطاليا
-  ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("ميلانو") || pkg.title.includes("Milan"))),  // باكج ايطاليا (ميلانو)
+  // Spain and Italy packages
+  ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("إسبانيا") || pkg.title.includes("Spain"))),
+  ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("إيطاليا") || pkg.title.includes("Italy"))),
+  ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("ميلانو") || pkg.title.includes("Milan"))),
   
-  // Add Malaysia package
-  ...malaysiaPackages,
+  // Malaysia package
+  ...(Array.isArray(malaysiaPackages) ? malaysiaPackages : []),
 
-  // Remaining original packages
-  europePackages[0],
-  europePackages[3],
-  europePackages[4],
-  europePackages[8],
-  balkanPackages[1],
-  balkanPackages[2],
-  asiaPackages[0],
-  asiaPackages[1],
-  asiaPackages[2],
-  asiaPackages[3],
-  asiaPackages[4],
-  asiaPackages[5],  
-  asiaPackages[6],
-  asiaPackages[7],
-  asiaPackages[8],
-  ...ethiopiaPackages,
-  ...salalahPackages,
-  ...ukrainePackages,
+  // Remaining packages from various collections
+  ...(Array.isArray(europePackages) && europePackages.length >= 9 
+    ? [europePackages[0], europePackages[3], europePackages[4], europePackages[8]] 
+    : []),
+  
+  ...(Array.isArray(balkanPackages) && balkanPackages.length >= 3 
+    ? [balkanPackages[1], balkanPackages[2]] 
+    : []),
+  
+  ...(Array.isArray(asiaPackages) && asiaPackages.length >= 9
+    ? [
+        asiaPackages[0], asiaPackages[1], asiaPackages[2], asiaPackages[3],
+        asiaPackages[4], asiaPackages[5], asiaPackages[6], asiaPackages[7],
+        asiaPackages[8]
+      ] 
+    : []),
+  
+  ...(Array.isArray(ethiopiaPackages) ? ethiopiaPackages : []),
+  ...(Array.isArray(salalahPackages) ? salalahPackages : []),
+  ...(Array.isArray(ukrainePackages) ? ukrainePackages : []),
 ];
 
-// For backward compatibility, export packages as an alias
-export const packages = packagesData;
+// Filter out any undefined or invalid packages
+export const packages = packagesData.filter(pkg => pkg && typeof pkg === 'object' && 'id' in pkg);
 
 // Export the PackageItem type
 export type { PackageItem } from "./types";
