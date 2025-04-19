@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -58,6 +57,9 @@ export const packagesData: PackageItem[] = [
   ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("إسبانيا") || pkg.title.includes("Spain"))),  // باكج اسبانيا
   ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("إيطاليا") || pkg.title.includes("Italy"))),  // باكج إيطاليا
   ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("ميلانو") || pkg.title.includes("Milan"))),  // باكج ايطاليا (ميلانو)
+
+  // Add Malaysia package
+  ...malaysiaPackages,
 
   // Remaining original packages
   europePackages[0],
