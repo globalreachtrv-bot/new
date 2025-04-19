@@ -1,4 +1,3 @@
-
 import { createContext, useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
@@ -111,7 +110,6 @@ function App() {
             <Route path="/featured-hotels" element={<FeaturedHotels />} />
             <Route path="/dubaihotels" element={<DubaiHotels />} />
             <Route path="/bangkokhotels" element={<BangkokHotels />} />
-            <Route path="/phukethotels" element={<PhuketHotels />} />
             <Route path="/maccahotels" element={<MakkahHotels />} />
             
             <Route path="/admin" element={<Admin />} />
