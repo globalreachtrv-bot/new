@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+
 import { useToast } from "@/components/ui/use-toast";
 import { toast as sonnerToast } from "sonner";
 import { ActionButtons } from "@/components/not-found/ActionButtons";
@@ -6,15 +6,15 @@ import { QuickLinks } from "@/components/not-found/QuickLinks";
 import { DebugInfo } from "@/components/not-found/DebugInfo";
 import { useCountdownRedirect } from "@/components/not-found/hooks/useCountdownRedirect";
 import { useRouteDebug } from "@/components/not-found/hooks/useRouteDebug";
+import { useNotFoundRouting } from "@/components/not-found/hooks/useNotFoundRouting";
 import { useEffect } from "react";
 
 const NotFound = () => {
-  const navigate = useNavigate();
   const { toast } = useToast();
   const { countdown, clearTimer } = useCountdownRedirect(5);
   const { debugInfo, routeAttempts } = useRouteDebug();
+  const { handleRedirectHome, handleGoBack, handleRetryRoute } = useNotFoundRouting();
 
-  // Show notifications on mount
   useEffect(() => {
     toast({
       title: "الصفحة غير موجودة",
@@ -28,20 +28,19 @@ const NotFound = () => {
     });
   }, [toast, countdown]);
 
-  const handleRedirectHome = () => {
+  const onRedirectHome = () => {
     clearTimer();
-    navigate("/", { replace: true });
+    handleRedirectHome();
   };
 
-  const handleGoBack = () => {
+  const onGoBack = () => {
     clearTimer();
-    navigate(-1);
+    handleGoBack();
   };
 
-  const handleRetryRoute = (route: string) => {
+  const onRetryRoute = (route: string) => {
     clearTimer();
-    const fixedRoute = route.startsWith('/') ? route : `/${route}`;
-    navigate(fixedRoute, { replace: true });
+    handleRetryRoute(route);
   };
 
   return (
@@ -59,10 +58,10 @@ const NotFound = () => {
           سيتم توجيهك إلى الصفحة الرئيسية خلال {countdown} ثواني
         </p>
         
-        <ActionButtons onRedirectHome={handleRedirectHome} onGoBack={handleGoBack} />
+        <ActionButtons onRedirectHome={onRedirectHome} onGoBack={onGoBack} />
         
         {routeAttempts.length > 0 && (
-          <QuickLinks onRetryRoute={handleRetryRoute} />
+          <QuickLinks onRetryRoute={onRetryRoute} />
         )}
         
         <DebugInfo debugInfo={debugInfo} routeAttempts={routeAttempts} />
