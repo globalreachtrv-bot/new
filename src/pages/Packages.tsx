@@ -14,12 +14,14 @@ const Packages = () => {
   const bookingFormRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   const [packages, setPackages] = useState<PackageItem[]>([]);
+  const [loading, setLoading] = useState(true);
   
   useEffect(() => {
     // Set packages data to ensure it's refreshed and filter out any undefined values
     const validPackages = packagesData.filter(pkg => pkg && pkg.id);
     setPackages(validPackages);
     console.log("Available packages:", validPackages.length);
+    setLoading(false);
   }, []);
   
   const handlePackageSelect = (pkg: PackageItem) => {
@@ -42,9 +44,9 @@ const Packages = () => {
             initial={{opacity: 0, y: -20}} 
             animate={{opacity: 1, y: 0}} 
             transition={{duration: 0.5}} 
-            className="text-center mb-12"
+            className="text-center mb-8 md:mb-12"
           >
-            <h1 className={`text-4xl font-bold font-tajawal mb-4 ${isMobile ? 'my-6 text-3xl' : 'my-[61px]'}`}>
+            <h1 className={`text-4xl font-bold font-tajawal mb-4 ${isMobile ? 'text-3xl my-6' : 'my-[61px]'}`}>
               {isEnglish ? "Various Packages" : "باقات متنوعة"}
             </h1>
             <div className="w-24 h-1 bg-[#33C3F0] mx-auto"></div>
@@ -53,12 +55,23 @@ const Packages = () => {
             </p>
           </motion.div>
           
-          {packages.length > 0 ? (
+          {loading ? (
+            <div className="text-center py-16">
+              <div className="inline-block h-12 w-12 animate-spin rounded-full border-4 border-solid border-[#33C3F0] border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite]" role="status">
+                <span className="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">
+                  {isEnglish ? "Loading..." : "جاري التحميل..."}
+                </span>
+              </div>
+              <p className="mt-4 text-gray-300">
+                {isEnglish ? "Loading packages..." : "جاري تحميل الباقات..."}
+              </p>
+            </div>
+          ) : packages.length > 0 ? (
             <PackagesGrid packages={packages} onPackageSelect={handlePackageSelect} />
           ) : (
-            <div className="text-center py-8">
+            <div className="text-center py-16">
               <p className="text-lg text-gray-300">
-                {isEnglish ? "Loading packages..." : "جاري تحميل الباقات..."}
+                {isEnglish ? "No packages available" : "لا توجد باقات متاحة حالياً"}
               </p>
             </div>
           )}

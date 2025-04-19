@@ -33,20 +33,43 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
   const validPackages = Array.isArray(packages) ? packages.filter(pkg => pkg && pkg.id) : [];
 
   return (
-    <motion.div
-      variants={container}
-      initial="hidden"
-      animate="show"
-      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-    >
-      {validPackages.map((pkg, index) => (
-        <PackageCard 
-          key={`${pkg.id}-${index}`}
-          package={pkg} 
-          onClick={() => handlePackageClick(pkg)}
-          isSelected={selectedPackage?.id === pkg.id}
-        />
-      ))}
-    </motion.div>
+    <div className="w-full pb-8">
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8 w-full"
+      >
+        {validPackages.map((pkg, index) => (
+          <motion.div
+            key={`${pkg.id}-${index}`}
+            className="h-full flex"
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              show: { 
+                opacity: 1, 
+                y: 0,
+                transition: { 
+                  duration: 0.5,
+                  delay: index * 0.1
+                }
+              }
+            }}
+          >
+            <PackageCard 
+              package={pkg} 
+              onClick={() => handlePackageClick(pkg)}
+              isSelected={selectedPackage?.id === pkg.id}
+            />
+          </motion.div>
+        ))}
+      </motion.div>
+      
+      {validPackages.length === 0 && (
+        <div className="w-full py-12 text-center">
+          <p className="text-gray-300 text-lg">لا توجد باقات متاحة حالياً</p>
+        </div>
+      )}
+    </div>
   );
 };
