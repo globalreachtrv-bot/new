@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 import { createPackage, resetIdCounter } from "./utils";
 
@@ -68,7 +67,7 @@ export const caucasusPackages: PackageItem[] = [
       "شامل الضريبة"
     ],
     price: "3,662 ريال",
-    image: "/lovable-uploads/d9f8d1b3-15f7-4c7d-b26c-f0eaeb0799f5.png",
+    image: "/lovable-uploads/7b32f345-2a04-4cad-9ab4-4be210a6624e.png",
     destinations: ["باكو", "جابالا"],
     duration: "8 أيام",
     highlights: [
