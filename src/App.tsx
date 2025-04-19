@@ -1,4 +1,3 @@
-
 import { createContext, useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
@@ -32,7 +31,6 @@ import IndonesiaPackages from "./pages/IndonesiaPackages";
 import SingaporePackages from "./pages/SingaporePackages";
 import ParisOffer from "./pages/ParisOffer";
 import FeaturedHotels from "./pages/FeaturedHotels";
-import MakkahHotels from "./pages/MakkahHotels";
 import Admin from "./pages/Admin";
 import AdminHome from "./pages/AdminHome";
 import NotFound from "./pages/NotFound";
