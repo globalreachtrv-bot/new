@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../../App";
@@ -10,7 +9,6 @@ export const ServicesSection = ({ text }: { text: any }) => {
   const navigate = useNavigate();
 
   const handleServiceClick = (service: string) => {
-    console.log('Clicked service:', service);
     switch (service) {
       case 'special-requests':
         navigate('/special-requests');
@@ -29,7 +27,6 @@ export const ServicesSection = ({ text }: { text: any }) => {
     }
   };
 
-  // Animation variants
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
