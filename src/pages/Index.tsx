@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -121,12 +120,6 @@ const Index = () => {
           className="bg-gradient-to-br from-black/40 to-[#33C3F0]/10"
           onPackageClick={handlePackageClick}
           showSaleLabels={true}
-        />
-        
-        {/* Best Hotels Section */}
-        <BestHotelsSection
-          title={isEnglish ? "Best Hotels" : "أفضل الفنادق"}
-          onHotelClick={handleHotelDestinationClick}
         />
 
         <PackageGrid
