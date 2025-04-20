@@ -13,13 +13,13 @@ const NetherlandsTour = () => {
 
   const content = {
     en: {
-      title: "10-Day Turkey Package",
-      description: "Explore the enchanting blend of history, culture, and stunning landscapes across Turkey's most iconic destinations",
+      title: "Turkey's Best Hotels",
+      description: "Explore the most luxurious and historic hotels across Turkey's most iconic destinations",
       features: [
-        "Private airport transfers",
-        "Luxury 5-star hotels",
-        "Daily Turkish breakfast",
-        "Guided tours of historic sites"
+        "Premium hotel selections",
+        "Historic and modern accommodations",
+        "Stunning views",
+        "Exceptional service"
       ],
       hotels: [
         {
@@ -54,13 +54,13 @@ const NetherlandsTour = () => {
       }
     },
     ar: {
-      title: "باقة تركيا - 10 أيام",
-      description: "استكشف المزيج الساحر من التاريخ والثقافة والمناظر الطبيعية الخلابة في أشهر وجهات تركيا",
+      title: "أفضل فنادق تركيا",
+      description: "اكتشف أكثر الفنادق فخامة وتاريخية عبر أشهر وجهات تركيا",
       features: [
-        "نقل خاص من المطار",
-        "فنادق 5 نجوم فاخرة",
-        "إفطار تركي يومياً",
-        "جولات مرشدة للمواقع التاريخية"
+        "اختيارات فندقية مميزة",
+        "إقامات تاريخية وعصرية",
+        "مناظر خلابة",
+        "خدمة استثنائية"
       ],
       hotels: [
         {
@@ -134,3 +134,4 @@ const NetherlandsTour = () => {
 };
 
 export default NetherlandsTour;
+
