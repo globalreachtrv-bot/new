@@ -19,13 +19,27 @@ const Packages = () => {
   useEffect(() => {
     try {
       console.log("Loading packages...");
+      console.log("Total packages available:", packages.length);
+      
+      // Log all the package titles to debug
+      const allTitles = packages.map(pkg => pkg.title);
+      console.log("Package titles:", allTitles);
+      
+      // Log all destinations to help debugging
+      const allDestinations = Array.from(new Set(
+        packages.flatMap(pkg => pkg.destinations || [])
+      ));
+      console.log("Available destinations:", allDestinations);
       
       // Sort packages by Arabic title
       const sortedPackages = [...packages].sort((a, b) => 
         a.title.localeCompare(b.title, 'ar')
       );
       
-      console.log(`Found ${sortedPackages.length} packages`);
+      // Log the number of unique packages after filtering
+      const uniqueIds = new Set(sortedPackages.map(pkg => pkg.id));
+      console.log("Unique packages filtered:", uniqueIds.size);
+      
       setDisplayPackages(sortedPackages);
       
     } catch (error) {

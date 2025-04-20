@@ -24,6 +24,9 @@ import { greecePackages } from "./countries/greece-packages";
 import { philippinesPackages } from "./countries/philippines-packages";
 import { kyrgyzstanPackages } from "./countries/kyrgyzstan-packages";
 import { indiaPackages } from "./countries/india-packages";
+import { sriLankaPackages } from "./countries/sri-lanka-packages";
+import { thailandPackages } from "./countries/thailand-packages";
+import { centralAsiaPackages } from "./countries/central-asia-packages";
 
 // Helper function to safely add packages
 const safelyAddPackage = (pkg: PackageItem | undefined): PackageItem[] => {
@@ -41,7 +44,6 @@ const allPackages: PackageItem[] = [
   ...(Array.isArray(malaysiaPackages) ? malaysiaPackages : []),
   ...(Array.isArray(mauritiusPackages) ? mauritiusPackages : []),
   ...(Array.isArray(europePackages) ? europePackages : []),
-  ...(Array.isArray(balkanPackages) ? balkanPackages : []),
   ...(Array.isArray(asiaPackages) ? asiaPackages : []),
   ...(Array.isArray(ethiopiaPackages) ? ethiopiaPackages : []),
   ...(Array.isArray(salalahPackages) ? salalahPackages : []),
@@ -55,6 +57,11 @@ const allPackages: PackageItem[] = [
   ...(Array.isArray(philippinesPackages) ? philippinesPackages : []),
   ...(Array.isArray(kyrgyzstanPackages) ? kyrgyzstanPackages : []),
   ...(Array.isArray(indiaPackages) ? indiaPackages : []),
+  ...(Array.isArray(sriLankaPackages) ? sriLankaPackages : []),
+  ...(Array.isArray(thailandPackages) ? thailandPackages : []),
+  ...(Array.isArray(centralAsiaPackages) ? centralAsiaPackages : []),
+  ...(Array.isArray(caucasusPackages) ? caucasusPackages : []),
+  ...(Array.isArray(africaPackages) ? africaPackages : []),
 ];
 
 // Filter out any undefined or invalid packages and assign unique IDs
@@ -96,5 +103,8 @@ export {
   greecePackages,
   philippinesPackages,
   kyrgyzstanPackages,
-  indiaPackages
+  indiaPackages,
+  sriLankaPackages,
+  thailandPackages,
+  centralAsiaPackages
 };
