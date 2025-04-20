@@ -15,7 +15,7 @@ import { Send } from "lucide-react";
 import { PackageItem } from "@/data/packages2/types";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { SuccessDialog } from "@/components/ui/success-dialog";
-import { packagesData } from "@/data/packages2";
+import { packages } from "@/data/packages2";
 
 interface Packages2BookingFormProps {
   selectedPackage?: PackageItem | null;
@@ -86,7 +86,7 @@ export function Packages2BookingForm({
                 form={form} 
                 isEnglish={isEnglish} 
                 selectedPackage={selectedPackage} 
-                packages={packagesData}
+                packages={packages}
               />
               <DatePicker form={form} isEnglish={isEnglish} />
               <PersonalInfoFields form={form} isEnglish={isEnglish} />

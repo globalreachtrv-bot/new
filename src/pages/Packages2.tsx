@@ -1,6 +1,7 @@
+
 import { Layout } from "@/components/layout/Layout";
 import { PackagesGrid } from "@/components/packages2/PackagesGrid";
-import { packagesData, PackageItem } from "@/data/packages2Content";
+import { packages, PackageItem } from "@/data/packages2";
 import { useContext, useState, useRef } from "react";
 import { LanguageContext } from "@/App";
 import { motion } from "framer-motion";
@@ -47,7 +48,7 @@ const Packages = () => {
             </p>
           </motion.div>
           
-          <PackagesGrid packages={packagesData} onPackageSelect={handlePackageSelect} />
+          <PackagesGrid packages={packages} onPackageSelect={handlePackageSelect} />
           
           <div ref={bookingFormRef} className={`${isMobile ? 'mt-8' : 'mt-20'}`}>
             <Packages2BookingForm selectedPackage={selectedPackage} />
