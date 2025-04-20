@@ -3,14 +3,25 @@ import { useContext } from "react";
 import { ServiceCard } from "../ServiceCard";
 import { getServicesContent } from "@/data/content/servicesContent";
 import { LanguageContext } from "../../App";
-import { Plane, Car, Hotel, Scroll, Globe, Gift } from "lucide-react";
+import { Car, Hotel, Scroll, Globe, Gift } from "lucide-react";
 
 export const ServicesSection = ({ text }: { text: any }) => {
   const { isEnglish } = useContext(LanguageContext);
   const servicesContent = getServicesContent(isEnglish);
 
-  // Remove the cruise trips service
   const services = [
+    {
+      title: servicesContent.package.title,
+      description: servicesContent.package.desc,
+      icon: <Globe className="w-8 h-8 text-primary" />,
+      image: servicesContent.package.image
+    },
+    {
+      title: servicesContent.visa.title,
+      description: servicesContent.visa.desc,
+      icon: <Scroll className="w-8 h-8 text-primary" />,
+      image: servicesContent.visa.image
+    },
     {
       title: servicesContent.hotel.title,
       description: servicesContent.hotel.desc,
@@ -24,22 +35,10 @@ export const ServicesSection = ({ text }: { text: any }) => {
       image: servicesContent.featuredHotels.image
     },
     {
-      title: servicesContent.visa.title,
-      description: servicesContent.visa.desc,
-      icon: <Scroll className="w-8 h-8 text-primary" />,
-      image: servicesContent.visa.image
-    },
-    {
       title: servicesContent.car.title,
       description: servicesContent.car.desc,
       icon: <Car className="w-8 h-8 text-primary" />,
       image: servicesContent.car.image
-    },
-    {
-      title: servicesContent.package.title,
-      description: servicesContent.package.desc,
-      icon: <Globe className="w-8 h-8 text-primary" />,
-      image: servicesContent.package.image
     }
   ];
 
@@ -51,7 +50,7 @@ export const ServicesSection = ({ text }: { text: any }) => {
             {servicesContent.title}
           </h2>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-4 lg:gap-6">
           {services.map((service, index) => (
             <ServiceCard
               key={index}
