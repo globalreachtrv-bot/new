@@ -85,6 +85,9 @@ console.log("Package collections loaded:", {
 
 // Create a full array of all available packages
 const allPackages: PackageItem[] = [
+  // Vietnam packages
+  ...(Array.isArray(vietnamPackages) ? vietnamPackages : []),
+  
   // Thailand packages
   ...thailandPackages,
   
@@ -131,7 +134,6 @@ const allPackages: PackageItem[] = [
   ...(Array.isArray(ethiopiaPackages) ? ethiopiaPackages : []),
   ...(Array.isArray(salalahPackages) ? salalahPackages : []),
   ...(Array.isArray(ukrainePackages) ? ukrainePackages : []),
-  ...(Array.isArray(vietnamPackages) ? vietnamPackages : []),
 ];
 
 // Filter out any undefined or invalid packages and assign unique IDs

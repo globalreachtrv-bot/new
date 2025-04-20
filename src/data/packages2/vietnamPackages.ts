@@ -1,7 +1,7 @@
+
 import { PackageItem } from "./types";
 import { createPackage, resetIdCounter } from "./utils";
 
-// Reset ID counter for packages
 resetIdCounter();
 
 export const vietnamPackages: PackageItem[] = [
@@ -24,10 +24,10 @@ export const vietnamPackages: PackageItem[] = [
     highlights: ["خليج هالونغ", "المدينة القديمة", "مدرجات الأرز", "المعابد التقليدية"]
   },
   {
-    id: 1,
+    id: 2,
     title: "باكج فيتنام",
     duration: "10 أيام",
-    price: "7600 ريال",
+    price: "7,600 ريال",
     image: "/lovable-uploads/ec028f30-10d5-4b62-8969-dd2d127dce50.png",
     destinations: ["هانوي", "خليج هالونغ", "دالات", "مدينة هو شي منه"],
     description: [
@@ -43,10 +43,10 @@ export const vietnamPackages: PackageItem[] = [
     highlights: ["خليج هالونغ", "المدينة القديمة", "مدرجات الأرز", "الكهوف الطبيعية"]
   },
   {
-    id: 2,
+    id: 3,
     title: "باكج فيتنام",
     duration: "9 أيام",
-    price: "6625 ريال",
+    price: "6,625 ريال",
     image: "/lovable-uploads/4dc1a526-6836-41ce-810c-d4dcc0b2971d.png",
     destinations: ["هانوي", "خليج هالونغ", "دانانغ"],
     description: [
