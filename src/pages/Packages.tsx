@@ -1,4 +1,3 @@
-
 import { Layout } from "@/components/layout/Layout";
 import { PackagesGrid } from "@/components/packages2/PackagesGrid";
 import { packages, PackageItem } from "@/data/packages2/index";
@@ -31,16 +30,10 @@ const Packages = () => {
       ));
       console.log("Available destinations:", allDestinations);
       
-      // Sort packages by Arabic title
-      const sortedPackages = [...packages].sort((a, b) => 
-        a.title.localeCompare(b.title, 'ar')
-      );
+      // Keep packages in original order from data file
+      setDisplayPackages(packages);
       
-      // Log the number of unique packages after filtering
-      const uniqueIds = new Set(sortedPackages.map(pkg => pkg.id));
-      console.log("Unique packages filtered:", uniqueIds.size);
-      
-      setDisplayPackages(sortedPackages);
+      console.log("Packages loaded in original order:", packages.length);
       
     } catch (error) {
       console.error("Error loading packages:", error);
