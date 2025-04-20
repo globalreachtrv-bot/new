@@ -1,7 +1,3 @@
 
-# Redirect all routes to index.html with 200 status code
+# Redirect all routes to index.html
 /*    /index.html   200
-
-# Add specific redirects if needed
-/contact    /contact-us    301
-/cruise     /featured-hotels    301

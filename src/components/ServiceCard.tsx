@@ -78,3 +78,4 @@ export const ServiceCard = ({ title, description, icon, onClick, image }: Servic
     </motion.div>
   );
 };
+

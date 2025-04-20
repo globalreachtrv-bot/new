@@ -34,16 +34,6 @@ window.addEventListener('load', () => {
     baseUrl: document.querySelector('base')?.getAttribute('href')
   });
 
-  // Add additional debug info
-  console.log('Document properties:', {
-    dir: document.dir,
-    documentElement: {
-      dir: document.documentElement.dir,
-      lang: document.documentElement.lang
-    },
-    characterSet: document.characterSet
-  });
-
   // Check every minute for new deployments with robust error handling
   setInterval(() => {
     const checkUrl = `/version.txt?t=${new Date().getTime()}`;

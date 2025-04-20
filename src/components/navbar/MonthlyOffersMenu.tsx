@@ -1,9 +1,9 @@
 
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface MonthlyOffersMenuProps {
   title: string;
@@ -18,27 +18,45 @@ interface MonthlyOffersMenuProps {
   currentPath?: string;
 }
 
-export const MonthlyOffersMenu = ({
-  title,
-  items,
-  isEnglish = true,
+export const MonthlyOffersMenu = ({ 
+  title, 
+  items, 
+  isEnglish = true, 
   onItemClick,
   currentPath = '/'
 }: MonthlyOffersMenuProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
+  const menuRef = useRef<HTMLDivElement>(null);
 
-  const handleMouseEnter = () => setIsOpen(true);
-  const handleMouseLeave = () => setIsOpen(false);
+  const offerPaths = {
+    egyptOffer: "/cairo-hotels",
+    parisOffer: "/paris-offer",
+    londonOffer: "/london-tour",
+    moscowOffer: "/moscow-offers"
+  };
+
+  const isOfferActive = () => {
+    return Object.values(offerPaths).some(path => currentPath === path);
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const handleNavigation = (path: string) => {
     navigate(path);
-    if (onItemClick) onItemClick();
     setIsOpen(false);
-  };
-
-  const isActive = (path: string) => {
-    return currentPath === path;
+    onItemClick?.();
   };
 
   const menuItemVariants = {
@@ -52,65 +70,117 @@ export const MonthlyOffersMenu = ({
     }
   };
 
-  const getButtonStyle = (path: string) => {
-    const isActivePath = isActive(path);
-    return `font-tajawal ${isActivePath ? 'text-[#33C3F0] font-bold' : 'text-black'} hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg font-medium relative`;
+  const dropdownVariants = {
+    hidden: { 
+      opacity: 0,
+      y: -10,
+      scale: 0.95,
+      transition: {
+        duration: 0.2
+      }
+    },
+    visible: { 
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: 0.2
+      }
+    }
   };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: -5 },
+    visible: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        delay: i * 0.05,
+        duration: 0.2
+      }
+    })
+  };
+
+  const isActive = isOfferActive();
 
   return (
     <motion.div
+      ref={menuRef}
+      className="relative"
       variants={menuItemVariants}
       whileHover="hover"
-      className="relative"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
     >
       <Button
         variant="ghost"
-        className={`${getButtonStyle('/monthly-offers')} flex items-center gap-1`}
+        className={`font-tajawal text-lg font-medium w-full md:w-auto justify-start md:justify-center ${isActive || isOpen ? 'text-[#33C3F0] font-bold' : 'text-black'} hover:text-[#33C3F0] hover:bg-white/10`}
+        onClick={() => setIsOpen(!isOpen)}
       >
-        {title} <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+        <span className="flex items-center gap-1.5">
+          {title}
+          {isOpen ? (
+            <ChevronUp className="h-4 w-4 transition-transform duration-200" />
+          ) : (
+            <ChevronDown className="h-4 w-4 transition-transform duration-200" />
+          )}
+        </span>
       </Button>
-
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -5 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -5 }}
-          className="absolute left-0 top-full mt-0 bg-white shadow-lg rounded-md overflow-hidden z-50 w-56"
-        >
-          <div className="py-2">
-            <Button
-              variant="ghost"
-              className={`${getButtonStyle('/cairo-hotels')} text-sm px-3 py-2 h-auto w-full justify-start`}
-              onClick={() => handleNavigation("/cairo-hotels")}
-            >
-              {items.egyptOffer}
-            </Button>
-            <Button
-              variant="ghost"
-              className={`${getButtonStyle('/paris-offer')} text-sm px-3 py-2 h-auto w-full justify-start`}
-              onClick={() => handleNavigation("/paris-offer")}
-            >
-              {items.parisOffer}
-            </Button>
-            <Button
-              variant="ghost"
-              className={`${getButtonStyle('/london-tour')} text-sm px-3 py-2 h-auto w-full justify-start`}
-              onClick={() => handleNavigation("/london-tour")}
-            >
-              {items.londonOffer}
-            </Button>
-            <Button
-              variant="ghost"
-              className={`${getButtonStyle('/moscow-offers')} text-sm px-3 py-2 h-auto w-full justify-start`}
-              onClick={() => handleNavigation("/moscow-offers")}
-            >
-              {items.moscowOffer}
-            </Button>
-          </div>
-        </motion.div>
-      )}
+      
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div 
+            initial="hidden"
+            animate="visible"
+            exit="hidden"
+            variants={dropdownVariants}
+            className={`absolute top-full z-50 mt-1 w-56 rounded-md bg-white shadow-xl ring-1 ring-black/5 backdrop-blur-sm focus:outline-none ${
+              !isEnglish ? "right-0" : "left-0"
+            }`}
+          >
+            <div className="py-1.5 overflow-hidden">
+              <motion.button
+                custom={0}
+                variants={itemVariants}
+                initial="hidden"
+                animate="visible"
+                onClick={() => handleNavigation(offerPaths.egyptOffer)}
+                className={`flex w-full items-center px-4 py-2.5 text-sm font-tajawal ${currentPath === offerPaths.egyptOffer ? 'text-[#33C3F0] font-bold bg-blue-50' : 'text-gray-700'} hover:bg-blue-50 hover:text-[#33C3F0] transition-colors`}
+              >
+                {items.egyptOffer}
+              </motion.button>
+              <motion.button
+                custom={1}
+                variants={itemVariants}
+                initial="hidden"
+                animate="visible"
+                onClick={() => handleNavigation(offerPaths.parisOffer)}
+                className={`flex w-full items-center px-4 py-2.5 text-sm font-tajawal ${currentPath === offerPaths.parisOffer ? 'text-[#33C3F0] font-bold bg-blue-50' : 'text-gray-700'} hover:bg-blue-50 hover:text-[#33C3F0] transition-colors`}
+              >
+                {items.parisOffer}
+              </motion.button>
+              <motion.button
+                custom={2}
+                variants={itemVariants}
+                initial="hidden"
+                animate="visible"
+                onClick={() => handleNavigation(offerPaths.londonOffer)}
+                className={`flex w-full items-center px-4 py-2.5 text-sm font-tajawal ${currentPath === offerPaths.londonOffer ? 'text-[#33C3F0] font-bold bg-blue-50' : 'text-gray-700'} hover:bg-blue-50 hover:text-[#33C3F0] transition-colors`}
+              >
+                {items.londonOffer}
+              </motion.button>
+              <motion.button
+                custom={3}
+                variants={itemVariants}
+                initial="hidden"
+                animate="visible"
+                onClick={() => handleNavigation(offerPaths.moscowOffer)}
+                className={`flex w-full items-center px-4 py-2.5 text-sm font-tajawal ${currentPath === offerPaths.moscowOffer ? 'text-[#33C3F0] font-bold bg-blue-50' : 'text-gray-700'} hover:bg-blue-50 hover:text-[#33C3F0] transition-colors`}
+              >
+                {items.moscowOffer}
+              </motion.button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 };

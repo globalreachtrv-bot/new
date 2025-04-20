@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -9,7 +10,6 @@ import { FooterSection } from "@/components/home/FooterSection";
 import { useNavigate } from "react-router-dom";
 import { PackageGrid } from "@/components/home/PackageGrid";
 import { useHomeContent } from "@/data/homeContent";
-import { BestHotelsSection } from "@/components/home/BestHotelsSection";
 
 const Index = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -61,24 +61,10 @@ const Index = () => {
       navigate("/salalah-packages");
     } else if (packageData.title.includes("اوكرنيا") || packageData.title.toLowerCase().includes("ukraine")) {
       navigate("/ukraine-packages");
-    } else if (packageData.title.includes("تايلاند") || packageData.title.toLowerCase().includes("thailand")) {
-      navigate("/thailand-packages");
     } else if (packageData.link) {
       navigate(packageData.link);
     } else {
       navigate("/package");
-    }
-  };
-
-  // Handle clicking on hotel destinations
-  const handleHotelDestinationClick = (destination: string) => {
-    // Check if it's Turkey Hotels and navigate to Featured Hotels page
-    if (destination.includes("تركيا") || destination.toLowerCase().includes("turkey")) {
-      navigate("/featured-hotels");
-    } 
-    else {
-      // For other hotels, navigate to featured-hotels
-      navigate("/featured-hotels");
     }
   };
 

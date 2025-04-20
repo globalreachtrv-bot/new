@@ -9,76 +9,78 @@ import { europePackages } from "./europePackages";
 import { ethiopiaPackages } from "./ethiopiaPackages";
 import { salalahPackages } from "./salalahPackages";
 import { ukrainePackages } from "./ukrainePackages";
-import { vietnamPackages } from "./vietnamPackages";
-import { polandPackages } from "./polandPackages";
-import { russiaPackages } from "./russiaPackages";
-import { mauritiusPackages } from "./mauritiusPackages";
-import { malaysiaPackages } from "./malaysiaPackages";
-import { trabzonPackages } from "./trabzonPackages";
-import { moroccoPackages } from "./countries/morocco-packages";
-import { tunisiaPackages } from "./countries/tunisia-packages";
-import { algeriaPackages } from "./countries/algeria-packages";
-import { southAfricaPackages } from "./countries/south-africa-packages";
-import { usaPackages } from "./countries/usa-packages";
-import { greecePackages } from "./countries/greece-packages";
-import { philippinesPackages } from "./countries/philippines-packages";
-import { kyrgyzstanPackages } from "./countries/kyrgyzstan-packages";
-import { indiaPackages } from "./countries/india-packages";
-import { sriLankaPackages } from "./countries/sri-lanka-packages";
-import { thailandPackages } from "./countries/thailand-packages";
-import { centralAsiaPackages } from "./countries/central-asia-packages";
 
-// Helper function to safely add packages
-const safelyAddPackage = (pkg: PackageItem | undefined): PackageItem[] => {
-  return pkg ? [pkg] : [];
-};
+// Find the Cyprus package in europePackages and ensure the image path is correct
+const updatedEuropePackages = europePackages.map(pkg => {
+  if (pkg.title.includes("قبرص") || pkg.title.toLowerCase().includes("cyprus")) {
+    return {
+      ...pkg,
+      image: "/lovable-uploads/4b562752-f179-435a-9bc8-7399a5adcc73.png"
+    };
+  }
+  return pkg;
+});
 
-// Create a full array of all available packages
-const allPackages: PackageItem[] = [
-  ...(Array.isArray(vietnamPackages) ? vietnamPackages : []),
-  ...(Array.isArray(turkishPackages) ? turkishPackages : []),
-  ...(Array.isArray(trabzonPackages) ? trabzonPackages : []),
-  ...(Array.isArray(balkanPackages) ? balkanPackages : []),
-  ...(Array.isArray(polandPackages) ? polandPackages : []),
-  ...(Array.isArray(russiaPackages) ? russiaPackages : []),
-  ...(Array.isArray(malaysiaPackages) ? malaysiaPackages : []),
-  ...(Array.isArray(mauritiusPackages) ? mauritiusPackages : []),
-  ...(Array.isArray(europePackages) ? europePackages : []),
-  ...(Array.isArray(asiaPackages) ? asiaPackages : []),
-  ...(Array.isArray(ethiopiaPackages) ? ethiopiaPackages : []),
-  ...(Array.isArray(salalahPackages) ? salalahPackages : []),
-  ...(Array.isArray(ukrainePackages) ? ukrainePackages : []),
-  ...(Array.isArray(moroccoPackages) ? moroccoPackages : []),
-  ...(Array.isArray(tunisiaPackages) ? tunisiaPackages : []),
-  ...(Array.isArray(algeriaPackages) ? algeriaPackages : []),
-  ...(Array.isArray(southAfricaPackages) ? southAfricaPackages : []),
-  ...(Array.isArray(usaPackages) ? usaPackages : []),
-  ...(Array.isArray(greecePackages) ? greecePackages : []),
-  ...(Array.isArray(philippinesPackages) ? philippinesPackages : []),
-  ...(Array.isArray(kyrgyzstanPackages) ? kyrgyzstanPackages : []),
-  ...(Array.isArray(indiaPackages) ? indiaPackages : []),
-  ...(Array.isArray(sriLankaPackages) ? sriLankaPackages : []),
-  ...(Array.isArray(thailandPackages) ? thailandPackages : []),
-  ...(Array.isArray(centralAsiaPackages) ? centralAsiaPackages : []),
-  ...(Array.isArray(caucasusPackages) ? caucasusPackages : []),
-  ...(Array.isArray(africaPackages) ? africaPackages : []),
+// Define the order of packages as requested by the user
+export const packagesData: PackageItem[] = [
+  // First row: Turkey packages
+  turkishPackages[0], // باكج تركيا (إسطنبول - بورصة)
+  turkishPackages[1], // باكج شمال تركيا
+  europePackages[7], // باكج تركيا (اسطنبول)
+  
+  // Second row: Bosnia and Azerbaijan packages
+  balkanPackages[0], // باكج البوسنة والهرسك
+  caucasusPackages[0], // باكج أذربيجان
+  europePackages[9], // باكج اذربيجان (باكو)
+  
+  // Third row: Georgia and Armenia packages
+  caucasusPackages[1], // باكج جورجيا القصيرة
+  caucasusPackages[2], // باكج جورجيا الشاملة
+  caucasusPackages[3], // باكج أرمينيا
+  
+  // Fourth row: America and Greece packages
+  europePackages[1], // باكج امريكا
+  europePackages[2], // باكج نيويورك امريكا
+  africaPackages[3], // باكج اليونان
+  
+  // Fifth row: Africa safari packages
+  africaPackages[4], // باكج جنوب افريقيا
+  europePackages[6], // باكج كينيا سفاري
+  europePackages[5], // باكج تنزانيا سفاري
+  
+  // Sixth row: North Africa packages
+  africaPackages[0], // باكج المغرب
+  africaPackages[1], // باكج تونس
+  africaPackages[2], // باكج الجزائر
+  
+  // Remaining packages
+  europePackages[0], // باكج قبرص
+  europePackages[3], // باكج اسبانيا
+  europePackages[4], // باكج إيطاليا
+  europePackages[8], // باكج ايطاليا (ميلانو)
+  balkanPackages[1], // باكج البانيا
+  balkanPackages[2], // باكج صربيا
+  asiaPackages[0], // باكج سريلانكا
+  asiaPackages[1], // باكج الهند
+  asiaPackages[2], // باكج قيرغيزستان
+  asiaPackages[3], // باكج الفلبين
+  asiaPackages[4], // باكج فيتنام
+  asiaPackages[5], // باكج الصين
+  asiaPackages[6], // باكج أوزبكستان
+  asiaPackages[7], // باكج كوريا
+  asiaPackages[8], // باكج اليابان
+  ...ethiopiaPackages, // باكج اثيوبيا
+  ...salalahPackages, // باكج صلالة
+  ...ukrainePackages, // باكج اوكرنيا
 ];
 
-// Filter out any undefined or invalid packages and assign unique IDs
-export const packages = allPackages
-  .filter(pkg => pkg && typeof pkg === 'object' && 'id' in pkg)
-  .map((pkg, index) => {
-    if (!pkg.id) {
-      return {
-        ...pkg,
-        id: 2000 + index
-      };
-    }
-    return pkg;
-  });
+// For backward compatibility, export packages as an alias
+export const packages = packagesData;
 
-// Export types and individual package collections
+// Export the PackageItem type
 export type { PackageItem } from "./types";
+
+// Export all individual package collections
 export {
   turkishPackages,
   balkanPackages,
@@ -88,23 +90,5 @@ export {
   europePackages,
   ethiopiaPackages,
   salalahPackages,
-  ukrainePackages,
-  vietnamPackages,
-  polandPackages,
-  russiaPackages,
-  mauritiusPackages,
-  malaysiaPackages,
-  trabzonPackages,
-  moroccoPackages,
-  tunisiaPackages,
-  algeriaPackages,
-  southAfricaPackages,
-  usaPackages,
-  greecePackages,
-  philippinesPackages,
-  kyrgyzstanPackages,
-  indiaPackages,
-  sriLankaPackages,
-  thailandPackages,
-  centralAsiaPackages
+  ukrainePackages
 };

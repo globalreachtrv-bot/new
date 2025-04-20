@@ -7,6 +7,7 @@ import { BookingFormSection } from "@/components/cairo/BookingFormSection";
 import { FooterSection } from "@/components/home/FooterSection";
 import { HotelLocationSection } from "@/components/featured-hotels/HotelLocationSection";
 import { getIstanbulHotels } from "@/data/istanbul/hotelData";
+import { getDubaiHotels } from "@/data/dubai/hotelData";
 import { getTrabzonHotels } from "@/data/trabzon/hotelData";
 import { getBursaHotels } from "@/data/bursa/hotelData";
 import { Separator } from "@/components/ui/separator";
@@ -32,6 +33,7 @@ const FeaturedHotels = () => {
 
   // Get hotel data
   const istanbulHotels = getIstanbulHotels(isEnglish);
+  const dubaiHotels = getDubaiHotels(isEnglish);
   const trabzonHotels = getTrabzonHotels(isEnglish);
   const bursaHotels = getBursaHotels(isEnglish);
 
@@ -87,7 +89,7 @@ const FeaturedHotels = () => {
           hotels={trabzonHotels}
           bookNowText={isEnglish ? "Book Now" : "احجز الآن"}
           onBookNow={handleBookNow}
-          startIndex={istanbulHotels.length}
+          startIndex={istanbulHotels.length + dubaiHotels.length}
           hidePrice={true}
           location="trabzon"
         />
@@ -110,10 +112,12 @@ const FeaturedHotels = () => {
           hotels={bursaHotels}
           bookNowText={isEnglish ? "Book Now" : "احجز الآن"}
           onBookNow={handleBookNow}
-          startIndex={istanbulHotels.length + trabzonHotels.length}
+          startIndex={istanbulHotels.length + dubaiHotels.length + trabzonHotels.length}
           hidePrice={true}
           location="bursa"
         />
+        
+        {/* Removed Dubai Hotels Section as it wasn't requested */}
 
         <BookingFormSection 
           selectedHotel={selectedHotel}

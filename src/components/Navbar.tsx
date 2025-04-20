@@ -2,6 +2,7 @@
 import { useState, useContext, useEffect } from "react";
 import { LanguageContext } from "../App";
 import { motion, AnimatePresence } from "framer-motion";
+import { useScrollPosition } from "../hooks/use-scroll";
 import { DesktopNavigation } from "./navbar/DesktopNavigation";
 import { MobileMenuButton } from "./navbar/MobileMenuButton";
 import { NavbarLogo } from "./navbar/NavbarLogo";
@@ -12,35 +13,13 @@ import { useLocation } from "react-router-dom";
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { isEnglish } = useContext(LanguageContext);
-  
-  // Safely track scroll position with state
-  const [isScrolled, setIsScrolled] = useState(false);
+  const scrollPosition = useScrollPosition();
+  const isScrolled = scrollPosition > 20;
   const location = useLocation();
-
-  // Use useEffect to safely apply the scroll position hook in client-side only
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    
-    // Set initial value
-    handleScroll();
-    
-    // Add event listener
-    window.addEventListener("scroll", handleScroll);
-    
-    // Cleanup
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   // Close mobile menu when changing routes
   useEffect(() => {
     setIsOpen(false);
-  }, [location.pathname]);
-
-  // Debug route changes
-  useEffect(() => {
-    console.log('Navbar - Current path:', location.pathname);
   }, [location.pathname]);
 
   const currentLang = 'ar';

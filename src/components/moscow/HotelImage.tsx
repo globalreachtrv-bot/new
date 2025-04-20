@@ -15,7 +15,7 @@ export const HotelImage = ({ image, title }: HotelImageProps) => {
   };
 
   return (
-    <div className="h-[200px] overflow-hidden relative bg-gray-100">
+    <div className="h-[200px] overflow-hidden">
       <img
         src={imageError ? "/placeholder.svg" : image}
         alt={title}
@@ -23,11 +23,6 @@ export const HotelImage = ({ image, title }: HotelImageProps) => {
         onError={handleImageError}
         loading="lazy"
       />
-      {imageError && (
-        <div className="absolute inset-0 flex items-center justify-center text-gray-400">
-          <span className="text-sm">{title}</span>
-        </div>
-      )}
     </div>
   );
 };

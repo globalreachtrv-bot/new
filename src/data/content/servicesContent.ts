@@ -8,6 +8,20 @@ export const getServicesContent = (isEnglish: boolean) => ({
       : "فلل ماربيا - منتجعات - بيوت ريفيه - كوخ",
     image: "/lovable-uploads/617b5d93-d509-4ed2-ad63-77cfe55a110c.png"
   },
+  featuredHotels: {
+    title: isEnglish ? "Turkey Hotels" : "فنادق تركيا",
+    desc: isEnglish 
+      ? "Hotels in Istanbul - Trabzon - Bursa"
+      : "فنادق مميزه في اسطنبول - طرابزون - بورصة",
+    image: "/lovable-uploads/7039c7e5-a0c0-47fe-be95-528432e2db5e.png"
+  },
+  flight: {
+    title: isEnglish ? "Cruise Trips" : "رحلات كروز",
+    desc: isEnglish 
+      ? "Enjoy a luxury cruise between worlds of beauty and luxury"
+      : "استمتع برحلة بحرية فاخرة بين عوالم الجمال والرفاهية",
+    image: "/lovable-uploads/3634e088-af4e-4e16-bb46-d5ccfc3a375a.png"
+  },
   visa: {
     title: isEnglish ? "Visas" : "التأشيرات",
     desc: isEnglish 

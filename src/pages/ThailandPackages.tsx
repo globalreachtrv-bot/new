@@ -7,7 +7,8 @@ import { Separator } from "@/components/ui/separator";
 import { HeroSection } from "@/components/poland-tour/HeroSection";
 import { BookingSection } from "@/components/thailand/BookingSection";
 import { PageBackground } from "@/components/thailand/PageBackground";
-import { PackageCard } from "@/components/packages2/PackageCard"; 
+import { Package1Section } from "@/components/thailand/Package1Section";
+import { Package2Section } from "@/components/thailand/Package2Section";
 import { useThailandContent } from "@/components/thailand/ThailandContent";
 import { ThailandCallToAction } from "@/components/thailand/ThailandCallToAction";
 
@@ -15,7 +16,6 @@ const ThailandPackages = () => {
   const { isEnglish } = useContext(LanguageContext);
   const text = useThailandContent();
   const [bookings, setBookings] = useState<any[]>([]);
-  const [selectedPackage, setSelectedPackage] = useState<number | null>(null);
   
   const formLabels = {
     name: isEnglish ? "Full Name" : "الاسم الكامل",
@@ -29,29 +29,6 @@ const ThailandPackages = () => {
   const handleSubmit = (formData: any) => {
     setBookings([...bookings, formData]);
   };
-
-  const packages = [
-    {
-      id: 1,
-      title: text.subtitle,
-      duration: "10 " + (isEnglish ? "Days" : "أيام"),
-      destinations: ["Bangkok", "Phuket"],
-      description: text.features,
-      image: "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png",
-      highlights: text.additionalFeatures,
-      price: isEnglish ? "9,500 SAR" : "9,500 ريال"
-    },
-    {
-      id: 2,
-      title: text.subtitle2,
-      duration: "10 " + (isEnglish ? "Days" : "أيام"),
-      destinations: ["Phuket", "Krabi", "Bangkok"],
-      description: text.features,
-      image: "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png",
-      highlights: text.additionalFeatures,
-      price: isEnglish ? "10,500 SAR" : "10,500 ريال"
-    }
-  ];
   
   return (
     <PageBackground backgroundImage="/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png">
@@ -76,25 +53,33 @@ const ThailandPackages = () => {
             />
           </motion.div>
           
-          <motion.div
-            initial="hidden"
-            animate="show"
-            className="grid grid-cols-1 md:grid-cols-2 gap-8"
-          >
-            {packages.map((pkg) => (
-              <PackageCard
-                key={pkg.id}
-                package={pkg}
-                onClick={() => setSelectedPackage(pkg.id)}
-                isSelected={selectedPackage === pkg.id}
-              />
-            ))}
-          </motion.div>
+          {/* Packages container with improved spacing */}
+          <div className="space-y-24 mb-24">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+            >
+              <Package1Section text={text} isEnglish={isEnglish} />
+            </motion.div>
+            
+            <Separator className="h-px bg-gradient-to-r from-transparent via-white/30 to-transparent my-8" />
+            
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+            >
+              <Package2Section text={text} isEnglish={isEnglish} />
+            </motion.div>
+          </div>
 
-          <Separator className="h-px bg-gradient-to-r from-transparent via-white/30 to-transparent my-16" />
-
+          {/* Call to action before booking form */}
           <ThailandCallToAction isEnglish={isEnglish} />
           
+          {/* Booking section with improved animation */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
