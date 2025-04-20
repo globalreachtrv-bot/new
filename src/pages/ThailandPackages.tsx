@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -50,52 +49,6 @@ const ThailandPackages = () => {
       image: "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png",
       highlights: text.additionalFeatures,
       price: isEnglish ? "10,500 SAR" : "10,500 ريال"
-    },
-    {
-      id: 3,
-      title: isEnglish ? "Azerbaijan Package" : "باكج اذربيجان",
-      duration: "8 " + (isEnglish ? "Days" : "أيام"),
-      destinations: ["Baku", "Gabala"],
-      description: [
-        "شامل استقبال وتوديع",
-        "فندق بوليفارد ماريوت باكو",
-        "فندق قافغاز ريفرسايد جابالا",
-        "وجبة فطور يومية",
-        "جولات سياحية",
-        "مرشد سياحي",
-        "شامل الضريبة"
-      ],
-      image: "/lovable-uploads/7ce72950-3fbe-41de-bbb1-b8921e779a7e.png",
-      highlights: [
-        "مدينة باكو القديمة",
-        "أبراج اللهب",
-        "مركز حيدر علييف",
-        "جابالا"
-      ],
-      price: isEnglish ? "3,662 SAR" : "3,662 ريال"
-    },
-    {
-      id: 4,
-      title: isEnglish ? "Azerbaijan Package" : "باكج اذربيجان",
-      duration: "6 " + (isEnglish ? "Days" : "أيام"),
-      destinations: ["Baku", "Gabala"],
-      description: [
-        "شامل استقبال وتوديع",
-        "فندق بوليفارد ماريوت باكو",
-        "فندق قافغاز ريفرسايد جابالا",
-        "وجبة فطور يومية",
-        "جولات سياحية",
-        "مرشد سياحي",
-        "شامل الضريبة"
-      ],
-      image: "/lovable-uploads/4fb63f4b-1c0f-491b-b124-c602c9d50706.png",
-      highlights: [
-        "مدينة باكو القديمة",
-        "أبراج اللهب",
-        "مركز حيدر علييف",
-        "جابالا"
-      ],
-      price: isEnglish ? "3,287 SAR" : "3,287 ريال"
     }
   ];
   

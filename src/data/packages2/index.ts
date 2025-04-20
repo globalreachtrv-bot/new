@@ -68,6 +68,56 @@ const thailandPackages: PackageItem[] = [
   }
 ];
 
+// Azerbaijan packages
+const azerbaijanPackages: PackageItem[] = [
+  {
+    id: 3001,
+    title: "باكج اذربيجان",
+    duration: "8 أيام",
+    destinations: ["Baku", "Gabala"],
+    description: [
+      "شامل استقبال وتوديع",
+      "فندق بوليفارد ماريوت باكو",
+      "فندق قافغاز ريفرسايد جابالا",
+      "وجبة فطور يومية",
+      "جولات سياحية",
+      "مرشد سياحي",
+      "شامل الضريبة"
+    ],
+    image: "/lovable-uploads/7ce72950-3fbe-41de-bbb1-b8921e779a7e.png",
+    highlights: [
+      "مدينة باكو القديمة",
+      "أبراج اللهب",
+      "مركز حيدر علييف",
+      "جابالا"
+    ],
+    price: "3,662 ريال"
+  },
+  {
+    id: 3002,
+    title: "باكج اذربيجان",
+    duration: "6 أيام",
+    destinations: ["Baku", "Gabala"],
+    description: [
+      "شامل استقبال وتوديع",
+      "فندق بوليفارد ماريوت باكو",
+      "فندق قافغاز ريفرسايد جابالا",
+      "وجبة فطور يومية",
+      "جولات سياحية",
+      "مرشد سياحي",
+      "شامل الضريبة"
+    ],
+    image: "/lovable-uploads/4fb63f4b-1c0f-491b-b124-c602c9d50706.png",
+    highlights: [
+      "مدينة باكو القديمة",
+      "أبراج اللهب",
+      "مركز حيدر علييف",
+      "جابالا"
+    ],
+    price: "3,287 ريال"
+  }
+];
+
 // Helper function to safely add packages (prevents undefined entries)
 const safelyAddPackage = (pkg: PackageItem | undefined): PackageItem[] => {
   return pkg ? [pkg] : [];
@@ -85,6 +135,9 @@ console.log("Package collections loaded:", {
 
 // Create a full array of all available packages
 const allPackages: PackageItem[] = [
+  // Add Azerbaijan packages at the beginning
+  ...azerbaijanPackages,
+  
   // Thailand packages
   ...thailandPackages,
   
