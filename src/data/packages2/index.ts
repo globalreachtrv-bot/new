@@ -26,6 +26,48 @@ const updatedEuropePackages = europePackages.map(pkg => {
   return pkg;
 });
 
+// Thailand packages
+const thailandPackages: PackageItem[] = [
+  {
+    id: 1001,
+    title: "باكج تايلاند (بانكوك - بوكيت)",
+    description: [
+      "10 ايام",
+      "شامل استقبال وتوديع",
+      "فندق أفاني سوكومفيت بانكوك",
+      "منتجع ديوا بوكيت",
+      "فندق دبل تري باي هيلتون",
+      "وجبة افطار لشخصين",
+      "شامل الطيران الدخلي",
+      "شامل الضريبة"
+    ],
+    price: "7,216 ريال",
+    image: "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png",
+    destinations: ["بانكوك", "بوكيت"],
+    duration: "10 أيام",
+    highlights: ["استقبال وتوديع", "فنادق 5 نجوم", "افطار يومي", "مواصلات خاصة"]
+  },
+  {
+    id: 1002,
+    title: "باكج تايلاند 2 (بوكيت - كرابي - بانكوك)",
+    description: [
+      "10 ايام",
+      "شامل استقبال وتوديع",
+      "منتجع فيلا تانتاوان ريزورت آند سبا",
+      "منتجع سنتارا جراند بيتش ريزورت وفيلات كرابي",
+      "أفاني+ ريفرسايد بانكوك هوتيل",
+      "وجبة افطار لشخصين",
+      "شامل الطيران الدخلي",
+      "شامل الضريبة"
+    ],
+    price: "10,862 ريال",
+    image: "/lovable-uploads/e2019119-7b45-4c69-9243-c436f13e1acf.png",
+    destinations: ["بوكيت", "كرابي", "بانكوك"],
+    duration: "10 أيام",
+    highlights: ["استقبال وتوديع", "فنادق 4 نجوم", "افطار يومي", "مواصلات خاصة"]
+  }
+];
+
 // Helper function to safely add packages (prevents undefined entries)
 const safelyAddPackage = (pkg: PackageItem | undefined): PackageItem[] => {
   return pkg ? [pkg] : [];
@@ -37,26 +79,55 @@ console.log("Package collections loaded:", {
   turkish: turkishPackages?.length,
   balkan: balkanPackages?.length,
   caucasus: caucasusPackages?.length,
-  asia: asiaPackages?.length
+  asia: asiaPackages?.length,
+  thailand: thailandPackages?.length
 });
 
 // Create a full array of all available packages
 const allPackages: PackageItem[] = [
+  // Thailand packages
+  ...thailandPackages,
+  
+  // Turkey packages
   ...(Array.isArray(turkishPackages) ? turkishPackages : []),
+  
+  // Additional Turkish packages
   ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("تركيا (اسطنبول)"))),
+  
+  // Trabzon package
   ...(Array.isArray(trabzonPackages) ? trabzonPackages : []),
+  
+  // Azerbaijan package
   ...safelyAddPackage(caucasusPackages.find(pkg => pkg.title.includes("باكو"))),
+  
+  // Bosnia and Herzegovina package
   ...(Array.isArray(balkanPackages) ? balkanPackages : []),
+  
+  // Poland and Russia packages
   ...(Array.isArray(polandPackages) ? polandPackages : []),
   ...(Array.isArray(russiaPackages) ? russiaPackages : []),
+
+  // Spain and Italy packages
   ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("إسبانيا") || pkg.title.includes("Spain"))),
   ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("إيطاليا") || pkg.title.includes("Italy"))),
   ...safelyAddPackage(europePackages.find(pkg => pkg.title.includes("ميلانو") || pkg.title.includes("Milan"))),
+  
+  // Malaysia package
   ...(Array.isArray(malaysiaPackages) ? malaysiaPackages : []),
+  
+  // Mauritius packages
   ...(Array.isArray(mauritiusPackages) ? mauritiusPackages : []),
+
+  // Europe packages
   ...(Array.isArray(europePackages) ? europePackages : []),
+  
+  // Balkan packages
   ...(Array.isArray(balkanPackages) ? balkanPackages : []),
+  
+  // Asia packages
   ...(Array.isArray(asiaPackages) ? asiaPackages : []),
+  
+  // Other packages
   ...(Array.isArray(ethiopiaPackages) ? ethiopiaPackages : []),
   ...(Array.isArray(salalahPackages) ? salalahPackages : []),
   ...(Array.isArray(ukrainePackages) ? ukrainePackages : []),
@@ -99,5 +170,6 @@ export {
   russiaPackages,
   mauritiusPackages,
   malaysiaPackages,
-  trabzonPackages
+  trabzonPackages,
+  thailandPackages
 };

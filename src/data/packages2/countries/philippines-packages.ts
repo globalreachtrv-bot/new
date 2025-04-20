@@ -24,4 +24,3 @@ export const philippinesPackages: PackageItem[] = [
     ["شواطئ بوراكاي", "مدينة مانيلا القديمة", "جزيرة سيبو"]
   )
 ];
-

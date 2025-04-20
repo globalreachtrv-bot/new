@@ -24,4 +24,3 @@ export const kyrgyzstanPackages: PackageItem[] = [
     ["بحيرة إيسيك كول", "وادي ألاتشا", "برج بورانا"]
   )
 ];
-
