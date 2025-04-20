@@ -1,11 +1,12 @@
-import { useContext, useState, useRef, useEffect } from "react";
+
 import { Layout } from "@/components/layout/Layout";
-import { LanguageContext } from "@/App";
-import { motion } from "framer-motion";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { PackagesGrid } from "@/components/packages2/PackagesGrid";
 import { packages, PackageItem } from "@/data/packages2/index";
+import { useContext, useState, useRef, useEffect } from "react";
+import { LanguageContext } from "@/App";
+import { motion } from "framer-motion";
 import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const Packages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -17,28 +18,16 @@ const Packages = () => {
   
   useEffect(() => {
     try {
-      console.log("Total packages available:", packages.length);
+      console.log("Loading packages...");
       
-      const uniquePackages = packages
-        .reduce((acc, current) => {
-          const duplicateIndex = acc.findIndex(item => item.id === current.id);
-          if (duplicateIndex === -1) {
-            acc.push(current);
-          }
-          return acc;
-        }, [] as PackageItem[])
-        .sort((a, b) => a.title.localeCompare(b.title, 'ar'));
+      // Sort packages by Arabic title
+      const sortedPackages = [...packages].sort((a, b) => 
+        a.title.localeCompare(b.title, 'ar')
+      );
       
-      console.log("Unique packages filtered:", uniquePackages.length);
-      console.log("Package titles:", uniquePackages.map(p => p.title));
+      console.log(`Found ${sortedPackages.length} packages`);
+      setDisplayPackages(sortedPackages);
       
-      setDisplayPackages(uniquePackages);
-      
-      if (uniquePackages.length > 0) {
-        const destinations = uniquePackages.map(p => p.destinations || []).flat();
-        const uniqueDestinations = [...new Set(destinations)];
-        console.log("Available destinations:", uniqueDestinations);
-      }
     } catch (error) {
       console.error("Error loading packages:", error);
     } finally {
@@ -48,14 +37,14 @@ const Packages = () => {
   
   const handlePackageSelect = (pkg: PackageItem) => {
     setSelectedPackage(pkg);
-    console.log("Selected package:", pkg.title, pkg.id);
+    console.log("Selected package:", pkg.title);
     if (bookingFormRef.current) {
       bookingFormRef.current.scrollIntoView({
         behavior: 'smooth'
       });
     }
   };
-  
+
   return (
     <Layout>
       <div className="min-h-screen bg-gradient-to-b from-[#1A1F2C] to-[#2d3748] text-white">
@@ -71,7 +60,10 @@ const Packages = () => {
             </h1>
             <div className="w-24 h-1 bg-[#33C3F0] mx-auto"></div>
             <p className="mt-4 text-gray-300 max-w-2xl mx-auto">
-              {isEnglish ? "Discover our exclusive travel packages to the most beautiful destinations around the world" : "اكتشف باقاتنا السياحية الحصرية إلى أجمل الوجهات حول العالم"}
+              {isEnglish 
+                ? "Discover our exclusive travel packages to the most beautiful destinations around the world" 
+                : "اكتشف باقاتنا السياحية الحصرية إلى أجمل الوجهات حول العالم"
+              }
             </p>
           </motion.div>
           
