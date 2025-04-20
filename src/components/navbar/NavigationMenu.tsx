@@ -1,3 +1,4 @@
+
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -8,7 +9,6 @@ interface NavigationMenuProps {
     home: string;
     monthlyOffers: string;
     tourismPackages: string;
-    cruise: string;
     visas: string;
     cars: string;
   };

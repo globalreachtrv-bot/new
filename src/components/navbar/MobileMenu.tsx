@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
@@ -9,7 +10,6 @@ interface MobileMenuProps {
       monthlyOffers: string;
       visas: string;
       cars: string;
-      cruise: string;
       call: string;
     };
     offersDropdown: {

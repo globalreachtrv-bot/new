@@ -8,7 +8,6 @@ export const navbarContent = {
       monthlyOffers: "Monthly Offers",
       visas: "Visas",
       cars: "Cars",
-      cruise: "Cruises",
       call: "Call Us"
     },
     offersDropdown: {
@@ -26,7 +25,6 @@ export const navbarContent = {
       monthlyOffers: "عروض الشهر",
       visas: "التأشيرات",
       cars: "السيارات",
-      cruise: "كروز",
       call: "اتصل بنا"
     },
     offersDropdown: {
