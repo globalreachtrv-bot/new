@@ -1,4 +1,3 @@
-
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -58,7 +57,6 @@ export const NavigationMenu = ({
     return `font-tajawal ${isActivePath ? 'text-[#33C3F0] font-bold' : 'text-black'} hover:text-[#33C3F0] hover:bg-white/10 w-full md:w-auto justify-start md:justify-center text-lg font-medium relative`;
   };
 
-  // Fixed menu order: Home, Tourist Packages, Monthly Offers, Visas, Cars, Cruises
   return (
     <div className="flex flex-col md:flex-row md:items-center gap-4">
       {/* Home */}
@@ -127,21 +125,6 @@ export const NavigationMenu = ({
           onClick={() => handleNavigation("/cars")}
         >
           {menuItems.cars}
-        </Button>
-      </motion.div>
-
-      {/* Cruises */}
-      <motion.div
-        variants={menuItemVariants}
-        whileHover="hover"
-        className="relative"
-      >
-        <Button
-          variant="ghost"
-          className={getButtonStyle('/cruise')}
-          onClick={() => handleNavigation("/cruise")}
-        >
-          {menuItems.cruise}
         </Button>
       </motion.div>
     </div>
