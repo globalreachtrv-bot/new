@@ -13,35 +13,35 @@ const NetherlandsTour = () => {
 
   const content = {
     en: {
-      title: "10-Day Netherlands Package",
-      description: "Discover the charm of Amsterdam's canals, Dutch windmills and vibrant tulip fields",
+      title: "10-Day Turkey Package",
+      description: "Explore the enchanting blend of history, culture, and stunning landscapes across Turkey's most iconic destinations",
       features: [
         "Private airport transfers",
-        "5-star canal-side hotels",
-        "Daily Dutch breakfast",
-        "Tulip garden tours"
+        "Luxury 5-star hotels",
+        "Daily Turkish breakfast",
+        "Guided tours of historic sites"
       ],
       hotels: [
         {
-          title: "Amsterdam Canal Suites",
+          title: "Istanbul Bosphorus Hotel",
           stars: 5,
-          description: "Luxury suites along Amsterdam's famous canals",
-          price: "$220/night",
-          images: ["/lovable-uploads/0f0ad459-42eb-456f-ac39-49ed4f9cfa5b.png"]
+          description: "Luxurious hotel with panoramic views of the Bosphorus Strait",
+          price: "$250/night",
+          images: ["/lovable-uploads/3ec77be5-21a0-446f-838d-48ad2b2ba0ba.png"]
         },
         {
-          title: "Rotterdam Harbor Hotel",
+          title: "Cappadocia Cave Resort",
           stars: 5,
-          description: "Elegant hotel with views of Europe's largest port",
+          description: "Unique cave hotel in the heart of Cappadocia's magical landscape",
+          price: "$230/night",
+          images: ["/lovable-uploads/8aeaca38-c638-431e-8a66-3852edc2ccf9.png"]
+        },
+        {
+          title: "Antalya Coastal Resort",
+          stars: 5,
+          description: "Elegant resort on the stunning Turkish Riviera",
           price: "$210/night",
-          images: ["/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png"]
-        },
-        {
-          title: "Windmill Valley Resort",
-          stars: 5,
-          description: "Luxury countryside resort near traditional windmills",
-          price: "$200/night",
-          images: ["/lovable-uploads/0ca16a00-0a99-4a1a-985a-f31a26c8f207.png"]
+          images: ["/lovable-uploads/8aeaca38-c638-431e-8a66-3852edc2ccf9.png"]
         }
       ],
       formLabels: {
@@ -54,35 +54,35 @@ const NetherlandsTour = () => {
       }
     },
     ar: {
-      title: "باقة هولندا - 10 أيام",
-      description: "اكتشف سحر قنوات أمستردام، طواحين الهواء الهولندية وحقول التوليب النابضة بالحياة",
+      title: "باقة تركيا - 10 أيام",
+      description: "استكشف المزيج الساحر من التاريخ والثقافة والمناظر الطبيعية الخلابة في أشهر وجهات تركيا",
       features: [
         "نقل خاص من المطار",
-        "فنادق 5 نجوم على جانب القناة",
-        "إفطار هولندي يومياً",
-        "جولات في حدائق التوليب"
+        "فنادق 5 نجوم فاخرة",
+        "إفطار تركي يومياً",
+        "جولات مرشدة للمواقع التاريخية"
       ],
       hotels: [
         {
-          title: "أجنحة أمستردام على القناة",
+          title: "فندق البوسفور اسطنبول",
           stars: 5,
-          description: "أجنحة فاخرة على طول قنوات أمستردام الشهيرة",
-          price: "$220/ليلة",
-          images: ["/lovable-uploads/0f0ad459-42eb-456f-ac39-49ed4f9cfa5b.png"]
+          description: "فندق فاخر مع إطلالات بانورامية على مضيق البوسفور",
+          price: "250 دولار/ليلة",
+          images: ["/lovable-uploads/3ec77be5-21a0-446f-838d-48ad2b2ba0ba.png"]
         },
         {
-          title: "فندق ميناء روتردام",
+          title: "منتجع كبادوكيا الكهفي",
           stars: 5,
-          description: "فندق أنيق مع إطلالات على أكبر ميناء في أوروبا",
-          price: "$210/ليلة",
-          images: ["/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png"]
+          description: "فندق كهفي فريد في قلب المناظر الطبيعية السحرية لكبادوكيا",
+          price: "230 دولار/ليلة",
+          images: ["/lovable-uploads/8aeaca38-c638-431e-8a66-3852edc2ccf9.png"]
         },
         {
-          title: "منتجع وادي طواحين الهواء",
+          title: "منتجع أنطاليا الساحلي",
           stars: 5,
-          description: "منتجع فاخر في الريف بالقرب من طواحين الهواء التقليدية",
-          price: "$200/ليلة",
-          images: ["/lovable-uploads/0ca16a00-0a99-4a1a-985a-f31a26c8f207.png"]
+          description: "منتجع أنيق على الريفييرا التركية الرائعة",
+          price: "210 دولار/ليلة",
+          images: ["/lovable-uploads/8aeaca38-c638-431e-8a66-3852edc2ccf9.png"]
         }
       ],
       formLabels: {
@@ -107,13 +107,16 @@ const NetherlandsTour = () => {
       <Navbar />
       
       <div className="relative pt-24 pb-16">
-        <div className="absolute inset-0 z-0 opacity-20 bg-[url('/lovable-uploads/0f0ad459-42eb-456f-ac39-49ed4f9cfa5b.png')] bg-cover bg-center"></div>
+        <div 
+          className="absolute inset-0 z-0 opacity-20 bg-[url('/lovable-uploads/3ec77be5-21a0-446f-838d-48ad2b2ba0ba.png')] bg-cover bg-center"
+        >
+        </div>
         <div className="relative z-10 container mx-auto px-4">
           <HeroSection title={text.title} description={text.description} />
           <FeaturesGrid features={text.features} />
 
           <HotelSection 
-            title={isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
+            title={isEnglish ? "Luxurious Accommodations" : "الإقامات الفاخرة"}
             hotels={text.hotels}
             isEnglish={isEnglish}
           />
