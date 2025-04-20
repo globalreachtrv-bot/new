@@ -32,6 +32,9 @@ const Packages = () => {
       
       console.log("Unique packages filtered:", uniquePackages.length);
       
+      // Log all package titles for debugging
+      console.log("Package titles:", uniquePackages.map(p => p.title));
+      
       // Set the packages to display
       setDisplayPackages(uniquePackages);
       
@@ -40,13 +43,6 @@ const Packages = () => {
         const destinations = uniquePackages.map(p => p.destinations || []).flat();
         const uniqueDestinations = [...new Set(destinations)];
         console.log("Available destinations:", uniqueDestinations);
-        
-        // Debug Thailand packages specifically
-        const thailandPackages = uniquePackages.filter(p => 
-          p.destinations?.some(d => d.includes("تايلاند") || d.includes("بانكوك") || d.includes("بوكيت")) ||
-          p.title.includes("تايلاند") || p.title.includes("Bangkok") || p.title.includes("Thailand")
-        );
-        console.log("Thailand packages:", thailandPackages.length, "items:", thailandPackages);
       }
     } catch (error) {
       console.error("Error loading packages:", error);

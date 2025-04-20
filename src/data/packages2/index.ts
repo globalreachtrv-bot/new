@@ -73,7 +73,6 @@ const safelyAddPackage = (pkg: PackageItem | undefined): PackageItem[] => {
   return pkg ? [pkg] : [];
 };
 
-// Make sure all package collections are properly imported and filtered
 // Console log to debug
 console.log("Package collections loaded:", {
   turkish: turkishPackages?.length,

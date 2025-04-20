@@ -7,8 +7,7 @@ import { philippinesPackages } from "./countries/philippines-packages";
 import { eastAsiaPackages } from "./countries/east-asia-packages";
 import { centralAsiaPackages } from "./countries/central-asia-packages";
 import { thailandPackages } from "./countries/thailand-packages";
-
-// Reset ID counter for packages not needed here as it's handled in individual files
+import { vietnamPackages } from "./vietnamPackages";
 
 // Combine all Asia packages
 export const asiaPackages: PackageItem[] = [
@@ -18,5 +17,6 @@ export const asiaPackages: PackageItem[] = [
   ...philippinesPackages,
   ...eastAsiaPackages,
   ...centralAsiaPackages,
-  ...thailandPackages
+  ...thailandPackages,
+  ...vietnamPackages
 ];
