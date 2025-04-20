@@ -14,19 +14,6 @@ import { russiaPackages } from "./russiaPackages";
 import { mauritiusPackages } from "./mauritiusPackages";
 import { malaysiaPackages } from "./malaysiaPackages";
 import { trabzonPackages } from "./trabzonPackages";
-import { 
-  japanPackages, 
-  koreaPackages, 
-  uzbekistanPackages, 
-  chinaPackages, 
-  philippinesPackages, 
-  kyrgyzstanPackages, 
-  indiaPackages,
-  sriLankaPackages,
-  cyprusPackages,
-  americaPackages,
-  greecePackages
-} from "./asiaExtendedPackages";
 
 // Find the Cyprus package in europePackages and ensure the image path is correct
 const updatedEuropePackages = europePackages.map(pkg => {
@@ -133,19 +120,6 @@ const allPackages: PackageItem[] = [
   // Mauritius packages
   ...(Array.isArray(mauritiusPackages) ? mauritiusPackages : []),
 
-  // Newly added packages
-  ...(Array.isArray(japanPackages) ? japanPackages : []),
-  ...(Array.isArray(koreaPackages) ? koreaPackages : []),
-  ...(Array.isArray(uzbekistanPackages) ? uzbekistanPackages : []),
-  ...(Array.isArray(chinaPackages) ? chinaPackages : []),
-  ...(Array.isArray(philippinesPackages) ? philippinesPackages : []),
-  ...(Array.isArray(kyrgyzstanPackages) ? kyrgyzstanPackages : []),
-  ...(Array.isArray(indiaPackages) ? indiaPackages : []),
-  ...(Array.isArray(sriLankaPackages) ? sriLankaPackages : []),
-  ...(Array.isArray(cyprusPackages) ? cyprusPackages : []),
-  ...(Array.isArray(americaPackages) ? americaPackages : []),
-  ...(Array.isArray(greecePackages) ? greecePackages : []),
-  
   // Europe packages
   ...(Array.isArray(europePackages) ? europePackages : []),
   
@@ -154,9 +128,6 @@ const allPackages: PackageItem[] = [
   
   // Asia packages
   ...(Array.isArray(asiaPackages) ? asiaPackages : []),
-  
-  // Africa packages
-  ...(Array.isArray(africaPackages) ? africaPackages : []),
   
   // Other packages
   ...(Array.isArray(ethiopiaPackages) ? ethiopiaPackages : []),
@@ -201,16 +172,5 @@ export {
   mauritiusPackages,
   malaysiaPackages,
   trabzonPackages,
-  thailandPackages,
-  japanPackages,
-  koreaPackages,
-  uzbekistanPackages,
-  chinaPackages,
-  philippinesPackages,
-  kyrgyzstanPackages,
-  indiaPackages,
-  sriLankaPackages,
-  cyprusPackages,
-  americaPackages,
-  greecePackages
+  thailandPackages
 };

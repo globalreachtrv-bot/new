@@ -1,3 +1,4 @@
+
 import { useContext, useState, useRef, useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { LanguageContext } from "@/App";
@@ -17,9 +18,10 @@ const Packages = () => {
   
   useEffect(() => {
     try {
+      // Log the total packages for debugging
       console.log("Total packages available:", packages.length);
       
-      // Filter out duplicates and sort by title
+      // Filter out any duplicate packages by ID
       const uniquePackages = packages.reduce((acc, current) => {
         const duplicateIndex = acc.findIndex(item => item.id === current.id);
         if (duplicateIndex === -1) {
@@ -28,21 +30,27 @@ const Packages = () => {
         return acc;
       }, [] as PackageItem[]);
       
-      // Sort packages alphabetically by title
-      const sortedPackages = uniquePackages.sort((a, b) => 
-        a.title.localeCompare(b.title, 'ar')
-      );
+      console.log("Unique packages filtered:", uniquePackages.length);
       
-      console.log("Sorted packages count:", sortedPackages.length);
-      setDisplayPackages(sortedPackages);
+      // Log all package titles for debugging
+      console.log("Package titles:", uniquePackages.map(p => p.title));
       
+      // Set the packages to display
+      setDisplayPackages(uniquePackages);
+      
+      // Debug available destinations
+      if (uniquePackages.length > 0) {
+        const destinations = uniquePackages.map(p => p.destinations || []).flat();
+        const uniqueDestinations = [...new Set(destinations)];
+        console.log("Available destinations:", uniqueDestinations);
+      }
     } catch (error) {
       console.error("Error loading packages:", error);
     } finally {
       setLoading(false);
     }
   }, []);
-
+  
   const handlePackageSelect = (pkg: PackageItem) => {
     setSelectedPackage(pkg);
     console.log("Selected package:", pkg.title, pkg.id);

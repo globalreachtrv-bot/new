@@ -1,3 +1,4 @@
+
 import { createContext, useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
@@ -14,6 +15,7 @@ import MalaysiaPackages from "./pages/MalaysiaPackages";
 import PolandTour from "./pages/PolandTour";
 import SpecialRequests from "./pages/SpecialRequests";
 import Visas from "./pages/Visas";
+import VisaApplication from "./pages/VisaApplication";
 import Cars from "./pages/Cars";
 import Contact from "./pages/Contact";
 import Index from "./pages/Index";
