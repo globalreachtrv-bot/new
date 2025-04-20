@@ -76,3 +76,4 @@ export const eastAsiaPackages: PackageItem[] = [
     ["معبد سينسو-جي", "قلعة أوساكا", "حديقة نارا", "برج طوكيو سكاي تري"]
   )
 ];
+

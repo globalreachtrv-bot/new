@@ -20,3 +20,4 @@ export const asiaPackages: PackageItem[] = [
   ...centralAsiaPackages,
   ...thailandPackages
 ];
+

@@ -26,3 +26,4 @@ export const centralAsiaPackages: PackageItem[] = [
     ["المدينة القديمة", "مجمع بوي كالان", "ميدان ريجيستان"]
   )
 ];
+

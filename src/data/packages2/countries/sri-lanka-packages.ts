@@ -25,3 +25,4 @@ export const sriLankaPackages: PackageItem[] = [
     ["معبد سري دالادا ماليغاوا", "حديقة حيوان دهيوالا", "جبل لافينيا"]
   )
 ];
+
