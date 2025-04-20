@@ -23,7 +23,6 @@ import SwitzerlandTour from "./pages/SwitzerlandTour";
 import AustriaTour from "./pages/AustriaTour";
 import CzechTour from "./pages/CzechTour";
 import SpainTour from "./pages/SpainTour";
-import VietnamTour from "./pages/VietnamTour";
 import MaldivesOffer from "./pages/MaldivesOffer";
 import BaliMagic from "./pages/BaliMagic";
 import SeychellesMagic from "./pages/SeychellesMagic";
@@ -96,7 +95,6 @@ function App() {
             <Route path="/austria-tour" element={<AustriaTour />} />
             <Route path="/czech-tour" element={<CzechTour />} />
             <Route path="/spain-tour" element={<SpainTour />} />
-            <Route path="/vietnam-tour" element={<VietnamTour />} />
             <Route path="/maldives-offer" element={<MaldivesOffer />} />
             <Route path="/bali-magic" element={<BaliMagic />} />
             <Route path="/seychelles-magic" element={<SeychellesMagic />} />
@@ -104,10 +102,8 @@ function App() {
             <Route path="/singapore-packages" element={<SingaporePackages />} />
             <Route path="/paris-offer" element={<ParisOffer />} />
             <Route path="/featured-hotels" element={<FeaturedHotels />} />
-            
             <Route path="/admin" element={<Admin />} />
             <Route path="/admin/home" element={<AdminHome />} />
-            
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
