@@ -1,9 +1,13 @@
 
+// Utility functions for creating packages
+
 import { PackageItem } from "./types";
 
-// Helper to generate IDs
-export let nextId = 1;
-export const getId = () => nextId++;
+let idCounter = 100;
+
+export const resetIdCounter = (newStartId = 100) => {
+  idCounter = newStartId;
+};
 
 export const createPackage = (
   title: string,
@@ -13,18 +17,15 @@ export const createPackage = (
   destinations: string[],
   duration: string,
   highlights: string[]
-): PackageItem => ({
-  id: getId(),
-  title,
-  description,
-  price,
-  image,
-  destinations,
-  duration,
-  highlights
-});
-
-// Function to reset ID counter
-export const resetIdCounter = () => {
-  nextId = 1;
+): PackageItem => {
+  return {
+    id: idCounter++,
+    title,
+    description,
+    price,
+    image,
+    destinations,
+    duration,
+    highlights
+  };
 };
