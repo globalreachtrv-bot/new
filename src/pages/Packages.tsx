@@ -18,6 +18,9 @@ const Packages = () => {
   
   useEffect(() => {
     try {
+      // Log the total packages for debugging
+      console.log("Total packages available:", packages.length);
+      
       // Filter out any duplicate packages by ID
       const uniquePackages = packages.reduce((acc, current) => {
         const duplicateIndex = acc.findIndex(item => item.id === current.id);
@@ -26,28 +29,21 @@ const Packages = () => {
         }
         return acc;
       }, [] as PackageItem[]);
-
-      // Sort packages by destination and then by price
-      const sortedPackages = [...uniquePackages].sort((a, b) => {
-        // First sort by destination
-        const destinationA = a.destinations[0] || "";
-        const destinationB = b.destinations[0] || "";
-        const destinationCompare = destinationA.localeCompare(destinationB);
-        
-        if (destinationCompare !== 0) {
-          return destinationCompare;
-        }
-        
-        // If destinations are the same, sort by price
-        const priceA = parseFloat(a.price.replace(/[^0-9.]/g, '')) || 0;
-        const priceB = parseFloat(b.price.replace(/[^0-9.]/g, '')) || 0;
-        return priceA - priceB;
-      });
       
-      console.log("Sorted packages count:", sortedPackages.length);
-      console.log("Package destinations:", sortedPackages.map(p => p.destinations[0]));
+      console.log("Unique packages filtered:", uniquePackages.length);
       
-      setDisplayPackages(sortedPackages);
+      // Log all package titles for debugging
+      console.log("Package titles:", uniquePackages.map(p => p.title));
+      
+      // Set the packages to display
+      setDisplayPackages(uniquePackages);
+      
+      // Debug available destinations
+      if (uniquePackages.length > 0) {
+        const destinations = uniquePackages.map(p => p.destinations || []).flat();
+        const uniqueDestinations = [...new Set(destinations)];
+        console.log("Available destinations:", uniqueDestinations);
+      }
     } catch (error) {
       console.error("Error loading packages:", error);
     } finally {
@@ -57,6 +53,8 @@ const Packages = () => {
   
   const handlePackageSelect = (pkg: PackageItem) => {
     setSelectedPackage(pkg);
+    console.log("Selected package:", pkg.title, pkg.id);
+    // Scroll to booking form
     if (bookingFormRef.current) {
       bookingFormRef.current.scrollIntoView({
         behavior: 'smooth'
