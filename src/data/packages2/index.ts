@@ -14,6 +14,12 @@ import { russiaPackages } from "./russiaPackages";
 import { mauritiusPackages } from "./mauritiusPackages";
 import { malaysiaPackages } from "./malaysiaPackages";
 import { trabzonPackages } from "./trabzonPackages";
+import { moroccoPackages } from "./countries/morocco-packages";
+import { tunisiaPackages } from "./countries/tunisia-packages";
+import { algeriaPackages } from "./countries/algeria-packages";
+import { southAfricaPackages } from "./countries/south-africa-packages";
+import { usaPackages } from "./countries/usa-packages";
+import { greecePackages } from "./countries/greece-packages";
 
 // Find the Cyprus package in europePackages and ensure the image path is correct
 const updatedEuropePackages = europePackages.map(pkg => {
@@ -133,6 +139,14 @@ const allPackages: PackageItem[] = [
   ...(Array.isArray(ethiopiaPackages) ? ethiopiaPackages : []),
   ...(Array.isArray(salalahPackages) ? salalahPackages : []),
   ...(Array.isArray(ukrainePackages) ? ukrainePackages : []),
+  
+  // New packages
+  ...(Array.isArray(moroccoPackages) ? moroccoPackages : []),
+  ...(Array.isArray(tunisiaPackages) ? tunisiaPackages : []),
+  ...(Array.isArray(algeriaPackages) ? algeriaPackages : []),
+  ...(Array.isArray(southAfricaPackages) ? southAfricaPackages : []),
+  ...(Array.isArray(usaPackages) ? usaPackages : []),
+  ...(Array.isArray(greecePackages) ? greecePackages : []),
 ];
 
 // Filter out any undefined or invalid packages and assign unique IDs
@@ -172,5 +186,11 @@ export {
   mauritiusPackages,
   malaysiaPackages,
   trabzonPackages,
-  thailandPackages
+  thailandPackages,
+  moroccoPackages,
+  tunisiaPackages,
+  algeriaPackages,
+  southAfricaPackages,
+  usaPackages,
+  greecePackages
 };

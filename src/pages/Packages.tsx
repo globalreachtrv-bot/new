@@ -1,4 +1,3 @@
-
 import { useContext, useState, useRef, useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { LanguageContext } from "@/App";
@@ -18,27 +17,23 @@ const Packages = () => {
   
   useEffect(() => {
     try {
-      // Log the total packages for debugging
       console.log("Total packages available:", packages.length);
       
-      // Filter out any duplicate packages by ID
-      const uniquePackages = packages.reduce((acc, current) => {
-        const duplicateIndex = acc.findIndex(item => item.id === current.id);
-        if (duplicateIndex === -1) {
-          acc.push(current);
-        }
-        return acc;
-      }, [] as PackageItem[]);
+      const uniquePackages = packages
+        .reduce((acc, current) => {
+          const duplicateIndex = acc.findIndex(item => item.id === current.id);
+          if (duplicateIndex === -1) {
+            acc.push(current);
+          }
+          return acc;
+        }, [] as PackageItem[])
+        .sort((a, b) => a.title.localeCompare(b.title, 'ar'));
       
       console.log("Unique packages filtered:", uniquePackages.length);
-      
-      // Log all package titles for debugging
       console.log("Package titles:", uniquePackages.map(p => p.title));
       
-      // Set the packages to display
       setDisplayPackages(uniquePackages);
       
-      // Debug available destinations
       if (uniquePackages.length > 0) {
         const destinations = uniquePackages.map(p => p.destinations || []).flat();
         const uniqueDestinations = [...new Set(destinations)];
@@ -54,7 +49,6 @@ const Packages = () => {
   const handlePackageSelect = (pkg: PackageItem) => {
     setSelectedPackage(pkg);
     console.log("Selected package:", pkg.title, pkg.id);
-    // Scroll to booking form
     if (bookingFormRef.current) {
       bookingFormRef.current.scrollIntoView({
         behavior: 'smooth'
@@ -66,7 +60,6 @@ const Packages = () => {
     <Layout>
       <div className="min-h-screen bg-gradient-to-b from-[#1A1F2C] to-[#2d3748] text-white">
         <div className={`container mx-auto px-4 ${isMobile ? 'py-6' : 'py-16'}`}>
-          {/* Packages Grid Section */}
           <motion.div 
             initial={{opacity: 0, y: -20}} 
             animate={{opacity: 1, y: 0}} 
