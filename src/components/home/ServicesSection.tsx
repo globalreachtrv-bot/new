@@ -29,12 +29,6 @@ export const ServicesSection = ({ text }: { text: any }) => {
       image: servicesContent.hotel.image
     },
     {
-      title: servicesContent.featuredHotels.title,
-      description: servicesContent.featuredHotels.desc,
-      icon: <Hotel className="w-8 h-8 text-primary" />,
-      image: servicesContent.featuredHotels.image
-    },
-    {
       title: servicesContent.car.title,
       description: servicesContent.car.desc,
       icon: <Car className="w-8 h-8 text-primary" />,
@@ -50,7 +44,7 @@ export const ServicesSection = ({ text }: { text: any }) => {
             {servicesContent.title}
           </h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-4 lg:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 lg:gap-6">
           {services.map((service, index) => (
             <ServiceCard
               key={index}
