@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -9,6 +8,29 @@ import { europePackages } from "./europePackages";
 import { ethiopiaPackages } from "./ethiopiaPackages";
 import { salalahPackages } from "./salalahPackages";
 import { ukrainePackages } from "./ukrainePackages";
+
+// Thailand package card (Arabic details)
+const thailandPackage: PackageItem = {
+  id: 521,
+  title: "باكج تايلاند",
+  description: [
+    "بانكوك - بوكيت",
+    "تفاصيل الباقة",
+    "10 ايام",
+    "شامل استقبال وتوديع",
+    "فندق أفاني سوكومفيت بانكوك",
+    "منتجع ديوا بوكيت",
+    "فندق دبل تري باي هيلتون",
+    "وجبة افطار لشخصين",
+    "شامل الطيران الدخلي",
+    "شامل الضريبة"
+  ],
+  price: "7,216 ريال",
+  image: "/lovable-uploads/95282fd9-ee52-4b54-b0e2-45eff7686a0b.png",
+  destinations: ["بانكوك", "بوكيت"],
+  duration: "10 ايام",
+  highlights: ["فنادق خمس نجوم", "افطار", "طيران داخلي", "استقبال وتوديع"]
+};
 
 // Find the Cyprus package in europePackages and ensure the image path is correct
 const updatedEuropePackages = europePackages.map(pkg => {
@@ -23,6 +45,7 @@ const updatedEuropePackages = europePackages.map(pkg => {
 
 // Define the order of packages as requested by the user
 export const packagesData: PackageItem[] = [
+  thailandPackage, // Thailand package first
   // First row: Turkey packages
   turkishPackages[0], // باكج تركيا (إسطنبول - بورصة)
   turkishPackages[1], // باكج شمال تركيا
@@ -71,7 +94,7 @@ export const packagesData: PackageItem[] = [
   asiaPackages[8], // باكج اليابان
   ...ethiopiaPackages, // باكج اثيوبيا
   ...salalahPackages, // باكج صلالة
-  ...ukrainePackages, // باكج اوكرنيا
+  ...ukrainePackages // باكج اوكرنيا
 ];
 
 // For backward compatibility, export packages as an alias
