@@ -167,13 +167,41 @@ const azerbaijanPackage: PackageItem = {
   ]
 };
 
+// بطاقة باكج اذربيجان (6 أيام) الجديدة
+const azerbaijanPackageShort: PackageItem = {
+  id: 527,
+  title: "باكج اذربيجان",
+  description: [
+    "تفاصيل الباقة",
+    "6 أيام",
+    "شامل استقبال وتوديع",
+    "فندق بوليفارد ماريوت باكو",
+    "فندق قافغاز ريفرسايد جابالا",
+    "وجبة فطور يومية",
+    "جولات سياحية",
+    "مرشد سياحي",
+    "شامل الضريبة"
+  ],
+  price: "3,287 ريال",
+  image: "/lovable-uploads/2eaea91a-53bb-470e-81cd-7fdf1d352304.png",
+  destinations: ["باكو", "جابالا"],
+  duration: "6 أيام",
+  highlights: [
+    "فنادق مميزة",
+    "جولات سياحية يومية",
+    "مرشد سياحي",
+    "شامل استقبال وتوديع"
+  ]
+};
+
 export const packagesData: PackageItem[] = [
   thailandPackage2, // Thailand package 2 first (new)
   thailandPackage,  // Existing Thailand package
   malaysiaPackage,  // باكج ماليزيا الجديدة مباشرة بعد باقات تايلاند
   trabzonTurkeyPackage, // بطاقة طربزون الجديدة هنا مباشرة بعد ماليزيا
   polandPackage, // باكج بولندا الجديد هنا مباشرة بعد طربزون
-  azerbaijanPackage, // بطاقة اذربيجان الجديدة هنا مباشرة بعد بولندا
+  azerbaijanPackageShort, // بطاقة اذربيجان الجديدة (6 أيام)
+  azerbaijanPackage, // بطاقة اذربيجان السابقة (8 أيام)
   // First row: Turkey packages
   turkishPackages[0], // باكج تركيا (إسطنبول - بورصة)
   turkishPackages[1], // باكج شمال تركيا
