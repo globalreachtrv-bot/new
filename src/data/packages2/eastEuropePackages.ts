@@ -13,7 +13,7 @@ export const trabzonTurkeyPackage: PackageItem = {
     "شامل الضريبة"
   ],
   price: "6,400 ريال",
-  image: "/lovable-uploads/938a5f86-e9b4-4c17-80ae-c4ba11b5d518.png",
+  image: "/lovable-uploads/c7741f00-4bec-47f6-9bf7-28b7c59a1e7b.png",
   destinations: ["طربزون"],
   duration: "10 أيام",
   highlights: [
@@ -76,3 +76,4 @@ export const eastEuropePackages = [
   polandPackage,
   russianPackage
 ];
+
