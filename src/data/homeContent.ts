@@ -11,10 +11,22 @@ import { africaPackages } from "./packages/africaPackages";
 export const useHomeContent = () => {
   const { isEnglish } = useContext(LanguageContext);
 
+  // استرجاع باقات الصفحة الرئيسية من مصدرها
+  const hotDealsContent = getHotDealsContent(isEnglish);
+  let filteredHotDealsPackages = hotDealsContent.packages;
+
+  // حذف بطاقة فنادق تركيا إذا كانت موجودة حسب العنوان
+  filteredHotDealsPackages = filteredHotDealsPackages.filter(pkg => 
+    pkg.title !== "فنادق تركيا"
+  );
+
   const content = {
     hero: getGeneralContent(isEnglish).hero,
     services: getServicesContent(isEnglish),
-    hotDeals: getHotDealsContent(isEnglish),
+    hotDeals: {
+      ...hotDealsContent,
+      packages: filteredHotDealsPackages
+    },
     asiaPackages: getAsiaPackagesContent(isEnglish),
     contact: getGeneralContent(isEnglish).contact,
     africanPackages: {
@@ -31,3 +43,4 @@ export const useHomeContent = () => {
     islandPackages
   };
 };
+
