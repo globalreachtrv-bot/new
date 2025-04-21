@@ -15,14 +15,16 @@ export const useHomeContent = () => {
   const hotDealsContent = getHotDealsContent(isEnglish);
   let filteredHotDealsPackages = hotDealsContent.packages;
 
-  // حذف بطاقة فنادق تركيا إذا كانت موجودة حسب العنوان
-  filteredHotDealsPackages = filteredHotDealsPackages.filter(pkg => 
-    pkg.title !== "فنادق تركيا"
+  // حذف بطاقة فنادق تركيا إذا كانت موجودة حسب العنوان (تكرار احترازي إضافي)
+  filteredHotDealsPackages = filteredHotDealsPackages.filter(
+    pkg =>
+      pkg.title !== (isEnglish ? "Turkey Hotels" : "فنادق تركيا")
   );
 
   const content = {
     hero: getGeneralContent(isEnglish).hero,
     services: getServicesContent(isEnglish),
+
     hotDeals: {
       ...hotDealsContent,
       packages: filteredHotDealsPackages
