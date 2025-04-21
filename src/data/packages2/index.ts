@@ -14,7 +14,7 @@ import { malaysiaPackages } from "./malaysiaPackages";
 import { eastEuropePackages } from "./eastEuropePackages";
 import { azerbaijanPackages } from "./azerbaijanPackages";
 
-// ترتيب خاص حسب طلبك لصفحة الباقات (تم تحديث للترتيب المطلوب)
+// ترتيب خاص حسب طلبك لصفحة الباقات
 export const packagesData: PackageItem[] = [
   // ١ باكج تركيا - طربزون (eastEuropePackages[0])
   eastEuropePackages[0],
