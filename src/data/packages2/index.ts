@@ -94,6 +94,30 @@ const malaysiaPackage: PackageItem = {
   ]
 };
 
+// بطاقة باكج بولندا الجديدة
+const polandPackage: PackageItem = {
+  id: 525,
+  title: "باكج بولندا",
+  description: [
+    "كاركوف - زوكوباني",
+    "10 أيام",
+    "سيارة",
+    "فندق Metropolo By Golden Tulip",
+    "فندق Osada Harenda اكواخ",
+    "افطار لشخصين",
+    "شامل الضريبة"
+  ],
+  price: "6,800 ريال",
+  image: "/lovable-uploads/c78e91c0-d73e-450b-8e9e-607aea1ea03a.png",
+  destinations: ["كاركوف", "زوكوباني"],
+  duration: "10 أيام",
+  highlights: [
+    "سيارة خاصة",
+    "إقامة في فندق ومتروبولوا وأكواخ هارندا",
+    "افطار يومي"
+  ]
+};
+
 // بطاقة باكج تركيا - طربزون الجديدة
 const trabzonTurkeyPackage: PackageItem = {
   id: 524,
@@ -121,6 +145,7 @@ export const packagesData: PackageItem[] = [
   thailandPackage,  // Existing Thailand package
   malaysiaPackage,  // باكج ماليزيا الجديدة مباشرة بعد باقات تايلاند
   trabzonTurkeyPackage, // بطاقة طربزون الجديدة هنا مباشرة بعد ماليزيا
+  polandPackage, // باكج بولندا الجديد هنا مباشرة بعد طربزون
   // First row: Turkey packages
   turkishPackages[0], // باكج تركيا (إسطنبول - بورصة)
   turkishPackages[1], // باكج شمال تركيا
