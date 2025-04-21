@@ -94,10 +94,33 @@ const malaysiaPackage: PackageItem = {
   ]
 };
 
+// بطاقة باكج تركيا - طربزون الجديدة
+const trabzonTurkeyPackage: PackageItem = {
+  id: 524,
+  title: "باكج تركيا - طربزون",
+  description: [
+    "10 أيام",
+    "سيارة",
+    "فندق دبل تري من هيلتون",
+    "افطار لشخصين",
+    "شامل الضريبة"
+  ],
+  price: "6,400 ريال",
+  image: "/lovable-uploads/938a5f86-e9b4-4c17-80ae-c4ba11b5d518.png",
+  destinations: ["طربزون"],
+  duration: "10 أيام",
+  highlights: [
+    "سيارة خاصة",
+    "إقامة في دبل تري هيلتون",
+    "افطار يومي"
+  ]
+};
+
 export const packagesData: PackageItem[] = [
   thailandPackage2, // Thailand package 2 first (new)
   thailandPackage,  // Existing Thailand package
   malaysiaPackage,  // باكج ماليزيا الجديدة مباشرة بعد باقات تايلاند
+  trabzonTurkeyPackage, // بطاقة طربزون الجديدة هنا مباشرة بعد ماليزيا
   // First row: Turkey packages
   turkishPackages[0], // باكج تركيا (إسطنبول - بورصة)
   turkishPackages[1], // باكج شمال تركيا
