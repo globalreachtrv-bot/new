@@ -16,37 +16,37 @@ import { azerbaijanPackages } from "./azerbaijanPackages";
 
 // ترتيب خاص حسب طلبك لصفحة الباقات
 export const packagesData: PackageItem[] = [
-  // ١ باكج تركيا - طربزون (eastEuropePackages[0])
+  // ١ - باكج تركيا - طربزون (eastEuropePackages[0])
   eastEuropePackages[0],
-  // ٢ باكج تركيا (إسطنبول - بورصة) (turkishPackages[0])
+  // ٢ - باكج تركيا (إسطنبول - بورصة) (turkishPackages[0])
   turkishPackages[0],
-  // ٣ باكج شمال تركيا (turkishPackages[1])
+  // ٣ - باكج شمال تركيا (turkishPackages[1])
   turkishPackages[1],
-  // ٤ باكج تركيا (اسطنبول) (europePackages[7])
+  // ٤ - باكج تركيا (اسطنبول) (europePackages[7])
   europePackages[7],
-  // ٥ باكج اذربيجان (caucasusPackages[0])
+  // ٥ - باكج اذربيجان (caucasusPackages[0])
   caucasusPackages[0],
-  // ٦ باكج اذربيجان (من azerbaijanPackages[0])
+  // ٦ - باكج اذربيجان (من azerbaijanPackages[0])
   azerbaijanPackages[0],
-  // ٧ باكج اذربيجان (باكو) (europePackages[9])
+  // ٧ - باكج اذربيجان (باكو) (europePackages[9])
   europePackages[9],
-  // ٨ باكج البوسنة والهرسك (balkanPackages[0])
+  // ٨ - باكج البوسنة والهرسك (balkanPackages[0])
   balkanPackages[0],
-  // ٩ باكج جورجيا القصيرة (caucasusPackages[1])
+  // ٩ - باكج جورجيا القصيرة (caucasusPackages[1])
   caucasusPackages[1],
-  // ١٠ باكج جورجيا الشاملة (caucasusPackages[2])
+  // ١٠ - باكج جورجيا الشاملة (caucasusPackages[2])
   caucasusPackages[2],
-  // ١١ باكج أرمينيا (caucasusPackages[3])
+  // ١١ - باكج أرمينيا (caucasusPackages[3])
   caucasusPackages[3],
-  // ١٢ باكج صربيا (balkanPackages[2])
+  // ١٢ - باكج صربيا (balkanPackages[2])
   balkanPackages[2],
-  // ١٣ باكج البانيا (balkanPackages[1])
+  // ١٣ - باكج البانيا (balkanPackages[1])
   balkanPackages[1],
-  // ١٤ باكج قبرص (europePackages[0])
+  // ١٤ - باكج قبرص (europePackages[0])
   europePackages[0],
-  // ١٥ باكج اليونان (africaPackages[3])
+  // ١٥ - باكج اليونان (africaPackages[3])
   africaPackages[3],
-  // الباقات المتبقية
+  // الباقات المتبقية بنفس الترتيب السابق (مع تجنب تكرار الباقات في الأعلى)
   ...thaiPackages,
   ...malaysiaPackages,
   ...eastEuropePackages.filter((_, i) => i !== 0), // تجنب تكرار طربزون
