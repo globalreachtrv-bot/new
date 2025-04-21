@@ -67,9 +67,37 @@ const updatedEuropePackages = europePackages.map(pkg => {
 });
 
 // Define the order of packages as requested by the user
+const malaysiaPackage: PackageItem = {
+  id: 523,
+  title: "باكج ماليزيا",
+  description: [
+    "سلانغور - بينانغ - كوالالمبور",
+    "11 أيام",
+    "شامل استقبال وتوديع",
+    "فندق ومنتجع صنواي",
+    "منتجع باركرويال بينانغ",
+    "فندق W كوالالمبور",
+    "وجبة فطور يومية",
+    "شامل الطيران الدخلي",
+    "شامل الاستقبال والتوصيل",
+    "شامل الضريبة"
+  ],
+  price: "10,580 ريال",
+  image: "/lovable-uploads/6fff2cc8-c6c8-4120-89ae-d6be40491cb4.png",
+  destinations: ["سلانغور", "بينانغ", "كوالالمبور"],
+  duration: "11 أيام",
+  highlights: [
+    "فنادق ومنتجعات فاخرة",
+    "إفطار يومي",
+    "طيران داخلي",
+    "استقبال وتوصيل"
+  ]
+};
+
 export const packagesData: PackageItem[] = [
   thailandPackage2, // Thailand package 2 first (new)
   thailandPackage,  // Existing Thailand package
+  malaysiaPackage,  // باكج ماليزيا الجديدة مباشرة بعد باقات تايلاند
   // First row: Turkey packages
   turkishPackages[0], // باكج تركيا (إسطنبول - بورصة)
   turkishPackages[1], // باكج شمال تركيا
