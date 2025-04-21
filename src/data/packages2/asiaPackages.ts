@@ -117,6 +117,32 @@ export const vietnamPackage2: PackageItem = {
   ]
 };
 
+// NEW Vietnam 3 package
+export const vietnamPackage3: PackageItem = {
+  id: 550,
+  title: "باكج فيتنام 3",
+  description: [
+    "هانوي - خليج هالونغ - دانانغ - هانوي",
+    "9 أيام",
+    "استقبال وتوديع",
+    "فندق 4 نجوم",
+    "وجبة إفطار لشخصين",
+    "جولات سياحية يومية",
+    "مرشد سياحي",
+    "شامل الضريبة"
+  ],
+  price: "6,825 ريال",
+  image: "/lovable-uploads/f2fbb3c8-24a3-4be9-a0f5-b62ad602ae5a.png",
+  destinations: ["هانوي", "خليج هالونغ", "دانانغ"],
+  duration: "9 أيام",
+  highlights: [
+    "جسر التنين في دانانغ",
+    "خليج هالونغ",
+    "جولات مميزة",
+    "الإقامة بفنادق راقية"
+  ]
+};
+
 export const philippinesPackage: PackageItem = {
   id: 505,
   title: "باكج الفلبين",
@@ -232,7 +258,7 @@ export const japanPackage: PackageItem = {
   ]
 };
 
-export const vietnamPackages = [vietnamPackage1, vietnamPackage2];
+export const vietnamPackages = [vietnamPackage1, vietnamPackage2, vietnamPackage3];
 
 export const asiaPackages = [
   sriLankaPackage,
