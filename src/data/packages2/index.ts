@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -13,73 +14,52 @@ import { malaysiaPackages } from "./malaysiaPackages";
 import { eastEuropePackages } from "./eastEuropePackages";
 import { azerbaijanPackages } from "./azerbaijanPackages";
 
-// Find the Cyprus package in europePackages and ensure the image path is correct
-const updatedEuropePackages = europePackages.map(pkg => {
-  if (pkg.title.includes("قبرص") || pkg.title.toLowerCase().includes("cyprus")) {
-    return {
-      ...pkg,
-      image: "/lovable-uploads/4b562752-f179-435a-9bc8-7399a5adcc73.png"
-    };
-  }
-  return pkg;
-});
-
-// Organize packages data in the order specified by the user
+// ترتيب خاص حسب طلبك لصفحة الباقات
 export const packagesData: PackageItem[] = [
-  ...thaiPackages, // Thailand packages
-  ...malaysiaPackages, // Malaysia package
-  ...eastEuropePackages, // Trabzon, Poland and Russia packages
-  ...azerbaijanPackages, // Azerbaijan packages (short and regular)
-  
-  // First row: Turkey packages
-  turkishPackages[0], // باكج تركيا (إسطنبول - بورصة)
-  turkishPackages[1], // باكج شمال تركيا
-  europePackages[7], // باكج تركيا (اسطنبول)
-  
-  // Second row: Bosnia and Azerbaijan packages
-  balkanPackages[0], // باكج البوسنة والهرسك
-  caucasusPackages[0], // باكج أذربيجان
-  europePackages[9], // باكج اذربيجان (باكو)
-  
-  // Third row: Georgia and Armenia packages
-  caucasusPackages[1], // باكج جورجيا القصيرة
-  caucasusPackages[2], // باكج جورجيا الشاملة
-  caucasusPackages[3], // باكج أرمينيا
-  
-  // Fourth row: America and Greece packages
-  europePackages[1], // باكج امريكا
-  europePackages[2], // باكج نيويورك امريكا
-  africaPackages[3], // باكج اليونان
-  
-  // Fifth row: Africa safari packages
-  africaPackages[4], // باكج جنوب افريقيا
-  europePackages[6], // باكج كينيا سفاري
-  europePackages[5], // باكج تنزانيا سفاري
-  
-  // Sixth row: North Africa packages
-  africaPackages[0], // باكج المغرب
-  africaPackages[1], // باكج تونس
-  africaPackages[2], // باكج الجزائر
-  
-  // Remaining packages
-  europePackages[0], // باكج قبرص
-  europePackages[3], // باكج اسبانيا
-  europePackages[4], // باكج إيطاليا
-  europePackages[8], // باكج ايطاليا (ميلانو)
-  balkanPackages[1], // باكج البانيا
-  balkanPackages[2], // باكج صربيا
-  asiaPackages[0], // باكج سريلانكا
-  asiaPackages[1], // باكج الهند
-  asiaPackages[2], // باكج قيرغيزستان
-  asiaPackages[3], // باكج الفلبين
-  asiaPackages[4], // باكج فيتنام
-  asiaPackages[5], // باكج الصين
-  asiaPackages[6], // باكج أوزبكستان
-  asiaPackages[7], // باكج كوريا
-  asiaPackages[8], // باكج اليابان
-  ...ethiopiaPackages, // باكج اثيوبيا
-  ...salalahPackages, // باكج صلالة
-  ...ukrainePackages // باكج اوكرنيا
+  // ١ باكج تركيا - طربزون (eastEuropePackages[0])
+  eastEuropePackages[0],
+  // ٢ باكج تركيا (إسطنبول - بورصة) (turkishPackages[0])
+  turkishPackages[0],
+  // ٣ باكج شمال تركيا (turkishPackages[1])
+  turkishPackages[1],
+  // ٤ باكج تركيا (اسطنبول) (europePackages[7])
+  europePackages[7],
+  // ٥ باكج اذربيجان (caucasusPackages[0])
+  caucasusPackages[0],
+  // ٦ باكج اذربيجان (من azerbaijanPackages[0])
+  azerbaijanPackages[0],
+  // ٧ باكج اذربيجان (باكو) (europePackages[9])
+  europePackages[9],
+  // ٨ باكج البوسنة والهرسك (balkanPackages[0])
+  balkanPackages[0],
+  // ٩ باكج جورجيا القصيرة (caucasusPackages[1])
+  caucasusPackages[1],
+  // ١٠ باكج جورجيا الشاملة (caucasusPackages[2])
+  caucasusPackages[2],
+  // ١١ باكج أرمينيا (caucasusPackages[3])
+  caucasusPackages[3],
+  // ١٢ باكج صربيا (balkanPackages[2])
+  balkanPackages[2],
+  // ١٣ باكج البانيا (balkanPackages[1])
+  balkanPackages[1],
+  // ١٤ باكج قبرص (europePackages[0])
+  europePackages[0],
+  // ١٥ باكج اليونان (africaPackages[3])
+  africaPackages[3],
+  // الباقات المتبقية
+  ...thaiPackages,
+  ...malaysiaPackages,
+  ...eastEuropePackages.filter((_, i) => i !== 0), // تجنب تكرار طربزون
+  ...azerbaijanPackages.slice(1), // تجنب تكرار باكج اذربيجان الأول
+  // ...turkishPackages, // تم اختيار ما نحتاجه أعلاه
+  // ...balkanPackages,
+  // ...caucasusPackages,
+  ...asiaPackages,
+  ...africaPackages.filter((_, i) => i !== 3), // تجنب تكرار اليونان
+  ...europePackages.filter((_, i) => ![0,7,9].includes(i)), // تجنب تكرار قبرص واسطنبول واذربيجان (باكو)
+  ...ethiopiaPackages,
+  ...salalahPackages,
+  ...ukrainePackages,
 ];
 
 // For backward compatibility, export packages as an alias
