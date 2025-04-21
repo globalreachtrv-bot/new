@@ -194,6 +194,30 @@ const azerbaijanPackageShort: PackageItem = {
   ]
 };
 
+// بطاقة باكج روسيا الجديدة
+const russianPackage: PackageItem = {
+  id: 528,
+  title: "باكج روسيا",
+  description: [
+    "10 أيام",
+    "استقبال و توصيل",
+    "فندق ميركيور أربات موسكفا موسكو",
+    "Hotel Liga St. Petersburg",
+    "افطار لشخصين",
+    "تذاكر قطار ذهاب وعودة"
+  ],
+  price: "8600 ريال",
+  image: "/lovable-uploads/6cb6c882-d434-476e-8087-4d9aa0a36e9e.png",
+  destinations: ["موسكو", "سانت بطرسبرغ"],
+  duration: "10 أيام",
+  highlights: [
+    "استقبال و توصيل",
+    "فنادق 5 نجوم",
+    "افطار يومي",
+    "تذاكر قطار"
+  ]
+};
+
 export const packagesData: PackageItem[] = [
   thailandPackage2, // Thailand package 2 first (new)
   thailandPackage,  // Existing Thailand package
