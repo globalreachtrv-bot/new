@@ -1,3 +1,6 @@
+
+// Note: Only the chinaPackage is updated here with the new image.
+
 import { PackageItem } from "./types";
 
 // Existing packages
@@ -179,7 +182,7 @@ export const chinaPackage: PackageItem = {
     "شامل الضريبة"
   ],
   price: "8,500 ريال",
-  image: "/lovable-uploads/c1c9c9c9-c9c9-c9c9-c9c9-c9c9c9c9c9c9.png",
+  image: "/lovable-uploads/6fc3ed11-ce60-4d97-9473-c4bd1de4b606.png", // Updated image path
   destinations: ["بكين", "شنغهاي"],
   duration: "10 أيام",
   highlights: [
