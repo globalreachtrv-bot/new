@@ -32,6 +32,29 @@ const thailandPackage: PackageItem = {
   highlights: ["فنادق خمس نجوم", "افطار", "طيران داخلي", "استقبال وتوديع"]
 };
 
+// Thailand package 2 (new card)
+const thailandPackage2: PackageItem = {
+  id: 522,
+  title: "باكج تايلاند 2",
+  description: [
+    "بوكيت - كرابي - بانكوك",
+    "تفاصيل الباقة",
+    "10 ايام",
+    "شامل استقبال وتوديع",
+    "منتجع فيلا تانتاوان ريزورت آند سبا",
+    "منتجع سنتارا جراند بيتش ريزورت وفيلات كرابي",
+    "أفاني+ ريفرسايد بانكوك هوتيل",
+    "وجبة افطار لشخصين",
+    "شامل الطيران الدخلي",
+    "شامل الضريبة"
+  ],
+  price: "10,862 ريال",
+  image: "/lovable-uploads/5f861442-33c1-4c40-9cc3-7d18b08c6d97.png",
+  destinations: ["بوكيت", "كرابي", "بانكوك"],
+  duration: "10 ايام",
+  highlights: ["منتجعات فاخرة", "افطار", "طيران داخلي", "استقبال وتوديع"]
+};
+
 // Find the Cyprus package in europePackages and ensure the image path is correct
 const updatedEuropePackages = europePackages.map(pkg => {
   if (pkg.title.includes("قبرص") || pkg.title.toLowerCase().includes("cyprus")) {
@@ -45,7 +68,8 @@ const updatedEuropePackages = europePackages.map(pkg => {
 
 // Define the order of packages as requested by the user
 export const packagesData: PackageItem[] = [
-  thailandPackage, // Thailand package first
+  thailandPackage2, // Thailand package 2 first (new)
+  thailandPackage,  // Existing Thailand package
   // First row: Turkey packages
   turkishPackages[0], // باكج تركيا (إسطنبول - بورصة)
   turkishPackages[1], // باكج شمال تركيا
