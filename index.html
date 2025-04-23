@@ -15,7 +15,7 @@
     <meta http-equiv="Expires" content="0">
     <meta http-equiv="Clear-Site-Data" content="cache">
     <!-- Version header for cache busting -->
-    <meta name="app-version" content="1.1.0">
+    <meta name="app-version" content="1.5.5">
   </head>
   <body>
     <div id="root"></div>
@@ -43,31 +43,20 @@
           origin: window.location.origin
         });
         
-        // Handle common route issues
-        const pathname = window.location.pathname;
-        
-        // Log navigation information
-        if (pathname !== '/' && !pathname.includes('.')) {
-          console.log('Direct route access:', pathname);
-          
-          // Check if we need to normalize the route
-          if (!pathname.startsWith('/')) {
-            let normalizedPath = '/' + pathname;
-            console.log('Normalizing path to:', normalizedPath);
-            history.replaceState(null, null, normalizedPath);
-          }
-        }
-        
-        // Listen for 404 errors and attempt recovery
+        // Don't auto-reload or refresh after page load errors
         window.addEventListener('error', function(event) {
-          if (event.target && (event.target.tagName === 'LINK' || event.target.tagName === 'SCRIPT' || event.target.tagName === 'IMG')) {
-            console.log('Resource not found:', event.target.src || event.target.href);
+          if (event.target && (event.target.tagName === 'LINK' || event.target.tagName === 'SCRIPT')) {
+            console.error('Resource error:', event);
+            event.preventDefault();
+            return false;
           }
         }, true);
         
-        // Detect and recover from broken routes
+        // Handle 404/navigation errors more gracefully
         window.addEventListener('unhandledrejection', function(event) {
-          console.log('Unhandled rejection:', event.reason);
+          console.warn('Unhandled rejection:', event.reason);
+          // Don't reload automatically on errors
+          event.preventDefault();
         });
       })();
     </script>

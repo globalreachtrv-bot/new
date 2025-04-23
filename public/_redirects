@@ -1,3 +1,23 @@
 
 # Redirect all routes to index.html
 /*    /index.html   200
+
+# Add cache control headers
+/*.js
+  Cache-Control: public, max-age=86400
+
+/*.css
+  Cache-Control: public, max-age=86400
+
+/*.png
+  Cache-Control: public, max-age=86400
+
+/*.jpg
+  Cache-Control: public, max-age=86400
+
+/*.svg
+  Cache-Control: public, max-age=86400
+
+# Version.txt should never be cached
+/version.txt
+  Cache-Control: no-cache, no-store, must-revalidate

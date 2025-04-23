@@ -34,37 +34,72 @@ window.addEventListener('load', () => {
     baseUrl: document.querySelector('base')?.getAttribute('href')
   });
 
-  // Check every minute for new deployments with robust error handling
+  // Check for new deployments only once every 5 minutes with robust error handling
+  const versionCheckInterval = 300000; // 5 minutes instead of 1 minute
+  let lastVersionCheck = Date.now();
+  let consecutiveFailures = 0;
+  
   setInterval(() => {
-    const checkUrl = `/version.txt?t=${new Date().getTime()}`;
-    console.log('Checking for new version at:', checkUrl);
+    const now = Date.now();
+    // Skip checks if it's been less than the interval
+    if (now - lastVersionCheck < versionCheckInterval) {
+      return;
+    }
     
-    fetch(checkUrl, {
-      cache: 'no-store',
-      headers: {
-        'Pragma': 'no-cache',
-        'Cache-Control': 'no-cache, no-store, must-revalidate'
-      }
-    })
-      .then(response => {
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        return response.text();
-      })
-      .then(version => {
-        console.log('Version check result:', { retrieved: version, current: localStorage.getItem('app_version') });
-        const currentVersion = localStorage.getItem('app_version');
-        if (currentVersion && version && version.trim() !== currentVersion.trim()) {
-          console.log('New version detected, reloading...');
-          window.location.reload();
+    // Update last check time
+    lastVersionCheck = now;
+    
+    // Add random delay to prevent all clients checking at once
+    setTimeout(() => {
+      const checkUrl = `/version.txt?t=${new Date().getTime()}`;
+      console.log('Checking for new version at:', checkUrl);
+      
+      fetch(checkUrl, {
+        cache: 'no-store',
+        headers: {
+          'Pragma': 'no-cache',
+          'Cache-Control': 'no-cache, no-store, must-revalidate'
         }
       })
-      .catch(err => {
-        console.warn('Version check error:', err);
-        // Continue operation even if version check fails
-      });
-  }, 60000); // 1 minute
+        .then(response => {
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          consecutiveFailures = 0; // Reset failure counter on success
+          return response.text();
+        })
+        .then(version => {
+          // Clean up the version strings before comparing
+          const retrievedVersion = version ? version.trim() : '';
+          const currentVersion = localStorage.getItem('app_version');
+          
+          console.log('Version check result:', { 
+            retrieved: retrievedVersion, 
+            current: currentVersion,
+            timestamp: new Date().toISOString()
+          });
+          
+          // Only reload if we have a valid version and it's different
+          if (currentVersion && 
+              retrievedVersion && 
+              retrievedVersion !== currentVersion.trim() &&
+              retrievedVersion !== '1.5.5') { // Compare with expected version
+            console.log('New version detected, reloading...');
+            window.location.reload();
+          }
+        })
+        .catch(err => {
+          console.warn('Version check error:', err);
+          consecutiveFailures++;
+          
+          // Only log heavily if we have multiple failures
+          if (consecutiveFailures > 3) {
+            console.error(`Multiple version check failures (${consecutiveFailures}):`, err);
+          }
+          // Continue operation even if version check fails
+        });
+    }, Math.random() * 10000); // Random delay up to 10 seconds
+  }, 60000); // Check every minute, but respect the versionCheckInterval
 });
 
 // Add debugging for routing issues
