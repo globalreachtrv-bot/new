@@ -15,7 +15,7 @@
     <meta http-equiv="Expires" content="0">
     <meta http-equiv="Clear-Site-Data" content="cache">
     <!-- Version header for cache busting -->
-    <meta name="app-version" content="1.5.5">
+    <meta name="app-version" content="1.5.6">
   </head>
   <body>
     <div id="root"></div>
@@ -58,6 +58,20 @@
           // Don't reload automatically on errors
           event.preventDefault();
         });
+
+        // Add route change detection to help debug 404 issues
+        let lastPathname = window.location.pathname;
+        setInterval(function() {
+          const currentPath = window.location.pathname;
+          if (currentPath !== lastPathname) {
+            console.log('Route changed detected:', {
+              from: lastPathname,
+              to: currentPath,
+              time: new Date().toISOString()
+            });
+            lastPathname = currentPath;
+          }
+        }, 500);
       })();
     </script>
   </body>

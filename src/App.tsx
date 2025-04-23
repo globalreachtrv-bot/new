@@ -33,6 +33,8 @@ import FeaturedHotels from "./pages/FeaturedHotels";
 import Admin from "./pages/Admin";
 import AdminHome from "./pages/AdminHome";
 import NotFound from "./pages/NotFound";
+import ItalyCruise from "./pages/ItalyCruise";
+import BarcelonaCruise from "./pages/BarcelonaCruise";
 
 const RouteLogger = () => {
   const location = useLocation();
@@ -100,6 +102,8 @@ function App() {
           <Route path="/singapore-packages" element={<SingaporePackages />} />
           <Route path="/paris-offer" element={<ParisOffer />} />
           <Route path="/featured-hotels" element={<FeaturedHotels />} />
+          <Route path="/italy-cruise" element={<ItalyCruise />} />
+          <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/admin/home" element={<AdminHome />} />
           <Route path="*" element={<NotFound />} />
