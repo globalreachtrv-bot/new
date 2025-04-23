@@ -248,7 +248,7 @@ export const japanPackage: PackageItem = {
     "شامل الضريبة"
   ],
   price: "9,800 ريال",
-  image: "/lovable-uploads/f1f1f1f1-f1f1-f1f1-f1f1-f1f1f1f1f1f1.png",
+  image: "/lovable-uploads/0bf8fbd1-60ba-436c-bb24-06b7017dc544.png",
   destinations: ["طوكيو", "كيوتو", "أوساكا"],
   duration: "10 أيام",
   highlights: [
