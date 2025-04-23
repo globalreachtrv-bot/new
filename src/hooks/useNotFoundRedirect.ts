@@ -14,23 +14,42 @@ export const useNotFoundRedirect = () => {
   const [routeAttempts, setRouteAttempts] = useState<string[]>([]);
 
   useEffect(() => {
-    const path = location.pathname.replace(/^\/+|\/+$/g, '') || '/';
+    // Clear any existing timers
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+    }
+
+    // Fix common path issues
+    let path = location.pathname.replace(/^\/+|\/+$/g, '') || '/';
     console.error("404 Error: User attempted to access non-existent route:", path);
     
     // Try to manually fix common route issues
     const cleanPath = path.toLowerCase();
-    if (cleanPath === 'contact-us' || 
-        cleanPath === 'cruise' || 
-        cleanPath === 'cars' || 
-        cleanPath === 'visas' || 
-        cleanPath === 'package' || 
-        cleanPath === 'cairo-hotels' || 
-        cleanPath === 'paris-offer' || 
-        cleanPath === 'london-tour' || 
-        cleanPath === 'moscow-offers') {
+    const commonRoutes = [
+      'contact-us', 'cruise', 'cars', 'visas', 'package', 
+      'cairo-hotels', 'paris-offer', 'london-tour', 'moscow-offers'
+    ];
+    
+    if (commonRoutes.includes(cleanPath)) {
       console.log("Detected known route, attempting redirect to", `/${cleanPath}`);
       navigate(`/${cleanPath}`, { replace: true });
       return;
+    }
+    
+    // Check if this might be a direct URL access
+    const isDirectAccess = !document.referrer || 
+                          document.referrer.indexOf(window.location.host) === -1;
+    
+    if (isDirectAccess) {
+      console.log("Detected direct URL access, checking if valid route");
+      // Get the first path segment to check if it's a valid route
+      const pathSegment = path.split('/')[0];
+      
+      if (commonRoutes.includes(pathSegment)) {
+        console.log("Valid route detected in direct access:", pathSegment);
+        navigate(`/${pathSegment}`, { replace: true });
+        return;
+      }
     }
     
     // Collect debug information
@@ -44,6 +63,7 @@ export const useNotFoundRedirect = () => {
       windowLocationHost: window.location.host,
       deploymentEnv: process.env.NODE_ENV,
       referrer: document.referrer || 'N/A',
+      isDirectAccess: isDirectAccess,
       routerBasename: document.querySelector('base')?.getAttribute('href') || 'none'
     };
     
@@ -81,7 +101,7 @@ export const useNotFoundRedirect = () => {
         clearInterval(timerRef.current);
       }
     };
-  }, [location.pathname, navigate, toast, countdown]);
+  }, [location.pathname, navigate, toast]);
 
   const handleRedirectHome = () => {
     if (timerRef.current) {

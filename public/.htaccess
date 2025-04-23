@@ -3,23 +3,17 @@
 RewriteEngine On
 RewriteBase /
 
-# If the URL contains a period (likely a file), skip the rewrite
-RewriteCond %{REQUEST_URI} !\\.[a-zA-Z0-9]{2,4}$
 # If the request is not for an existing file or directory
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-# Rewrite to index.html
+# Rewrite to index.html with 200 response
 RewriteRule ^ index.html [L,QSA]
 
 # Set headers to prevent caching for HTML files
 <FilesMatch "\.html$">
-    Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0, private"
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
     Header set Pragma "no-cache"
     Header set Expires "0"
-    # Clear site data
-    Header set Clear-Site-Data "\"cache\", \"cookies\", \"storage\""
-    # Force revalidation
-    Header set must-revalidate "true"
 </FilesMatch>
 
 # Allow caching of static assets with a short expiration
@@ -34,8 +28,7 @@ FileETag None
 # Enable Keep-Alive for better performance
 Header set Connection keep-alive
 
-# Additional rules for Rewriting URLs
-# Explicitly handle routes that were giving 404 errors
+# Additional rules for known routes
 RewriteRule ^contact-us/?$ /index.html [L]
 RewriteRule ^cruise/?$ /index.html [L]
 RewriteRule ^cars/?$ /index.html [L]
@@ -45,34 +38,4 @@ RewriteRule ^cairo-hotels/?$ /index.html [L]
 RewriteRule ^paris-offer/?$ /index.html [L]
 RewriteRule ^london-tour/?$ /index.html [L]
 RewriteRule ^moscow-offers/?$ /index.html [L]
-
-# Additional rules for known routes
-RewriteRule ^mauritius-magic/?$ /index.html [L]
-RewriteRule ^about-us/?$ /index.html [L]
-RewriteRule ^thailand-packages/?$ /index.html [L]
-RewriteRule ^russia-tour/?$ /index.html [L]
-RewriteRule ^italy-tour/?$ /index.html [L]
-RewriteRule ^malaysia-packages/?$ /index.html [L]
-RewriteRule ^poland-tour/?$ /index.html [L]
-RewriteRule ^special-requests/?$ /index.html [L]
-RewriteRule ^barcelona-cruise/?$ /index.html [L]
-RewriteRule ^italy-cruise/?$ /index.html [L]
-RewriteRule ^switzerland-tour/?$ /index.html [L]
-RewriteRule ^austria-tour/?$ /index.html [L]
-RewriteRule ^czech-tour/?$ /index.html [L]
-RewriteRule ^spain-tour/?$ /index.html [L]
-RewriteRule ^vietnam-tour/?$ /index.html [L]
-RewriteRule ^maldives-offer/?$ /index.html [L]
-RewriteRule ^bali-magic/?$ /index.html [L]
-RewriteRule ^seychelles-magic/?$ /index.html [L]
-RewriteRule ^indonesia-packages/?$ /index.html [L]
-RewriteRule ^singapore-packages/?$ /index.html [L]
-RewriteRule ^admin/?$ /index.html [L]
-RewriteRule ^admin/home/?$ /index.html [L]
-RewriteRule ^admin/bookings/?$ /index.html [L]
-
-# If request is for root, serve index.html directly
-RewriteRule ^$ index.html [L]
-
-# Help user agents (browsers/crawlers) understand this is an SPA
-Header set Link "</index.html>; rel=preload; as=document"
+# Add all other routes as needed

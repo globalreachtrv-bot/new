@@ -1,4 +1,3 @@
-
 import { createRoot } from 'react-dom/client'
 import { StrictMode } from 'react'
 import App from './App.tsx'
@@ -25,6 +24,14 @@ console.log('Cleared react-router-location from localStorage');
 
 // Add event listener to detect when new versions are available
 window.addEventListener('load', () => {
+  // Handle initial path recovery for direct URL access
+  const initialPath = sessionStorage.getItem('initialPath');
+  if (initialPath) {
+    console.log('Found initial path in session storage:', initialPath);
+    // Clear it so we don't keep trying to use it
+    sessionStorage.removeItem('initialPath');
+  }
+
   // Log initial route info for debugging
   console.log('Initial route info:', {
     pathname: window.location.pathname,
@@ -83,7 +90,7 @@ window.addEventListener('load', () => {
           if (currentVersion && 
               retrievedVersion && 
               retrievedVersion !== currentVersion.trim() &&
-              retrievedVersion !== '1.5.5') { // Compare with expected version
+              retrievedVersion !== '1.5.7') { // Compare with expected version
             console.log('New version detected, reloading...');
             window.location.reload();
           }
@@ -111,16 +118,51 @@ window.addEventListener('popstate', (event) => {
   });
 });
 
-// Create a version element in the DOM for debugging
-const versionElement = document.createElement('div');
-versionElement.id = 'app-version';
-versionElement.style.display = 'none';
-versionElement.textContent = timestamp.toString();
-document.body.appendChild(versionElement);
-console.log('Version element added to DOM');
+// Fix for history API and base tag issues
+const originalPushState = history.pushState;
+history.pushState = function(state, title, url) {
+  if (url && typeof url === 'string') {
+    console.log('pushState called with:', { url });
+    try {
+      // Make sure URL is properly formatted
+      if (url.startsWith('/') && !url.startsWith('//') && document.querySelector('base')) {
+        // Make sure URL doesn't get double-slashed
+        const baseHref = document.querySelector('base')?.getAttribute('href') || '/';
+        if (baseHref !== '/' && !url.startsWith(baseHref)) {
+          const basePath = baseHref.endsWith('/') ? baseHref.slice(0, -1) : baseHref;
+          url = basePath + url;
+          console.log('Adjusted URL with base path:', url);
+        }
+      }
+    } catch (e) {
+      console.error('Error in pushState override:', e);
+    }
+  }
+  return originalPushState.call(this, state, title, url);
+};
 
-// Define the normalizeRoute function on the window object
-window.normalizeRoute = function(path: string): string {
+// Fix for replaceState too
+const originalReplaceState = history.replaceState;
+history.replaceState = function(state, title, url) {
+  if (url && typeof url === 'string') {
+    console.log('replaceState called with:', { url });
+    // Same fix as pushState
+    if (url.startsWith('/') && !url.startsWith('//') && document.querySelector('base')) {
+      const baseHref = document.querySelector('base')?.getAttribute('href') || '/';
+      if (baseHref !== '/' && !url.startsWith(baseHref)) {
+        const basePath = baseHref.endsWith('/') ? baseHref.slice(0, -1) : baseHref;
+        url = basePath + url;
+        console.log('Adjusted URL with base path:', url);
+      }
+    }
+  }
+  return originalReplaceState.call(this, state, title, url);
+};
+
+// Global normalizeRoute helper
+window.normalizeRoute = function(path) {
+  if (!path) return '/';
+  
   const baseHref = document.querySelector('base')?.getAttribute('href') || '/';
   const basePath = baseHref.endsWith('/') ? baseHref.slice(0, -1) : baseHref;
   
@@ -138,24 +180,13 @@ window.normalizeRoute = function(path: string): string {
   return path;
 };
 
-// Fix for history API and base tag issues
-const originalPushState = history.pushState;
-history.pushState = function(state, title, url) {
-  if (url && typeof url === 'string') {
-    // Add base path if needed
-    if (url.startsWith('/') && !url.startsWith('//')) {
-      // Make sure URL doesn't get double-slashed
-      const baseHref = document.querySelector('base')?.getAttribute('href') || '/';
-      const basePath = baseHref.endsWith('/') ? baseHref.slice(0, -1) : baseHref;
-      if (basePath !== '/') {
-        url = basePath + url;
-        console.log('Adjusted URL with base path:', url);
-      }
-    }
-  }
-  console.log('pushState called with:', { state, title, url });
-  return originalPushState.call(this, state, title, url);
-};
+// Create a version element in the DOM for debugging
+const versionElement = document.createElement('div');
+versionElement.id = 'app-version';
+versionElement.style.display = 'none';
+versionElement.textContent = timestamp.toString();
+document.body.appendChild(versionElement);
+console.log('Version element added to DOM');
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

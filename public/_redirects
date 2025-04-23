@@ -1,5 +1,5 @@
 
-# Redirect all routes to index.html
+# Redirect all routes to index.html with 200 response (SPA routing)
 /*    /index.html   200
 
 # Add cache control headers

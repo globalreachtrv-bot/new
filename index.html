@@ -15,7 +15,7 @@
     <meta http-equiv="Expires" content="0">
     <meta http-equiv="Clear-Site-Data" content="cache">
     <!-- Version header for cache busting -->
-    <meta name="app-version" content="1.5.6">
+    <meta name="app-version" content="1.5.7">
   </head>
   <body>
     <div id="root"></div>
@@ -27,6 +27,13 @@
       // This helps ensure direct URLs work correctly in SPA
       (function() {
         console.log('Running SPA redirect helper');
+        
+        // Save current URL before any 404 handling for history API
+        var currentPath = window.location.pathname;
+        if (currentPath !== '/' && !sessionStorage.getItem('initialPath')) {
+          sessionStorage.setItem('initialPath', currentPath);
+          console.log('Saved initial path:', currentPath);
+        }
         
         // Handle redirect from session storage
         var redirect = sessionStorage.redirect;
@@ -42,6 +49,28 @@
           href: window.location.href,
           origin: window.location.origin
         });
+        
+        // Fix base path issues
+        var base = document.querySelector('base');
+        if (base && base.getAttribute('href') !== '/') {
+          console.log('Detected non-root base path:', base.getAttribute('href'));
+        }
+        
+        // Create a global function for fixing 404s during navigation
+        window.handleRouteError = function(path) {
+          console.log('Handling route error for:', path);
+          // Clean the path
+          var cleanPath = path.replace(/^\/+|\/+$/g, '');
+          if (!cleanPath) return '/';
+          
+          // Try common fixes
+          if (!cleanPath.startsWith('/')) {
+            cleanPath = '/' + cleanPath;
+          }
+          
+          console.log('Normalized path:', cleanPath);
+          return cleanPath;
+        };
         
         // Don't auto-reload or refresh after page load errors
         window.addEventListener('error', function(event) {
