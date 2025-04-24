@@ -14,7 +14,7 @@ export const koreaPackage: PackageItem = {
     "شامل الضريبة"
   ],
   price: "7,900 ريال",
-  image: "/lovable-uploads/e1e1e1e1-e1e1-e1e1-e1e1-e1e1e1e1e1e1.png",
+  image: "/lovable-uploads/5b67b41d-a0fd-46b7-b021-897c63ee8923.png",
   destinations: ["سيول", "بوسان"],
   duration: "9 أيام",
   highlights: [
