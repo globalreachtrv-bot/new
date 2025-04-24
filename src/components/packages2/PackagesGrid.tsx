@@ -1,3 +1,4 @@
+
 import { PackageItem } from "@/data/packages2/index";
 import { PackageCard } from "./PackageCard";
 import { motion } from "framer-motion";
@@ -12,11 +13,7 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
   const [selectedPackage, setSelectedPackage] = useState<PackageItem | null>(null);
 
   useEffect(() => {
-    // Debug log to verify packages
-    console.log("PackagesGrid received packages:", packages);
-    console.log("Bosnia packages included:", packages.filter(p => p.title.includes("البوسنة")).length);
-    console.log("Bosnia package 2 included:", packages.filter(p => p.title.includes("البوسنة والهرسك 2")).length);
-    console.log("All package titles:", packages.map(p => p.title));
+    console.log("PackagesGrid received packages:", packages.length);
   }, [packages]);
 
   const handlePackageClick = (pkg: PackageItem) => {
@@ -36,94 +33,59 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
     }
   };
 
-  // Group packages by region/type
-  const bosniaPackages = packages.filter(pkg => pkg.title.includes("البوسنة"));
-  const vietnamPackages = packages.filter(pkg => pkg.title.includes("فيتنام"));
-  const singaporePackages = packages.filter(pkg => pkg.title.includes("سنغافورة"));
-  const otherPackages = packages.filter(pkg => 
-    !pkg.title.includes("البوسنة") && 
-    !pkg.title.includes("فيتنام") && 
-    !pkg.title.includes("سنغافورة")
+  // Group packages by regions
+  const turkeyPackages = packages.filter(pkg => 
+    pkg.title.toLowerCase().includes("تركيا") || 
+    pkg.destinations.some(d => ["طربزون", "إسطنبول", "بورصة"].includes(d))
+  );
+  
+  const bosniaPackages = packages.filter(pkg => 
+    pkg.title.includes("البوسنة") || 
+    pkg.destinations.some(d => ["سراييفو", "موستار"].includes(d))
+  );
+  
+  const azerbaijanPackages = packages.filter(pkg => 
+    pkg.title.includes("أذربيجان") || 
+    pkg.destinations.some(d => ["باكو", "قبالا"].includes(d))
+  );
+  
+  const georgiaPackages = packages.filter(pkg => 
+    pkg.title.includes("جورجيا") || 
+    pkg.destinations.some(d => ["تبليسي", "باتومي"].includes(d))
   );
 
-  return (
-    <div className="space-y-8">
-      {/* Bosnia packages row */}
-      {bosniaPackages.length > 0 && (
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold text-white mb-4 font-tajawal">باقات البوسنة</h2>
-          <motion.div
-            variants={container}
-            initial="hidden"
-            animate="show"
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
-            {bosniaPackages.map((pkg, index) => (
-              <PackageCard 
-                key={`${pkg.id}-${index}`}
-                package={pkg} 
-                onClick={() => handlePackageClick(pkg)}
-                isSelected={selectedPackage?.id === pkg.id}
-              />
-            ))}
-          </motion.div>
-        </div>
-      )}
+  const thailandPackages = packages.filter(pkg => 
+    pkg.title.includes("تايلاند") || 
+    pkg.destinations.some(d => d.includes("تايلاند"))
+  );
 
-      {/* Vietnam packages row */}
-      {vietnamPackages.length > 0 && (
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold text-white mb-4 font-tajawal">باقات فيتنام</h2>
-          <motion.div
-            variants={container}
-            initial="hidden"
-            animate="show"
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
-            {vietnamPackages.map((pkg, index) => (
-              <PackageCard 
-                key={`${pkg.id}-${index}`}
-                package={pkg} 
-                onClick={() => handlePackageClick(pkg)}
-                isSelected={selectedPackage?.id === pkg.id}
-              />
-            ))}
-          </motion.div>
-        </div>
-      )}
+  const malaysiaPackages = packages.filter(pkg => 
+    pkg.title.includes("ماليزيا") || 
+    pkg.destinations.some(d => ["كوالالمبور", "بينانغ"].includes(d))
+  );
 
-      {/* Singapore packages row */}
-      {singaporePackages.length > 0 && (
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold text-white mb-4 font-tajawal">باقات سنغافورة</h2>
-          <motion.div
-            variants={container}
-            initial="hidden"
-            animate="show"
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
-            {singaporePackages.map((pkg, index) => (
-              <PackageCard 
-                key={`${pkg.id}-${index}`}
-                package={pkg} 
-                onClick={() => handlePackageClick(pkg)}
-                isSelected={selectedPackage?.id === pkg.id}
-              />
-            ))}
-          </motion.div>
-        </div>
-      )}
+  const otherPackages = packages.filter(pkg => 
+    !turkeyPackages.includes(pkg) &&
+    !bosniaPackages.includes(pkg) &&
+    !azerbaijanPackages.includes(pkg) &&
+    !georgiaPackages.includes(pkg) &&
+    !thailandPackages.includes(pkg) &&
+    !malaysiaPackages.includes(pkg)
+  );
 
-      {/* Other packages grid */}
-      <div>
-        <h2 className="text-2xl font-bold text-white mb-4 font-tajawal">باقات أخرى</h2>
+  const renderPackageSection = (title: string, packagesGroup: PackageItem[]) => {
+    if (packagesGroup.length === 0) return null;
+    
+    return (
+      <div className="mb-12">
+        <h2 className="text-2xl font-bold text-white mb-6 font-tajawal">{title}</h2>
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          {otherPackages.map((pkg, index) => (
+          {packagesGroup.map((pkg, index) => (
             <PackageCard 
               key={`${pkg.id}-${index}`}
               package={pkg} 
@@ -133,6 +95,18 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
           ))}
         </motion.div>
       </div>
+    );
+  };
+
+  return (
+    <div className="space-y-8">
+      {renderPackageSection("باقات تركيا", turkeyPackages)}
+      {renderPackageSection("باقات البوسنة والهرسك", bosniaPackages)}
+      {renderPackageSection("باقات أذربيجان", azerbaijanPackages)}
+      {renderPackageSection("باقات جورجيا", georgiaPackages)}
+      {renderPackageSection("باقات تايلاند", thailandPackages)}
+      {renderPackageSection("باقات ماليزيا", malaysiaPackages)}
+      {renderPackageSection("باقات أخرى", otherPackages)}
     </div>
   );
 };
