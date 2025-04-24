@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -27,25 +26,25 @@ export const packagesData: PackageItem[] = [
   europePackages[7],
   // ٥ - باكج اذربيجان (caucasusPackages[0])
   caucasusPackages[0],
-  // ٦ - باكج اذربيجان (من azerbaijanPackages[0])
+  // ٥ - باكج اذربيجان (من azerbaijanPackages[0])
   azerbaijanPackages[0],
-  // ٧ - باكج اذربيجان (باكو) (europePackages[9])
+  // ٥ - باكج اذربيجان (باكو) (europePackages[9])
   europePackages[9],
-  // ٨ - باكج البوسنة والهرسك (balkanPackages[0])
+  // ٥ - باكج البوسنة والهرسك (balkanPackages[0])
   balkanPackages[0],
-  // ٩ - باكج جورجيا القصيرة (caucasusPackages[1])
+  // ٥ - باكج جورجيا القصيرة (caucasusPackages[1])
   caucasusPackages[1],
-  // ١٠ - باكج جورجيا الشاملة (caucasusPackages[2])
+  // ٥ - باكج جورجيا الشاملة (caucasusPackages[2])
   caucasusPackages[2],
-  // ١١ - باكج أرمينيا (caucasusPackages[3])
+  // ٥ - باكج أرمينيا (caucasusPackages[3])
   caucasusPackages[3],
-  // ١٢ - باكج صربيا (balkanPackages[2])
+  // ٥ - باكج صربيا (balkanPackages[2])
   balkanPackages[2],
-  // ١٣ - باكج البانيا (balkanPackages[1])
+  // ٥ - باكج البانيا (balkanPackages[1])
   balkanPackages[1],
-  // ١٤ - باكج قبرص (europePackages[0])
+  // ٥ - باكج قبرص (europePackages[0])
   europePackages[0],
-  // ١٥ - باكج اليونان (africaPackages[3])
+  // ٥ - باكج اليونان (africaPackages[3])
   africaPackages[3],
   // الباقات المتبقية بنفس الترتيب السابق (مع تجنب تكرار الباقات في الأعلى)
   ...malaysiaPackages,
