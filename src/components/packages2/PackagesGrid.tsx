@@ -39,11 +39,6 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
     pkg.destinations.some(d => ["طربزون", "إسطنبول", "بورصة"].includes(d))
   );
   
-  const bosniaPackages = packages.filter(pkg => 
-    pkg.title.includes("البوسنة") || 
-    pkg.destinations.some(d => ["سراييفو", "موستار"].includes(d))
-  );
-  
   const azerbaijanPackages = packages.filter(pkg => 
     pkg.title.includes("أذربيجان") || 
     pkg.destinations.some(d => ["باكو", "قبالا"].includes(d))
@@ -64,9 +59,9 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
     pkg.destinations.some(d => ["كوالالمبور", "بينانغ"].includes(d))
   );
 
+  // All other packages including Bosnia and Singapore
   const otherPackages = packages.filter(pkg => 
     !turkeyPackages.includes(pkg) &&
-    !bosniaPackages.includes(pkg) &&
     !azerbaijanPackages.includes(pkg) &&
     !georgiaPackages.includes(pkg) &&
     !thailandPackages.includes(pkg) &&
@@ -101,7 +96,6 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
   return (
     <div className="space-y-8">
       {renderPackageSection("باقات تركيا", turkeyPackages)}
-      {renderPackageSection("باقات البوسنة والهرسك", bosniaPackages)}
       {renderPackageSection("باقات أذربيجان", azerbaijanPackages)}
       {renderPackageSection("باقات جورجيا", georgiaPackages)}
       {renderPackageSection("باقات تايلاند", thailandPackages)}
