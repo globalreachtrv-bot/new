@@ -1,3 +1,4 @@
+
 import { createRoot } from 'react-dom/client'
 import { StrictMode } from 'react'
 import App from './App.tsx'
@@ -24,6 +25,12 @@ console.log('Cleared react-router-location from localStorage');
 
 // Add event listener to detect when new versions are available
 window.addEventListener('load', () => {
+  // Special handling for direct URL access - make sure React Router handles it correctly
+  if (window.directUrlAccess) {
+    console.log('Handling direct URL access in main.tsx:', window.directUrlAccess);
+    // The app will read this from window.directUrlAccess
+  }
+  
   // Handle initial path recovery for direct URL access
   const initialPath = sessionStorage.getItem('initialPath');
   if (initialPath) {
@@ -90,7 +97,7 @@ window.addEventListener('load', () => {
           if (currentVersion && 
               retrievedVersion && 
               retrievedVersion !== currentVersion.trim() &&
-              retrievedVersion !== '1.5.7') { // Compare with expected version
+              retrievedVersion !== '1.5.8') { // Compare with expected version
             console.log('New version detected, reloading...');
             window.location.reload();
           }
@@ -187,6 +194,34 @@ versionElement.style.display = 'none';
 versionElement.textContent = timestamp.toString();
 document.body.appendChild(versionElement);
 console.log('Version element added to DOM');
+
+// Add a special handler to detect and fix deep navigation issues
+window.addEventListener('DOMContentLoaded', () => {
+  // Check if we're on a direct URL
+  if (window.location.pathname !== '/' && !document.referrer) {
+    console.log('SPA: Initial direct URL navigation detected');
+    
+    // Force the router to recognize the current URL
+    const event = new CustomEvent('spa-direct-navigation', {
+      detail: {
+        path: window.location.pathname,
+        search: window.location.search,
+        hash: window.location.hash
+      }
+    });
+    window.dispatchEvent(event);
+  }
+});
+
+// Update version.txt
+fetch('/version.txt')
+  .then(response => response.text())
+  .then(version => {
+    console.log('Current version from version.txt:', version.trim());
+  })
+  .catch(err => {
+    console.warn('Could not fetch version.txt:', err);
+  });
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

@@ -15,7 +15,7 @@
     <meta http-equiv="Expires" content="0">
     <meta http-equiv="Clear-Site-Data" content="cache">
     <!-- Version header for cache busting -->
-    <meta name="app-version" content="1.5.7">
+    <meta name="app-version" content="1.5.8">
   </head>
   <body>
     <div id="root"></div>
@@ -101,6 +101,17 @@
             lastPathname = currentPath;
           }
         }, 500);
+        
+        // Special handling for direct URL access to deep routes
+        if (window.location.pathname !== '/' && !document.referrer) {
+          console.log('Direct URL access detected to path:', window.location.pathname);
+          // Set flag for the React app to handle this special case
+          window.directUrlAccess = {
+            path: window.location.pathname,
+            search: window.location.search,
+            hash: window.location.hash
+          };
+        }
       })();
     </script>
   </body>
