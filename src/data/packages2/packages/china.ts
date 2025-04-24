@@ -14,7 +14,7 @@ export const chinaPackage: PackageItem = {
     "شامل الضريبة"
   ],
   price: "8,500 ريال",
-  image: "/lovable-uploads/c1c9c9c9-c9c9-c9c9-c9c9-c9c9c9c9c9c9.png",
+  image: "/lovable-uploads/a0db027b-6bf0-4b73-a3d3-8047b6b1aacc.png",
   destinations: ["بكين", "شنغهاي"],
   duration: "10 أيام",
   highlights: [
