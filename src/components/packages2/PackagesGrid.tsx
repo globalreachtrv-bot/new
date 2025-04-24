@@ -1,4 +1,3 @@
-
 import { PackageItem } from "@/data/packages2/index";
 import { PackageCard } from "./PackageCard";
 import { motion } from "framer-motion";
@@ -15,7 +14,7 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
   useEffect(() => {
     // Debug log to verify packages
     console.log("PackagesGrid received packages:", packages);
-    console.log("Thailand packages included:", packages.filter(p => p.title.includes("تايلاند")).length);
+    console.log("Vietnam packages included:", packages.filter(p => p.title.includes("فيتنام")).length);
   }, [packages]);
 
   const handlePackageClick = (pkg: PackageItem) => {
@@ -35,21 +34,47 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
     }
   };
 
+  // Group packages by type (Vietnam vs others)
+  const vietnamPackages = packages.filter(pkg => pkg.title.toLowerCase().includes("فيتنام"));
+  const otherPackages = packages.filter(pkg => !pkg.title.toLowerCase().includes("فيتنام"));
+
   return (
-    <motion.div
-      variants={container}
-      initial="hidden"
-      animate="show"
-      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-    >
-      {packages.map((pkg, index) => (
-        <PackageCard 
-          key={`${pkg.id}-${index}`}
-          package={pkg} 
-          onClick={() => handlePackageClick(pkg)}
-          isSelected={selectedPackage?.id === pkg.id}
-        />
-      ))}
-    </motion.div>
+    <div className="space-y-8">
+      {/* Vietnam packages row */}
+      {vietnamPackages.length > 0 && (
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
+          {vietnamPackages.map((pkg, index) => (
+            <PackageCard 
+              key={`${pkg.id}-${index}`}
+              package={pkg} 
+              onClick={() => handlePackageClick(pkg)}
+              isSelected={selectedPackage?.id === pkg.id}
+            />
+          ))}
+        </motion.div>
+      )}
+
+      {/* Other packages grid */}
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+      >
+        {otherPackages.map((pkg, index) => (
+          <PackageCard 
+            key={`${pkg.id}-${index}`}
+            package={pkg} 
+            onClick={() => handlePackageClick(pkg)}
+            isSelected={selectedPackage?.id === pkg.id}
+          />
+        ))}
+      </motion.div>
+    </div>
   );
 };
