@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -16,6 +15,7 @@ import { azerbaijanPackages } from "./azerbaijanPackages";
 
 // ترتيب خاص حسب طلبك لصفحة الباقات
 export const packagesData: PackageItem[] = [
+  ...thaiPackages, // Group all Thailand packages together
   // ١ - باكج تركيا - طربزون (eastEuropePackages[0])
   eastEuropePackages[0],
   // ٢ - باكج تركيا (إسطنبول - بورصة) (turkishPackages[0])
@@ -47,7 +47,6 @@ export const packagesData: PackageItem[] = [
   // ١٥ - باكج اليونان (africaPackages[3])
   africaPackages[3],
   // الباقات المتبقية بنفس الترتيب السابق (مع تجنب تكرار الباقات في الأعلى)
-  ...thaiPackages,
   ...malaysiaPackages,
   ...eastEuropePackages.filter((_, i) => i !== 0), // تجنب تكرار طربزون
   ...azerbaijanPackages.slice(1), // تجنب تكرار باكج اذربيجان الأول
