@@ -14,7 +14,7 @@ export const philippinesPackage: PackageItem = {
     "شامل الضريبة"
   ],
   price: "6,400 ريال",
-  image: "/lovable-uploads/b1444796-9bb5-4d6a-994f-2535bec380a8.png",
+  image: "/lovable-uploads/b1467ff6-7678-40f6-9839-ef51c4c6c91e.png",
   destinations: ["مانيلا", "بوراكاي"],
   duration: "8 أيام",
   highlights: [
