@@ -15,38 +15,16 @@ import { azerbaijanPackages } from "./azerbaijanPackages";
 
 // ترتيب خاص حسب طلبك لصفحة الباقات
 export const packagesData: PackageItem[] = [
-  ...thaiPackages, // Group all Thailand packages together
-  // ١ - باكج تركيا - طربزون (eastEuropePackages[0])
-  eastEuropePackages[0],
-  // ٢ - باكج تركيا (إسطنبول - بورصة) (turkishPackages[0])
-  turkishPackages[0],
-  // ٣ - باكج شمال تركيا (turkishPackages[1])
-  turkishPackages[1],
-  // ٤ - باكج تركيا (اسطنبول) (europePackages[7])
-  europePackages[7],
-  // ٥ - باكج اذربيجان (caucasusPackages[0])
-  caucasusPackages[0],
-  // ٥ - باكج اذربيجان (من azerbaijanPackages[0])
-  azerbaijanPackages[0],
-  // ٥ - باكج اذربيجان (باكو) (europePackages[9])
-  europePackages[9],
-  // ٥ - باكج البوسنة والهرسك (balkanPackages[0])
-  balkanPackages[0],
-  // ٥ - باكج جورجيا القصيرة (caucasusPackages[1])
-  caucasusPackages[1],
-  // ٥ - باكج جورجيا الشاملة (caucasusPackages[2])
-  caucasusPackages[2],
-  // ٥ - باكج أرمينيا (caucasusPackages[3])
-  caucasusPackages[3],
-  // ٥ - باكج صربيا (balkanPackages[2])
-  balkanPackages[2],
-  // ٥ - باكج البانيا (balkanPackages[1])
-  balkanPackages[1],
-  // ٥ - باكج قبرص (europePackages[0])
-  europePackages[0],
-  // ٥ - باكج اليونان (africaPackages[3])
-  africaPackages[3],
-  // الباقات المتبقية بنفس الترتيب السابق (مع تجنب تكرار الباقات في الأعلى)
+  ...thaiPackages, // Thailand packages first
+  eastEuropePackages[0], // Trabzon package
+  turkishPackages[0], // Istanbul-Bursa package
+  turkishPackages[1], // North Turkey package
+  europePackages[7], // Istanbul package
+  caucasusPackages[0], // Azerbaijan package
+  azerbaijanPackages[0], // Another Azerbaijan package
+  europePackages[9], // Baku package
+  balkanPackages[0], // First Bosnia package
+  balkanPackages[1], // New Bosnia package (just added)
   ...malaysiaPackages,
   ...eastEuropePackages.filter((_, i) => i !== 0), // تجنب تكرار طربزون
   ...azerbaijanPackages.slice(1), // تجنب تكرار باكج اذربيجان الأول
