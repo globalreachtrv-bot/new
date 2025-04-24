@@ -33,54 +33,17 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
     }
   };
 
-  // Group packages by regions
-  const turkeyPackages = packages.filter(pkg => 
-    pkg.title.toLowerCase().includes("تركيا") || 
-    pkg.destinations.some(d => ["طربزون", "إسطنبول", "بورصة"].includes(d))
-  );
-  
-  const azerbaijanPackages = packages.filter(pkg => 
-    pkg.title.includes("أذربيجان") || 
-    pkg.destinations.some(d => ["باكو", "قبالا"].includes(d))
-  );
-  
-  const georgiaPackages = packages.filter(pkg => 
-    pkg.title.includes("جورجيا") || 
-    pkg.destinations.some(d => ["تبليسي", "باتومي"].includes(d))
-  );
-
-  const thailandPackages = packages.filter(pkg => 
-    pkg.title.includes("تايلاند") || 
-    pkg.destinations.some(d => d.includes("تايلاند"))
-  );
-
-  const malaysiaPackages = packages.filter(pkg => 
-    pkg.title.includes("ماليزيا") || 
-    pkg.destinations.some(d => ["كوالالمبور", "بينانغ"].includes(d))
-  );
-
-  // All other packages including Bosnia and Singapore
-  const otherPackages = packages.filter(pkg => 
-    !turkeyPackages.includes(pkg) &&
-    !azerbaijanPackages.includes(pkg) &&
-    !georgiaPackages.includes(pkg) &&
-    !thailandPackages.includes(pkg) &&
-    !malaysiaPackages.includes(pkg)
-  );
-
-  const renderPackageSection = (title: string, packagesGroup: PackageItem[]) => {
-    if (packagesGroup.length === 0) return null;
-    
-    return (
+  return (
+    <div className="space-y-8">
       <div className="mb-12">
-        <h2 className="text-2xl font-bold text-white mb-6 font-tajawal">{title}</h2>
+        <h2 className="text-2xl font-bold text-white mb-6 font-tajawal">باقات متنوعة</h2>
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          {packagesGroup.map((pkg, index) => (
+          {packages.map((pkg, index) => (
             <PackageCard 
               key={`${pkg.id}-${index}`}
               package={pkg} 
@@ -90,17 +53,6 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
           ))}
         </motion.div>
       </div>
-    );
-  };
-
-  return (
-    <div className="space-y-8">
-      {renderPackageSection("باقات تركيا", turkeyPackages)}
-      {renderPackageSection("باقات أذربيجان", azerbaijanPackages)}
-      {renderPackageSection("باقات جورجيا", georgiaPackages)}
-      {renderPackageSection("باقات تايلاند", thailandPackages)}
-      {renderPackageSection("باقات ماليزيا", malaysiaPackages)}
-      {renderPackageSection("باقات أخرى", otherPackages)}
     </div>
   );
 };
