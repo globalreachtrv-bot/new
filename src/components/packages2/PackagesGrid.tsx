@@ -2,7 +2,7 @@
 import { PackageItem } from "@/data/packages2/index";
 import { PackageCard } from "./PackageCard";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface PackagesGridProps {
   packages: PackageItem[];
@@ -11,6 +11,12 @@ interface PackagesGridProps {
 
 export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) => {
   const [selectedPackage, setSelectedPackage] = useState<PackageItem | null>(null);
+
+  useEffect(() => {
+    // Debug log to verify packages
+    console.log("PackagesGrid received packages:", packages);
+    console.log("Thailand packages included:", packages.filter(p => p.title.includes("تايلاند")).length);
+  }, [packages]);
 
   const handlePackageClick = (pkg: PackageItem) => {
     setSelectedPackage(pkg);
