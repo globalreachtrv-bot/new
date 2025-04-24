@@ -14,7 +14,7 @@ export const uzbekistanPackage: PackageItem = {
     "شامل الضريبة"
   ],
   price: "6,800 ريال",
-  image: "/lovable-uploads/d1d1d1d1-d1d1-d1d1-d1d1-d1d1d1d1d1d1.png",
+  image: "/lovable-uploads/b9240717-246a-4354-b3b9-1c7c39377db0.png",
   destinations: ["طشقند", "سمرقند", "بخارى"],
   duration: "8 أيام",
   highlights: [
