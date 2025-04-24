@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -24,13 +25,13 @@ export const packagesData: PackageItem[] = [
   azerbaijanPackages[0], // Another Azerbaijan package
   europePackages[9], // Baku package
   balkanPackages[0], // First Bosnia package
-  balkanPackages[1], // New Bosnia package (just added)
+  balkanPackages[1], // Second Bosnia package (just added)
   ...malaysiaPackages,
   ...eastEuropePackages.filter((_, i) => i !== 0), // تجنب تكرار طربزون
   ...azerbaijanPackages.slice(1), // تجنب تكرار باكج اذربيجان الأول
   // ...turkishPackages, // تم اختيار ما نحتاجه أعلاه
-  // ...balkanPackages,
-  // ...caucasusPackages,
+  ...balkanPackages.slice(2), // Include remaining Balkan packages
+  ...caucasusPackages,
   ...asiaPackages,
   ...africaPackages.filter((_, i) => i !== 3), // تجنب تكرار اليونان
   ...europePackages.filter((_, i) => ![0,7,9].includes(i)), // تجنب تكرار قبرص واسطنبول واذربيجان (باكو)
