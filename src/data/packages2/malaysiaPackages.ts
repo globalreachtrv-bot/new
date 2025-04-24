@@ -1,7 +1,6 @@
 
 import { PackageItem } from "./types";
 
-// Define Malaysia package
 export const malaysiaPackage: PackageItem = {
   id: 523,
   title: "باكج ماليزيا",
@@ -29,6 +28,34 @@ export const malaysiaPackage: PackageItem = {
   ]
 };
 
+export const malaysiaPackage2: PackageItem = {
+  id: 524,
+  title: "باكج ماليزيا 2",
+  description: [
+    "سلانغور - بينانغ - لانكاوي - كوالالمبور",
+    "11 يوم و 10 ليالي",
+    "فنادق 5 نجوم",
+    "فندق ومنتجع صنواي",
+    "فندق دبل تري ريزورت باي هيلتون بينانغ",
+    "منتجع برجايا لانكاوي",
+    "فندق ومنتجع بولمان كوالالمبور سيتي سنتر",
+    "وجبة إفطار لشخصين",
+    "خدمة الاستقبال والتوصيل",
+    "تذاكر طيران داخلية"
+  ],
+  price: "10,580 ريال",
+  image: "/lovable-uploads/72790efe-6690-412f-9fa0-62c004cc2383.png",
+  destinations: ["سلانغور", "بينانغ", "لانكاوي", "كوالالمبور"],
+  duration: "11 يوم",
+  highlights: [
+    "فنادق 5 نجوم",
+    "إفطار لشخصين",
+    "طيران داخلي",
+    "استقبال وتوصيل"
+  ]
+};
+
 export const malaysiaPackages = [
-  malaysiaPackage
+  malaysiaPackage,
+  malaysiaPackage2
 ];
