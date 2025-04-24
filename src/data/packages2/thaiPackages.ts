@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 
 // Thailand package 3 (new luxury package)
