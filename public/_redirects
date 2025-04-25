@@ -23,15 +23,15 @@
   Cache-Control: no-cache, no-store, must-revalidate
 
 # Explicitly handle problematic routes
-/package /index.html 200
-/visas /index.html 200
-/cars /index.html 200
-/contact-us /index.html 200
-/cairo-hotels /index.html 200
-/paris-offer /index.html 200
-/london-tour /index.html 200
-/moscow-offers /index.html 200
-/about-us /index.html 200
-/mauritius-magic /index.html 200
-/thailand-packages /index.html 200
-/malaysia-packages /index.html 200
+/package /index.html 200!
+/visas /index.html 200!
+/cars /index.html 200!
+/contact-us /index.html 200!
+/cairo-hotels /index.html 200!
+/paris-offer /index.html 200!
+/london-tour /index.html 200!
+/moscow-offers /index.html 200!
+/about-us /index.html 200!
+/mauritius-magic /index.html 200!
+/thailand-packages /index.html 200!
+/malaysia-packages /index.html 200!

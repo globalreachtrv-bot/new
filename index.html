@@ -15,7 +15,7 @@
     <meta http-equiv="Expires" content="0">
     <meta http-equiv="Clear-Site-Data" content="cache">
     <!-- Version header for cache busting -->
-    <meta name="app-version" content="1.5.8">
+    <meta name="app-version" content="1.5.9">
   </head>
   <body>
     <div id="root"></div>
@@ -30,9 +30,36 @@
         
         // Save current URL before any 404 handling for history API
         var currentPath = window.location.pathname;
+        console.log('Current path detected:', currentPath);
+        
         if (currentPath !== '/' && !sessionStorage.getItem('initialPath')) {
           sessionStorage.setItem('initialPath', currentPath);
           console.log('Saved initial path:', currentPath);
+          
+          // Special handling for direct navigation to key routes
+          if (currentPath === '/package' || 
+              currentPath === '/cars' || 
+              currentPath === '/contact-us' ||
+              currentPath === '/visas' ||
+              currentPath === '/cairo-hotels' ||
+              currentPath === '/paris-offer' ||
+              currentPath === '/london-tour' ||
+              currentPath === '/moscow-offers' ||
+              currentPath === '/about-us' ||
+              currentPath === '/mauritius-magic' ||
+              currentPath === '/thailand-packages' ||
+              currentPath === '/malaysia-packages') {
+            console.log('Critical route detected:', currentPath);
+            
+            // Create a special event for the React app to handle
+            setTimeout(function() {
+              var event = new CustomEvent('spa-direct-navigation', {
+                detail: { path: currentPath }
+              });
+              window.dispatchEvent(event);
+              console.log('Direct navigation event dispatched for:', currentPath);
+            }, 500);
+          }
         }
         
         // Handle redirect from session storage
@@ -50,12 +77,6 @@
           origin: window.location.origin
         });
         
-        // Fix base path issues
-        var base = document.querySelector('base');
-        if (base && base.getAttribute('href') !== '/') {
-          console.log('Detected non-root base path:', base.getAttribute('href'));
-        }
-        
         // Create a global function for fixing 404s during navigation
         window.handleRouteError = function(path) {
           console.log('Handling route error for:', path);
@@ -72,22 +93,6 @@
           return cleanPath;
         };
         
-        // Don't auto-reload or refresh after page load errors
-        window.addEventListener('error', function(event) {
-          if (event.target && (event.target.tagName === 'LINK' || event.target.tagName === 'SCRIPT')) {
-            console.error('Resource error:', event);
-            event.preventDefault();
-            return false;
-          }
-        }, true);
-        
-        // Handle 404/navigation errors more gracefully
-        window.addEventListener('unhandledrejection', function(event) {
-          console.warn('Unhandled rejection:', event.reason);
-          // Don't reload automatically on errors
-          event.preventDefault();
-        });
-
         // Add route change detection to help debug 404 issues
         let lastPathname = window.location.pathname;
         setInterval(function() {
@@ -102,14 +107,18 @@
           }
         }, 500);
         
-        // Special handling for direct URL access to deep routes
-        if (window.location.pathname !== '/' && !document.referrer) {
-          console.log('Direct URL access detected to path:', window.location.pathname);
+        // Special verification for direct URL access
+        if (window.location.pathname !== '/' && !document.referrer.includes(window.location.host)) {
+          console.log('⚠️ Direct URL access detected to:', window.location.pathname);
+          document.body.setAttribute('data-direct-access', 'true');
+          document.body.setAttribute('data-path', window.location.pathname);
+          
           // Set flag for the React app to handle this special case
           window.directUrlAccess = {
             path: window.location.pathname,
             search: window.location.search,
-            hash: window.location.hash
+            hash: window.location.hash,
+            timestamp: new Date().toISOString()
           };
         }
       })();

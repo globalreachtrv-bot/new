@@ -25,62 +25,62 @@
       "headers": { "cache-control": "public, max-age=86400" }
     },
     {
-      "src": "^/package",
+      "src": "^/package/?$",
       "dest": "/index.html",
       "status": 200
     },
     {
-      "src": "^/contact-us",
+      "src": "^/contact-us/?$",
       "dest": "/index.html",
       "status": 200
     },
     {
-      "src": "^/visas",
+      "src": "^/visas/?$",
       "dest": "/index.html",
       "status": 200
     },
     {
-      "src": "^/cars",
+      "src": "^/cars/?$",
       "dest": "/index.html",
       "status": 200
     },
     {
-      "src": "^/cairo-hotels",
+      "src": "^/cairo-hotels/?$",
       "dest": "/index.html",
       "status": 200
     },
     {
-      "src": "^/paris-offer",
+      "src": "^/paris-offer/?$",
       "dest": "/index.html",
       "status": 200
     },
     {
-      "src": "^/london-tour",
+      "src": "^/london-tour/?$",
       "dest": "/index.html",
       "status": 200
     },
     {
-      "src": "^/moscow-offers",
+      "src": "^/moscow-offers/?$",
       "dest": "/index.html",
       "status": 200
     },
     {
-      "src": "^/about-us",
+      "src": "^/about-us/?$",
       "dest": "/index.html",
       "status": 200
     },
     {
-      "src": "^/mauritius-magic",
+      "src": "^/mauritius-magic/?$",
       "dest": "/index.html",
       "status": 200
     },
     {
-      "src": "^/thailand-packages",
+      "src": "^/thailand-packages/?$",
       "dest": "/index.html",
       "status": 200
     },
     {
-      "src": "^/malaysia-packages",
+      "src": "^/malaysia-packages/?$",
       "dest": "/index.html",
       "status": 200
     },
@@ -116,5 +116,8 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
