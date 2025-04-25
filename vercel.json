@@ -1,0 +1,120 @@
+
+{
+  "version": 2,
+  "routes": [
+    {
+      "src": "^/static/(.*)",
+      "dest": "/static/$1"
+    },
+    {
+      "src": "^/assets/(.*)",
+      "dest": "/assets/$1"
+    },
+    {
+      "src": "^/lovable-uploads/(.*)",
+      "dest": "/lovable-uploads/$1"
+    },
+    {
+      "src": "^/version.txt",
+      "dest": "/version.txt",
+      "headers": { "cache-control": "no-cache, no-store, must-revalidate" }
+    },
+    {
+      "src": "^/(.*\\.(js|css|png|jpg|jpeg|gif|ico|json|svg|woff|woff2|ttf|eot))$",
+      "dest": "/$1",
+      "headers": { "cache-control": "public, max-age=86400" }
+    },
+    {
+      "src": "^/package",
+      "dest": "/index.html",
+      "status": 200
+    },
+    {
+      "src": "^/contact-us",
+      "dest": "/index.html",
+      "status": 200
+    },
+    {
+      "src": "^/visas",
+      "dest": "/index.html",
+      "status": 200
+    },
+    {
+      "src": "^/cars",
+      "dest": "/index.html",
+      "status": 200
+    },
+    {
+      "src": "^/cairo-hotels",
+      "dest": "/index.html",
+      "status": 200
+    },
+    {
+      "src": "^/paris-offer",
+      "dest": "/index.html",
+      "status": 200
+    },
+    {
+      "src": "^/london-tour",
+      "dest": "/index.html",
+      "status": 200
+    },
+    {
+      "src": "^/moscow-offers",
+      "dest": "/index.html",
+      "status": 200
+    },
+    {
+      "src": "^/about-us",
+      "dest": "/index.html",
+      "status": 200
+    },
+    {
+      "src": "^/mauritius-magic",
+      "dest": "/index.html",
+      "status": 200
+    },
+    {
+      "src": "^/thailand-packages",
+      "dest": "/index.html",
+      "status": 200
+    },
+    {
+      "src": "^/malaysia-packages",
+      "dest": "/index.html",
+      "status": 200
+    },
+    {
+      "src": ".*",
+      "dest": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    }
+  ]
+}

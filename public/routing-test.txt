@@ -1,0 +1,3 @@
+
+If you can see this file directly, static file serving is working correctly.
+SPA routing should be working if you can access /package, /cars, etc. directly.
