@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 
 export const malaysiaPackage: PackageItem = {
@@ -55,7 +54,36 @@ export const malaysiaPackage2: PackageItem = {
   ]
 };
 
+export const malaysiaPackage3: PackageItem = {
+  id: 525,
+  title: "باكج ماليزيا 3",
+  description: [
+    "سيلانجور - بينانج - لانكاوي - مرتفعات جينتنج - كوالالمبور",
+    "14 يوم",
+    "فنادق 5 نجوم",
+    "فندق ومنتجع صنواي",
+    "فندق هارد روك بينانج",
+    "منتجع هوليداي فيلا ريزورت آند بيتش كلوب لانكاوي",
+    "فندق جراند أيون ديليمن",
+    "كابري باي فريزر بوكيت بينتانج",
+    "الإفطار لشخصين",
+    "خدمة الاستقبال والتوصيل",
+    "تذاكر طيران داخلية"
+  ],
+  price: "13580 ريال",
+  image: "/lovable-uploads/ea3a39cc-4a11-494b-8a44-bc9f4f929e2e.png",
+  destinations: ["سيلانجور", "بينانج", "لانكاوي", "مرتفعات جينتنج", "كوالالمبور"],
+  duration: "14 يوم",
+  highlights: [
+    "فنادق 5 نجوم",
+    "إفطار لشخصين",
+    "طيران داخلي",
+    "استقبال وتوصيل"
+  ]
+};
+
 export const malaysiaPackages = [
   malaysiaPackage,
-  malaysiaPackage2
+  malaysiaPackage2,
+  malaysiaPackage3
 ];
