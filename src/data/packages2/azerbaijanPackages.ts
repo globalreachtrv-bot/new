@@ -1,10 +1,9 @@
-
 import { PackageItem } from "./types";
 
 // بطاقة باكج اذربيجان الجديدة
 export const azerbaijanPackage: PackageItem = {
   id: 526,
-  title: "باكج اذربيجان",
+  title: "2باكج اذربيجان",
   description: [
     "تفاصيل الباقة",
     "8 أيام",
