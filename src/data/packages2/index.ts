@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -47,6 +48,7 @@ export const packagesData: PackageItem[] = [
   ...ethiopiaPackages,
   ...salalahPackages,
   ...ukrainePackages,
+  ...englandScotlandPackages,
 ];
 
 // For backward compatibility, export packages as an alias

@@ -36,6 +36,7 @@ import AdminHome from "./pages/AdminHome";
 import NotFound from "./pages/NotFound";
 import ItalyCruise from "./pages/ItalyCruise";
 import BarcelonaCruise from "./pages/BarcelonaCruise";
+import EnglandScotlandPackages from "./pages/EnglandScotlandPackages";
 
 // Enhanced RouteLogger component
 const RouteLogger = () => {
@@ -113,7 +114,7 @@ function App() {
   document.documentElement.lang = 'ar';
   
   useEffect(() => {
-    console.log("App version:", "1.5.8");
+    console.log("App version:", "1.6.0");
     console.log("Environment:", process.env.NODE_ENV);
     console.log("Base URL:", document.querySelector('base')?.getAttribute('href') || '/');
     
@@ -159,12 +160,14 @@ function App() {
             <Route path="/featured-hotels" element={<FeaturedHotels />} />
             <Route path="/italy-cruise" element={<ItalyCruise />} />
             <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
+            <Route path="/england-scotland-packages" element={<EnglandScotlandPackages />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/admin/home" element={<AdminHome />} />
             
             {/* Special redirect routes for common issues */}
             <Route path="/packages" element={<Navigate to="/package" replace />} />
             <Route path="/contact" element={<Navigate to="/contact-us" replace />} />
+            <Route path="/england-scotland" element={<Navigate to="/england-scotland-packages" replace />} />
             
             {/* Catch-all route */}
             <Route path="*" element={<NotFound />} />
