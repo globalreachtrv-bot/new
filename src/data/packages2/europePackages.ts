@@ -1,7 +1,8 @@
-
 import { PackageItem } from "./types";
+import { englandScotlandPackages } from "./packages/england-scotland";
 
 export const europePackages: PackageItem[] = [
+  ...englandScotlandPackages,
   {
     id: 1,
     title: "باكج قبرص",

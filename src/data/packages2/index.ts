@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -13,6 +12,7 @@ import { thaiPackages } from "./thaiPackages";
 import { malaysiaPackages } from "./malaysiaPackages";
 import { eastEuropePackages } from "./eastEuropePackages";
 import { azerbaijanPackages } from "./azerbaijanPackages";
+import { englandScotlandPackages } from "./packages/england-scotland";
 
 // ترتيب خاص حسب طلبك لصفحة الباقات
 export const packagesData: PackageItem[] = [
@@ -60,5 +60,6 @@ export {
   thaiPackages,
   malaysiaPackages,
   eastEuropePackages,
-  azerbaijanPackages
+  azerbaijanPackages,
+  englandScotlandPackages
 };
