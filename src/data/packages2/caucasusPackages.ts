@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 import { createPackage, resetIdCounter } from "./utils";
 
@@ -6,7 +7,7 @@ resetIdCounter();
 
 export const caucasusPackages: PackageItem[] = [
   createPackage(
-    "باكج أذربيجان",
+    "1 باكج أذربيجان",
     [
       "7 أيام",
       "شامل استقبال وتوديع",
