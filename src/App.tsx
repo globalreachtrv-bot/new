@@ -1,4 +1,3 @@
-
 import { createContext, useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useNavigate, Navigate } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster";
@@ -37,8 +36,8 @@ import NotFound from "./pages/NotFound";
 import ItalyCruise from "./pages/ItalyCruise";
 import BarcelonaCruise from "./pages/BarcelonaCruise";
 import EnglandScotlandPackages from "./pages/EnglandScotlandPackages";
+import GeorgiaPackages from "./pages/GeorgiaPackages";
 
-// Enhanced RouteLogger component
 const RouteLogger = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -52,14 +51,10 @@ const RouteLogger = () => {
       timestamp: new Date().toISOString(),
     });
     
-    // Handle direct URL navigation
     if (window.directUrlAccess && window.directUrlAccess.path === location.pathname) {
-      // We've matched the direct URL, clear the flag
-      console.log("Handling direct URL access in RouteLogger:", window.directUrlAccess);
       window.directUrlAccess = null;
     }
     
-    // Listen for the custom event for direct navigation
     const handleDirectNavigation = (event: CustomEvent) => {
       console.log("Received spa-direct-navigation event:", event.detail);
       if (event.detail.path !== location.pathname) {
@@ -82,22 +77,18 @@ export const LanguageContext = createContext({
   setIsEnglish: (value: boolean) => {}
 });
 
-// Router guard component to handle direct navigation
 const RouterGuard = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
   const navigate = useNavigate();
   
   useEffect(() => {
-    // Check if we need to handle a deep link navigation
     if (location.pathname !== '/' && sessionStorage.getItem('directDeepLink') === location.pathname) {
-      // We've successfully navigated to the deep link, clear the session flag
       sessionStorage.removeItem('directDeepLink');
       toast.success("ناجح! تم التنقل إلى الصفحة المطلوبة", {
         duration: 3000,
       });
     }
     
-    // Capture direct navigation attempts to improve compatibility
     if (location.pathname !== '/' && !document.referrer) {
       sessionStorage.setItem('directDeepLink', location.pathname);
       console.log("Direct navigation detected to:", location.pathname);
@@ -118,7 +109,6 @@ function App() {
     console.log("Environment:", process.env.NODE_ENV);
     console.log("Base URL:", document.querySelector('base')?.getAttribute('href') || '/');
     
-    // Handle direct URL access from the window object set in index.html
     if (window.directUrlAccess) {
       console.log("App detected direct URL access:", window.directUrlAccess);
     }
@@ -161,15 +151,15 @@ function App() {
             <Route path="/italy-cruise" element={<ItalyCruise />} />
             <Route path="/barcelona-cruise" element={<BarcelonaCruise />} />
             <Route path="/england-scotland-packages" element={<EnglandScotlandPackages />} />
+            <Route path="/georgia-packages" element={<GeorgiaPackages />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/admin/home" element={<AdminHome />} />
             
-            {/* Special redirect routes for common issues */}
             <Route path="/packages" element={<Navigate to="/package" replace />} />
             <Route path="/contact" element={<Navigate to="/contact-us" replace />} />
             <Route path="/england-scotland" element={<Navigate to="/england-scotland-packages" replace />} />
+            <Route path="/georgia" element={<Navigate to="/georgia-packages" replace />} />
             
-            {/* Catch-all route */}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </RouterGuard>
