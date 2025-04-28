@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 import { createPackage, resetIdCounter } from "./utils";
 
@@ -6,21 +7,28 @@ resetIdCounter();
 
 export const caucasusPackages: PackageItem[] = [
   createPackage(
-    "1 باكج أذربيجان",
+    "3 باكج اذربيجان",
     [
       "7 أيام",
       "شامل استقبال وتوديع",
-      "فندق ونتر لاند باكو",
-      "فندق قفقاز بلاس قبالا",
+      "Baku 5* Baku Marriott Hotel Boulevard - 1N",
+      "Gabala 5* Qafqaz Riverside Hotel -2N", 
+      "Baku 5* Baku Marriott Hotel Boulevard -3N",
       "وجبة فطور يومية",
       "جولات سياحية",
-      "مرشد سياحي"
+      "مرشد سياحي",
+      "شامل الضريبة"
     ],
-    "6400 ريال",
+    "6300 ريال",
     "/lovable-uploads/bd2fd0fe-20e0-442b-b379-359bce9b3045.png",
-    ["باكو", "قبالا"],
+    ["باكو", "جابالا"],
     "7 أيام",
-    ["مدينة باكو القديمة", "أبراج اللهب", "مركز حيدر علييف"]
+    [
+      "فنادق مميزة",
+      "جولات سياحية يومية", 
+      "مرشد سياحي",
+      "شامل استقبال وتوديع"
+    ]
   ),
   createPackage(
     "باكج جورجيا 2",
@@ -69,29 +77,5 @@ export const caucasusPackages: PackageItem[] = [
     ["يريفان"],
     "7 أيام",
     ["معبد غارني", "دير غيغارد", "ساحة الجمهورية"]
-  ),
-  createPackage(
-    "3 باكج اذربيجان",
-    [
-      "7 أيام",
-      "شامل استقبال وتوديع",
-      "Baku 5* Baku Marriott Hotel Boulevard - 1N",
-      "Gabala 5* Qafqaz Riverside Hotel -2N", 
-      "Baku 5* Baku Marriott Hotel Boulevard -3N",
-      "وجبة فطور يومية",
-      "جولات سياحية",
-      "مرشد سياحي",
-      "شامل الضريبة"
-    ],
-    "6300 ريال",
-    "/lovable-uploads/2eaea91a-53bb-470e-81cd-7fdf1d352304.png",
-    ["باكو", "جابالا"],
-    "7 أيام",
-    [
-      "فنادق مميزة",
-      "جولات سياحية يومية", 
-      "مرشد سياحي",
-      "شامل استقبال وتوديع"
-    ]
   )
 ];
