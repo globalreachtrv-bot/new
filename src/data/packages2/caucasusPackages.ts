@@ -1,8 +1,7 @@
-
 import { PackageItem } from "./types";
 import { createPackage, resetIdCounter } from "./utils";
 
-// Reset ID counter for packages
+// Reset ID counter for packages 
 resetIdCounter();
 
 export const caucasusPackages: PackageItem[] = [
@@ -70,5 +69,29 @@ export const caucasusPackages: PackageItem[] = [
     ["يريفان"],
     "7 أيام",
     ["معبد غارني", "دير غيغارد", "ساحة الجمهورية"]
+  ),
+  createPackage(
+    "3 باكج اذربيجان",
+    [
+      "7 أيام",
+      "شامل استقبال وتوديع",
+      "Baku 5* Baku Marriott Hotel Boulevard - 1N",
+      "Gabala 5* Qafqaz Riverside Hotel -2N", 
+      "Baku 5* Baku Marriott Hotel Boulevard -3N",
+      "وجبة فطور يومية",
+      "جولات سياحية",
+      "مرشد سياحي",
+      "شامل الضريبة"
+    ],
+    "6300 ريال",
+    "/lovable-uploads/2eaea91a-53bb-470e-81cd-7fdf1d352304.png",
+    ["باكو", "جابالا"],
+    "7 أيام",
+    [
+      "فنادق مميزة",
+      "جولات سياحية يومية", 
+      "مرشد سياحي",
+      "شامل استقبال وتوديع"
+    ]
   )
 ];
