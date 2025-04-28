@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -14,37 +13,39 @@ import { malaysiaPackages } from "./malaysiaPackages";
 import { eastEuropePackages } from "./eastEuropePackages";
 import { azerbaijanPackages } from "./azerbaijanPackages";
 import { englandScotlandPackages } from "./packages/england-scotland";
+import { georgiaPackage } from "./packages/georgia";
 
 // ترتيب خاص حسب طلبك لصفحة الباقات
 export const packagesData: PackageItem[] = [
-  ...thaiPackages, // Thailand packages first as requested
-  ...malaysiaPackages, // Malaysia packages second
-  turkishPackages[0], // Istanbul-Bursa package
-  turkishPackages[1], // North Turkey package
-  europePackages[7], // Istanbul package
-  caucasusPackages[0], // Azerbaijan package (Baku)
-  azerbaijanPackages[0], // Azerbaijan package
-  europePackages[9], // Another Azerbaijan package
-  balkanPackages[0], // First Bosnia package
-  balkanPackages[1], // Second Bosnia package
-  balkanPackages[2], // Albania package
-  asiaPackages[0], // Singapore package
-  asiaPackages[2], // Philippines package
-  asiaPackages[1], // China package
-  africaPackages[0], // Morocco package
-  africaPackages[1], // Tunisia package
-  africaPackages[2], // Algeria package
-  africaPackages[4], // South Africa package
-  europePackages[6], // Tanzania Safari package
-  europePackages[7], // Kenya Safari package
+  ...thaiPackages,
+  ...malaysiaPackages,
+  turkishPackages[0],
+  turkishPackages[1],
+  europePackages[7],
+  caucasusPackages[0],
+  azerbaijanPackages[0],
+  europePackages[9],
+  georgiaPackage,
+  balkanPackages[0],
+  balkanPackages[1],
+  balkanPackages[2],
+  asiaPackages[0],
+  asiaPackages[2],
+  asiaPackages[1],
+  africaPackages[0],
+  africaPackages[1],
+  africaPackages[2],
+  africaPackages[4],
+  europePackages[6],
+  europePackages[7],
   // Keep remaining packages
-  ...eastEuropePackages.filter((_, i) => i !== 0), // Avoid duplicating Trabzon
-  ...azerbaijanPackages.slice(1), // Avoid duplicating first Azerbaijan package
-  ...balkanPackages.slice(3), // Include remaining Balkan packages
-  ...caucasusPackages.slice(1), // Include remaining Caucasus packages
-  ...asiaPackages.slice(3), // Include remaining Asia packages
-  ...africaPackages.slice(5), // Include remaining Africa packages
-  ...europePackages.filter((_, i) => ![0,6,7,9].includes(i)), // Avoid duplicating packages
+  ...eastEuropePackages.filter((_, i) => i !== 0),
+  ...azerbaijanPackages.slice(1),
+  ...balkanPackages.slice(3),
+  ...caucasusPackages.slice(1),
+  ...asiaPackages.slice(3),
+  ...africaPackages.slice(5),
+  ...europePackages.filter((_, i) => ![0,6,7,9].includes(i)),
   ...ethiopiaPackages,
   ...salalahPackages,
   ...ukrainePackages,
