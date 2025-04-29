@@ -20,6 +20,28 @@ export const vietnamPackages: PackageItem[] = [
     destinations: ["هانوي", "خليج هالونغ", "دالات", "مدينة هو شي منه"],
     duration: "10 أيام",
     highlights: ["خليج هالونغ", "المدينة القديمة", "مدرجات الأرز", "الكهوف الطبيعية"]
+  },
+  {
+    id: 405,
+    title: "باكج فيتنام 2",
+    description: [
+      "10 ايام",
+      "شامل استقبال وتوديع",
+      "Oriental Suites Hotel & Spa",
+      "Aqua of the seas Cruise",
+      "RADISSON HOTEL",
+      "Paragon Saigon Hotel",
+      "شامل الافطار",
+      "شامل الفعاليات",
+      "شامل التنقلات مع مرشد سياحي",
+      "شامل التنقل بين المدن",
+      "شامل الضريبة"
+    ],
+    price: "11,250 ريال",
+    image: "/lovable-uploads/7e4f0ca8-bf79-4873-8c70-f115ce5d435e.png",
+    destinations: ["هانوي", "خليج هالونغ", "دانانغ", "هوي آن", "مدينة هو شي منه"],
+    duration: "10 أيام",
+    highlights: ["خليج هالونغ", "مدينة هوي آن التاريخية", "شواطئ دانانغ", "مدينة هو شي منه"]
   }
 ];
 
