@@ -90,11 +90,6 @@
       "status": 200
     },
     {
-      "src": "^/caucasus-packages/?$",
-      "dest": "/index.html",
-      "status": 200
-    },
-    {
       "src": ".*",
       "dest": "/index.html"
     }

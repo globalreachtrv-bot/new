@@ -21,8 +21,8 @@ import { portugalPackages } from "./packages/portugal";
 import { vietnamPackages } from "./packages/vietnam";
 
 // إصلاح استيراد sri lanka
-import sriLankaPackage from "./packages/srilanka";
-const sriLankaPackages = [sriLankaPackage];
+import { default as sriLankaPackage } from "./packages/srilanka";
+const sriLankaPackages = Array.isArray(sriLankaPackage) ? sriLankaPackage : [sriLankaPackage];
 
 // ترتيب خاص للباقات حسب المجموعات المطلوبة
 export const packagesData: PackageItem[] = [
