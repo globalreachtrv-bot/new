@@ -14,7 +14,7 @@ export const navbarContent: NavbarContent = {
       { name: "ماليزيا", link: "/malaysia-packages" }
     ],
     services: [
-      { name: "حجز طيران", description: "احجز رحلتك معنا" },
+      // Removed "حجز طيران" (Flight Booking) service
       { name: "خدمات التأشيرة", description: "احصل على تأشيرتك بسهولة", link: "/visas" },
       { name: "تأجير سيارات", description: "استأجر سيارة لرحلتك", link: "/cars" },
       { name: "حجز فنادق", description: "احجز إقامتك" },
@@ -38,7 +38,7 @@ export const navbarContent: NavbarContent = {
       { name: "ماليزيا", link: "/malaysia-packages" }
     ],
     services: [
-      { name: "حجز طيران", description: "احجز رحلتك معنا" },
+      // Removed "حجز طيران" (Flight Booking) service
       { name: "خدمات التأشيرة", description: "احصل على تأشيرتك بسهولة", link: "/visas" },
       { name: "تأجير سيارات", description: "استأجر سيارة لرحلتك", link: "/cars" },
       { name: "حجز فنادق", description: "احجز إقامتك" },
