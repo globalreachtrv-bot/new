@@ -1,13 +1,13 @@
-
 import { createRoot } from 'react-dom/client'
 import { StrictMode } from 'react'
 import App from './App.tsx'
 import './index.css'
 
-// Clear cache and version management
+// Clear cache and version management with unique timestamp
 const timestamp = new Date().getTime();
-localStorage.setItem('app_version', timestamp.toString());
-console.log('App initialized with version:', timestamp);
+const appVersion = `1.7.21-${timestamp}`;
+localStorage.setItem('app_version', appVersion);
+console.log('App initialized with version:', appVersion);
 
 // Force clear all caches on load to ensure fresh content
 if ('caches' in window) {
@@ -21,7 +21,8 @@ if ('caches' in window) {
 
 // Clear problematic localStorage items
 localStorage.removeItem('react-router-location');
-console.log('Cleared react-router-location from localStorage');
+localStorage.removeItem('app-package-data'); // Clear any cached package data
+console.log('Cleared potentially problematic items from localStorage');
 
 // Add event listener to detect when new versions are available
 window.addEventListener('load', () => {
@@ -48,8 +49,8 @@ window.addEventListener('load', () => {
     baseUrl: document.querySelector('base')?.getAttribute('href')
   });
 
-  // Check for new deployments only once every 5 minutes with robust error handling
-  const versionCheckInterval = 300000; // 5 minutes instead of 1 minute
+  // Check for new deployments with robust error handling
+  const versionCheckInterval = 60000; // Every minute
   let lastVersionCheck = Date.now();
   let consecutiveFailures = 0;
   
@@ -96,10 +97,21 @@ window.addEventListener('load', () => {
           // Only reload if we have a valid version and it's different
           if (currentVersion && 
               retrievedVersion && 
-              retrievedVersion !== currentVersion.trim() &&
-              retrievedVersion !== '1.5.8') { // Compare with expected version
+              retrievedVersion !== currentVersion.split('-')[0]) {
             console.log('New version detected, reloading...');
-            window.location.reload();
+            
+            // Clear caches before reload
+            if ('caches' in window) {
+              caches.keys().then(names => {
+                Promise.all(names.map(name => caches.delete(name)))
+                  .then(() => {
+                    console.log('All caches cleared before reload');
+                    window.location.reload();
+                  });
+              });
+            } else {
+              window.location.reload();
+            }
           }
         })
         .catch(err => {
@@ -112,8 +124,8 @@ window.addEventListener('load', () => {
           }
           // Continue operation even if version check fails
         });
-    }, Math.random() * 10000); // Random delay up to 10 seconds
-  }, 60000); // Check every minute, but respect the versionCheckInterval
+    }, Math.random() * 5000); // Random delay up to 5 seconds
+  }, versionCheckInterval);
 });
 
 // Add debugging for routing issues
@@ -191,7 +203,7 @@ window.normalizeRoute = function(path) {
 const versionElement = document.createElement('div');
 versionElement.id = 'app-version';
 versionElement.style.display = 'none';
-versionElement.textContent = timestamp.toString();
+versionElement.textContent = appVersion;
 document.body.appendChild(versionElement);
 console.log('Version element added to DOM');
 

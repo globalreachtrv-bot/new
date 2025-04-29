@@ -3,7 +3,7 @@ import { balkanPackages } from "./balkanPackages";
 import { caucasusPackages } from "./caucasusPackages";
 import { turkeyPackages } from "./turkeyPackages";
 import { africaPackages } from "./africaPackages";
-import { sriLankaPackages } from "./sriLankaPackages";
+// Removed sriLankaPackages import
 import { indiaPackages } from "./indiaPackages";
 import { vietnamPackages } from "./vietnamPackages";
 import { asiaPackages } from "./asiaPackages";
@@ -19,7 +19,7 @@ export const packagesData: PackageItem[] = [
   ...caucasusPackages,
   ...turkeyPackages,
   ...africaPackages,
-  ...sriLankaPackages,
+  // ...sriLankaPackages removed
   ...indiaPackages,
   ...vietnamPackages,
   ...asiaPackages,

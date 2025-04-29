@@ -1,5 +1,5 @@
 
-import { useContext, useState, useRef } from "react";
+import { useContext, useState, useRef, useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { LanguageContext } from "@/App";
 import { motion } from "framer-motion";
@@ -7,12 +7,34 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { PackagesGrid } from "@/components/packages2/PackagesGrid";
 import { packagesData, PackageItem } from "@/data/packages2/index";
 import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
+import { useToast } from "@/components/ui/use-toast";
 
 const Packages = () => {
   const { isEnglish } = useContext(LanguageContext);
   const [selectedPackage, setSelectedPackage] = useState<PackageItem | null>(null);
+  const [availablePackages, setAvailablePackages] = useState<PackageItem[]>([]);
   const bookingFormRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
+  const { toast } = useToast();
+  
+  useEffect(() => {
+    // Filter out any potential undefined or null packages
+    const validPackages = packagesData.filter(pkg => pkg && pkg.id);
+    setAvailablePackages(validPackages);
+    
+    console.log(`Loaded ${validPackages.length} valid packages`);
+    
+    // Show toast if available packages differ from raw data
+    if (validPackages.length !== packagesData.length) {
+      toast({
+        title: isEnglish ? "Notice" : "تنبيه",
+        description: isEnglish 
+          ? "Some package data could not be loaded" 
+          : "تعذر تحميل بعض بيانات الباقات",
+        variant: "default"
+      });
+    }
+  }, [isEnglish, toast]);
   
   const handlePackageSelect = (pkg: PackageItem) => {
     setSelectedPackage(pkg);
@@ -44,7 +66,7 @@ const Packages = () => {
             </p>
           </motion.div>
           
-          <PackagesGrid packages={packagesData} onPackageSelect={handlePackageSelect} />
+          <PackagesGrid packages={availablePackages} onPackageSelect={handlePackageSelect} />
           
           <div ref={bookingFormRef} className={`${isMobile ? 'mt-8' : 'mt-20'}`}>
             <Packages2BookingForm selectedPackage={selectedPackage} />
