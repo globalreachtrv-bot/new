@@ -31,12 +31,7 @@ export const hotelsContent: Record<string, HotelsContent> = {
         price: "Starting from $2,293",
         image: "/lovable-uploads/ce73e4c2-60c9-4521-81a6-a40bf33f59e1.png"
       },
-      {
-        title: "Azerbaijan Package - 7 Days",
-        description: "7 Days, 6 Nights\nAirport Transfers Included\nBaku - Gabala\n5-star Hotels\nBreakfast Included\nDaily Touristic Tours\nTaxes Included",
-        price: "Starting from $1,413",
-        image: "/lovable-uploads/c4110423-e10f-4a24-bef0-d158eb12a725.png"
-      },
+      // باكج اذربيجان تمت إزالته من هنا
       {
         title: "Northern Turkey",
         description: "10 Days, 9 Nights\nAirport Pickup & Drop-off Included\nTrabzon - Rize\n5-star Hotels\nBreakfast Included\nTaxes Included",
@@ -86,12 +81,7 @@ export const hotelsContent: Record<string, HotelsContent> = {
         price: "8600 ريال",
         image: "/lovable-uploads/ce73e4c2-60c9-4521-81a6-a40bf33f59e1.png"
       },
-      {
-        title: "باكج اذربيجان 7 ايام",
-        description: "٧ أيام، ٦ ليالي\nشامل الاستقبال والتوصيل\nباكو - قبالا\nفنادق ٥ نجوم\nشامل الإفطار\nشامل جولات سياحية\nشامل الضريبة",
-        price: "5300 ريال",
-        image: "/lovable-uploads/c4110423-e10f-4a24-bef0-d158eb12a725.png"
-      },
+      // باكج اذربيجان تمت إزالته من هنا
       {
         title: "شمال تركيا",
         description: "١٠ أيام، ٩ ليالي\nسيارة استلام وتسليم من المطار\nطرابزون - ازنقول\nفنادق ٥ نجوم\nشامل الإفطار\nشامل الضريبة",
