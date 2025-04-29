@@ -11,7 +11,6 @@ export const navbarContent: NavbarContent = {
       { name: "Malaysia", link: "/malaysia-packages" }
     ],
     services: [
-      { name: "Flight Booking", description: "Book your flight with us" },
       { name: "Visa Services", description: "Get your visa hassle-free", link: "/visas" },
       { name: "Car Rental", description: "Rent a car for your trip", link: "/cars" },
       { name: "Hotel Booking", description: "Book your accommodation" },
@@ -32,7 +31,6 @@ export const navbarContent: NavbarContent = {
       { name: "ماليزيا", link: "/malaysia-packages" }
     ],
     services: [
-      { name: "حجز طيران", description: "احجز رحلتك معنا" },
       { name: "خدمات التأشيرة", description: "احصل على تأشيرتك بسهولة", link: "/visas" },
       { name: "تأجير سيارات", description: "استأجر سيارة لرحلتك", link: "/cars" },
       { name: "حجز فنادق", description: "احجز إقامتك" },
