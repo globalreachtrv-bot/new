@@ -1,4 +1,5 @@
 
+
 import { NavbarContent } from "@/types/admin";
 
 // الإعدادات التي تعرض في القائمة العلوية
@@ -54,3 +55,4 @@ export const navbarContent: NavbarContent = {
 };
 
 export default navbarContent;
+

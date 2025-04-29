@@ -44,7 +44,7 @@ export const MobileMenu = ({
           
           {/* Destinations Section */}
           <div className="px-4 py-2 font-semibold border-t border-gray-100">
-            {isEnglish ? "Destinations" : "الوجهات"}
+            {isEnglish ? "Various Packages" : "باكجات متنوعة"}
           </div>
           
           {destinations.map((item, index) => (
