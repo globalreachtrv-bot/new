@@ -9,8 +9,8 @@ interface NavbarLogoProps {
 
 export const NavbarLogo = ({ isEnglish }: NavbarLogoProps) => {
   const [companyName, setCompanyName] = useState({
-    en: "Travel Agency",
-    ar: "وكالة السفر"
+    en: "Fursan Najd",
+    ar: "فرسان نجد للسياحة والسفر"
   });
   const [isLoading, setIsLoading] = useState(true);
 
@@ -30,8 +30,8 @@ export const NavbarLogo = ({ isEnglish }: NavbarLogoProps) => {
 
         if (data) {
           setCompanyName({
-            en: data.company_name_en,
-            ar: data.company_name_ar
+            en: data.company_name_en || "Fursan Najd",
+            ar: data.company_name_ar || "فرسان نجد للسياحة والسفر"
           });
         }
       } catch (error) {
@@ -46,7 +46,7 @@ export const NavbarLogo = ({ isEnglish }: NavbarLogoProps) => {
 
   return (
     <Link to="/" className="flex items-center">
-      <span className="font-bold text-2xl font-tajawal text-primary">
+      <span className="font-bold text-2xl font-tajawal bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-400 bg-clip-text text-transparent hover:from-purple-600 hover:via-pink-500 hover:to-rose-500 transition-colors duration-500">
         {isLoading ? (isEnglish ? "Loading..." : "جاري التحميل...") :
           (isEnglish ? companyName.en : companyName.ar)
         }
