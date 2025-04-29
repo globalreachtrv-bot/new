@@ -5,7 +5,7 @@ import { NavbarContent } from "@/types/admin";
 export const navbarContent: NavbarContent = {
   en: {
     destinations: [
-      { name: "تركيا", link: "/package" },
+      { name: "باكجات", link: "/package" },
       { name: "مصر", link: "/cairo-hotels" },
       { name: "القوقاز", link: "/caucasus-packages" },
       { name: "جورجيا", link: "/georgia-packages" },
@@ -29,7 +29,7 @@ export const navbarContent: NavbarContent = {
   },
   ar: {
     destinations: [
-      { name: "تركيا", link: "/package" },
+      { name: "باكجات", link: "/package" },
       { name: "مصر", link: "/cairo-hotels" },
       { name: "القوقاز", link: "/caucasus-packages" },
       { name: "جورجيا", link: "/georgia-packages" },

@@ -1,12 +1,9 @@
-import React, { useContext } from 'react';
+
+import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import { BrowserRouter } from 'react-router-dom';
-import { registerLicense } from '@syncfusion/ej2-base';
-import { LanguageContext } from './App';
-
-registerLicense('Ngo9BigBOggjHTQxAR8/V1NHaF5cXmdCeUx0RmFZfVRial9EYUxlQn9PMyBoS35RdUVhWH5edUVnRWVeU0E=');
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
