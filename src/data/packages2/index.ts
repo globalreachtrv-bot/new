@@ -16,10 +16,13 @@ import { eastEuropePackages } from "./eastEuropePackages";
 import { englandScotlandPackages } from "./packages/england-scotland";
 import { georgiaPackage } from "./packages/georgia";
 import { greecePackages } from "./packages/greece";
-import { sriLankaPackages } from "./packages/sriLanka"; // تعديل الاستيراد ليتوافق مع الملف المتاح
 import { indiaPackages } from "./packages/india";
 import { portugalPackages } from "./packages/portugal";
 import { vietnamPackages } from "./packages/vietnam";
+
+// إصلاح استيراد sri lanka
+import sriLankaPackage from "./packages/srilanka";
+const sriLankaPackages = [sriLankaPackage];
 
 // ترتيب خاص للباقات حسب المجموعات المطلوبة
 export const packagesData: PackageItem[] = [
