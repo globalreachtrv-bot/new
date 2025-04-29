@@ -1,7 +1,7 @@
 
-import { PackageArray } from "./types";
+import { PackageItem } from "./types";
 
-export const caucasusPackages: PackageArray = [
+export const caucasusPackages: PackageItem[] = [
   {
     id: 201,
     title: "3 باكج اذربيجان",

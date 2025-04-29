@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -15,41 +16,74 @@ import { azerbaijanPackages } from "./azerbaijanPackages";
 import { englandScotlandPackages } from "./packages/england-scotland";
 import { georgiaPackage } from "./packages/georgia";
 
-// ترتيب خاص حسب طلبك لصفحة الباقات
+// ترتيب خاص للباقات حسب المجموعات المطلوبة
 export const packagesData: PackageItem[] = [
-  ...thaiPackages,
-  ...malaysiaPackages,
-  turkishPackages[0],
-  turkishPackages[1],
-  europePackages[7],
-  caucasusPackages[0],
-  azerbaijanPackages[0],
-  europePackages[9],
+  // مجموعة تايلاند
+  ...(thaiPackages.length >= 3 ? thaiPackages.slice(0, 3) : thaiPackages),
+  
+  // مجموعة ماليزيا
+  ...(malaysiaPackages.length >= 3 ? malaysiaPackages.slice(0, 3) : malaysiaPackages),
+  
+  // مجموعة تركيا
+  ...(turkishPackages.length >= 3 ? turkishPackages.slice(0, 3) : turkishPackages),
+  
+  // مجموعة أذربيجان
+  ...(azerbaijanPackages.length >= 3 ? azerbaijanPackages.slice(0, 3) : azerbaijanPackages),
+  
+  // مجموعة جورجيا - نتأكد من وجود باكج جورجيا
   georgiaPackage,
-  balkanPackages[0],
-  balkanPackages[1],
-  balkanPackages[2],
-  asiaPackages[0],
-  asiaPackages[2],
-  asiaPackages[1],
-  africaPackages[0],
-  africaPackages[1],
-  africaPackages[2],
-  africaPackages[4],
-  europePackages[6],
-  europePackages[7],
-  // Keep remaining packages
-  ...eastEuropePackages.filter((_, i) => i !== 0),
-  ...azerbaijanPackages.slice(1),
-  ...balkanPackages.slice(3),
-  ...caucasusPackages.slice(1),
-  ...asiaPackages.slice(3),
-  ...africaPackages.slice(5),
-  ...europePackages.filter((_, i) => ![0,6,7,9].includes(i)),
+  ...(caucasusPackages.length >= 2 ? caucasusPackages.slice(0, 2) : caucasusPackages),
+  
+  // مجموعة البوسنة والبانيا
+  ...(balkanPackages.length >= 3 ? balkanPackages.slice(0, 3) : balkanPackages),
+  
+  // مجموعة سنغفورة والفلبين والصين
+  asiaPackages[0], // سنغفورة
+  asiaPackages[2], // الفلبين
+  asiaPackages[1], // الصين
+  
+  // مجموعة المغرب وتونس والجزائر
+  africaPackages[0], // المغرب
+  africaPackages[1], // تونس
+  africaPackages[2], // الجزائر
+  
+  // مجموعة روسيا وبولندا واسبانيا
+  eastEuropePackages[2], // روسيا
+  eastEuropePackages[1], // بولندا
+  europePackages[6], // اسبانيا
+  
+  // مجموعة انجلترا واسكتلندا وأمريكا
+  ...(englandScotlandPackages.length > 0 ? [englandScotlandPackages[0]] : []),
+  ...(europePackages.filter(pkg => pkg.title.includes("أمريكا") || pkg.destinations.includes("أمريكا")).slice(0, 2)),
+  
+  // مجموعة إيطاليا واوكرانيا وأوزبكستان
+  ...(europePackages.filter(pkg => pkg.title.includes("إيطاليا") || pkg.destinations.includes("إيطاليا")).slice(0, 1)),
+  ...(ukrainePackages.length > 0 ? [ukrainePackages[0]] : []),
+  asiaPackages[3], // أوزبكستان
+  
+  // مجموعة جنوب افريقيا وتنزانيا وكينيا
+  africaPackages[4], // جنوب افريقيا
+  ...(africaPackages.filter(pkg => pkg.title.includes("تنزانيا") || pkg.destinations.includes("تنزانيا")).slice(0, 1)),
+  ...(africaPackages.filter(pkg => pkg.title.includes("كينيا") || pkg.destinations.includes("كينيا")).slice(0, 1)),
+  
+  // أرمينيا وصربيا
+  ...(caucasusPackages.filter(pkg => pkg.title.includes("أرمينيا") || pkg.destinations.includes("أرمينيا")).slice(0, 1)),
+  ...(balkanPackages.filter(pkg => pkg.title.includes("صربيا") || pkg.destinations.includes("صربيا")).slice(0, 1)),
+  
+  // باقي الباقات إذا كانت موجودة
+  ...(thaiPackages.length > 3 ? thaiPackages.slice(3) : []),
+  ...(malaysiaPackages.length > 3 ? malaysiaPackages.slice(3) : []),
+  ...(turkishPackages.length > 3 ? turkishPackages.slice(3) : []),
+  ...(azerbaijanPackages.length > 3 ? azerbaijanPackages.slice(3) : []),
+  ...(caucasusPackages.length > 3 ? caucasusPackages.slice(3) : []),
+  ...(balkanPackages.length > 3 ? balkanPackages.slice(3) : []),
+  ...(asiaPackages.length > 4 ? asiaPackages.slice(4) : []),
+  ...(africaPackages.length > 5 ? africaPackages.slice(5) : []),
+  ...(europePackages.filter((_, i) => ![0, 6].includes(i))),
   ...ethiopiaPackages,
   ...salalahPackages,
-  ...ukrainePackages,
-  ...englandScotlandPackages,
+  ...(ukrainePackages.length > 1 ? ukrainePackages.slice(1) : []),
+  ...(englandScotlandPackages.length > 1 ? englandScotlandPackages.slice(1) : []),
 ];
 
 // For backward compatibility, export packages as an alias
