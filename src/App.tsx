@@ -1,5 +1,6 @@
+
 import React, { useState, createContext, useEffect } from 'react';
-import { QueryClient, QueryClientProvider } from 'react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from 'react-hot-toast';
 import { RouterProvider } from 'react-router-dom';
 import { router } from './routes';
@@ -41,7 +42,6 @@ function App() {
             }}
           />
         </div>
-        {/* Force update for version 1.6.5 */}
       </LanguageContext.Provider>
     </QueryClientProvider>
   );

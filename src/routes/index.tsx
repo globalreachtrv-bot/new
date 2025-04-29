@@ -1,12 +1,12 @@
 
 import { createBrowserRouter, RouteObject } from "react-router-dom";
 import Index from "@/pages/Index";
-import Package from "@/pages/Package";
+import Package from "@/pages/Packages";
 import Visas from "@/pages/Visas";
 import Cars from "@/pages/Cars";
 import CairoHotels from "@/pages/CairoHotels";
 import NotFound from "@/pages/NotFound";
-import ContactUs from "@/pages/ContactUs";
+import ContactUs from "@/pages/Contact";
 import ParisOffer from "@/pages/ParisOffer";
 import LondonTour from "@/pages/LondonTour";
 import MoscowOffers from "@/pages/MoscowOffers";

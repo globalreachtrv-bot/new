@@ -1,4 +1,3 @@
-
 export interface MenuItem {
   id: string;
   name_en: string;
@@ -58,4 +57,26 @@ export interface ExternalLink {
   id: string;
   key: string;
   url: string;
+}
+
+export interface NavbarContent {
+  en: NavbarLanguageContent;
+  ar: NavbarLanguageContent;
+}
+
+export interface NavbarLanguageContent {
+  destinations: NavItem[];
+  services: NavServiceItem[];
+  specialOffers: NavServiceItem[];
+}
+
+export interface NavItem {
+  name: string;
+  link?: string;
+}
+
+export interface NavServiceItem {
+  name: string;
+  description: string;
+  link?: string;
 }

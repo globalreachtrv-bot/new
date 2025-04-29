@@ -1,81 +1,32 @@
 
-import { PackageItem } from "./types";
-import { createPackage, resetIdCounter } from "./utils";
+import { PackageArray } from "./types";
 
-// Reset ID counter for packages 
-resetIdCounter();
-
-export const caucasusPackages: PackageItem[] = [
-  createPackage(
-    "3 باكج اذربيجان",
-    [
+export const caucasusPackages: PackageArray = [
+  {
+    id: 201,
+    title: "3 باكج اذربيجان",
+    description: [
       "7 أيام",
       "شامل استقبال وتوديع",
       "Baku 5* Baku Marriott Hotel Boulevard - 1N",
-      "Gabala 5* Qafqaz Riverside Hotel -2N", 
+      "Gabala 5* Qafqaz Riverside Hotel -2N",
       "Baku 5* Baku Marriott Hotel Boulevard -3N",
       "وجبة فطور يومية",
       "جولات سياحية",
       "مرشد سياحي",
       "شامل الضريبة"
     ],
-    "6300 ريال",
-    "/lovable-uploads/bd2fd0fe-20e0-442b-b379-359bce9b3045.png",
-    ["باكو", "جابالا"],
-    "7 أيام",
-    [
+    price: "6300 ريال",
+    image: "/lovable-uploads/22ccb1fe-56e7-4207-8638-bfb0a6d7aff1.png",
+    destinations: ["باكو", "جابالا"],
+    duration: "7 أيام",
+    highlights: [
       "فنادق مميزة",
-      "جولات سياحية يومية", 
+      "جولات سياحية يومية",
       "مرشد سياحي",
       "شامل استقبال وتوديع"
     ]
-  ),
-  createPackage(
-    "باكج جورجيا 2",
-    [
-      "11 أيام",
-      "شامل استقبال وتوديع",
-      "فندق 4 نجوم",
-      "وجبة فطور يومية",
-      "جولات سياحية",
-      "مرشد سياحي"
-    ],
-    "6675 ريال",
-    "/lovable-uploads/8f01ffd8-4e9b-41fd-9a51-be6ce83398ae.png",
-    ["تبليسي", "باكورياني", "باتومي"],
-    "11 أيام",
-    ["مدينة تبليسي القديمة", "قلعة ناريكالا", "حديقة باتومي النباتية"]
-  ),
-  createPackage(
-    "باكج جورجيا القصيرة",
-    [
-      "6 أيام",
-      "شامل استقبال وتوديع",
-      "فندق 4 نجوم",
-      "وجبة فطور يومية",
-      "جولات سياحية",
-      "مرشد سياحي"
-    ],
-    "3500 ريال",
-    "/lovable-uploads/9f2e68e0-7a9d-4916-a47e-b2c7cd638cd7.png",
-    ["تبليسي", "باكورياني"],
-    "6 أيام",
-    ["مدينة تبليسي القديمة", "قلعة ناريكالا", "جسر السلام"]
-  ),
-  createPackage(
-    "باكج أرمينيا",
-    [
-      "7 أيام",
-      "شامل استقبال وتوديع",
-      "فندق 4 نجوم",
-      "وجبة فطور يومية",
-      "جولات سياحية",
-      "مرشد سياحي"
-    ],
-    "6000 ريال",
-    "/lovable-uploads/9ed23827-ea01-49f4-88b5-4f4d238c102a.png",
-    ["يريفان"],
-    "7 أيام",
-    ["معبد غارني", "دير غيغارد", "ساحة الجمهورية"]
-  )
+  }
 ];
+
+export default caucasusPackages;
