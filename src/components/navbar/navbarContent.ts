@@ -7,9 +7,6 @@ export const navbarContent: NavbarContent = {
     destinations: [
       { name: "Turkey", link: "/package" },
       { name: "Egypt", link: "/cairo-hotels" },
-      { name: "Caucasus", link: "/caucasus-packages" },
-      { name: "Georgia", link: "/georgia-packages" },
-      { name: "UK", link: "/england-scotland-packages" },
       { name: "Thailand", link: "/thailand-packages" },
       { name: "Malaysia", link: "/malaysia-packages" }
     ],
@@ -31,9 +28,6 @@ export const navbarContent: NavbarContent = {
     destinations: [
       { name: "تركيا", link: "/package" },
       { name: "مصر", link: "/cairo-hotels" },
-      { name: "القوقاز", link: "/caucasus-packages" },
-      { name: "جورجيا", link: "/georgia-packages" },
-      { name: "بريطانيا", link: "/england-scotland-packages" },
       { name: "تايلاند", link: "/thailand-packages" },
       { name: "ماليزيا", link: "/malaysia-packages" }
     ],

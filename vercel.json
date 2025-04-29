@@ -85,21 +85,6 @@
       "status": 200
     },
     {
-      "src": "^/england-scotland-packages/?$",
-      "dest": "/index.html",
-      "status": 200
-    },
-    {
-      "src": "^/georgia-packages/?$",
-      "dest": "/index.html",
-      "status": 200
-    },
-    {
-      "src": "^/caucasus-packages/?$",
-      "dest": "/index.html",
-      "status": 200
-    },
-    {
       "src": ".*",
       "dest": "/index.html"
     }

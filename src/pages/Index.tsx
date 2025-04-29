@@ -1,4 +1,3 @@
-
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -61,8 +60,6 @@ const Index = () => {
       navigate("/salalah-packages");
     } else if (packageData.title.includes("اوكرنيا") || packageData.title.toLowerCase().includes("ukraine")) {
       navigate("/ukraine-packages");
-    } else if (packageData.title.includes("جورجيا") || packageData.title.toLowerCase().includes("georgia")) {
-      navigate("/georgia-packages");
     } else if (packageData.link) {
       navigate(packageData.link);
     } else {
