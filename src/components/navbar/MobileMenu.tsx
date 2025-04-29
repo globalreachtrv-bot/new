@@ -1,30 +1,25 @@
 
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { NavItem, NavServiceItem } from "@/types/admin";
 
 interface MobileMenuProps {
-  text: {
-    menu: {
-      home: string;
-      tourismPackages: string;
-      monthlyOffers: string;
-      visas: string;
-      cars: string;
-      call: string;
-    };
-    offersDropdown: {
-      egyptOffer: string;
-      parisOffer: string;
-      londonOffer: string;
-      moscowOffer: string;
-    };
-  };
+  destinations: NavItem[];
+  services: NavServiceItem[];
+  specialOffers: NavServiceItem[];
   isEnglish: boolean;
   onClose: () => void;
   currentPath: string;
 }
 
-export const MobileMenu = ({ text, isEnglish, onClose, currentPath }: MobileMenuProps) => {
+export const MobileMenu = ({ 
+  destinations, 
+  services, 
+  specialOffers, 
+  isEnglish, 
+  onClose, 
+  currentPath 
+}: MobileMenuProps) => {
   const isActive = (path: string) => {
     return currentPath === path;
   };
@@ -38,86 +33,70 @@ export const MobileMenu = ({ text, isEnglish, onClose, currentPath }: MobileMenu
     >
       <div className="py-4 bg-white shadow-md rounded-b-lg">
         <nav className="flex flex-col space-y-1 font-tajawal">
-          {/* الصفحة الرئيسية */}
+          {/* Home */}
           <Link 
             to="/" 
             className={`px-4 py-2 hover:bg-gray-100 ${isActive("/") ? "text-primary" : ""}`}
             onClick={onClose}
           >
-            {text.menu.home}
+            {isEnglish ? "Home" : "الرئيسية"}
           </Link>
           
-          {/* العروض الشهرية */}
+          {/* Destinations Section */}
           <div className="px-4 py-2 font-semibold border-t border-gray-100">
-            {text.menu.monthlyOffers}
+            {isEnglish ? "Destinations" : "الوجهات"}
           </div>
           
-          <Link 
-            to="/cairo-hotels" 
-            className={`px-6 py-2 hover:bg-gray-100 ${isActive("/cairo-hotels") ? "text-primary" : ""}`}
-            onClick={onClose}
-          >
-            {text.offersDropdown.egyptOffer}
-          </Link>
+          {destinations.map((item, index) => (
+            <Link 
+              key={index}
+              to={item.link || "#"} 
+              className={`px-6 py-2 hover:bg-gray-100 ${isActive(item.link || "") ? "text-primary" : ""}`}
+              onClick={onClose}
+            >
+              {item.name}
+            </Link>
+          ))}
           
-          <Link 
-            to="/paris-offer" 
-            className={`px-6 py-2 hover:bg-gray-100 ${isActive("/paris-offer") ? "text-primary" : ""}`}
-            onClick={onClose}
-          >
-            {text.offersDropdown.parisOffer}
-          </Link>
+          {/* Services Section */}
+          <div className="px-4 py-2 font-semibold border-t border-gray-100">
+            {isEnglish ? "Our Services" : "خدماتنا"}
+          </div>
           
-          <Link 
-            to="/london-tour" 
-            className={`px-6 py-2 hover:bg-gray-100 ${isActive("/london-tour") ? "text-primary" : ""}`}
-            onClick={onClose}
-          >
-            {text.offersDropdown.londonOffer}
-          </Link>
+          {services.map((item, index) => (
+            <Link 
+              key={index}
+              to={item.link || "#"} 
+              className={`px-6 py-2 hover:bg-gray-100 ${isActive(item.link || "") ? "text-primary" : ""}`}
+              onClick={onClose}
+            >
+              {item.name}
+            </Link>
+          ))}
           
-          <Link 
-            to="/moscow-offers" 
-            className={`px-6 py-2 hover:bg-gray-100 ${isActive("/moscow-offers") ? "text-primary" : ""}`}
-            onClick={onClose}
-          >
-            {text.offersDropdown.moscowOffer}
-          </Link>
+          {/* Special Offers Section */}
+          <div className="px-4 py-2 font-semibold border-t border-gray-100">
+            {isEnglish ? "Special Offers" : "عروض مميزة"}
+          </div>
           
-          {/* الباقات العالمية */}
-          <Link 
-            to="/package" 
-            className={`px-4 py-2 hover:bg-gray-100 border-t border-gray-100 ${isActive("/package") ? "text-primary" : ""}`}
-            onClick={onClose}
-          >
-            {text.menu.tourismPackages}
-          </Link>
+          {specialOffers.map((item, index) => (
+            <Link 
+              key={index}
+              to={item.link || "#"} 
+              className={`px-6 py-2 hover:bg-gray-100 ${isActive(item.link || "") ? "text-primary" : ""}`}
+              onClick={onClose}
+            >
+              {item.name}
+            </Link>
+          ))}
           
-          {/* التأشيرات */}
-          <Link 
-            to="/visas" 
-            className={`px-4 py-2 hover:bg-gray-100 border-t border-gray-100 ${isActive("/visas") ? "text-primary" : ""}`}
-            onClick={onClose}
-          >
-            {text.menu.visas}
-          </Link>
-          
-          {/* السيارات */}
-          <Link 
-            to="/cars" 
-            className={`px-4 py-2 hover:bg-gray-100 ${isActive("/cars") ? "text-primary" : ""}`}
-            onClick={onClose}
-          >
-            {text.menu.cars}
-          </Link>
-          
-          {/* اتصل بنا */}
+          {/* Contact */}
           <Link 
             to="/contact-us" 
-            className={`px-4 py-2 hover:bg-gray-100 ${isActive("/contact-us") ? "text-primary" : ""}`}
+            className={`px-4 py-2 hover:bg-gray-100 border-t border-gray-100 ${isActive("/contact-us") ? "text-primary" : ""}`}
             onClick={onClose}
           >
-            {text.menu.call}
+            {isEnglish ? "Contact Us" : "اتصل بنا"}
           </Link>
         </nav>
       </div>

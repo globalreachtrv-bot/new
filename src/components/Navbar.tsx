@@ -22,7 +22,7 @@ export const Navbar = () => {
     setIsOpen(false);
   }, [location.pathname]);
 
-  const currentLang = 'ar';
+  const currentLang = isEnglish ? 'en' : 'ar';
   const text = navbarContent[currentLang];
 
   const navbarVariants = {
@@ -52,14 +52,15 @@ export const Navbar = () => {
         <div className="flex items-center h-20 justify-between">
           {/* Left side: Logo (اسم الشركة في الزاوية اليسرى) */}
           <div className="flex-shrink-0">
-            <NavbarLogo text={text.logo} isEnglish={isEnglish} />
+            <NavbarLogo isEnglish={isEnglish} />
           </div>
 
           {/* Right side: Navigation */}
           <div className="flex items-center">
             <DesktopNavigation 
-              menuItems={text.menu} 
-              offersDropdown={text.offersDropdown} 
+              menuItems={navbarContent[currentLang].destinations} 
+              services={navbarContent[currentLang].services}
+              specialOffers={navbarContent[currentLang].specialOffers}
               isEnglish={isEnglish}
               currentPath={location.pathname}
             />
@@ -73,7 +74,9 @@ export const Navbar = () => {
         <AnimatePresence>
           {isOpen && (
             <MobileMenu 
-              text={text} 
+              destinations={navbarContent[currentLang].destinations}
+              services={navbarContent[currentLang].services}
+              specialOffers={navbarContent[currentLang].specialOffers}
               isEnglish={isEnglish} 
               onClose={() => setIsOpen(false)}
               currentPath={location.pathname}

@@ -1,33 +1,20 @@
 
 import { Menu, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
-
-interface OffersDropdown {
-  egyptOffer: string;
-  parisOffer: string;
-  londonOffer: string;
-  moscowOffer: string;
-}
-
-interface MenuItems {
-  home: string;
-  tourismPackages: string;
-  monthlyOffers: string;
-  visas: string;
-  cars: string;
-  call: string;
-}
+import { NavItem, NavServiceItem } from "@/types/admin";
 
 interface DesktopNavigationProps {
-  menuItems: MenuItems;
-  offersDropdown: OffersDropdown;
+  menuItems: NavItem[];
+  services: NavServiceItem[];
+  specialOffers: NavServiceItem[];
   isEnglish: boolean;
   currentPath: string;
 }
 
 export const DesktopNavigation = ({ 
   menuItems, 
-  offersDropdown,
+  services,
+  specialOffers,
   isEnglish,
   currentPath
 }: DesktopNavigationProps) => {
@@ -38,81 +25,86 @@ export const DesktopNavigation = ({
 
   return (
     <div className="hidden lg:flex items-center space-x-2 space-x-reverse">
-      {/* الصفحة الرئيسية */}
+      {/* Home */}
       <Link 
         to="/" 
         className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/") ? "text-primary" : ""}`}
       >
-        {menuItems.home}
+        {isEnglish ? "Home" : "الرئيسية"}
       </Link>
       
-      {/* العروض الشهرية */}
+      {/* Destinations dropdown */}
       <div className="relative group px-3 py-2">
         <button className="flex items-center hover:text-primary">
-          <span className="font-tajawal text-base">{menuItems.monthlyOffers}</span>
+          <span className="font-tajawal text-base">{isEnglish ? "Destinations" : "الوجهات"}</span>
           <ChevronDown className="w-4 h-4 mr-1" />
         </button>
         
         <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
           <div className="py-2 font-tajawal">
-            <Link 
-              to="/cairo-hotels" 
-              className={`block px-4 py-2 text-gray-800 hover:bg-gray-100 ${isActive("/cairo-hotels") ? "bg-gray-100" : ""}`}
-            >
-              {offersDropdown.egyptOffer}
-            </Link>
-            <Link 
-              to="/paris-offer" 
-              className={`block px-4 py-2 text-gray-800 hover:bg-gray-100 ${isActive("/paris-offer") ? "bg-gray-100" : ""}`}
-            >
-              {offersDropdown.parisOffer}
-            </Link>
-            <Link 
-              to="/london-tour" 
-              className={`block px-4 py-2 text-gray-800 hover:bg-gray-100 ${isActive("/london-tour") ? "bg-gray-100" : ""}`}
-            >
-              {offersDropdown.londonOffer}
-            </Link>
-            <Link 
-              to="/moscow-offers" 
-              className={`block px-4 py-2 text-gray-800 hover:bg-gray-100 ${isActive("/moscow-offers") ? "bg-gray-100" : ""}`}
-            >
-              {offersDropdown.moscowOffer}
-            </Link>
+            {menuItems.map((item, index) => (
+              <Link 
+                key={index}
+                to={item.link || "#"} 
+                className={`block px-4 py-2 text-gray-800 hover:bg-gray-100 ${isActive(item.link || "") ? "bg-gray-100" : ""}`}
+              >
+                {item.name}
+              </Link>
+            ))}
           </div>
         </div>
       </div>
       
-      {/* الباقات العالمية */}
-      <Link 
-        to="/package" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/package") ? "text-primary" : ""}`}
-      >
-        {menuItems.tourismPackages}
-      </Link>
+      {/* Services dropdown */}
+      <div className="relative group px-3 py-2">
+        <button className="flex items-center hover:text-primary">
+          <span className="font-tajawal text-base">{isEnglish ? "Our Services" : "خدماتنا"}</span>
+          <ChevronDown className="w-4 h-4 mr-1" />
+        </button>
+        
+        <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+          <div className="py-2 font-tajawal">
+            {services.map((item, index) => (
+              <Link 
+                key={index}
+                to={item.link || "#"} 
+                className={`block px-4 py-2 text-gray-800 hover:bg-gray-100 ${isActive(item.link || "") ? "bg-gray-100" : ""}`}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
       
-      {/* التأشيرات */}
-      <Link 
-        to="/visas" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/visas") ? "text-primary" : ""}`}
-      >
-        {menuItems.visas}
-      </Link>
+      {/* Special offers dropdown */}
+      <div className="relative group px-3 py-2">
+        <button className="flex items-center hover:text-primary">
+          <span className="font-tajawal text-base">{isEnglish ? "Special Offers" : "عروض مميزة"}</span>
+          <ChevronDown className="w-4 h-4 mr-1" />
+        </button>
+        
+        <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+          <div className="py-2 font-tajawal">
+            {specialOffers.map((item, index) => (
+              <Link 
+                key={index}
+                to={item.link || "#"} 
+                className={`block px-4 py-2 text-gray-800 hover:bg-gray-100 ${isActive(item.link || "") ? "bg-gray-100" : ""}`}
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
       
-      {/* السيارات */}
-      <Link 
-        to="/cars" 
-        className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/cars") ? "text-primary" : ""}`}
-      >
-        {menuItems.cars}
-      </Link>
-      
-      {/* اتصل بنا */}
+      {/* Contact */}
       <Link 
         to="/contact-us" 
         className={`px-3 py-2 hover:text-primary font-tajawal text-base ${isActive("/contact-us") ? "text-primary" : ""}`}
       >
-        {menuItems.call}
+        {isEnglish ? "Contact Us" : "اتصل بنا"}
       </Link>
     </div>
   );

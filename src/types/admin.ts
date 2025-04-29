@@ -1,3 +1,4 @@
+
 export interface MenuItem {
   id: string;
   name_en: string;
@@ -68,6 +69,21 @@ export interface NavbarLanguageContent {
   destinations: NavItem[];
   services: NavServiceItem[];
   specialOffers: NavServiceItem[];
+  logo?: string;
+  menu?: {
+    home: string;
+    tourismPackages: string;
+    monthlyOffers: string;
+    visas: string;
+    cars: string;
+    call: string;
+  };
+  offersDropdown?: {
+    egyptOffer: string;
+    parisOffer: string;
+    londonOffer: string;
+    moscowOffer: string;
+  };
 }
 
 export interface NavItem {

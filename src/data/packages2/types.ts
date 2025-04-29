@@ -9,3 +9,5 @@ export interface PackageItem {
   duration: string;
   highlights: string[];
 }
+
+export type PackageArray = PackageItem[];
