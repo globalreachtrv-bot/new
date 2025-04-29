@@ -1,26 +1,25 @@
 
 import { PackageItem } from "../types";
 
-export const indiaPackages: PackageItem[] = [
-  {
-    id: 402,
-    title: "باكج الهند",
-    description: [
-      "11 أيام / 10 ليالي",
-      "استقبال وتوديع",
-      "شاملة المواصلات",
-      "فندق ٤ نجوم",
-      "شاملة فطور لشخصين",
-      "جولات سياحية",
-      "مرشد سياحي",
-      "شاملة الضرائب"
-    ],
-    price: "6760 ريال",
-    image: "/lovable-uploads/7627c7ee-ff31-4cc7-aa00-f57c739a7f0c.png",
-    destinations: ["كوتشين", "مونار", "كوماراكوم", "شيآن"],
-    duration: "11 أيام",
-    highlights: ["الشواطئ الاستوائية", "مزارع الشاي", "الغابات المطيرة", "القوارب المنزلية"]
-  }
-];
-
-export default indiaPackages;
+export const indiaPackage: PackageItem = {
+  id: 502,
+  title: "باكج الهند",
+  description: [
+    "نيودلهي - أغرا - جايبور",
+    "8 أيام",
+    "شامل استقبال وتوديع",
+    "فنادق 4 نجوم",
+    "جولات سياحية",
+    "وجبة افطار يومية",
+    "شامل الضريبة"
+  ],
+  price: "5,500 ريال",
+  image: "/lovable-uploads/3ae26d5b-0a4b-4110-b167-4c27e79b72a2.png",
+  destinations: ["نيودلهي", "أغرا", "جايبور"],
+  duration: "8 أيام",
+  highlights: [
+    "زيارة تـاج محل",
+    "الإقامة بفنادق راقية",
+    "جولات سياحية مميزة"
+  ],
+};

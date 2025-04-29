@@ -14,7 +14,9 @@ import AboutUs from "@/pages/AboutUs";
 import MauritiusMagic from "@/pages/MauritiusMagic";
 import ThailandPackages from "@/pages/ThailandPackages";
 import MalaysiaPackages from "@/pages/MalaysiaPackages";
+import EnglandScotlandPackages from "@/pages/EnglandScotlandPackages";
 import GeorgiaPackages from "@/pages/GeorgiaPackages";
+import CaucasusPackages from "@/pages/CaucasusPackages";
 
 const routes: RouteObject[] = [
   {
@@ -70,8 +72,16 @@ const routes: RouteObject[] = [
     element: <MalaysiaPackages />
   },
   {
+    path: "/england-scotland-packages",
+    element: <EnglandScotlandPackages />
+  },
+  {
     path: "/georgia-packages",
     element: <GeorgiaPackages />
+  },
+  {
+    path: "/caucasus-packages",
+    element: <CaucasusPackages />
   },
   {
     path: "*",

@@ -12,83 +12,69 @@ import { ukrainePackages } from "./ukrainePackages";
 import { thaiPackages } from "./thaiPackages";
 import { malaysiaPackages } from "./malaysiaPackages";
 import { eastEuropePackages } from "./eastEuropePackages";
-// Azerbaijan packages empty
+import { azerbaijanPackages } from "./azerbaijanPackages";
 import { englandScotlandPackages } from "./packages/england-scotland";
 import { georgiaPackage } from "./packages/georgia";
-import { greecePackages } from "./packages/greece";
-import { indiaPackages } from "./packages/india";
-import { portugalPackages } from "./packages/portugal";
-import { vietnamPackages } from "./packages/vietnam";
 
-// Sri Lanka packages removed
-
-// Special ordering for packages by required groups
+// ترتيب خاص للباقات حسب المجموعات المطلوبة
 export const packagesData: PackageItem[] = [
-  // Thailand group
+  // مجموعة تايلاند
   ...(thaiPackages.length >= 3 ? thaiPackages.slice(0, 3) : thaiPackages),
   
-  // Malaysia group
+  // مجموعة ماليزيا
   ...(malaysiaPackages.length >= 3 ? malaysiaPackages.slice(0, 3) : malaysiaPackages),
   
-  // Turkey group
+  // مجموعة تركيا
   ...(turkishPackages.length >= 3 ? turkishPackages.slice(0, 3) : turkishPackages),
   
-  // Azerbaijan group removed
+  // مجموعة أذربيجان
+  ...(azerbaijanPackages.length >= 3 ? azerbaijanPackages.slice(0, 3) : azerbaijanPackages),
   
-  // Georgia group - ensure Georgia package exists
+  // مجموعة جورجيا - نتأكد من وجود باكج جورجيا
   georgiaPackage,
   ...(caucasusPackages.length >= 2 ? caucasusPackages.slice(0, 2) : caucasusPackages),
   
-  // Bosnia and Albania group
+  // مجموعة البوسنة والبانيا
   ...(balkanPackages.length >= 3 ? balkanPackages.slice(0, 3) : balkanPackages),
   
-  // Singapore, Philippines and China group
-  asiaPackages[0], // Singapore
-  asiaPackages[2], // Philippines
-  asiaPackages[1], // China
+  // مجموعة سنغفورة والفلبين والصين
+  asiaPackages[0], // سنغفورة
+  asiaPackages[2], // الفلبين
+  asiaPackages[1], // الصين
   
-  // Morocco, Tunisia and Algeria group
-  africaPackages[0], // Morocco
-  africaPackages[1], // Tunisia
-  africaPackages[2], // Algeria
+  // مجموعة المغرب وتونس والجزائر
+  africaPackages[0], // المغرب
+  africaPackages[1], // تونس
+  africaPackages[2], // الجزائر
   
-  // Russia, Poland and Spain group
-  eastEuropePackages[2], // Russia
-  eastEuropePackages[1], // Poland
-  europePackages[6], // Spain
+  // مجموعة روسيا وبولندا واسبانيا
+  eastEuropePackages[2], // روسيا
+  eastEuropePackages[1], // بولندا
+  europePackages[6], // اسبانيا
   
-  // England, Scotland and America group
+  // مجموعة انجلترا واسكتلندا وأمريكا
   ...(englandScotlandPackages.length > 0 ? [englandScotlandPackages[0]] : []),
   ...(europePackages.filter(pkg => pkg.title.includes("أمريكا") || pkg.destinations.includes("أمريكا")).slice(0, 2)),
   
-  // Italy, Ukraine and Uzbekistan group
+  // مجموعة إيطاليا واوكرانيا وأوزبكستان
   ...(europePackages.filter(pkg => pkg.title.includes("إيطاليا") || pkg.destinations.includes("إيطاليا")).slice(0, 1)),
   ...(ukrainePackages.length > 0 ? [ukrainePackages[0]] : []),
-  asiaPackages[3], // Uzbekistan
+  asiaPackages[3], // أوزبكستان
   
-  // South Africa, Tanzania and Kenya group
-  africaPackages[4], // South Africa
+  // مجموعة جنوب افريقيا وتنزانيا وكينيا
+  africaPackages[4], // جنوب افريقيا
   ...(africaPackages.filter(pkg => pkg.title.includes("تنزانيا") || pkg.destinations.includes("تنزانيا")).slice(0, 1)),
   ...(africaPackages.filter(pkg => pkg.title.includes("كينيا") || pkg.destinations.includes("كينيا")).slice(0, 1)),
   
-  // Armenia and Serbia
+  // أرمينيا وصربيا
   ...(caucasusPackages.filter(pkg => pkg.title.includes("أرمينيا") || pkg.destinations.includes("أرمينيا")).slice(0, 1)),
   ...(balkanPackages.filter(pkg => pkg.title.includes("صربيا") || pkg.destinations.includes("صربيا")).slice(0, 1)),
   
-  // Add new Greece package
-  ...(greecePackages.length > 0 ? [greecePackages[0]] : []),
-  
-  // Add new packages
-  // Sri Lanka removed
-  ...(indiaPackages.length > 0 ? [indiaPackages[0]] : []),
-  ...(portugalPackages.length > 0 ? [portugalPackages[0]] : []),
-  ...(vietnamPackages.length > 0 ? [vietnamPackages[0]] : []),
-  
-  // Rest of packages if they exist
+  // باقي الباقات إذا كانت موجودة
   ...(thaiPackages.length > 3 ? thaiPackages.slice(3) : []),
   ...(malaysiaPackages.length > 3 ? malaysiaPackages.slice(3) : []),
   ...(turkishPackages.length > 3 ? turkishPackages.slice(3) : []),
-  // Rest of Azerbaijan packages removed
+  ...(azerbaijanPackages.length > 3 ? azerbaijanPackages.slice(3) : []),
   ...(caucasusPackages.length > 3 ? caucasusPackages.slice(3) : []),
   ...(balkanPackages.length > 3 ? balkanPackages.slice(3) : []),
   ...(asiaPackages.length > 4 ? asiaPackages.slice(4) : []),
@@ -98,11 +84,6 @@ export const packagesData: PackageItem[] = [
   ...salalahPackages,
   ...(ukrainePackages.length > 1 ? ukrainePackages.slice(1) : []),
   ...(englandScotlandPackages.length > 1 ? englandScotlandPackages.slice(1) : []),
-  ...(greecePackages.length > 1 ? greecePackages.slice(1) : []),
-  // Sri Lanka removed
-  ...(indiaPackages.length > 1 ? indiaPackages.slice(1) : []),
-  ...(portugalPackages.length > 1 ? portugalPackages.slice(1) : []),
-  ...(vietnamPackages.length > 1 ? vietnamPackages.slice(1) : []),
 ];
 
 // For backward compatibility, export packages as an alias
@@ -125,11 +106,6 @@ export {
   thaiPackages,
   malaysiaPackages,
   eastEuropePackages,
-  // azerbaijanPackages removed from exports
-  englandScotlandPackages,
-  greecePackages,
-  // sriLankaPackages removed from exports
-  indiaPackages,
-  portugalPackages,
-  vietnamPackages
+  azerbaijanPackages,
+  englandScotlandPackages
 };

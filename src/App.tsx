@@ -6,24 +6,30 @@ import { RouterProvider } from 'react-router-dom';
 import { router } from './routes';
 
 export const LanguageContext = createContext({
-  isEnglish: false,
+  isEnglish: true,
   setIsEnglish: (isEnglish: boolean) => {}
 });
 
 function App() {
-  const [isEnglish, setIsEnglish] = useState(false);
+  const [isEnglish, setIsEnglish] = useState(true);
 
   useEffect(() => {
-    // Always set to Arabic
-    localStorage.setItem('language', 'ar');
+    const storedLanguage = localStorage.getItem('language');
+    if (storedLanguage) {
+      setIsEnglish(storedLanguage === 'en');
+    }
   }, []);
+
+  useEffect(() => {
+    localStorage.setItem('language', isEnglish ? 'en' : 'ar');
+  }, [isEnglish]);
 
   const queryClient = new QueryClient();
 
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageContext.Provider value={{ isEnglish, setIsEnglish }}>
-        <div dir="rtl" className="min-h-screen font-tajawal">
+        <div dir={isEnglish ? "ltr" : "rtl"} className="min-h-screen font-tajawal">
           <RouterProvider router={router} />
           <Toaster 
             position="top-center"

@@ -26,10 +26,8 @@ export const useNotFoundRedirect = () => {
     // Try to manually fix common route issues
     const cleanPath = path.toLowerCase();
     const commonRoutes = [
-      'contact-us', 'cars', 'visas', 'package', 
-      'cairo-hotels', 'paris-offer', 'london-tour', 'moscow-offers',
-      'about-us', 'mauritius-magic', 'thailand-packages', 'malaysia-packages',
-      'georgia-packages'
+      'contact-us', 'cruise', 'cars', 'visas', 'package', 
+      'cairo-hotels', 'paris-offer', 'london-tour', 'moscow-offers'
     ];
     
     if (commonRoutes.includes(cleanPath)) {
@@ -52,24 +50,6 @@ export const useNotFoundRedirect = () => {
         navigate(`/${pathSegment}`, { replace: true });
         return;
       }
-    }
-    
-    // Special handling for removed pages
-    const removedRoutes = {
-      'azerbaijan-packages': '/',
-      'srilanka-packages': '/',
-      'england-scotland-packages': '/'
-    };
-    
-    if (removedRoutes[cleanPath as keyof typeof removedRoutes]) {
-      console.log("Detected removed route, redirecting to homepage");
-      navigate('/', { replace: true });
-      toast({
-        title: "الصفحة غير متوفرة",
-        description: "تم نقلك إلى الصفحة الرئيسية",
-        variant: "default",
-      });
-      return;
     }
     
     // Collect debug information

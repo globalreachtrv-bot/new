@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
@@ -70,7 +71,6 @@ const Index = () => {
   };
 
   return (
-    
     <div 
       className="min-h-screen relative overflow-hidden"
       style={{

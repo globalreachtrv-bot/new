@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 import { englandScotlandPackages } from "./packages/england-scotland";
 
@@ -154,6 +153,21 @@ export const europePackages: PackageItem[] = [
       "شامل الضريبة"
     ],
     highlights: ["كاتدرائية ميلانو", "معرض فيتوريو إيمانويل", "قلعة سفورزا", "مسرح لا سكالا"]
+  },
+  {
+    id: 10,
+    title: "باكج اذربيجان (باكو)",
+    duration: "5 أيام",
+    image: "/lovable-uploads/7e1b9e3b-47ea-46c4-974e-a6a91b324087.png",
+    price: "1650 ريال",
+    destinations: ["باكو"],
+    description: [
+      "5 أيام",
+      "شامل استقبال وتوديع",
+      "فندق Austin Hotel",
+      "افطار لشخصين",
+      "شامل الضريبة"
+    ],
+    highlights: ["مدينة باكو القديمة", "أبراج اللهب", "مركز حيدر علييف", "نافورة باكو الموسيقية"]
   }
-  // تم إزالة باكج اذربيجان (باكو) من هنا
 ];
