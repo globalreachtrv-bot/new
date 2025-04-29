@@ -20,9 +20,7 @@ import { indiaPackages } from "./packages/india";
 import { portugalPackages } from "./packages/portugal";
 import { vietnamPackages } from "./packages/vietnam";
 
-// إصلاح استيراد sri lanka
-import { default as sriLankaPackage } from "./packages/srilanka";
-const sriLankaPackages = Array.isArray(sriLankaPackage) ? sriLankaPackage : [sriLankaPackage];
+// تم إزالة استيراد سريلانكا
 
 // ترتيب خاص للباقات حسب المجموعات المطلوبة
 export const packagesData: PackageItem[] = [
@@ -81,7 +79,7 @@ export const packagesData: PackageItem[] = [
   ...(greecePackages.length > 0 ? [greecePackages[0]] : []),
   
   // إضافة الباقات الجديدة
-  ...(sriLankaPackages.length > 0 ? [sriLankaPackages[0]] : []),
+  // تم إزالة سريلانكا
   ...(indiaPackages.length > 0 ? [indiaPackages[0]] : []),
   ...(portugalPackages.length > 0 ? [portugalPackages[0]] : []),
   ...(vietnamPackages.length > 0 ? [vietnamPackages[0]] : []),
@@ -101,7 +99,7 @@ export const packagesData: PackageItem[] = [
   ...(ukrainePackages.length > 1 ? ukrainePackages.slice(1) : []),
   ...(englandScotlandPackages.length > 1 ? englandScotlandPackages.slice(1) : []),
   ...(greecePackages.length > 1 ? greecePackages.slice(1) : []),
-  ...(sriLankaPackages.length > 1 ? sriLankaPackages.slice(1) : []),
+  // تم إزالة سريلانكا
   ...(indiaPackages.length > 1 ? indiaPackages.slice(1) : []),
   ...(portugalPackages.length > 1 ? portugalPackages.slice(1) : []),
   ...(vietnamPackages.length > 1 ? vietnamPackages.slice(1) : []),
@@ -130,7 +128,7 @@ export {
   // تم إزالة تصدير azerbaijanPackages هنا
   englandScotlandPackages,
   greecePackages,
-  sriLankaPackages,
+  // تم إزالة تصدير sriLankaPackages هنا
   indiaPackages,
   portugalPackages,
   vietnamPackages
