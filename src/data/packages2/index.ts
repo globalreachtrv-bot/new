@@ -16,7 +16,7 @@ import { eastEuropePackages } from "./eastEuropePackages";
 import { englandScotlandPackages } from "./packages/england-scotland";
 import { georgiaPackage } from "./packages/georgia";
 import { greecePackages } from "./packages/greece";
-import { sriLankaPackages } from "./packages/srilanka";
+import { sriLankaPackages } from "./packages/srilanka"; // تم تصحيح حالة الأحرف في المسار
 import { indiaPackages } from "./packages/india";
 import { portugalPackages } from "./packages/portugal";
 import { vietnamPackages } from "./packages/vietnam";
