@@ -16,6 +16,10 @@ import { azerbaijanPackages } from "./azerbaijanPackages";
 import { englandScotlandPackages } from "./packages/england-scotland";
 import { georgiaPackage } from "./packages/georgia";
 import { greecePackages } from "./packages/greece";
+import { sriLankaPackages } from "./packages/srilanka";
+import { indiaPackages } from "./packages/india";
+import { portugalPackages } from "./packages/portugal";
+import { vietnamPackages } from "./packages/vietnam";
 
 // ترتيب خاص للباقات حسب المجموعات المطلوبة
 export const packagesData: PackageItem[] = [
@@ -74,6 +78,12 @@ export const packagesData: PackageItem[] = [
   // إضافة باكج اليونان الجديد
   ...(greecePackages.length > 0 ? [greecePackages[0]] : []),
   
+  // إضافة الباقات الجديدة
+  ...(sriLankaPackages.length > 0 ? [sriLankaPackages[0]] : []),
+  ...(indiaPackages.length > 0 ? [indiaPackages[0]] : []),
+  ...(portugalPackages.length > 0 ? [portugalPackages[0]] : []),
+  ...(vietnamPackages.length > 0 ? [vietnamPackages[0]] : []),
+  
   // باقي الباقات إذا كانت موجودة
   ...(thaiPackages.length > 3 ? thaiPackages.slice(3) : []),
   ...(malaysiaPackages.length > 3 ? malaysiaPackages.slice(3) : []),
@@ -89,6 +99,10 @@ export const packagesData: PackageItem[] = [
   ...(ukrainePackages.length > 1 ? ukrainePackages.slice(1) : []),
   ...(englandScotlandPackages.length > 1 ? englandScotlandPackages.slice(1) : []),
   ...(greecePackages.length > 1 ? greecePackages.slice(1) : []),
+  ...(sriLankaPackages.length > 1 ? sriLankaPackages.slice(1) : []),
+  ...(indiaPackages.length > 1 ? indiaPackages.slice(1) : []),
+  ...(portugalPackages.length > 1 ? portugalPackages.slice(1) : []),
+  ...(vietnamPackages.length > 1 ? vietnamPackages.slice(1) : []),
 ];
 
 // For backward compatibility, export packages as an alias
@@ -113,5 +127,9 @@ export {
   eastEuropePackages,
   azerbaijanPackages,
   englandScotlandPackages,
-  greecePackages
+  greecePackages,
+  sriLankaPackages,
+  indiaPackages,
+  portugalPackages,
+  vietnamPackages
 };
