@@ -36,7 +36,7 @@ export const DesktopNavigation = ({
       {/* Destinations dropdown */}
       <div className="relative group px-3 py-2">
         <button className="flex items-center hover:text-primary">
-          <span className="font-tajawal text-base">{isEnglish ? "Destinations" : "الوجهات"}</span>
+          <span className="font-tajawal text-base">{isEnglish ? "Destinations" : "باكجات"}</span>
           <ChevronDown className="w-4 h-4 mr-1" />
         </button>
         
