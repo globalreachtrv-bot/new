@@ -15,6 +15,7 @@ import { eastEuropePackages } from "./eastEuropePackages";
 import { azerbaijanPackages } from "./azerbaijanPackages";
 import { englandScotlandPackages } from "./packages/england-scotland";
 import { georgiaPackage } from "./packages/georgia";
+import { greecePackages } from "./packages/greece";
 
 // ترتيب خاص للباقات حسب المجموعات المطلوبة
 export const packagesData: PackageItem[] = [
@@ -70,6 +71,9 @@ export const packagesData: PackageItem[] = [
   ...(caucasusPackages.filter(pkg => pkg.title.includes("أرمينيا") || pkg.destinations.includes("أرمينيا")).slice(0, 1)),
   ...(balkanPackages.filter(pkg => pkg.title.includes("صربيا") || pkg.destinations.includes("صربيا")).slice(0, 1)),
   
+  // إضافة باكج اليونان الجديد
+  ...(greecePackages.length > 0 ? [greecePackages[0]] : []),
+  
   // باقي الباقات إذا كانت موجودة
   ...(thaiPackages.length > 3 ? thaiPackages.slice(3) : []),
   ...(malaysiaPackages.length > 3 ? malaysiaPackages.slice(3) : []),
@@ -84,6 +88,7 @@ export const packagesData: PackageItem[] = [
   ...salalahPackages,
   ...(ukrainePackages.length > 1 ? ukrainePackages.slice(1) : []),
   ...(englandScotlandPackages.length > 1 ? englandScotlandPackages.slice(1) : []),
+  ...(greecePackages.length > 1 ? greecePackages.slice(1) : []),
 ];
 
 // For backward compatibility, export packages as an alias
@@ -107,5 +112,6 @@ export {
   malaysiaPackages,
   eastEuropePackages,
   azerbaijanPackages,
-  englandScotlandPackages
+  englandScotlandPackages,
+  greecePackages
 };
