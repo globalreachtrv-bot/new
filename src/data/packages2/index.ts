@@ -15,6 +15,7 @@ import { eastEuropePackages } from "./eastEuropePackages";
 import { azerbaijanPackages } from "./azerbaijanPackages";
 import { englandScotlandPackages } from "./packages/england-scotland";
 import { georgiaPackage } from "./packages/georgia";
+import { indiaPackage } from "./packages/india";
 
 // ترتيب خاص للباقات حسب المجموعات المطلوبة
 export const packagesData: PackageItem[] = [
@@ -32,6 +33,7 @@ export const packagesData: PackageItem[] = [
   
   // مجموعة جورجيا - نتأكد من وجود باكج جورجيا
   georgiaPackage,
+  indiaPackage,
   ...(caucasusPackages.length >= 2 ? caucasusPackages.slice(0, 2) : caucasusPackages),
   
   // مجموعة البوسنة والبانيا
