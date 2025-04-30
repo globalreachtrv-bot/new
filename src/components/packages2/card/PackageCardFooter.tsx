@@ -3,7 +3,7 @@ import { useContext } from "react";
 import { LanguageContext } from "@/App";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 
 interface PackageCardFooterProps {
   price: string;
@@ -23,29 +23,13 @@ export const PackageCardFooter = ({
   // تأكد من أن السعر موجود قبل استخدامه
   const formattedPrice = price ? price.trim() : "";
 
-  // Feature tags for the bottom of the card
-  const features = [
-    { label: isEnglish ? "Domestic Flights" : "طيران داخلي" },
-    { label: isEnglish ? "Airport Transfers" : "استقبال وتوديع" },
-    { label: isEnglish ? "Daily Breakfast" : "إفطار" },
-    { label: isEnglish ? "5-Star Hotels" : "فنادق خمس نجوم" },
-  ];
-
   return (
     <div className="flex flex-col">
-      {/* Main highlights */}
-      <div className="mb-3 py-1">
-        <h4 className="text-yellow-400 mb-1 text-right font-medium">
-          {isEnglish ? "Main Highlights" : "أبرز المعالم"}
-        </h4>
-        <Check className="h-4 w-4 text-[#33C3F0] inline-block ml-1" />
-      </div>
-      
-      {/* Feature tags */}
+      {/* Feature tags at the bottom of the card */}
       <div className="flex flex-wrap gap-1 mb-3 justify-end">
-        {features.map((feature, idx) => (
+        {["طيران داخلي", "استقبال وتوديع", "إفطار", "فنادق خمس نجوم"].map((feature, idx) => (
           <span key={idx} className="text-xs bg-[#394150] text-gray-200 rounded-md px-2 py-1">
-            {feature.label}
+            {feature}
           </span>
         ))}
       </div>
@@ -57,8 +41,9 @@ export const PackageCardFooter = ({
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={onClick}
-            className="bg-[#33C3F0] hover:bg-[#33C3F0]/80 text-white font-medium px-4 py-2 rounded-md text-sm"
+            className="bg-gradient-to-r from-[#33C3F0] to-[#33C3F0]/70 hover:from-[#33C3F0]/90 hover:to-[#33C3F0] text-white font-medium px-4 py-2 rounded-md text-sm flex items-center gap-2"
           >
+            <ShoppingCart className="h-4 w-4" />
             {isEnglish ? "Book Now" : "احجز الآن"}
           </motion.button>
         )}

@@ -1,3 +1,4 @@
+
 import { PackageItem } from "@/data/packages2/types";
 import { useContext } from "react";
 import { LanguageContext } from "@/App";
@@ -60,21 +61,21 @@ export const PackageCard = ({
       
       <div className="p-4 backdrop-blur-sm bg-gradient-to-b from-black/40 to-black/60 flex-grow flex flex-col">
         <div className="mb-2 pb-2 border-b border-white/10">
-          <h4 className="text-white/90 font-semibold text-sm mb-1 flex items-center gap-1 font-tajawal">
+          <h4 className="text-white/90 font-semibold text-sm mb-1 flex items-center gap-1 font-tajawal justify-end">
             <span className="text-yellow-400">تفاصيل الباقة</span>
           </h4>
           
           {/* Hotels section - Enhanced with better styling */}
           {hotels.length > 0 && (
             <div className="mb-3 bg-white/10 p-2 rounded-md">
-              <h5 className="text-sm font-medium text-yellow-300 mb-1.5 flex items-center gap-1">
+              <h5 className="text-sm font-medium text-yellow-300 mb-1.5 flex items-center gap-1 justify-end">
+                <span>{isEnglish ? "Accommodations" : "الإقامة"}</span>
                 <Hotel className="h-4 w-4" /> 
-                {isEnglish ? "Accommodations" : "الإقامة"}
               </h5>
               {hotels.map((hotel, idx) => (
-                <div key={idx} className="flex items-center gap-1 text-xs text-white mb-1 last:mb-0 bg-white/5 px-2 py-1 rounded">
-                  <span className="text-[#33C3F0] mr-1">•</span>
+                <div key={idx} className="flex items-center gap-1 text-xs text-white mb-1 last:mb-0 bg-white/5 px-2 py-1 rounded justify-end">
                   <span className="text-white/90">{hotel}</span>
+                  <span className="text-[#33C3F0] mr-1">•</span>
                 </div>
               ))}
             </div>
@@ -91,7 +92,7 @@ export const PackageCard = ({
         
         {/* Additional features as tags */}
         {pkg.features && pkg.features.length > 0 && (
-          <div className="mb-3 flex flex-wrap gap-1.5">
+          <div className="mb-3 flex flex-wrap gap-1.5 justify-end">
             {pkg.features.map((feature, idx) => (
               <span key={idx} className="text-xs bg-white/20 backdrop-blur-sm rounded-full px-2 py-0.5 text-white font-medium">
                 {feature}
