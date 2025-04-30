@@ -1,7 +1,6 @@
 
 import { PackageItem } from "./types";
 
-// Update the Azerbaijan package data to reflect the requested changes
 export const caucasusPackages: PackageItem[] = [
   {
     id: 301,
@@ -81,5 +80,25 @@ export const caucasusPackages: PackageItem[] = [
     duration: "8 أيام",
     highlights: ["فنادق 4 نجوم", "جولات سياحية", "إفطار يومي", "شرائح إنترنت"],
     features: ["أسعار اقتصادية", "موقع مركزي"]
+  },
+  {
+    id: 305,
+    title: "باكج اذربيجان 4",
+    description: [
+      "باكو - قبالاا",
+      "5 ايام",
+      "BOULEVARD MARRIOTT HOTEL BAKU *5",
+      "Dinamo Hotel Bak *5",
+      "شامل الاستقبال و التوديع",
+      "شامل الافطار لشخصين",
+      "شامل الجولات السياحية",
+      "شامل شرائح انترنت"
+    ],
+    price: "4,500 ريال",
+    image: "/lovable-uploads/f13872b5-6dbc-436d-b095-ee1b66b570cd.png",
+    destinations: ["باكو", "قبالا"],
+    duration: "5 أيام",
+    highlights: ["فنادق 5 نجوم", "جولات سياحية", "إفطار يومي", "شرائح إنترنت"],
+    features: ["مدة قصيرة", "قيمة ممتازة"]
   }
 ];
