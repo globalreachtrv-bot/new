@@ -1,18 +1,12 @@
 
 import { PackageItem } from "@/data/packages2/types";
 import { MapPin } from "lucide-react";
-import { formatImagePath } from "./PackageCardUtils";
-
-interface PackageCardImageProps {
-  package: PackageItem;
-  isHighlighted: boolean;
-}
 
 export const PackageCardImage = ({ package: pkg, isHighlighted }: PackageCardImageProps) => {
   return (
     <div className="relative h-48 overflow-hidden">
       <img 
-        src={formatImagePath(pkg.image)} 
+        src={pkg.image} 
         alt={pkg.title} 
         className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
       />
@@ -45,3 +39,8 @@ export const PackageCardImage = ({ package: pkg, isHighlighted }: PackageCardIma
     </div>
   );
 };
+
+interface PackageCardImageProps {
+  package: PackageItem;
+  isHighlighted: boolean;
+}

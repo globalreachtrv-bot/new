@@ -1,4 +1,3 @@
-
 import { 
   CalendarDays, 
   Utensils, 
@@ -60,4 +59,17 @@ export const getIconForDescription = (text: string) => {
   
   // Default icon
   return Check;
+};
+
+// Helper function to ensure image paths are correctly formatted
+export const formatImagePath = (path: string): string => {
+  if (!path) return '/placeholder.svg';
+  
+  // If path is already a full URL or starts with a slash, return as is
+  if (path.startsWith('http') || path.startsWith('/')) {
+    return path;
+  }
+  
+  // Otherwise, ensure it has a leading slash
+  return `/${path}`;
 };
