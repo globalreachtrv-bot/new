@@ -1,4 +1,6 @@
 
+import { useContext } from "react";
+import { LanguageContext } from "@/App";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 
@@ -9,29 +11,50 @@ interface PackageCardFooterProps {
   onClick: () => void;
 }
 
-export const PackageCardFooter = ({ price, isSelected, isHighlighted, onClick }: PackageCardFooterProps) => {
+export const PackageCardFooter = ({
+  price,
+  isSelected,
+  isHighlighted,
+  onClick,
+}: PackageCardFooterProps) => {
+  const { isEnglish } = useContext(LanguageContext);
+
+  // تأكد من أن السعر موجود قبل استخدامه
+  const formattedPrice = price ? price.trim() : "";
+
   return (
-    <div className="flex justify-between items-center mt-auto">
-      <div className={`text-xl font-bold ${isHighlighted ? 'text-yellow-400' : 'text-[#33C3F0]'} drop-shadow-md`}>
-        {price}
-      </div>
-      
+    <div className="flex items-center justify-between mt-auto">
+      {formattedPrice && (
+        <div className="text-white font-bold text-sm font-tajawal">
+          <span className="text-yellow-300 mr-1">
+            {isEnglish ? "Price:" : "السعر:"}
+          </span>{" "}
+          {formattedPrice}
+        </div>
+      )}
+
       <motion.div
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
+        transition={{ duration: 0.2 }}
+        className="ml-auto"
       >
-        <Button 
+        <Button
+          size="sm"
+          variant="outline"
           onClick={onClick}
           className={`
-            ${isSelected 
-              ? 'bg-gradient-to-r from-green-500 to-green-600 hover:from-green-400 hover:to-green-500' 
-              : isHighlighted 
-                ? 'bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400' 
-                : 'bg-gradient-to-r from-[#33C3F0] to-[#33C3F0]/70 hover:from-[#33C3F0]/90 hover:to-[#33C3F0]/60'
-            } text-white border-none font-tajawal shadow-md hover:shadow-lg transition-all
+            transition-all duration-300 font-tajawal
+            ${
+              isSelected
+                ? "bg-[#33C3F0] text-white border-transparent hover:bg-[#33C3F0]/80"
+                : isHighlighted
+                ? "bg-yellow-500/20 text-yellow-200 border-yellow-500/50 hover:bg-yellow-500/30"
+                : "bg-white/10 text-white border-white/20 hover:bg-white/20"
+            }
           `}
         >
-          {isSelected ? "تم الاختيار" : "احجز الآن"}
+          {isEnglish ? "Select Package" : "اختيار الباقة"}
         </Button>
       </motion.div>
     </div>

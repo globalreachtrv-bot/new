@@ -40,6 +40,9 @@ export const PackageCard = ({
     item => !hotels.includes(item)
   );
 
+  // تأكد من أن السعر موجود وليس undefined
+  const safePrice = pkg.price || "";
+
   return (
     <motion.div
       whileHover={{ scale: 1.01 }}
@@ -99,7 +102,7 @@ export const PackageCard = ({
         )}
         
         <PackageCardFooter 
-          price={pkg.price} 
+          price={safePrice} 
           isSelected={isSelected} 
           isHighlighted={isHighlighted} 
           onClick={() => onClick(pkg)} 
