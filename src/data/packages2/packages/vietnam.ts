@@ -15,7 +15,7 @@ export const vietnamPackages: PackageItem[] = [
       "مرشد سياحي",
       "شامل الضريبة"
     ],
-    price: "7,600 ريال",
+    price: "9,787 ريال",
     image: "/lovable-uploads/ec028f30-10d5-4b62-8969-dd2d127dce50.png",
     destinations: ["هانوي", "خليج هالونغ", "دالات", "مدينة هو شي منه"],
     duration: "10 أيام",
