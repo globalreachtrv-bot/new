@@ -4,11 +4,11 @@ import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/poland-tour/HeroSection";
 import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
-import { vietnamPackages } from "@/data/packages/vietnamPackages";
 import { Card } from "@/components/ui/card";
 import { PackageCard } from "@/components/packages2/PackageCard";
 import { BookingForm } from "@/components/poland-tour/BookingForm";
 import { BookingsTable } from "@/components/poland-tour/BookingsTable";
+import { vietnamPackages } from "@/data/packages2/packages/vietnam";
 
 const VietnamTour = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -17,7 +17,7 @@ const VietnamTour = () => {
 
   const content = {
     en: {
-      title: "10-Day Vietnam Package",
+      title: "Vietnam Tour Packages",
       description: "Explore the vibrant culture, breathtaking landscapes and rich history of Vietnam",
       features: [
         "Private airport transfers",
@@ -35,7 +35,7 @@ const VietnamTour = () => {
       }
     },
     ar: {
-      title: "باقة فيتنام - 10 أيام",
+      title: "باقات فيتنام السياحية",
       description: "استكشف الثقافة النابضة بالحياة، المناظر الطبيعية الخلابة والتاريخ الغني لفيتنام",
       features: [
         "استقبال وتوديع",
