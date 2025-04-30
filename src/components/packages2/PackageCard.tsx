@@ -1,9 +1,11 @@
 
-import { PackageItem } from "@/data/packages2";
+import { PackageItem } from "@/data/packages2/types";
 import { useContext } from "react";
 import { LanguageContext } from "@/App";
 import { motion } from "framer-motion";
 import { PackageCardDescription } from "./card/PackageCardDescription";
+import { PackageCardImage } from "./card/PackageCardImage";
+import { PackageCardFooter } from "./card/PackageCardFooter";
 
 interface PackageCardProps {
   package: PackageItem;
@@ -27,37 +29,28 @@ export const PackageCard = ({
       transition={{ duration: 0.2 }}
       onClick={() => onClick(pkg)}
       className={`
-        bg-white/10 backdrop-blur-md rounded-lg overflow-hidden shadow-lg cursor-pointer
-        border border-white/20 transition-all
-        ${isSelected ? "ring-2 ring-primary/80" : ""}
-        ${isHighlighted ? "ring-2 ring-yellow-400" : ""}
+        bg-gradient-to-b from-white/10 to-black/30 backdrop-blur-md rounded-lg overflow-hidden shadow-lg cursor-pointer
+        border transition-all
+        ${isSelected ? "ring-2 ring-[#33C3F0]/80 border-[#33C3F0]/50" : "border-white/20"}
+        ${isHighlighted ? "ring-2 ring-yellow-400 border-yellow-500/50" : ""}
+        hover:shadow-xl hover:shadow-[#33C3F0]/10
       `}
     >
-      <div className="h-40 overflow-hidden">
-        <img
-          src={pkg.image}
-          alt={pkg.title}
-          className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
-        />
-      </div>
+      <PackageCardImage package={pkg} isHighlighted={isHighlighted} />
       
-      <div className="p-4">
-        <h3 className="text-lg font-bold text-white mb-2">{pkg.title}</h3>
-        
+      <div className="p-4 backdrop-blur-sm bg-gradient-to-b from-black/20 to-black/40">
         <PackageCardDescription 
           description={pkg.description} 
           limit={4} 
-          className="text-gray-300"
+          className="text-gray-100 my-3"
         />
         
-        <div className="mt-4 flex items-center justify-between">
-          <span className="text-primary font-bold">{pkg.price}</span>
-          <button 
-            className="bg-primary/80 hover:bg-primary text-white px-3 py-1 rounded-full text-sm font-medium"
-          >
-            {isEnglish ? "Book Now" : "احجز الآن"}
-          </button>
-        </div>
+        <PackageCardFooter 
+          price={pkg.price} 
+          isSelected={isSelected} 
+          isHighlighted={isHighlighted} 
+          onClick={() => onClick(pkg)} 
+        />
       </div>
     </motion.div>
   );

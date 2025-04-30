@@ -28,7 +28,10 @@ export const PackageGridItem = ({
     <motion.div
       variants={item}
       ref={isHighlighted ? highlightedRef : null}
-      className={isHighlighted ? "ring-4 ring-yellow-400/40 rounded-lg transform scale-[1.02]" : ""}
+      className={isHighlighted 
+        ? "ring-4 ring-yellow-400/40 rounded-lg transform scale-[1.02] shadow-xl shadow-yellow-500/20" 
+        : "hover:shadow-lg transition-shadow duration-300"
+      }
     >
       <PackageCard 
         package={pkg} 
