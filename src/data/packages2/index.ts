@@ -37,26 +37,25 @@ export const packagesData: PackageItem[] = [
   
   // مجموعة جورجيا - نتأكد من وجود باكج جورجيا
   georgiaPackage,
+  
+  // مجموعة الهند
   indiaPackage,
+  
+  // مجموعة القوقاز
   ...(caucasusPackages.length >= 2 ? caucasusPackages.slice(0, 2) : caucasusPackages),
   
   // مجموعة البوسنة والبانيا
   ...(balkanPackages.length >= 3 ? balkanPackages.slice(0, 3) : balkanPackages),
   
   // مجموعة سنغفورة والفلبين والصين
-  asiaPackages[0], // سنغفورة
-  asiaPackages[2], // الفلبين
-  asiaPackages[1], // الصين
+  ...(asiaPackages.length >= 3 ? [asiaPackages[0], asiaPackages[2], asiaPackages[1]].slice(0, 3) : asiaPackages),
   
   // مجموعة المغرب وتونس والجزائر
-  africaPackages[0], // المغرب
-  africaPackages[1], // تونس
-  africaPackages[2], // الجزائر
+  ...(africaPackages.length >= 3 ? africaPackages.slice(0, 3) : africaPackages),
   
   // مجموعة روسيا وبولندا واسبانيا
-  eastEuropePackages[2], // روسيا
-  eastEuropePackages[1], // بولندا
-  europePackages[6], // اسبانيا
+  ...(eastEuropePackages.length >= 3 ? [eastEuropePackages[2], eastEuropePackages[1]] : eastEuropePackages),
+  ...(europePackages.filter(pkg => pkg.title.includes("اسبانيا") || pkg.destinations.includes("اسبانيا")).slice(0, 1)),
   
   // مجموعة انجلترا واسكتلندا وأمريكا
   ...(englandScotlandPackages.length > 0 ? [englandScotlandPackages[0]] : []),
@@ -65,14 +64,14 @@ export const packagesData: PackageItem[] = [
   // مجموعة إيطاليا واوكرانيا وأوزبكستان
   ...(europePackages.filter(pkg => pkg.title.includes("إيطاليا") || pkg.destinations.includes("إيطاليا")).slice(0, 1)),
   ...(ukrainePackages.length > 0 ? [ukrainePackages[0]] : []),
-  asiaPackages[3], // أوزبكستان
+  ...(asiaPackages.filter(pkg => pkg.title.includes("أوزبكستان") || pkg.destinations.includes("أوزبكستان")).slice(0, 1)),
   
   // مجموعة جنوب افريقيا وتنزانيا وكينيا
-  africaPackages[4], // جنوب افريقيا
+  ...(africaPackages.filter(pkg => pkg.title.includes("جنوب افريقيا") || pkg.destinations.includes("جنوب افريقيا")).slice(0, 1)),
   ...(africaPackages.filter(pkg => pkg.title.includes("تنزانيا") || pkg.destinations.includes("تنزانيا")).slice(0, 1)),
   ...(africaPackages.filter(pkg => pkg.title.includes("كينيا") || pkg.destinations.includes("كينيا")).slice(0, 1)),
   
-  // أرمينيا وصربيا
+  // أرمينيا
   ...(caucasusPackages.filter(pkg => pkg.title.includes("أرمينيا") || pkg.destinations.includes("أرمينيا")).slice(0, 1)),
   
   // باقي الباقات إذا كانت موجودة

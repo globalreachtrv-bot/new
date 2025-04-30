@@ -33,10 +33,23 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
     }
   };
 
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0 }
+  };
+
+  // Check if packages is valid and contains items
+  if (!packages || packages.length === 0) {
+    return (
+      <div className="text-center p-10 bg-white/10 rounded-lg">
+        <p className="text-lg font-medium">لا توجد باقات متاحة حالياً</p>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-8">
       <div className="mb-12">
-        <h2 className="text-2xl font-bold text-white mb-6 font-tajawal">باقات متنوعة</h2>
         <motion.div
           variants={container}
           initial="hidden"
@@ -44,12 +57,13 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
           {packages.map((pkg, index) => (
-            <PackageCard 
-              key={`${pkg.id}-${index}`}
-              package={pkg} 
-              onClick={() => handlePackageClick(pkg)}
-              isSelected={selectedPackage?.id === pkg.id}
-            />
+            <motion.div key={`${pkg.id}-${index}`} variants={item}>
+              <PackageCard 
+                package={pkg} 
+                onClick={() => handlePackageClick(pkg)}
+                isSelected={selectedPackage?.id === pkg.id}
+              />
+            </motion.div>
           ))}
         </motion.div>
       </div>
