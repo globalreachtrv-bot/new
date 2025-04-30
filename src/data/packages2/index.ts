@@ -24,7 +24,10 @@ import { chinaPackage } from "./packages/china";
 export const packagesData: PackageItem[] = [
   // 1. مجموعة تركيا - طرابزون - اسطنبول - بورصة - شمال تركيا
   // وضع باكج تركيا (إسطنبول - بورصة) و باكج تركيا (اسطنبول) بجانب بعضهم البعض
-  ...turkishPackages.filter(pkg => pkg.title.includes("باكج تركيا") && pkg.title.includes("إسطنبول")),
+  ...turkishPackages.filter(pkg => 
+      pkg.title.includes("باكج تركيا") && 
+      (pkg.title.includes("إسطنبول - بورصة") || pkg.title.includes("اسطنبول"))
+  ),
   ...eastEuropePackages.filter(pkg => pkg.title.includes("باكج طرابزون")),
   ...turkishPackages.filter(pkg => pkg.title.includes("باكج شمال تركيا")),
   
