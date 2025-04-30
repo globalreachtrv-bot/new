@@ -61,6 +61,25 @@ export const caucasusPackages: PackageItem[] = [
     duration: "8 أيام",
     highlights: ["فنادق 5 نجوم", "جولات سياحية", "إفطار يومي", "شرائح إنترنت"],
     features: ["فنادق فاخرة", "إطلالات بحرية"]
+  },
+  {
+    id: 304,
+    title: "باكج اذربيجان 3",
+    description: [
+      "باكو - قبالاا",
+      "8 ايام",
+      "QAFQAZ BAKU CITY HOTEL *4",
+      "GABALA GARDEN HOTEL *4",
+      "شامل الاستقبال و التوديع",
+      "شامل الافطار لشخصين",
+      "شامل الجولات السياحية",
+      "شامل شرائح انترنت"
+    ],
+    price: "4,450 ريال",
+    image: "/lovable-uploads/c32f7916-1d6e-4ce7-bc0c-8970a76a0f2d.png",
+    destinations: ["باكو", "قبالا"],
+    duration: "8 أيام",
+    highlights: ["فنادق 4 نجوم", "جولات سياحية", "إفطار يومي", "شرائح إنترنت"],
+    features: ["أسعار اقتصادية", "موقع مركزي"]
   }
 ];
-
