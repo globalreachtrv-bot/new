@@ -12,7 +12,6 @@ import { ukrainePackages } from "./ukrainePackages";
 import { thaiPackages } from "./thaiPackages";
 import { malaysiaPackages } from "./malaysiaPackages";
 import { eastEuropePackages } from "./eastEuropePackages";
-import { azerbaijanPackages } from "./azerbaijanPackages";
 import { englandScotlandPackages } from "./packages/england-scotland";
 import { georgiaPackage } from "./packages/georgia";
 import { indiaPackage } from "./packages/india";
@@ -31,9 +30,6 @@ export const packagesData: PackageItem[] = [
   
   // مجموعة تركيا
   ...(turkishPackages.length >= 3 ? turkishPackages.slice(0, 3) : turkishPackages),
-  
-  // مجموعة أذربيجان
-  ...(azerbaijanPackages.length >= 3 ? azerbaijanPackages.slice(0, 3) : azerbaijanPackages),
   
   // مجموعة جورجيا - نتأكد من وجود باكج جورجيا
   georgiaPackage,
@@ -79,7 +75,6 @@ export const packagesData: PackageItem[] = [
   ...(thaiPackages.length > 3 ? thaiPackages.slice(3) : []),
   ...(malaysiaPackages.length > 3 ? malaysiaPackages.slice(3) : []),
   ...(turkishPackages.length > 3 ? turkishPackages.slice(3) : []),
-  ...(azerbaijanPackages.length > 3 ? azerbaijanPackages.slice(3) : []),
   ...(caucasusPackages.length > 3 ? caucasusPackages.slice(3) : []),
   ...(balkanPackages.length > 3 ? balkanPackages.slice(3) : []),
   ...(asiaPackages.length > 4 ? asiaPackages.slice(4) : []),
@@ -111,7 +106,6 @@ export {
   thaiPackages,
   malaysiaPackages,
   eastEuropePackages,
-  azerbaijanPackages,
   englandScotlandPackages,
   vietnamPackages
 };
