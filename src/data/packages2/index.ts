@@ -23,21 +23,26 @@ import { chinaPackage } from "./packages/china";
 // ترتيب الباقات حسب الطلب المحدد من المستخدم
 export const packagesData: PackageItem[] = [
   // 1. مجموعة تركيا - طرابزون - اسطنبول - بورصة - شمال تركيا
-  // وضع باكج تركيا (إسطنبول - بورصة) و باكج تركيا (اسطنبول) بجانب بعضهم البعض
-  ...turkishPackages.filter(pkg => 
-      pkg.title.includes("باكج تركيا") && 
-      (pkg.title.includes("إسطنبول - بورصة") || pkg.title.includes("اسطنبول"))
-  ),
+  // تأكد من وضع باكج تركيا (إسطنبول - بورصة) و باكج تركيا (اسطنبول) بجانب بعضهم البعض
+  // البحث عن هذه الباقات بالاسم الدقيق
+  ...turkishPackages.filter(pkg => pkg.title === "باكج تركيا (إسطنبول - بورصة)"),
+  ...turkishPackages.filter(pkg => pkg.title === "باكج تركيا (اسطنبول)"),
+  
+  // باقي باقات تركيا
   ...eastEuropePackages.filter(pkg => pkg.title.includes("باكج طرابزون")),
   ...turkishPackages.filter(pkg => pkg.title.includes("باكج شمال تركيا")),
   
-  // 2. مجموعة أذربيجان - وضع باكج أذربيجان (باكو) بجانب باكج أذربيجان 2
-  ...caucasusPackages.filter(pkg => pkg.title === "باكج اذربيجان"),
+  // 2. مجموعة أذربيجان - تأكد من وضع باكج أذربيجان (باكو) بجانب باكج أذربيجان 2
+  // البحث عن هذه الباقات بالاسم الدقيق
+  ...caucasusPackages.filter(pkg => pkg.title === "باكج اذربيجان (باكو)"),
   ...caucasusPackages.filter(pkg => pkg.title === "باكج اذربيجان 2"),
-  ...caucasusPackages.filter(pkg => pkg.title === "باكج اذربيجان 3"),
-  ...caucasusPackages.filter(pkg => pkg.title === "باكج اذربيجان 4"),
-  ...caucasusPackages.filter(pkg => pkg.title === "باكج اذربيجان 5"),
-  ...caucasusPackages.filter(pkg => pkg.title === "باكج اذربيجان 6"),
+  
+  // باقي باقات اذربيجان
+  ...caucasusPackages.filter(pkg => 
+      pkg.title.includes("باكج اذربيجان") && 
+      pkg.title !== "باكج اذربيجان (باكو)" && 
+      pkg.title !== "باكج اذربيجان 2"
+  ),
   
   // 3. مجموعة جورجيا
   georgiaPackage,
@@ -69,9 +74,12 @@ export const packagesData: PackageItem[] = [
       !pkg.title.includes("باكج البوسنة والهرسك") && 
       !pkg.title.includes("باكج البوسنة 3")
   ),
-  ...caucasusPackages.filter(pkg => !pkg.title.includes("باكج اذربيجان")),
+  ...caucasusPackages.filter(pkg => 
+      !pkg.title.includes("باكج اذربيجان")
+  ),
   ...turkishPackages.filter(pkg => 
-      !pkg.title.includes("باكج تركيا") && 
+      !pkg.title.includes("باكج تركيا (إسطنبول - بورصة)") &&
+      !pkg.title.includes("باكج تركيا (اسطنبول)") &&
       !pkg.title.includes("باكج شمال تركيا")
   ),
   ...eastEuropePackages.filter(pkg => !pkg.title.includes("باكج طرابزون")),
