@@ -56,8 +56,5 @@ export const georgia2Package: PackageItem = {
   ]
 };
 
-// تصدير كلا الباقتين
-export { georgiaPackage, georgia2Package };
-
 // تصدير الباقة الرئيسية للتوافق مع الكود القديم
 export default georgiaPackage;
