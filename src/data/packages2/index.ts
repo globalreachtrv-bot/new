@@ -74,9 +74,12 @@ export const packagesData: PackageItem[] = [
   ...(europePackages.filter(pkg => pkg.title.includes("باكج قبرص") || pkg.destinations.includes("قبرص"))),
   ...(europePackages.filter(pkg => pkg.title.includes("باكج ايطاليا") || pkg.destinations.includes("ايطاليا") || pkg.destinations.includes("إيطاليا"))),
   
+  // 11. مجموعة أذربيجان - أضفنا باكج اذربيجان 2 هنا
+  ...(caucasusPackages.filter(pkg => pkg.title.includes("باكج اذربيجان"))),
+  
   // باقي الباقات التي لم يتم تضمينها في المجموعات أعلاه
   ...(turkishPackages),
-  ...(caucasusPackages),
+  ...(caucasusPackages.filter(pkg => !pkg.title.includes("باكج اذربيجان"))),
   georgiaPackage,
   indiaPackage,
   ...(ethiopiaPackages),

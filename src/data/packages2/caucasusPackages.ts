@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 
 // Update the Azerbaijan package data to reflect the requested changes
@@ -41,4 +42,25 @@ export const caucasusPackages: PackageItem[] = [
     duration: "7 أيام",
     highlights: ["جولات سياحية", "فنادق 5 نجوم", "شامل الضرائب"],
   },
+  {
+    id: 303,
+    title: "باكج اذربيجان 2",
+    description: [
+      "باكو - قبالاا",
+      "8 ايام",
+      "BOULEVARD MARRIOTT HOTEL BAKU *5",
+      "QAFQAZ GABALA RIVERSIDE HOTEL *5",
+      "شامل الاستقبال و التوديع",
+      "شامل الافطار لشخصين",
+      "شامل الجولات السياحية",
+      "شامل شرائح انترنت"
+    ],
+    price: "6,825 ريال",
+    image: "/lovable-uploads/5387684d-cac5-43bd-a4f8-7b015d7a7256.png",
+    destinations: ["باكو", "قبالا"],
+    duration: "8 أيام",
+    highlights: ["فنادق 5 نجوم", "جولات سياحية", "إفطار يومي", "شرائح إنترنت"],
+    features: ["فنادق فاخرة", "إطلالات بحرية"]
+  }
 ];
+
