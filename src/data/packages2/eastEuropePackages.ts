@@ -4,21 +4,22 @@ import { PackageItem } from "./types";
 // بطاقة باكج تركيا - طربزون الجديدة
 export const trabzonTurkeyPackage: PackageItem = {
   id: 524,
-  title: "باكج تركيا - طربزون",
+  title: "باكج طرابزون ( تركيا )",
   description: [
-    "10 أيام",
-    "سيارة",
-    "فندق دبل تري من هيلتون",
-    "افطار لشخصين",
-    "شامل الضريبة"
+    "طرابزون",
+    "10 ايام",
+    "سياره من المطار شامل التامين",
+    "فنتدق DoubleTree by Hilton Trabzon *5",
+    "شامل الافطار",
+    "شامل الضريبه"
   ],
-  price: "6,400 ريال",
-  image: "/lovable-uploads/c7741f00-4bec-47f6-9bf7-28b7c59a1e7b.png",
-  destinations: ["طربزون"],
+  price: "9,108 ريال",
+  image: "/lovable-uploads/831ee9ab-e984-4901-9a72-9dd7e21b56ff.png",
+  destinations: ["طرابزون"],
   duration: "10 أيام",
   highlights: [
-    "سيارة خاصة",
-    "إقامة في دبل تري هيلتون",
+    "سيارة من المطار شاملة التأمين",
+    "إقامة في فندق دبل تري هيلتون",
     "افطار يومي"
   ]
 };
