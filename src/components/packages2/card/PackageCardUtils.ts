@@ -1,75 +1,105 @@
-import { 
-  CalendarDays, 
-  Utensils, 
-  MapPin, 
-  Plane, 
-  Car, 
-  Hotel, 
-  Check, 
-  CreditCard,
-  Building,
-  Users
-} from "lucide-react";
 
-// Function to get appropriate icon based on the description text
-export const getIconForDescription = (text: string) => {
-  // Convert text to lowercase for easier matching
+import { Coffee, Plane, Hotel, MapPin, DollarSign, CalendarDays, Flag, Users, Check, Utensils, Globe } from 'lucide-react';
+import { LucideIcon } from 'lucide-react';
+
+export const getIconForDescription = (text: string): LucideIcon => {
   const lowerText = text.toLowerCase();
   
-  // Match text patterns to appropriate icons
-  if (lowerText.includes("أيام") || lowerText.includes("days") || lowerText.includes("ليالي") || lowerText.includes("nights")) {
-    return CalendarDays;
-  }
-  
-  if (lowerText.includes("فطور") || lowerText.includes("breakfast") || lowerText.includes("وجبة") || lowerText.includes("meal")) {
-    return Utensils;
-  }
-  
-  if (lowerText.includes("جولات") || lowerText.includes("tours") || lowerText.includes("سياحية") || lowerText.includes("tourism")) {
-    return MapPin;
-  }
-  
-  if (lowerText.includes("طيران") || lowerText.includes("flight") || lowerText.includes("رحلات") || lowerText.includes("داخلية")) {
-    return Plane;
-  }
-  
-  if (lowerText.includes("سيارة") || lowerText.includes("car") || lowerText.includes("المواصلات") || lowerText.includes("transport")) {
-    return Car;
-  }
-  
-  if (lowerText.includes("فندق") || lowerText.includes("hotel") || lowerText.includes("منتجع") || lowerText.includes("resort")) {
+  // Hotels and accommodations
+  if (lowerText.includes('فندق') || 
+      lowerText.includes('hotel') || 
+      lowerText.includes('منتجع') || 
+      lowerText.includes('resort') ||
+      lowerText.includes('marriott') ||
+      lowerText.includes('hilton') ||
+      lowerText.includes('amari') ||
+      lowerText.includes('komorebi') ||
+      lowerText.includes('gino')
+     ) {
     return Hotel;
   }
   
-  if (lowerText.includes("شامل") || lowerText.includes("included") || lowerText.includes("inclusive") || lowerText.includes("includes")) {
-    return Check;
+  // Time durations
+  if (lowerText.includes('أيام') || 
+      lowerText.includes('ليالي') || 
+      lowerText.includes('days') || 
+      lowerText.includes('nights') ||
+      lowerText.match(/\d+\s*يوم/) ||
+      lowerText.match(/\d+\s*ليالي/)
+     ) {
+    return CalendarDays;
   }
   
-  if (lowerText.includes("ضريبة") || lowerText.includes("tax") || lowerText.includes("تأمين") || lowerText.includes("insurance")) {
-    return CreditCard;
+  // Food and meals
+  if (lowerText.includes('إفطار') || 
+      lowerText.includes('فطور') || 
+      lowerText.includes('وجبة') || 
+      lowerText.includes('breakfast') ||
+      lowerText.includes('لشخصين')
+     ) {
+    return Coffee;
   }
   
-  if (lowerText.includes("مدينة") || lowerText.includes("city") || lowerText.includes("قرية") || lowerText.includes("village")) {
-    return Building;
+  // Transport and airport
+  if (lowerText.includes('استقبال') || 
+      lowerText.includes('توديع') || 
+      lowerText.includes('مطار') || 
+      lowerText.includes('airport') ||
+      lowerText.includes('سيارة') ||
+      lowerText.includes('النقل')
+     ) {
+    return Plane;
   }
   
-  if (lowerText.includes("شخص") || lowerText.includes("person") || lowerText.includes("غرفة") || lowerText.includes("room")) {
+  // Tours and sightseeing
+  if (lowerText.includes('جولات') || 
+      lowerText.includes('سياحية') || 
+      lowerText.includes('tour') ||
+      lowerText.includes('مرشد')
+     ) {
+    return Flag;
+  }
+  
+  // Tax and finances
+  if (lowerText.includes('ضريبة') || lowerText.includes('tax')) {
+    return DollarSign;
+  }
+  
+  // Destinations
+  if (lowerText.includes('بوكيت') || 
+      lowerText.includes('باتومي') || 
+      lowerText.includes('تبليسي') ||
+      lowerText.includes('سراييفو') ||
+      lowerText.includes('هانوي') ||
+      lowerText.includes('كوالالمبور') ||
+      lowerText.includes('باكو')
+     ) {
+    return MapPin;
+  }
+  
+  // People and guests
+  if (lowerText.includes('شخصين') || 
+      lowerText.includes('أشخاص') || 
+      lowerText.includes('person') || 
+      lowerText.includes('people')
+     ) {
     return Users;
   }
-  
-  // Default icon
-  return Check;
-};
 
-// Helper function to ensure image paths are correctly formatted
-export const formatImagePath = (path: string): string => {
-  if (!path) return '/placeholder.svg';
-  
-  // If path is already a full URL or starts with a slash, return as is
-  if (path.startsWith('http') || path.startsWith('/')) {
-    return path;
+  // Food and dining
+  if (lowerText.includes('عشاء') || 
+      lowerText.includes('غداء') || 
+      lowerText.includes('dinner') || 
+      lowerText.includes('lunch')
+     ) {
+    return Utensils;
+  }
+
+  // International or global
+  if (lowerText.includes('دولي') || lowerText.includes('international')) {
+    return Globe;
   }
   
-  // Otherwise, ensure it has a leading slash
-  return `/${path}`;
+  // Default fallback
+  return Check;
 };

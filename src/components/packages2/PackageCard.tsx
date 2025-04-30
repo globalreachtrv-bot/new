@@ -1,4 +1,3 @@
-
 import { PackageItem } from "@/data/packages2/types";
 import { useContext } from "react";
 import { LanguageContext } from "@/App";

@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { getIconForDescription } from './PackageCardUtils';
+import { Check, Coffee, Plane, Hotel, MapPin, DollarSign, CalendarDays, Flag } from 'lucide-react';
 
 interface PackageCardDescriptionProps {
   description: string[];
@@ -11,7 +11,7 @@ interface PackageCardDescriptionProps {
 
 export const PackageCardDescription: React.FC<PackageCardDescriptionProps> = ({
   description,
-  limit = 5,
+  limit = 10,
   showIcons = true,
   className = ""
 }) => {
@@ -24,16 +24,43 @@ export const PackageCardDescription: React.FC<PackageCardDescriptionProps> = ({
     return null;
   }
 
+  const getIconForDescription = (text: string) => {
+    const lowerText = text.toLowerCase();
+    
+    if (lowerText.includes('فندق') || lowerText.includes('hotel') || lowerText.includes('منتجع') || lowerText.includes('resort')) {
+      return Hotel;
+    }
+    if (lowerText.includes('أيام') || lowerText.includes('ليالي') || lowerText.includes('days') || lowerText.includes('nights')) {
+      return CalendarDays;
+    }
+    if (lowerText.includes('إفطار') || lowerText.includes('فطور') || lowerText.includes('وجبة') || lowerText.includes('breakfast')) {
+      return Coffee;
+    }
+    if (lowerText.includes('استقبال') || lowerText.includes('توديع') || lowerText.includes('مطار') || lowerText.includes('airport')) {
+      return Plane;
+    }
+    if (lowerText.includes('جولات') || lowerText.includes('سياحية') || lowerText.includes('tour')) {
+      return Flag;
+    }
+    if (lowerText.includes('ضريبة') || lowerText.includes('tax')) {
+      return DollarSign;
+    }
+    if (lowerText.includes('بوكيت') || lowerText.includes('باتومي') || lowerText.includes('تبليسي')) {
+      return MapPin;
+    }
+    
+    return Check;
+  };
+
   return (
-    <ul className={`space-y-1 text-sm ${className}`}>
+    <ul className={`space-y-1 text-sm ${className} text-right`}>
       {descriptionItems.map((item, index) => {
-        // Get the appropriate icon component based on the description text
-        const IconComponent = showIcons ? getIconForDescription(item) : null;
+        const IconComponent = showIcons ? getIconForDescription(item) : Check;
         
         return (
-          <li key={index} className="flex items-start gap-2 rounded-md px-1 py-0.5 transition-colors duration-200 hover:bg-white/10">
-            {showIcons && IconComponent && <IconComponent className="h-4 w-4 text-[#33C3F0] mt-0.5 flex-shrink-0" />}
-            <span className="flex-1 font-medium text-white/90">{item}</span>
+          <li key={index} className="flex items-center gap-2 rounded-md px-1 py-0.5 transition-colors duration-200 hover:bg-white/5 justify-end">
+            <span className="flex-1 font-medium text-white/90 text-right">{item}</span>
+            {showIcons && <IconComponent className="h-4 w-4 text-[#33C3F0] mt-0.5 flex-shrink-0" />}
           </li>
         );
       })}
