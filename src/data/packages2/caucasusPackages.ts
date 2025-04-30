@@ -100,5 +100,25 @@ export const caucasusPackages: PackageItem[] = [
     duration: "5 أيام",
     highlights: ["فنادق 5 نجوم", "جولات سياحية", "إفطار يومي", "شرائح إنترنت"],
     features: ["مدة قصيرة", "قيمة ممتازة"]
+  },
+  {
+    id: 306,
+    title: "باكج اذربيجان 5",
+    description: [
+      "باكو - قبالاا",
+      "5 ايام",
+      "QAFQAZ BAKU CITY HOTEL *4",
+      "Grand Midway Hotel Baku *4",
+      "شامل الاستقبال و التوديع",
+      "شامل الافطار لشخصين",
+      "شامل الجولات السياحية",
+      "شامل شرائح انترنت"
+    ],
+    price: "3,650 ريال",
+    image: "/lovable-uploads/f19ab217-0b4b-4d6e-863d-b49a46d3e445.png",
+    destinations: ["باكو", "قبالا"],
+    duration: "5 أيام",
+    highlights: ["فنادق 4 نجوم", "جولات سياحية", "إفطار يومي", "شرائح إنترنت"],
+    features: ["اقتصادي", "رحلة قصيرة"]
   }
 ];
