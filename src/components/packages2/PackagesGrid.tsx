@@ -17,15 +17,19 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
 
   useEffect(() => {
     console.log("PackagesGrid received packages:", packages.length);
-    // Log Trabzon package if exists
-    const trabzonPackage = packages.find(pkg => 
-      pkg.title.includes("طربزون") || 
-      (pkg.destinations && pkg.destinations.some(d => d.includes("طربزون")))
+    // Log Japan package if exists
+    const japanPackage = packages.find(pkg => 
+      pkg.title.includes("اليابان") || 
+      (pkg.destinations && pkg.destinations.some(d => d.includes("اليابان")))
     );
-    if (trabzonPackage) {
-      console.log("Trabzon package found:", trabzonPackage.title);
+    if (japanPackage) {
+      console.log("Japan package found:", japanPackage.title);
     } else {
-      console.log("No Trabzon package found in the packages list");
+      console.log("No Japan package found in the packages list");
+    }
+    // Also log the first package for verification
+    if (packages.length > 0) {
+      console.log("First package:", packages[0].title);
     }
   }, [packages]);
 

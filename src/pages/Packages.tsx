@@ -14,6 +14,9 @@ const Packages = () => {
   const bookingFormRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   
+  console.log("Packages page loaded, total packages:", packagesData.length);
+  console.log("First package:", packagesData[0]?.title || "No packages found");
+  
   const handlePackageSelect = (pkg: PackageItem) => {
     setSelectedPackage(pkg);
     // Scroll to booking form
