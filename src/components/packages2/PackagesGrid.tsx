@@ -14,6 +14,16 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
 
   useEffect(() => {
     console.log("PackagesGrid received packages:", packages.length);
+    // Log Trabzon package if exists
+    const trabzonPackage = packages.find(pkg => 
+      pkg.title.includes("طربزون") || 
+      (pkg.destinations && pkg.destinations.some(d => d.includes("طربزون")))
+    );
+    if (trabzonPackage) {
+      console.log("Trabzon package found:", trabzonPackage.title);
+    } else {
+      console.log("No Trabzon package found in the packages list");
+    }
   }, [packages]);
 
   const handlePackageClick = (pkg: PackageItem) => {
