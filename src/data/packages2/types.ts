@@ -8,6 +8,7 @@ export interface PackageItem {
   destinations: string[];
   duration: string;
   highlights: string[];
+  features?: string[]; // Added features as optional property
 }
 
 export type PackageArray = PackageItem[];
