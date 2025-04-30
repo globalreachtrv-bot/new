@@ -16,9 +16,13 @@ import { englandScotlandPackages } from "./packages/england-scotland";
 import { georgiaPackage } from "./packages/georgia";
 import { indiaPackage } from "./packages/india";
 import { vietnamPackages } from "./packages/vietnam";
+import { japanPackage } from "./packages/japan";
 
 // ترتيب خاص للباقات حسب المجموعات المطلوبة
 export const packagesData: PackageItem[] = [
+  // باكج اليابان
+  japanPackage,
+  
   // مجموعة فيتنام (إضافة جديدة)
   ...(vietnamPackages.length >= 3 ? vietnamPackages.slice(0, 3) : vietnamPackages),
   
@@ -107,5 +111,6 @@ export {
   malaysiaPackages,
   eastEuropePackages,
   englandScotlandPackages,
-  vietnamPackages
+  vietnamPackages,
+  japanPackage
 };
