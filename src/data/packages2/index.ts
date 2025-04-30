@@ -1,4 +1,3 @@
-
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -13,7 +12,7 @@ import { thaiPackages } from "./thaiPackages";
 import { malaysiaPackages } from "./malaysiaPackages";
 import { eastEuropePackages } from "./eastEuropePackages";
 import { englandScotlandPackages } from "./packages/england-scotland";
-import { georgiaPackage, georgia2Package } from "./packages/georgia";
+import { georgiaPackage, georgia2Package, georgia3Package } from "./packages/georgia";
 import { indiaPackage } from "./packages/india";
 import { vietnamPackages } from "./packages/vietnam";
 import { japanPackage } from "./packages/japan";
@@ -77,9 +76,10 @@ export const packagesData: PackageItem[] = [
   // 11. مجموعة أذربيجان - أضفنا باكج اذربيجان 2 هنا
   ...(caucasusPackages.filter(pkg => pkg.title.includes("باكج اذربيجان"))),
   
-  // 12. مجموعة جورجيا - أضفنا الباقتين هنا
+  // 12. مجموعة جورجيا - أضفنا الباقات الثلاثة هنا
   georgiaPackage,
   georgia2Package,
+  georgia3Package,
   
   // إضافة باقة طرابزون تركيا إلى المجموعات المعروضة
   ...(eastEuropePackages.filter(pkg => pkg.title.includes("باكج طرابزون") || pkg.destinations.includes("طرابزون"))),
@@ -126,5 +126,6 @@ export {
   singaporePackage,
   chinaPackage,
   georgiaPackage,
-  georgia2Package
+  georgia2Package,
+  georgia3Package
 };
