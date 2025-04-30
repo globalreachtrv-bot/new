@@ -41,7 +41,7 @@ export const PackageCardFooter = ({
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={onClick}
-            className="bg-gradient-to-r from-[#33C3F0] to-[#33C3F0]/70 hover:from-[#33C3F0]/90 hover:to-[#33C3F0] text-white font-medium px-4 py-2 rounded-md text-sm flex items-center gap-2"
+            className={`bg-gradient-to-r from-[#33C3F0] to-[#33C3F0]/70 hover:from-[#33C3F0]/90 hover:to-[#33C3F0] text-white font-medium px-4 py-2 rounded-md text-sm flex items-center gap-2 ${isHighlighted ? 'shadow-md shadow-[#33C3F0]/20' : ''}`}
           >
             <ShoppingCart className="h-4 w-4" />
             {isEnglish ? "Book Now" : "احجز الآن"}
