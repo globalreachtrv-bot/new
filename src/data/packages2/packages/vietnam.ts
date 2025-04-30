@@ -34,7 +34,7 @@ export const vietnamPackages: PackageItem[] = [
       "مرشد سياحي",
       "شامل الضريبة"
     ],
-    price: "5,600 ريال",
+    price: "6,600 ريال",
     image: "/lovable-uploads/a9748b2c-fb86-4672-a670-00a064d556d1.png",
     destinations: ["هانوي", "خليج هالونغ", "سابا", "نينه بينه"],
     duration: "7 أيام",
