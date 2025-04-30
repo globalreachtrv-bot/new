@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 import { englandScotlandPackages } from "./packages/england-scotland";
 
@@ -86,6 +87,25 @@ export const europePackages: PackageItem[] = [
       "افطار لشخصين"
     ],
     highlights: ["الكولوسيوم", "الفاتيكان", "نافورة تريفي", "المدرج الروماني"]
+  },
+  {
+    id: 100,
+    title: "باكج اليونان",
+    duration: "8 أيام",
+    image: "/lovable-uploads/28eeae83-7058-495f-83bd-da8c15e88967.png",
+    price: "5,750 ريال",
+    destinations: ["أثينا", "سانتوريني"],
+    description: [
+      "8 أيام / 7 ليالي",
+      "شامل استقبال وتوديع",
+      "فندق 4 نجوم في أثينا (4 ليالي)",
+      "فندق 4 نجوم في سانتوريني (3 ليالي)",
+      "إفطار يومي",
+      "جولة سياحية في أكروبوليس",
+      "رحلة بحرية في سانتوريني",
+      "تذاكر العبارة بين الجزر"
+    ],
+    highlights: ["أكروبوليس", "بلاكا", "سانتوريني", "شاطئ الرمال السوداء"]
   },
   {
     id: 6,

@@ -8,6 +8,7 @@ import { PackagesGrid } from "@/components/packages2/PackagesGrid";
 import { packagesData, PackageItem } from "@/data/packages2/index";
 import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
 import { toast } from "react-hot-toast";
+import { usePackageSearch } from "@/hooks/usePackageSearch";
 
 const Packages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -15,22 +16,24 @@ const Packages = () => {
   const bookingFormRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   
-  console.log("Packages page loaded, total packages:", packagesData.length);
-  console.log("First package:", packagesData[0]?.title || "No packages found");
+  // إضافة خاصية البحث عن الباقات
+  const { searchQuery, setSearchQuery, filteredPackages } = usePackageSearch(packagesData);
   
-  // البحث عن باقة تنزانيا سفاري
+  console.log("Packages page loaded, total packages:", packagesData.length);
+  
+  // البحث عن باقة اليونان
   useEffect(() => {
-    const tanzaniaPackage = packagesData.find(pkg => 
-      pkg.title.includes("تنزانيا سفاري") || 
-      (pkg.destinations && pkg.destinations.some(d => d.includes("تنزانيا")))
+    const greecePackage = packagesData.find(pkg => 
+      pkg.title === "باكج اليونان" || 
+      (pkg.destinations && pkg.destinations.some(d => d.includes("اليونان")))
     );
     
-    if (tanzaniaPackage) {
-      console.log("Tanzania Safari package found:", tanzaniaPackage.title);
+    if (greecePackage) {
+      console.log("Greece package found:", greecePackage.title);
       // تحديد الباقة تلقائياً
-      setSelectedPackage(tanzaniaPackage);
+      setSelectedPackage(greecePackage);
       // عرض رسالة للمستخدم
-      toast.success("تم العثور على باقة تنزانيا سفاري");
+      toast.success("تم العثور على باكج اليونان");
       // التمرير إلى نموذج الحجز بعد لحظة
       setTimeout(() => {
         if (bookingFormRef.current) {
@@ -40,7 +43,7 @@ const Packages = () => {
         }
       }, 800);
     } else {
-      console.log("No Tanzania Safari package found");
+      console.log("No Greece package found");
     }
   }, []);
   
@@ -75,9 +78,10 @@ const Packages = () => {
           </motion.div>
           
           <PackagesGrid 
-            packages={packagesData} 
-            onPackageSelect={handlePackageSelect} 
-            highlightedPackageTitle="تنزانيا سفاري"
+            packages={filteredPackages} 
+            onPackageSelect={handlePackageSelect}
+            selectedPackage={selectedPackage} 
+            highlightedPackageTitle="باكج اليونان"
           />
           
           <div ref={bookingFormRef} className={`${isMobile ? 'mt-8' : 'mt-20'}`}>
