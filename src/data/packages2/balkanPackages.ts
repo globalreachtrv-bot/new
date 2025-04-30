@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 import { createPackage, resetIdCounter } from "./utils";
 
@@ -51,21 +52,5 @@ export const balkanPackages: PackageItem[] = [
     ["تيرانا"],
     "7 أيام",
     ["ساحة سكندربغ", "المتحف الوطني", "جبل دايتي"]
-  ),
-  createPackage(
-    "باكج صربيا",
-    [
-      "7 أيام",
-      "شامل استقبال وتوديع",
-      "فندق 4 نجوم",
-      "وجبة فطور يومية",
-      "جولات سياحية",
-      "مرشد سياحي"
-    ],
-    "5050 ريال",
-    "/lovable-uploads/2eb14961-6f7e-48f7-b3af-1da74c2de0c5.png",
-    ["بلغراد"],
-    "7 أيام",
-    ["قلعة بلغراد", "شارع كنياز ميهايلوفا", "كنيسة القديس سافا"]
   )
 ];

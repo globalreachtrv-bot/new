@@ -20,24 +20,6 @@ export const balkanPackages: PackageItem[] = [
     highlights: ["فنادق حياة ريجنسي", "جسر موستار", "نهر البوسنة"]
   },
   {
-    id: 8,
-    title: "باكج صربيا",
-    description: [
-      "بلغراد - نوفي ساد",
-      "8 أيام",
-      "استقبال وتوديع",
-      "جولات سياحية",
-      "فندق بلغراد",
-      "فندق نوفي ساد",
-      "إفطار لشخصين"
-    ],
-    price: "5050 ريال",
-    image: "/lovable-uploads/2eb14961-6f7e-48f7-b3af-1da74c2de0c5.png",
-    destinations: ["بلغراد", "نوفي ساد"],
-    duration: "8 أيام",
-    highlights: ["قلعة بلغراد", "شارع كنيز ميخائيلو", "دانوب ريفر"]
-  },
-  {
     id: 9,
     title: "باكج البانيا",
     description: [

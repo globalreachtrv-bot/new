@@ -1,4 +1,3 @@
-
 interface Deal {
   title: string;
   description: string;
@@ -60,12 +59,6 @@ export const hotelsContent: Record<string, HotelsContent> = {
         description: "10 Days, 9 Nights\nAirport Transfers Included\nTirana & Albanian Riviera\n5-star Hotels\nBreakfast Included\nGuided Tours Included\nTaxes Included",
         price: "Starting from $1,400",
         image: "/lovable-uploads/4d70bc9f-eb6c-4d82-b6eb-87794e378042.png"
-      },
-      {
-        title: "Serbia Package",
-        description: "8 Days, 7 Nights\nAirport Pickup & Drop-off Included\nBelgrade & Novi Sad\n5-star Hotels\nBreakfast Included\nTaxes Included",
-        price: "Starting from $1,350",
-        image: "/lovable-uploads/a28f8088-1869-4337-bfc4-245b9c3c9e03.png"
       }
     ]
   },
@@ -115,12 +108,6 @@ export const hotelsContent: Record<string, HotelsContent> = {
         description: "١٠ أيام، ٩ ليالي\nشامل الاستقبال والتوصيل\nتيرانا والريفيرا الألبانية\nفنادق ٥ نجوم\nشامل الإفطار\nشامل جولات سياحية\nشامل الضريبة",
         price: "5250 ريال",
         image: "/lovable-uploads/4d70bc9f-eb6c-4d82-b6eb-87794e378042.png"
-      },
-      {
-        title: "باكج صربيا",
-        description: "٨ أيام، ٧ ليالي\nسيارة استلام وتسليم من المطار\nبلغراد ونوفي ساد\nفنادق ٥ نجوم\nشامل الإفطار\nشامل الضريبة",
-        price: "5050 ريال",
-        image: "/lovable-uploads/a28f8088-1869-4337-bfc4-245b9c3c9e03.png"
       }
     ]
   }

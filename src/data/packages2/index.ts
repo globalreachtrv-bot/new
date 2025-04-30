@@ -74,7 +74,6 @@ export const packagesData: PackageItem[] = [
   
   // أرمينيا وصربيا
   ...(caucasusPackages.filter(pkg => pkg.title.includes("أرمينيا") || pkg.destinations.includes("أرمينيا")).slice(0, 1)),
-  ...(balkanPackages.filter(pkg => pkg.title.includes("صربيا") || pkg.destinations.includes("صربيا")).slice(0, 1)),
   
   // باقي الباقات إذا كانت موجودة
   ...(vietnamPackages.length > 3 ? vietnamPackages.slice(3) : []),
