@@ -6,17 +6,20 @@ import { RouterProvider } from 'react-router-dom';
 import { router } from './routes';
 
 export const LanguageContext = createContext({
-  isEnglish: true,
+  isEnglish: false,
   setIsEnglish: (isEnglish: boolean) => {}
 });
 
 function App() {
-  const [isEnglish, setIsEnglish] = useState(true);
+  const [isEnglish, setIsEnglish] = useState(false);
 
   useEffect(() => {
     const storedLanguage = localStorage.getItem('language');
     if (storedLanguage) {
       setIsEnglish(storedLanguage === 'en');
+    } else {
+      // Set Arabic as default if no language is stored
+      localStorage.setItem('language', 'ar');
     }
   }, []);
 
