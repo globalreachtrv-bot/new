@@ -3,7 +3,7 @@ import { PackageItem } from "./types";
 
 export const malaysiaPackage: PackageItem = {
   id: 523,
-  title: "باكج ماليزيا",
+  title: "باكج ماليزيا 1",
   description: [
     "سلانغور - بينانغ - كوالالمبور",
     "11 أيام",

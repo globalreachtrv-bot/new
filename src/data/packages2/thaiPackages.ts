@@ -54,7 +54,7 @@ export const thailandPackage2: PackageItem = {
 // Thailand package (existing)
 export const thailandPackage: PackageItem = {
   id: 521,
-  title: "باكج تايلاند",
+  title: "باكج تايلاند 1",
   description: [
     "بانكوك - بوكيت",
     "تفاصيل الباقة",

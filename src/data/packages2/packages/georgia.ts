@@ -4,7 +4,7 @@ import { PackageItem } from "../types";
 // حزمة جورجيا الأولى
 export const georgiaPackage: PackageItem = {
   id: 301,
-  title: "باقة جورجيا",
+  title: "باكج جورجيا 1",
   description: [
     "8 أيام",
     "شامل استقبال وتوديع",

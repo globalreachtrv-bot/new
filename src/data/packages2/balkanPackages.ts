@@ -7,7 +7,7 @@ resetIdCounter();
 
 export const balkanPackages: PackageItem[] = [
   createPackage(
-    "باكج البوسنة والهرسك",
+    "باكج البوسنة والهرسك 1",
     [
       "7 أيام",
       "سياره من المطار",

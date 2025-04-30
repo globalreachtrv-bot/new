@@ -4,7 +4,7 @@ import { PackageItem } from "../types";
 export const vietnamPackages: PackageItem[] = [
   {
     id: 504,
-    title: "باكج فيتنام",
+    title: "فيتنام 1",
     description: [
       "هانوي – خليج هالونغ – دالات – مدينة هو شي منه",
       "10 أيام",
