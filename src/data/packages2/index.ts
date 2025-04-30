@@ -19,6 +19,7 @@ import { vietnamPackages } from "./packages/vietnam";
 import { japanPackage } from "./packages/japan";
 import { koreaPackage } from "./packages/korea";
 import { singaporePackage } from "./packages/singapore";
+import { chinaPackage } from "./packages/china";
 
 // ترتيب الباقات حسب الطلب المحدد من المستخدم
 export const packagesData: PackageItem[] = [
@@ -52,10 +53,11 @@ export const packagesData: PackageItem[] = [
   ...(balkanPackages.filter(pkg => pkg.title === "باكج البوسنه والهرسك 2")),
   ...(balkanPackages.filter(pkg => pkg.title.includes("باكج البانيا") || pkg.destinations.includes("البانيا"))),
   
-  // 7. مجموعة الصين وسنغفورا وكوريا
-  ...(asiaPackages.filter(pkg => pkg.title.includes("باكج الصين") || pkg.destinations.includes("الصين"))),
-  singaporePackage,
+  // 7. مجموعة الصين وكوريا واليابان وسنغفورا - تم تعديل الترتيب هنا
+  chinaPackage,
   koreaPackage,
+  japanPackage,
+  singaporePackage,
   
   // 8. مجموعة المغرب والجزائر وتونس
   ...(africaPackages.filter(pkg => pkg.title.includes("باكج المغرب") || pkg.destinations.includes("المغرب"))),
@@ -70,7 +72,6 @@ export const packagesData: PackageItem[] = [
   // باقي الباقات التي لم يتم تضمينها في المجموعات أعلاه
   ...(turkishPackages),
   ...(caucasusPackages),
-  japanPackage,
   georgiaPackage,
   indiaPackage,
   ...(ethiopiaPackages),
@@ -82,7 +83,6 @@ export const packagesData: PackageItem[] = [
   ...(thaiPackages.filter(pkg => !["باكج تايلاند", "باكج تايلاند 2", "باكج تايلاند 3"].includes(pkg.title))),
   ...(malaysiaPackages.filter(pkg => !["باكج ماليزيا", "باكج ماليزيا 2", "باكج ماليزيا 3"].includes(pkg.title))),
   ...(balkanPackages.filter(pkg => !["باكج البوسنه و الهرسك", "باكج البوسنه والهرسك 2"].includes(pkg.title) && !pkg.title.includes("باكج البانيا"))),
-  ...(asiaPackages.filter(pkg => !pkg.title.includes("باكج الصين"))),
 ];
 
 // For backward compatibility, export packages as an alias
@@ -109,5 +109,6 @@ export {
   vietnamPackages,
   japanPackage,
   koreaPackage,
-  singaporePackage
+  singaporePackage,
+  chinaPackage
 };
