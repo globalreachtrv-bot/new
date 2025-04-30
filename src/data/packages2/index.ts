@@ -23,11 +23,12 @@ import { chinaPackage } from "./packages/china";
 // ترتيب الباقات حسب الطلب المحدد من المستخدم
 export const packagesData: PackageItem[] = [
   // 1. مجموعة تركيا - طرابزون - اسطنبول - بورصة - شمال تركيا
-  ...eastEuropePackages.filter(pkg => pkg.title.includes("باكج طرابزون")),
+  // وضع باكج تركيا (إسطنبول - بورصة) و باكج تركيا (اسطنبول) بجانب بعضهم البعض
   ...turkishPackages.filter(pkg => pkg.title.includes("باكج تركيا") && pkg.title.includes("إسطنبول")),
+  ...eastEuropePackages.filter(pkg => pkg.title.includes("باكج طرابزون")),
   ...turkishPackages.filter(pkg => pkg.title.includes("باكج شمال تركيا")),
   
-  // 2. مجموعة أذربيجان
+  // 2. مجموعة أذربيجان - وضع باكج أذربيجان (باكو) بجانب باكج أذربيجان 2
   ...caucasusPackages.filter(pkg => pkg.title === "باكج اذربيجان"),
   ...caucasusPackages.filter(pkg => pkg.title === "باكج اذربيجان 2"),
   ...caucasusPackages.filter(pkg => pkg.title === "باكج اذربيجان 3"),
