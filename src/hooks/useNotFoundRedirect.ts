@@ -1,8 +1,9 @@
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useContext } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useToast } from '@/components/ui/use-toast';
 import { toast as sonnerToast } from 'sonner';
+import { LanguageContext } from '@/App';
 
 export const useNotFoundRedirect = () => {
   const location = useLocation();
@@ -12,6 +13,7 @@ export const useNotFoundRedirect = () => {
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const [debugInfo, setDebugInfo] = useState<Record<string, any>>({});
   const [routeAttempts, setRouteAttempts] = useState<string[]>([]);
+  const { isEnglish } = useContext(LanguageContext);
 
   useEffect(() => {
     // Clear any existing timers
@@ -27,7 +29,8 @@ export const useNotFoundRedirect = () => {
     const cleanPath = path.toLowerCase();
     const commonRoutes = [
       'contact-us', 'cruise', 'cars', 'visas', 'package', 
-      'cairo-hotels', 'paris-offer', 'london-tour', 'moscow-offers'
+      'cairo-hotels', 'paris-offer', 'london-tour', 'moscow-offers',
+      'about-us', 'mauritius-magic', 'thailand-packages', 'malaysia-packages'
     ];
     
     if (commonRoutes.includes(cleanPath)) {
@@ -64,7 +67,9 @@ export const useNotFoundRedirect = () => {
       deploymentEnv: process.env.NODE_ENV,
       referrer: document.referrer || 'N/A',
       isDirectAccess: isDirectAccess,
-      routerBasename: document.querySelector('base')?.getAttribute('href') || 'none'
+      routerBasename: document.querySelector('base')?.getAttribute('href') || 'none',
+      language: isEnglish ? 'en' : 'ar',
+      documentDir: document.documentElement.dir
     };
     
     setDebugInfo(debugData);
@@ -86,13 +91,15 @@ export const useNotFoundRedirect = () => {
 
     // Show notifications
     toast({
-      title: "الصفحة غير موجودة",
-      description: "سيتم توجيهك إلى الصفحة الرئيسية",
+      title: isEnglish ? "Page Not Found" : "الصفحة غير موجودة",
+      description: isEnglish ? "You will be redirected to the homepage" : "سيتم توجيهك إلى الصفحة الرئيسية",
       variant: "destructive",
     });
     
-    sonnerToast.error("الصفحة غير موجودة", {
-      description: `سيتم توجيهك إلى الصفحة الرئيسية خلال ${countdown} ثواني`,
+    sonnerToast.error(isEnglish ? "Page Not Found" : "الصفحة غير موجودة", {
+      description: isEnglish 
+        ? `You will be redirected to the homepage in ${countdown} seconds` 
+        : `سيتم توجيهك إلى الصفحة الرئيسية خلال ${countdown} ثواني`,
       duration: 5000,
     });
 
@@ -101,7 +108,7 @@ export const useNotFoundRedirect = () => {
         clearInterval(timerRef.current);
       }
     };
-  }, [location.pathname, navigate, toast]);
+  }, [location.pathname, navigate, toast, isEnglish, countdown]);
 
   const handleRedirectHome = () => {
     if (timerRef.current) {

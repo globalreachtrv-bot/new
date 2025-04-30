@@ -22,7 +22,7 @@
     {
       "src": "^/(.*\\.(js|css|png|jpg|jpeg|gif|ico|json|svg|woff|woff2|ttf|eot))$",
       "dest": "/$1",
-      "headers": { "cache-control": "public, max-age=86400" }
+      "headers": { "cache-control": "public, max-age=3600" }
     },
     {
       "src": "^/package/?$",
@@ -104,6 +104,23 @@
         {
           "key": "X-XSS-Protection",
           "value": "1; mode=block"
+        }
+      ]
+    },
+    {
+      "source": "/version.txt",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "key": "Pragma",
+          "value": "no-cache"
+        },
+        {
+          "key": "Expires",
+          "value": "0"
         }
       ]
     },

@@ -2,12 +2,26 @@
 # Redirect all routes to index.html with 200 response (SPA routing)
 /*    /index.html   200
 
-# Static asset caching
+# Important Routes - explicit handling with 200 status
+/package /index.html 200!
+/visas /index.html 200!
+/cars /index.html 200!
+/contact-us /index.html 200!
+/cairo-hotels /index.html 200!
+/paris-offer /index.html 200!
+/london-tour /index.html 200!
+/moscow-offers /index.html 200!
+/about-us /index.html 200!
+/mauritius-magic /index.html 200!
+/thailand-packages /index.html 200!
+/malaysia-packages /index.html 200!
+
+# Static asset caching with explicit headers
 /*.js
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=3600
 
 /*.css
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=3600
 
 /*.png
   Cache-Control: public, max-age=86400
@@ -21,17 +35,5 @@
 # Version.txt should never be cached
 /version.txt
   Cache-Control: no-cache, no-store, must-revalidate
-
-# Explicitly handle problematic routes
-/package /index.html 200!
-/visas /index.html 200!
-/cars /index.html 200!
-/contact-us /index.html 200!
-/cairo-hotels /index.html 200!
-/paris-offer /index.html 200!
-/london-tour /index.html 200!
-/moscow-offers /index.html 200!
-/about-us /index.html 200!
-/mauritius-magic /index.html 200!
-/thailand-packages /index.html 200!
-/malaysia-packages /index.html 200!
+  Pragma: no-cache
+  Expires: 0
