@@ -76,7 +76,7 @@ export const thailandPackage: PackageItem = {
 
 // Export all Thailand packages together in order
 export const thaiPackages = [
-  thailandPackage3,  // New luxury package first
-  thailandPackage2,  // Existing second package
-  thailandPackage    // Existing first package
+  thailandPackage,  // First regular package
+  thailandPackage2,  // Second package
+  thailandPackage3   // Luxury package
 ];

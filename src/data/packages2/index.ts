@@ -19,79 +19,70 @@ import { vietnamPackages } from "./packages/vietnam";
 import { japanPackage } from "./packages/japan";
 import { koreaPackage } from "./packages/korea";
 
-// ترتيب خاص للباقات حسب المجموعات المطلوبة
+// ترتيب الباقات حسب الطلب المحدد من المستخدم
 export const packagesData: PackageItem[] = [
-  // باكج كوريا (إضافة الباقة في بداية القائمة)
-  koreaPackage,
-  
-  // باكج اليابان
-  japanPackage,
-  
-  // مجموعة فيتنام (إضافة جديدة)
-  ...(vietnamPackages.length >= 3 ? vietnamPackages.slice(0, 3) : vietnamPackages),
-  
+  // مجموعة فيتنام
+  ...(vietnamPackages.filter(pkg => pkg.title.includes("باكج فيتنام") && !pkg.title.includes("2") && !pkg.title.includes("3")).slice(0, 1)),
+  ...(vietnamPackages.filter(pkg => pkg.title.includes("باكج فيتنام 2")).slice(0, 1)),
+  ...(vietnamPackages.filter(pkg => pkg.title.includes("باكج فيتنام 3")).slice(0, 1)),
+
   // مجموعة تايلاند
-  ...(thaiPackages.length >= 3 ? thaiPackages.slice(0, 3) : thaiPackages),
+  ...(thaiPackages.filter(pkg => pkg.title.includes("باكج تايلاند") && !pkg.title.includes("2") && !pkg.title.includes("3")).slice(0, 1)),
+  ...(thaiPackages.filter(pkg => pkg.title.includes("باكج تايلاند 2")).slice(0, 1)),
+  ...(thaiPackages.filter(pkg => pkg.title.includes("باكج تايلاند 3")).slice(0, 1)),
   
   // مجموعة ماليزيا
-  ...(malaysiaPackages.length >= 3 ? malaysiaPackages.slice(0, 3) : malaysiaPackages),
-  
-  // مجموعة تركيا
-  ...(turkishPackages.length >= 3 ? turkishPackages.slice(0, 3) : turkishPackages),
-  
-  // مجموعة جورجيا - نتأكد من وجود باكج جورجيا
-  georgiaPackage,
-  
-  // مجموعة الهند
-  indiaPackage,
-  
-  // مجموعة القوقاز
-  ...(caucasusPackages.length >= 2 ? caucasusPackages.slice(0, 2) : caucasusPackages),
-  
-  // مجموعة البوسنة والبانيا
-  ...(balkanPackages.length >= 3 ? balkanPackages.slice(0, 3) : balkanPackages),
-  
-  // مجموعة سنغفورة والفلبين والصين
-  ...(asiaPackages.length >= 3 ? [asiaPackages[0], asiaPackages[2], asiaPackages[1]].slice(0, 3) : asiaPackages),
-  
-  // مجموعة المغرب وتونس والجزائر
-  ...(africaPackages.length >= 3 ? africaPackages.slice(0, 3) : africaPackages),
+  ...(malaysiaPackages.filter(pkg => pkg.title.includes("باكج ماليزيا") && !pkg.title.includes("2") && !pkg.title.includes("3")).slice(0, 1)),
+  ...(malaysiaPackages.filter(pkg => pkg.title.includes("باكج ماليزيا 2")).slice(0, 1)),
+  ...(malaysiaPackages.filter(pkg => pkg.title.includes("باكج ماليزيا 3")).slice(0, 1)),
   
   // مجموعة روسيا وبولندا واسبانيا
-  ...(eastEuropePackages.length >= 3 ? [eastEuropePackages[2], eastEuropePackages[1]] : eastEuropePackages),
-  ...(europePackages.filter(pkg => pkg.title.includes("اسبانيا") || pkg.destinations.includes("اسبانيا")).slice(0, 1)),
+  ...(eastEuropePackages.filter(pkg => pkg.title.includes("باكج روسيا") || pkg.destinations.includes("روسيا")).slice(0, 1)),
+  ...(eastEuropePackages.filter(pkg => pkg.title.includes("باكج بولندا") || pkg.destinations.includes("بولندا")).slice(0, 1)),
+  ...(europePackages.filter(pkg => pkg.title.includes("باكج اسبانيا") || pkg.destinations.includes("اسبانيا")).slice(0, 1)),
   
-  // مجموعة انجلترا واسكتلندا وأمريكا
+  // مجموعة امريكا وانجلترا واسكتلندا
+  ...(europePackages.filter(pkg => pkg.title.includes("باكج امريكا") || pkg.destinations.includes("امريكا")).slice(0, 1)),
+  ...(europePackages.filter(pkg => pkg.title.includes("باكج نيويورك") || pkg.destinations.includes("نيويورك")).slice(0, 1)),
   ...(englandScotlandPackages.length > 0 ? [englandScotlandPackages[0]] : []),
-  ...(europePackages.filter(pkg => pkg.title.includes("أمريكا") || pkg.destinations.includes("أمريكا")).slice(0, 2)),
   
-  // مجموعة إيطاليا واوكرانيا وأوزبكستان
-  ...(europePackages.filter(pkg => pkg.title.includes("إيطاليا") || pkg.destinations.includes("إيطاليا")).slice(0, 1)),
-  ...(ukrainePackages.length > 0 ? [ukrainePackages[0]] : []),
-  ...(asiaPackages.filter(pkg => pkg.title.includes("أوزبكستان") || pkg.destinations.includes("أوزبكستان")).slice(0, 1)),
+  // مجموعة البوسنه والهرسك والبانيا
+  ...(balkanPackages.filter(pkg => (pkg.title.includes("باكج البوسنه") || pkg.destinations.includes("البوسنه")) && !pkg.title.includes("2")).slice(0, 1)),
+  ...(balkanPackages.filter(pkg => pkg.title.includes("باكج البوسنه") && pkg.title.includes("2")).slice(0, 1)),
+  ...(balkanPackages.filter(pkg => pkg.title.includes("باكج البانيا") || pkg.destinations.includes("البانيا")).slice(0, 1)),
   
-  // مجموعة جنوب افريقيا وتنزانيا وكينيا
-  ...(africaPackages.filter(pkg => pkg.title.includes("جنوب افريقيا") || pkg.destinations.includes("جنوب افريقيا")).slice(0, 1)),
-  ...(africaPackages.filter(pkg => pkg.title.includes("تنزانيا") || pkg.destinations.includes("تنزانيا")).slice(0, 1)),
-  ...(africaPackages.filter(pkg => pkg.title.includes("كينيا") || pkg.destinations.includes("كينيا")).slice(0, 1)),
+  // مجموعة الصين وسنغفورا وكوريا
+  ...(asiaPackages.filter(pkg => pkg.title.includes("باكج الصين") || pkg.destinations.includes("الصين")).slice(0, 1)),
+  ...(asiaPackages.filter(pkg => pkg.title.includes("باكج سنغفورا") || pkg.destinations.includes("سنغفورة") || pkg.destinations.includes("سنغافورة")).slice(0, 1)),
+  koreaPackage,
   
-  // أرمينيا
-  ...(caucasusPackages.filter(pkg => pkg.title.includes("أرمينيا") || pkg.destinations.includes("أرمينيا")).slice(0, 1)),
+  // مجموعة المغرب والجزائر وتونس
+  ...(africaPackages.filter(pkg => pkg.title.includes("باكج المغرب") || pkg.destinations.includes("المغرب")).slice(0, 1)),
+  ...(africaPackages.filter(pkg => pkg.title.includes("باكج الجزائر") || pkg.destinations.includes("الجزائر")).slice(0, 1)),
+  ...(africaPackages.filter(pkg => pkg.title.includes("باكج تونس") || pkg.destinations.includes("تونس")).slice(0, 1)),
   
-  // باقي الباقات إذا كانت موجودة
-  ...(vietnamPackages.length > 3 ? vietnamPackages.slice(3) : []),
-  ...(thaiPackages.length > 3 ? thaiPackages.slice(3) : []),
-  ...(malaysiaPackages.length > 3 ? malaysiaPackages.slice(3) : []),
-  ...(turkishPackages.length > 3 ? turkishPackages.slice(3) : []),
-  ...(caucasusPackages.length > 3 ? caucasusPackages.slice(3) : []),
-  ...(balkanPackages.length > 3 ? balkanPackages.slice(3) : []),
-  ...(asiaPackages.length > 4 ? asiaPackages.slice(4) : []),
-  ...(africaPackages.length > 5 ? africaPackages.slice(5) : []),
-  ...(europePackages.filter((_, i) => ![0, 6].includes(i))),
-  ...ethiopiaPackages,
-  ...salalahPackages,
-  ...(ukrainePackages.length > 1 ? ukrainePackages.slice(1) : []),
-  ...(englandScotlandPackages.length > 1 ? englandScotlandPackages.slice(1) : []),
+  // مجموعة اليونان وقبرص وايطاليا
+  ...(europePackages.filter(pkg => pkg.title.includes("باكج اليونان") || pkg.destinations.includes("اليونان")).slice(0, 1)),
+  ...(europePackages.filter(pkg => pkg.title.includes("باكج قبرص") || pkg.destinations.includes("قبرص")).slice(0, 1)),
+  ...(europePackages.filter(pkg => pkg.title.includes("باكج ايطاليا") || pkg.destinations.includes("ايطاليا") || pkg.destinations.includes("إيطاليا")).slice(0, 1)),
+  
+  // باقي الباقات التي لم يتم تضمينها في المجموعات أعلاه
+  ...(vietnamPackages.filter(pkg => 
+    !pkg.title.includes("باكج فيتنام") || 
+    (pkg.title.includes("باكج فيتنام") && !pkg.title.includes("2") && !pkg.title.includes("3") && vietnamPackages.filter(p => p.title.includes("باكج فيتنام") && !p.title.includes("2") && !p.title.includes("3")).indexOf(pkg) > 0) ||
+    (pkg.title.includes("باكج فيتنام 2") && vietnamPackages.filter(p => p.title.includes("باكج فيتنام 2")).indexOf(pkg) > 0) ||
+    (pkg.title.includes("باكج فيتنام 3") && vietnamPackages.filter(p => p.title.includes("باكج فيتنام 3")).indexOf(pkg) > 0)
+  )),
+  
+  // أي باقات أخرى (يمكن إضافة مجموعات أخرى حسب الطلب لاحقًا)
+  ...(turkishPackages),
+  ...(caucasusPackages),
+  japanPackage,
+  georgiaPackage,
+  indiaPackage,
+  ...(ethiopiaPackages),
+  ...(salalahPackages),
+  ...(ukrainePackages),
 ];
 
 // For backward compatibility, export packages as an alias

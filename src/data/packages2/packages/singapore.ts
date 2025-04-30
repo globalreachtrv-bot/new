@@ -2,25 +2,21 @@
 import { PackageItem } from "../types";
 
 export const singaporePackage: PackageItem = {
-  id: 524,
-  title: "باكج سنغافورة",
+  id: 510,
+  title: "باكج سنغفورة",
   description: [
-    "تفاصيل الباقة",
-    "8 أيام",
-    "شامل استقبال وتوديع",
-    "فندق نوفوتيل كيتشنر",
-    "شامل الإفطار",
-    "شامل الجولات السياحية",
+    "سنغافورة",
+    "6 أيام",
+    "استقبال وتوديع",
+    "فندق Marina Bay Sands",
+    "فندق Grand Park City Hall",
+    "وجبة افطار يومية",
+    "جولات سياحية",
     "شامل الضريبة"
   ],
-  price: "5,600 ريال",
-  image: "/lovable-uploads/5823c35d-c1dd-43df-9de6-e754e5244fd4.png",
+  price: "7,200 ريال",
+  image: "/lovable-uploads/19180e37-e7b7-496c-a358-04a1e2e8ff53.png",
   destinations: ["سنغافورة"],
-  duration: "8 أيام",
-  highlights: [
-    "فندق نوفوتيل كيتشنر",
-    "إفطار يومي",
-    "جولات سياحية",
-    "استقبال وتوديع"
-  ]
+  duration: "6 أيام",
+  highlights: ["فنادق فاخرة", "جولات سياحية", "Universal Studios"]
 };

@@ -1,7 +1,7 @@
 
 import { PackageItem } from "../types";
 
-export const vietnamPackages = [
+export const vietnamPackages: PackageItem[] = [
   {
     id: 504,
     title: "باكج فيتنام",
