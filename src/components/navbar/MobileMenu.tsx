@@ -2,6 +2,9 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { NavItem, NavServiceItem } from "@/types/admin";
+import { useContext } from "react";
+import { LanguageContext } from "@/App";
+import { Globe } from "lucide-react";
 
 interface MobileMenuProps {
   destinations: NavItem[];
@@ -20,8 +23,14 @@ export const MobileMenu = ({
   onClose, 
   currentPath 
 }: MobileMenuProps) => {
+  const { setIsEnglish } = useContext(LanguageContext);
+  
   const isActive = (path: string) => {
     return currentPath === path;
+  };
+
+  const toggleLanguage = () => {
+    setIsEnglish(!isEnglish);
   };
 
   return (
@@ -33,6 +42,15 @@ export const MobileMenu = ({
     >
       <div className="py-4 bg-white shadow-md rounded-b-lg">
         <nav className="flex flex-col space-y-1 font-tajawal">
+          {/* Language Toggle */}
+          <button 
+            onClick={toggleLanguage} 
+            className="flex items-center gap-2 px-4 py-3 text-primary border-b border-gray-100"
+          >
+            <Globe className="h-4 w-4" />
+            <span>{isEnglish ? "تغيير للعربية" : "Switch to English"}</span>
+          </button>
+          
           {/* Home */}
           <Link 
             to="/" 

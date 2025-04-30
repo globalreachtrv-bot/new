@@ -9,10 +9,11 @@ import { NavbarLogo } from "./navbar/NavbarLogo";
 import { MobileMenu } from "./navbar/MobileMenu";
 import { navbarContent } from "./navbar/navbarContent";
 import { useLocation } from "react-router-dom";
+import { Globe } from "lucide-react";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const { isEnglish } = useContext(LanguageContext);
+  const { isEnglish, setIsEnglish } = useContext(LanguageContext);
   const scrollPosition = useScrollPosition();
   const isScrolled = scrollPosition > 20;
   const location = useLocation();
@@ -24,6 +25,10 @@ export const Navbar = () => {
 
   const currentLang = isEnglish ? 'en' : 'ar';
   const text = navbarContent[currentLang];
+
+  const toggleLanguage = () => {
+    setIsEnglish(!isEnglish);
+  };
 
   const navbarVariants = {
     hidden: { opacity: 0, y: -20 },
@@ -54,6 +59,17 @@ export const Navbar = () => {
           <div className="flex-shrink-0">
             <NavbarLogo isEnglish={isEnglish} />
           </div>
+
+          {/* Middle: Language Toggle */}
+          <button 
+            onClick={toggleLanguage}
+            className="flex items-center gap-1 mx-2 px-3 py-1.5 rounded-full bg-white/20 hover:bg-white/30 transition-colors duration-200 shadow-sm border border-white/10"
+          >
+            <Globe className="h-4 w-4" />
+            <span className="text-sm font-medium">
+              {isEnglish ? "العربية" : "English"}
+            </span>
+          </button>
 
           {/* Right side: Navigation */}
           <div className="flex items-center">

@@ -17,19 +17,10 @@ function App() {
   // Initial language setup with improved handling
   useEffect(() => {
     try {
-      // Try to get the language from localStorage
-      const storedLanguage = localStorage.getItem('language');
-      
-      if (storedLanguage) {
-        // Apply stored language preference
-        setIsEnglish(storedLanguage === 'en');
-        console.log(`Language initialized from localStorage: ${storedLanguage}`);
-      } else {
-        // Set Arabic as default if no language is stored
-        localStorage.setItem('language', 'ar');
-        setIsEnglish(false);
-        console.log('No language found. Setting default to Arabic (ar)');
-      }
+      // Set Arabic as default language, ignoring localStorage
+      setIsEnglish(false);
+      localStorage.setItem('language', 'ar');
+      console.log('Language set to Arabic (ar)');
       
       // Mark as initialized to prevent flickering
       setIsInitialized(true);
@@ -41,7 +32,7 @@ function App() {
     }
   }, []);
 
-  // Update localStorage whenever language changes
+  // Update document attributes for RTL support whenever language changes
   useEffect(() => {
     if (isInitialized) {
       try {
