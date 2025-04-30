@@ -1,5 +1,5 @@
 
-import { useContext, useState, useRef } from "react";
+import { useContext, useState, useRef, useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { LanguageContext } from "@/App";
 import { motion } from "framer-motion";
@@ -7,6 +7,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { PackagesGrid } from "@/components/packages2/PackagesGrid";
 import { packagesData, PackageItem } from "@/data/packages2/index";
 import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
+import { toast } from "react-hot-toast";
 
 const Packages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -16,6 +17,32 @@ const Packages = () => {
   
   console.log("Packages page loaded, total packages:", packagesData.length);
   console.log("First package:", packagesData[0]?.title || "No packages found");
+  
+  // البحث عن باقة تنزانيا سفاري
+  useEffect(() => {
+    const tanzaniaPackage = packagesData.find(pkg => 
+      pkg.title.includes("تنزانيا سفاري") || 
+      (pkg.destinations && pkg.destinations.some(d => d.includes("تنزانيا")))
+    );
+    
+    if (tanzaniaPackage) {
+      console.log("Tanzania Safari package found:", tanzaniaPackage.title);
+      // تحديد الباقة تلقائيًا
+      setSelectedPackage(tanzaniaPackage);
+      // عرض رسالة للمستخدم
+      toast.success("تم العثور على باقة تنزانيا سفاري");
+      // التمرير إلى نموذج الحجز بعد لحظة
+      setTimeout(() => {
+        if (bookingFormRef.current) {
+          bookingFormRef.current.scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      }, 800);
+    } else {
+      console.log("No Tanzania Safari package found");
+    }
+  }, []);
   
   const handlePackageSelect = (pkg: PackageItem) => {
     setSelectedPackage(pkg);
@@ -47,7 +74,11 @@ const Packages = () => {
             </p>
           </motion.div>
           
-          <PackagesGrid packages={packagesData} onPackageSelect={handlePackageSelect} />
+          <PackagesGrid 
+            packages={packagesData} 
+            onPackageSelect={handlePackageSelect} 
+            highlightedPackageTitle="باكج تنزانيا سفاري"
+          />
           
           <div ref={bookingFormRef} className={`${isMobile ? 'mt-8' : 'mt-20'}`}>
             <Packages2BookingForm selectedPackage={selectedPackage} />

@@ -9,9 +9,15 @@ interface PackageCardProps {
   package: PackageItem;
   onClick: () => void;
   isSelected?: boolean;
+  isHighlighted?: boolean;
 }
 
-export const PackageCard = ({ package: pkg, onClick, isSelected = false }: PackageCardProps) => {
+export const PackageCard = ({ 
+  package: pkg, 
+  onClick, 
+  isSelected = false,
+  isHighlighted = false 
+}: PackageCardProps) => {
   // Format image path to remove 'public/' prefix if it exists
   const formatImagePath = (path: string) => {
     return path.startsWith('public/') ? path.replace('public/', '/') : path;
@@ -43,7 +49,13 @@ export const PackageCard = ({ package: pkg, onClick, isSelected = false }: Packa
       whileHover={{ y: -10, transition: { duration: 0.3 } }}
       className="h-full"
     >
-      <Card className={`h-full flex flex-col overflow-hidden ${isSelected ? 'bg-white/20 ring-2 ring-[#33C3F0]' : 'bg-white/10'} backdrop-blur-sm border-white/20 text-white hover:bg-white/15 transition duration-300`}>
+      <Card className={`h-full flex flex-col overflow-hidden ${
+        isHighlighted 
+          ? 'bg-yellow-900/20 border-yellow-400/50 shadow-lg shadow-yellow-500/20' 
+          : isSelected 
+            ? 'bg-white/20 ring-2 ring-[#33C3F0]' 
+            : 'bg-white/10'
+        } backdrop-blur-sm border-white/20 text-white hover:bg-white/15 transition duration-300`}>
         <div className="relative h-48 overflow-hidden">
           <img 
             src={formatImagePath(pkg.image)} 
@@ -55,12 +67,20 @@ export const PackageCard = ({ package: pkg, onClick, isSelected = false }: Packa
               {pkg.duration}
             </div>
           )}
+          
+          {/* إظهار شارة "منتج مميز" للباقة المبرزة */}
+          {isHighlighted && (
+            <div className="absolute top-3 left-3 bg-gradient-to-r from-yellow-500 to-amber-500 text-white text-xs font-bold py-1 px-3 rounded-full flex items-center">
+              <span className="animate-pulse mr-1">★</span> منتج مميز
+            </div>
+          )}
+          
           <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
-            <h3 className="text-xl font-bold font-tajawal">{pkg.title}</h3>
+            <h3 className={`text-xl font-bold font-tajawal ${isHighlighted ? 'text-yellow-300' : 'text-white'}`}>{pkg.title}</h3>
             {pkg.destinations && pkg.destinations.length > 0 && (
               <div className="flex flex-wrap gap-2 mt-1">
                 {pkg.destinations.map((dest, i) => (
-                  <span key={i} className="text-xs bg-white/20 backdrop-blur-sm rounded-full px-2 py-0.5 text-white/90 flex items-center gap-1">
+                  <span key={i} className={`text-xs ${isHighlighted ? 'bg-yellow-600/30' : 'bg-white/20'} backdrop-blur-sm rounded-full px-2 py-0.5 text-white/90 flex items-center gap-1`}>
                     <MapPin className="h-3 w-3" /> {dest}
                   </span>
                 ))}
@@ -71,7 +91,7 @@ export const PackageCard = ({ package: pkg, onClick, isSelected = false }: Packa
         
         <CardHeader className="p-4 pb-2">
           <div className="flex items-center gap-2">
-            <Info className="h-4 w-4 text-[#33C3F0]" />
+            <Info className={`h-4 w-4 ${isHighlighted ? 'text-yellow-400' : 'text-[#33C3F0]'}`} />
             <h4 className="text-lg font-semibold font-tajawal">تفاصيل الباقة</h4>
           </div>
         </CardHeader>
@@ -89,11 +109,11 @@ export const PackageCard = ({ package: pkg, onClick, isSelected = false }: Packa
           {pkg.highlights && pkg.highlights.length > 0 && (
             <div className="pt-3 mt-3 border-t border-white/10">
               <h5 className="text-sm font-medium mb-2 flex items-center gap-1">
-                <Check className="h-4 w-4 text-[#33C3F0]" /> أبرز المعالم
+                <Check className={`h-4 w-4 ${isHighlighted ? 'text-yellow-400' : 'text-[#33C3F0]'}`} /> أبرز المعالم
               </h5>
               <div className="flex flex-wrap gap-2">
                 {pkg.highlights.map((highlight, i) => (
-                  <span key={i} className="text-xs bg-[#33C3F0]/20 rounded-full px-2 py-0.5">
+                  <span key={i} className={`text-xs ${isHighlighted ? 'bg-yellow-600/30' : 'bg-[#33C3F0]/20'} rounded-full px-2 py-0.5`}>
                     {highlight}
                   </span>
                 ))}
@@ -103,7 +123,7 @@ export const PackageCard = ({ package: pkg, onClick, isSelected = false }: Packa
         </CardContent>
         
         <CardFooter className="p-4 border-t border-white/10 flex justify-between items-center mt-auto">
-          <div className="text-xl font-bold text-[#33C3F0]">
+          <div className={`text-xl font-bold ${isHighlighted ? 'text-yellow-400' : 'text-[#33C3F0]'}`}>
             {pkg.price}
           </div>
           
@@ -113,7 +133,14 @@ export const PackageCard = ({ package: pkg, onClick, isSelected = false }: Packa
           >
             <Button 
               onClick={onClick}
-              className={`${isSelected ? 'bg-gradient-to-r from-green-500 to-green-600' : 'bg-gradient-to-r from-[#33C3F0] to-[#33C3F0]/70'} hover:from-[#33C3F0]/90 hover:to-[#33C3F0]/60 text-white border-none font-tajawal`}
+              className={`
+                ${isSelected 
+                  ? 'bg-gradient-to-r from-green-500 to-green-600' 
+                  : isHighlighted 
+                    ? 'bg-gradient-to-r from-yellow-500 to-amber-500' 
+                    : 'bg-gradient-to-r from-[#33C3F0] to-[#33C3F0]/70'
+                } hover:from-[#33C3F0]/90 hover:to-[#33C3F0]/60 text-white border-none font-tajawal
+              `}
             >
               {isSelected ? "تم الاختيار" : "احجز الآن"}
             </Button>

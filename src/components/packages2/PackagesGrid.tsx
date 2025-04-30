@@ -2,18 +2,20 @@
 import { PackageItem } from "@/data/packages2/index";
 import { PackageCard } from "./PackageCard";
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Search } from "lucide-react";
 
 interface PackagesGridProps {
   packages: PackageItem[];
   onPackageSelect?: (pkg: PackageItem) => void;
+  highlightedPackageTitle?: string;
 }
 
-export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) => {
+export const PackagesGrid = ({ packages, onPackageSelect, highlightedPackageTitle }: PackagesGridProps) => {
   const [selectedPackage, setSelectedPackage] = useState<PackageItem | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [filteredPackages, setFilteredPackages] = useState<PackageItem[]>(packages);
+  const highlightedPackageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     console.log("PackagesGrid received packages:", packages.length);
@@ -31,7 +33,28 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
     if (packages.length > 0) {
       console.log("First package:", packages[0].title);
     }
-  }, [packages]);
+
+    // إذا تم تحديد باقة للعرض، قم بالبحث عنها وتمييزها
+    if (highlightedPackageTitle) {
+      const foundPackage = packages.find(pkg => pkg.title.includes(highlightedPackageTitle));
+      if (foundPackage) {
+        console.log(`Highlighting package: ${foundPackage.title}`);
+        setSelectedPackage(foundPackage);
+        if (onPackageSelect) {
+          onPackageSelect(foundPackage);
+        }
+        // التمرير لإظهار الباقة المحددة
+        setTimeout(() => {
+          if (highlightedPackageRef.current) {
+            highlightedPackageRef.current.scrollIntoView({
+              behavior: 'smooth',
+              block: 'center'
+            });
+          }
+        }, 500);
+      }
+    }
+  }, [packages, highlightedPackageTitle, onPackageSelect]);
 
   // Filter packages when search query changes
   useEffect(() => {
@@ -137,15 +160,25 @@ export const PackagesGrid = ({ packages, onPackageSelect }: PackagesGridProps) =
           animate="show"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          {filteredPackages.map((pkg, index) => (
-            <motion.div key={`${pkg.id}-${index}`} variants={item}>
-              <PackageCard 
-                package={pkg} 
-                onClick={() => handlePackageClick(pkg)}
-                isSelected={selectedPackage?.id === pkg.id}
-              />
-            </motion.div>
-          ))}
+          {filteredPackages.map((pkg, index) => {
+            // تحقق مما إذا كانت هذه الباقة هي "باكج تنزانيا سفاري" وإضافة مرجع لها
+            const isTanzania = highlightedPackageTitle && pkg.title.includes(highlightedPackageTitle);
+            return (
+              <motion.div 
+                key={`${pkg.id}-${index}`} 
+                variants={item}
+                ref={isTanzania ? highlightedPackageRef : null}
+                className={isTanzania ? "ring-4 ring-yellow-400/40 rounded-lg transform scale-[1.02]" : ""}
+              >
+                <PackageCard 
+                  package={pkg} 
+                  onClick={() => handlePackageClick(pkg)}
+                  isSelected={selectedPackage?.id === pkg.id}
+                  isHighlighted={isTanzania}
+                />
+              </motion.div>
+            );
+          })}
         </motion.div>
         
         {/* No results message */}
