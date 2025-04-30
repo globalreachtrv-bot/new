@@ -13,7 +13,7 @@ import { thaiPackages } from "./thaiPackages";
 import { malaysiaPackages } from "./malaysiaPackages";
 import { eastEuropePackages } from "./eastEuropePackages";
 import { englandScotlandPackages } from "./packages/england-scotland";
-import { georgiaPackage } from "./packages/georgia";
+import { georgiaPackage, georgia2Package } from "./packages/georgia";
 import { indiaPackage } from "./packages/india";
 import { vietnamPackages } from "./packages/vietnam";
 import { japanPackage } from "./packages/japan";
@@ -77,13 +77,16 @@ export const packagesData: PackageItem[] = [
   // 11. مجموعة أذربيجان - أضفنا باكج اذربيجان 2 هنا
   ...(caucasusPackages.filter(pkg => pkg.title.includes("باكج اذربيجان"))),
   
+  // 12. مجموعة جورجيا - أضفنا الباقتين هنا
+  georgiaPackage,
+  georgia2Package,
+  
   // إضافة باقة طرابزون تركيا إلى المجموعات المعروضة
   ...(eastEuropePackages.filter(pkg => pkg.title.includes("باكج طرابزون") || pkg.destinations.includes("طرابزون"))),
   
   // باقي الباقات التي لم يتم تضمينها في المجموعات أعلاه
   ...(turkishPackages),
   ...(caucasusPackages.filter(pkg => !pkg.title.includes("باكج اذربيجان"))),
-  georgiaPackage,
   indiaPackage,
   ...(ethiopiaPackages),
   ...(salalahPackages),
@@ -121,5 +124,7 @@ export {
   japanPackage,
   koreaPackage,
   singaporePackage,
-  chinaPackage
+  chinaPackage,
+  georgiaPackage,
+  georgia2Package
 };
