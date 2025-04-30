@@ -1,62 +1,64 @@
 
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { PackageItem } from "@/data/packages2/types";
+import { PackageItem } from "@/data/packages2";
+import { useContext } from "react";
+import { LanguageContext } from "@/App";
 import { motion } from "framer-motion";
-import { Info } from "lucide-react";
-import { PackageCardImage } from "./card/PackageCardImage";
 import { PackageCardDescription } from "./card/PackageCardDescription";
-import { PackageCardFooter } from "./card/PackageCardFooter";
 
 interface PackageCardProps {
   package: PackageItem;
-  onClick: () => void;
+  onClick: (pkg: PackageItem) => void;
   isSelected?: boolean;
   isHighlighted?: boolean;
 }
 
-export const PackageCard = ({ 
-  package: pkg, 
-  onClick, 
+export const PackageCard = ({
+  package: pkg,
+  onClick,
   isSelected = false,
-  isHighlighted = false 
+  isHighlighted = false
 }: PackageCardProps) => {
+  const { isEnglish } = useContext(LanguageContext);
+
   return (
     <motion.div
-      whileHover={{ y: -10, transition: { duration: 0.3 } }}
-      className="h-full"
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ duration: 0.2 }}
+      onClick={() => onClick(pkg)}
+      className={`
+        bg-white/10 backdrop-blur-md rounded-lg overflow-hidden shadow-lg cursor-pointer
+        border border-white/20 transition-all
+        ${isSelected ? "ring-2 ring-primary/80" : ""}
+        ${isHighlighted ? "ring-2 ring-yellow-400" : ""}
+      `}
     >
-      <Card className={`h-full flex flex-col overflow-hidden ${
-        isHighlighted 
-          ? 'bg-yellow-900/20 border-yellow-400/50 shadow-lg shadow-yellow-500/20' 
-          : isSelected 
-            ? 'bg-white/20 ring-2 ring-[#33C3F0]' 
-            : 'bg-white/10'
-        } backdrop-blur-sm border-white/20 text-white hover:bg-white/15 transition duration-300`}>
-        
-        {/* صورة الباقة مع العنوان والوجهات */}
-        <PackageCardImage package={pkg} isHighlighted={isHighlighted} />
-        
-        {/* عنوان قسم التفاصيل */}
-        <CardHeader className="p-4 pb-2">
-          <div className="flex items-center gap-2">
-            <Info className={`h-4 w-4 ${isHighlighted ? 'text-yellow-400' : 'text-[#33C3F0]'}`} />
-            <h4 className="text-lg font-semibold font-tajawal">تفاصيل الباقة</h4>
-          </div>
-        </CardHeader>
-        
-        {/* وصف ومميزات الباقة */}
-        <CardContent className="p-0 flex-grow">
-          <PackageCardDescription package={pkg} isHighlighted={isHighlighted} />
-        </CardContent>
-        
-        {/* زر الحجز والسعر */}
-        <PackageCardFooter 
-          price={pkg.price} 
-          isSelected={isSelected} 
-          isHighlighted={isHighlighted} 
-          onClick={onClick} 
+      <div className="h-40 overflow-hidden">
+        <img
+          src={pkg.image}
+          alt={pkg.title}
+          className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
         />
-      </Card>
+      </div>
+      
+      <div className="p-4">
+        <h3 className="text-lg font-bold text-white mb-2">{pkg.title}</h3>
+        
+        <PackageCardDescription 
+          description={pkg.description} 
+          limit={4} 
+          className="text-gray-300"
+        />
+        
+        <div className="mt-4 flex items-center justify-between">
+          <span className="text-primary font-bold">{pkg.price}</span>
+          <button 
+            className="bg-primary/80 hover:bg-primary text-white px-3 py-1 rounded-full text-sm font-medium"
+          >
+            {isEnglish ? "Book Now" : "احجز الآن"}
+          </button>
+        </div>
+      </div>
     </motion.div>
   );
 };
