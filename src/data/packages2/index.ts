@@ -17,9 +17,13 @@ import { georgiaPackage } from "./packages/georgia";
 import { indiaPackage } from "./packages/india";
 import { vietnamPackages } from "./packages/vietnam";
 import { japanPackage } from "./packages/japan";
+import { koreaPackage } from "./packages/korea";
 
 // ترتيب خاص للباقات حسب المجموعات المطلوبة
 export const packagesData: PackageItem[] = [
+  // باكج كوريا (إضافة الباقة في بداية القائمة)
+  koreaPackage,
+  
   // باكج اليابان
   japanPackage,
   
@@ -112,5 +116,6 @@ export {
   eastEuropePackages,
   englandScotlandPackages,
   vietnamPackages,
-  japanPackage
+  japanPackage,
+  koreaPackage
 };
