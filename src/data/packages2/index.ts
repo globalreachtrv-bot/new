@@ -19,90 +19,119 @@ import { japanPackage } from "./packages/japan";
 import { koreaPackage } from "./packages/korea";
 import { singaporePackage } from "./packages/singapore";
 import { chinaPackage } from "./packages/china";
+import { philippinesPackage } from "./packages/philippines";
+import { kyrgyzstanPackage } from "./packages/kyrgyzstan";
+import { uzbekistanPackage } from "./packages/uzbekistan";
 
-// ترتيب الباقات حسب الطلب المحدد من المستخدم
+// تنظيم الباقات حسب البلد/المنطقة
 export const packagesData: PackageItem[] = [
-  // 1. مجموعة تركيا - طرابزون - اسطنبول - بورصة - شمال تركيا
-  // تأكد من وضع باكج تركيا (إسطنبول - بورصة) و باكج تركيا (اسطنبول) بجانب بعضهم البعض
-  // البحث عن هذه الباقات بالاسم الدقيق
+  // ===== مجموعة تركيا =====
+  // باقات إسطنبول
   ...turkishPackages.filter(pkg => pkg.title === "باكج تركيا (إسطنبول - بورصة)"),
   ...turkishPackages.filter(pkg => pkg.title === "باكج تركيا (اسطنبول)"),
+  ...turkishPackages.filter(pkg => 
+    pkg.title.includes("باكج تركيا") && 
+    pkg.title !== "باكج تركيا (إسطنبول - بورصة)" && 
+    pkg.title !== "باكج تركيا (اسطنبول)"
+  ),
   
-  // باقي باقات تركيا
+  // باقات طرابزون وشمال تركيا
   ...eastEuropePackages.filter(pkg => pkg.title.includes("باكج طرابزون")),
   ...turkishPackages.filter(pkg => pkg.title.includes("باكج شمال تركيا")),
   
-  // 2. مجموعة أذربيجان - تأكد من وضع باكج أذربيجان (باكو) بجانب باكج أذربيجان 2
-  // البحث عن هذه الباقات بالاسم الدقيق
-  ...caucasusPackages.filter(pkg => pkg.title === "باكج اذربيجان (باكو)"),
-  ...caucasusPackages.filter(pkg => pkg.title === "باكج اذربيجان 2"),
-  
-  // باقي باقات اذربيجان
-  ...caucasusPackages.filter(pkg => 
-      pkg.title.includes("باكج اذربيجان") && 
-      pkg.title !== "باكج اذربيجان (باكو)" && 
-      pkg.title !== "باكج اذربيجان 2"
+  // باقي باقات تركيا
+  ...turkishPackages.filter(pkg => 
+    !pkg.title.includes("باكج تركيا (إسطنبول - بورصة)") &&
+    !pkg.title.includes("باكج تركيا (اسطنبول)") &&
+    !pkg.title.includes("باكج شمال تركيا")
   ),
   
-  // 3. مجموعة جورجيا
+  // ===== مجموعة أذربيجان =====
+  ...caucasusPackages.filter(pkg => pkg.title === "باكج اذربيجان (باكو)"),
+  ...caucasusPackages.filter(pkg => pkg.title === "باكج اذربيجان 2"),
+  ...caucasusPackages.filter(pkg => 
+    pkg.title.includes("باكج اذربيجان") && 
+    pkg.title !== "باكج اذربيجان (باكو)" && 
+    pkg.title !== "باكج اذربيجان 2"
+  ),
+  
+  // ===== مجموعة جورجيا =====
   georgiaPackage,
   georgia2Package, 
   georgia3Package,
   
-  // 4. مجموعة البوسنة والهرسك
+  // ===== مجموعة البوسنة والهرسك =====
   ...balkanPackages.filter(pkg => pkg.title === "باكج البوسنة والهرسك 1"),
   ...balkanPackages.filter(pkg => pkg.title === "باكج البوسنة والهرسك 2"),
   ...balkanPackages.filter(pkg => pkg.title === "باكج البوسنة 3"),
   
-  // 5. مجموعة تايلاند
+  // ===== مجموعة تايلاند =====
   ...thaiPackages.filter(pkg => pkg.title === "باكج تايلاند 1"),
   ...thaiPackages.filter(pkg => pkg.title === "باكج تايلاند 2"),
   ...thaiPackages.filter(pkg => pkg.title === "باكج تايلاند 3"),
+  ...thaiPackages.filter(pkg => 
+    !["باكج تايلاند 1", "باكج تايلاند 2", "باكج تايلاند 3"].includes(pkg.title)
+  ),
   
-  // 6. مجموعة فيتنام
+  // ===== مجموعة فيتنام =====
   ...vietnamPackages.filter(pkg => pkg.title === "فيتنام 1"),
   ...vietnamPackages.filter(pkg => pkg.title === "باكج فيتنام 2"),
   ...vietnamPackages.filter(pkg => pkg.title === "باكج فيتنام 3"),
+  ...vietnamPackages.filter(pkg => 
+    !["فيتنام 1", "باكج فيتنام 2", "باكج فيتنام 3"].includes(pkg.title)
+  ),
   
-  // 7. مجموعة ماليزيا
+  // ===== مجموعة ماليزيا =====
   ...malaysiaPackages.filter(pkg => pkg.title === "باكج ماليزيا 1"),
   ...malaysiaPackages.filter(pkg => pkg.title === "باكج ماليزيا 2"),
   ...malaysiaPackages.filter(pkg => pkg.title === "باكج ماليزيا 3"),
-  
-  // باقي الباقات التي لم يتم تضمينها في المجموعات أعلاه
-  ...balkanPackages.filter(pkg => 
-      !pkg.title.includes("باكج البوسنة والهرسك") && 
-      !pkg.title.includes("باكج البوسنة 3")
-  ),
-  ...caucasusPackages.filter(pkg => 
-      !pkg.title.includes("باكج اذربيجان")
-  ),
-  ...turkishPackages.filter(pkg => 
-      !pkg.title.includes("باكج تركيا (إسطنبول - بورصة)") &&
-      !pkg.title.includes("باكج تركيا (اسطنبول)") &&
-      !pkg.title.includes("باكج شمال تركيا")
-  ),
-  ...eastEuropePackages.filter(pkg => !pkg.title.includes("باكج طرابزون")),
-  ...asiaPackages,
-  ...africaPackages,
-  ...europePackages,
-  ...ethiopiaPackages,
-  ...salalahPackages,
-  ...ukrainePackages,
-  ...thaiPackages.filter(pkg => 
-      !["باكج تايلاند 1", "باكج تايلاند 2", "باكج تايلاند 3"].includes(pkg.title)
-  ),
-  ...vietnamPackages.filter(pkg => 
-      !["فيتنام 1", "باكج فيتنام 2", "باكج فيتنام 3"].includes(pkg.title)
-  ),
   ...malaysiaPackages.filter(pkg => 
-      !["باكج ماليزيا 1", "باكج ماليزيا 2", "باكج ماليزيا 3"].includes(pkg.title)
+    !["باكج ماليزيا 1", "باكج ماليزيا 2", "باكج ماليزيا 3"].includes(pkg.title)
   ),
-  ...englandScotlandPackages,
+  
+  // ===== مجموعة اليابان وكوريا =====
   japanPackage,
   koreaPackage,
+  
+  // ===== مجموعة الصين وسنغافورة =====
+  chinaPackage,
   singaporePackage,
-  chinaPackage
+  
+  // ===== مجموعة الفلبين =====
+  philippinesPackage,
+  
+  // ===== مجموعة آسيا الوسطى =====
+  kyrgyzstanPackage,
+  uzbekistanPackage,
+  
+  // ===== مجموعة أوروبا الشرقية والقوقاز =====
+  ...caucasusPackages.filter(pkg => 
+    !pkg.title.includes("باكج اذربيجان")
+  ),
+  ...eastEuropePackages.filter(pkg => !pkg.title.includes("باكج طرابزون")),
+  
+  // ===== مجموعة أوروبا الغربية =====
+  ...englandScotlandPackages,
+  ...europePackages,
+  
+  // ===== مجموعة البلقان الأخرى =====
+  ...balkanPackages.filter(pkg => 
+    !pkg.title.includes("باكج البوسنة والهرسك") && 
+    !pkg.title.includes("باكج البوسنة 3")
+  ),
+  
+  // ===== مجموعة أوكرانيا =====
+  ...ukrainePackages,
+  
+  // ===== مجموعة إثيوبيا وأفريقيا =====
+  ...ethiopiaPackages,
+  ...africaPackages,
+  
+  // ===== مجموعة صلالة وعمان =====
+  ...salalahPackages,
+  
+  // ===== باقي دول آسيا =====
+  ...asiaPackages
 ];
 
 // For backward compatibility, export packages as an alias
@@ -131,6 +160,9 @@ export {
   koreaPackage,
   singaporePackage,
   chinaPackage,
+  philippinesPackage,
+  kyrgyzstanPackage,
+  uzbekistanPackage,
   georgiaPackage,
   georgia2Package,
   georgia3Package
