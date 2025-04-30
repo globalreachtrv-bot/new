@@ -1,3 +1,4 @@
+
 import { PackageItem } from "./types";
 import { turkishPackages } from "./turkishPackages";
 import { balkanPackages } from "./balkanPackages";
@@ -13,7 +14,6 @@ import { malaysiaPackages } from "./malaysiaPackages";
 import { eastEuropePackages } from "./eastEuropePackages";
 import { englandScotlandPackages } from "./packages/england-scotland";
 import { georgiaPackage, georgia2Package, georgia3Package } from "./packages/georgia";
-import { indiaPackage } from "./packages/india";
 import { vietnamPackages } from "./packages/vietnam";
 import { japanPackage } from "./packages/japan";
 import { koreaPackage } from "./packages/korea";
@@ -87,7 +87,6 @@ export const packagesData: PackageItem[] = [
   // باقي الباقات التي لم يتم تضمينها في المجموعات أعلاه
   ...(turkishPackages),
   ...(caucasusPackages.filter(pkg => !pkg.title.includes("باكج اذربيجان"))),
-  indiaPackage,
   ...(ethiopiaPackages),
   ...(salalahPackages),
   ...(ukrainePackages),
