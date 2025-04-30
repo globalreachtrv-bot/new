@@ -58,7 +58,7 @@ export const vietnamPackages: PackageItem[] = [
       "مرشد سياحي",
       "شامل الضريبة"
     ],
-    price: "6,825 ريال",
+    price: "7,496 ريال",
     image: "/lovable-uploads/f2fbb3c8-24a3-4be9-a0f5-b62ad602ae5a.png",
     destinations: ["هانوي", "خليج هالونغ", "دانانغ"],
     duration: "9 أيام",
