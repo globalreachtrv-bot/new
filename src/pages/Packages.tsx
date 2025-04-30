@@ -18,19 +18,19 @@ const Packages = () => {
   console.log("Packages page loaded, total packages:", packagesData.length);
   console.log("First package:", packagesData[0]?.title || "No packages found");
   
-  // البحث عن باقة كوريا
+  // البحث عن باقة تنزانيا سفاري
   useEffect(() => {
-    const koreaPackage = packagesData.find(pkg => 
-      pkg.title.includes("باكج كوريا") || 
-      (pkg.destinations && pkg.destinations.some(d => d.includes("كوريا")))
+    const tanzaniaPackage = packagesData.find(pkg => 
+      pkg.title.includes("تنزانيا سفاري") || 
+      (pkg.destinations && pkg.destinations.some(d => d.includes("تنزانيا")))
     );
     
-    if (koreaPackage) {
-      console.log("Korea package found:", koreaPackage.title);
+    if (tanzaniaPackage) {
+      console.log("Tanzania Safari package found:", tanzaniaPackage.title);
       // تحديد الباقة تلقائياً
-      setSelectedPackage(koreaPackage);
+      setSelectedPackage(tanzaniaPackage);
       // عرض رسالة للمستخدم
-      toast.success("تم العثور على باكج كوريا");
+      toast.success("تم العثور على باقة تنزانيا سفاري");
       // التمرير إلى نموذج الحجز بعد لحظة
       setTimeout(() => {
         if (bookingFormRef.current) {
@@ -40,7 +40,7 @@ const Packages = () => {
         }
       }, 800);
     } else {
-      console.log("No Korea package found");
+      console.log("No Tanzania Safari package found");
     }
   }, []);
   
@@ -77,7 +77,7 @@ const Packages = () => {
           <PackagesGrid 
             packages={packagesData} 
             onPackageSelect={handlePackageSelect} 
-            highlightedPackageTitle="باكج كوريا"
+            highlightedPackageTitle="تنزانيا سفاري"
           />
           
           <div ref={bookingFormRef} className={`${isMobile ? 'mt-8' : 'mt-20'}`}>
