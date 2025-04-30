@@ -53,18 +53,23 @@ export const packagesData: PackageItem[] = [
   ...(balkanPackages.filter(pkg => pkg.title === "باكج البوسنه والهرسك 2")),
   ...(balkanPackages.filter(pkg => pkg.title.includes("باكج البانيا") || pkg.destinations.includes("البانيا"))),
   
-  // 7. مجموعة الصين وكوريا واليابان وسنغفورا - تم تعديل الترتيب هنا
+  // 7. مجموعة الصين وكوريا واليابان وسنغفورا
   chinaPackage,
   koreaPackage,
   japanPackage,
   singaporePackage,
   
-  // 8. مجموعة المغرب والجزائر وتونس
+  // 8. مجموعة السفاري الأفريقية - تنزانيا وكينيا وجنوب افريقيا معًا
+  ...(europePackages.filter(pkg => pkg.title === "باكج تنزانيا سفاري")),
+  ...(europePackages.filter(pkg => pkg.title === "باكج كينيا سفاري")),
+  ...(africaPackages.filter(pkg => pkg.title === "باكج جنوب افريقيا")),
+  
+  // 9. مجموعة المغرب والجزائر وتونس
   ...(africaPackages.filter(pkg => pkg.title.includes("باكج المغرب") || pkg.destinations.includes("المغرب"))),
   ...(africaPackages.filter(pkg => pkg.title.includes("باكج الجزائر") || pkg.destinations.includes("الجزائر"))),
   ...(africaPackages.filter(pkg => pkg.title.includes("باكج تونس") || pkg.destinations.includes("تونس"))),
   
-  // 9. مجموعة اليونان وقبرص وايطاليا
+  // 10. مجموعة اليونان وقبرص وايطاليا
   ...(europePackages.filter(pkg => pkg.title.includes("باكج اليونان") || pkg.destinations.includes("اليونان"))),
   ...(europePackages.filter(pkg => pkg.title.includes("باكج قبرص") || pkg.destinations.includes("قبرص"))),
   ...(europePackages.filter(pkg => pkg.title.includes("باكج ايطاليا") || pkg.destinations.includes("ايطاليا") || pkg.destinations.includes("إيطاليا"))),
