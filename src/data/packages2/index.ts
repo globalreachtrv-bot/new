@@ -41,22 +41,22 @@ export const packagesData: PackageItem[] = [
   georgia3Package,
   
   // 4. مجموعة البوسنة والهرسك
-  ...balkanPackages.filter(pkg => pkg.title === "باكج البوسنة والهرسك"),
+  ...balkanPackages.filter(pkg => pkg.title === "باكج البوسنة والهرسك 1"),
   ...balkanPackages.filter(pkg => pkg.title === "باكج البوسنة والهرسك 2"),
   ...balkanPackages.filter(pkg => pkg.title === "باكج البوسنة 3"),
   
   // 5. مجموعة تايلاند
-  ...thaiPackages.filter(pkg => pkg.title === "باكج تايلاند"),
+  ...thaiPackages.filter(pkg => pkg.title === "باكج تايلاند 1"),
   ...thaiPackages.filter(pkg => pkg.title === "باكج تايلاند 2"),
   ...thaiPackages.filter(pkg => pkg.title === "باكج تايلاند 3"),
   
   // 6. مجموعة فيتنام
-  ...vietnamPackages.filter(pkg => pkg.title === "باكج فيتنام"),
+  ...vietnamPackages.filter(pkg => pkg.title === "فيتنام 1"),
   ...vietnamPackages.filter(pkg => pkg.title === "باكج فيتنام 2"),
   ...vietnamPackages.filter(pkg => pkg.title === "باكج فيتنام 3"),
   
   // 7. مجموعة ماليزيا
-  ...malaysiaPackages.filter(pkg => pkg.title === "باكج ماليزيا"),
+  ...malaysiaPackages.filter(pkg => pkg.title === "باكج ماليزيا 1"),
   ...malaysiaPackages.filter(pkg => pkg.title === "باكج ماليزيا 2"),
   ...malaysiaPackages.filter(pkg => pkg.title === "باكج ماليزيا 3"),
   
@@ -78,13 +78,13 @@ export const packagesData: PackageItem[] = [
   ...salalahPackages,
   ...ukrainePackages,
   ...thaiPackages.filter(pkg => 
-      !["باكج تايلاند", "باكج تايلاند 2", "باكج تايلاند 3"].includes(pkg.title)
+      !["باكج تايلاند 1", "باكج تايلاند 2", "باكج تايلاند 3"].includes(pkg.title)
   ),
   ...vietnamPackages.filter(pkg => 
-      !["باكج فيتنام", "باكج فيتنام 2", "باكج فيتنام 3"].includes(pkg.title)
+      !["فيتنام 1", "باكج فيتنام 2", "باكج فيتنام 3"].includes(pkg.title)
   ),
   ...malaysiaPackages.filter(pkg => 
-      !["باكج ماليزيا", "باكج ماليزيا 2", "باكج ماليزيا 3"].includes(pkg.title)
+      !["باكج ماليزيا 1", "باكج ماليزيا 2", "باكج ماليزيا 3"].includes(pkg.title)
   ),
   ...englandScotlandPackages,
   japanPackage,
