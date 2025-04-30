@@ -16,9 +16,13 @@ import { azerbaijanPackages } from "./azerbaijanPackages";
 import { englandScotlandPackages } from "./packages/england-scotland";
 import { georgiaPackage } from "./packages/georgia";
 import { indiaPackage } from "./packages/india";
+import { vietnamPackages } from "./packages/vietnam";
 
 // ترتيب خاص للباقات حسب المجموعات المطلوبة
 export const packagesData: PackageItem[] = [
+  // مجموعة فيتنام (إضافة جديدة)
+  ...(vietnamPackages.length >= 3 ? vietnamPackages.slice(0, 3) : vietnamPackages),
+  
   // مجموعة تايلاند
   ...(thaiPackages.length >= 3 ? thaiPackages.slice(0, 3) : thaiPackages),
   
@@ -73,6 +77,7 @@ export const packagesData: PackageItem[] = [
   ...(balkanPackages.filter(pkg => pkg.title.includes("صربيا") || pkg.destinations.includes("صربيا")).slice(0, 1)),
   
   // باقي الباقات إذا كانت موجودة
+  ...(vietnamPackages.length > 3 ? vietnamPackages.slice(3) : []),
   ...(thaiPackages.length > 3 ? thaiPackages.slice(3) : []),
   ...(malaysiaPackages.length > 3 ? malaysiaPackages.slice(3) : []),
   ...(turkishPackages.length > 3 ? turkishPackages.slice(3) : []),
@@ -109,5 +114,6 @@ export {
   malaysiaPackages,
   eastEuropePackages,
   azerbaijanPackages,
-  englandScotlandPackages
+  englandScotlandPackages,
+  vietnamPackages
 };

@@ -8,7 +8,8 @@ export const navbarContent: NavbarContent = {
       { name: "Various Packages", link: "/package" },
       { name: "Egypt", link: "/cairo-hotels" },
       { name: "Thailand", link: "/thailand-packages" },
-      { name: "Malaysia", link: "/malaysia-packages" }
+      { name: "Malaysia", link: "/malaysia-packages" },
+      { name: "Vietnam", link: "/vietnam-tour" }
     ],
     services: [
       { name: "Visa Services", description: "Get your visa hassle-free", link: "/visas" },
@@ -28,7 +29,8 @@ export const navbarContent: NavbarContent = {
       { name: "باكجات متنوعة", link: "/package" },
       { name: "مصر", link: "/cairo-hotels" },
       { name: "تايلاند", link: "/thailand-packages" },
-      { name: "ماليزيا", link: "/malaysia-packages" }
+      { name: "ماليزيا", link: "/malaysia-packages" },
+      { name: "فيتنام", link: "/vietnam-tour" }
     ],
     services: [
       { name: "خدمات التأشيرة", description: "احصل على تأشيرتك بسهولة", link: "/visas" },
