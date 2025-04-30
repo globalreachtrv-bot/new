@@ -59,10 +59,10 @@ export const packagesData: PackageItem[] = [
   japanPackage,
   singaporePackage,
   
-  // 8. مجموعة السفاري الأفريقية - تنزانيا وكينيا وجنوب افريقيا معًا
-  ...(europePackages.filter(pkg => pkg.title === "باكج تنزانيا سفاري")),
-  ...(europePackages.filter(pkg => pkg.title === "باكج كينيا سفاري")),
+  // 8. مجموعة السفاري الأفريقية - تم تجميع كينيا وتنزانيا وجنوب افريقيا معًا
   ...(africaPackages.filter(pkg => pkg.title === "باكج جنوب افريقيا")),
+  ...(europePackages.filter(pkg => pkg.title === "باكج كينيا سفاري")),
+  ...(europePackages.filter(pkg => pkg.title === "باكج تنزانيا سفاري")),
   
   // 9. مجموعة المغرب والجزائر وتونس
   ...(africaPackages.filter(pkg => pkg.title.includes("باكج المغرب") || pkg.destinations.includes("المغرب"))),

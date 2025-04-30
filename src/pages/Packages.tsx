@@ -20,6 +20,7 @@ const Packages = () => {
   const { searchQuery, setSearchQuery, filteredPackages } = usePackageSearch(packagesData);
   
   console.log("Packages page loaded, total packages:", packagesData.length);
+  console.log("Filtered packages count:", filteredPackages.length);
   
   // البحث عن باقة اليونان
   useEffect(() => {
@@ -45,6 +46,18 @@ const Packages = () => {
     } else {
       console.log("No Greece package found");
     }
+  }, []);
+
+  // تحقق من وجود باقات السفاري
+  useEffect(() => {
+    // تحقق من وجود باقات السفاري
+    const tanzaniaPackage = packagesData.find(pkg => pkg.title === "باكج تنزانيا سفاري");
+    const kenyaPackage = packagesData.find(pkg => pkg.title === "باكج كينيا سفاري");
+    const southAfricaPackage = packagesData.find(pkg => pkg.title === "باكج جنوب افريقيا");
+    
+    console.log("Tanzania package found:", !!tanzaniaPackage);
+    console.log("Kenya package found:", !!kenyaPackage);
+    console.log("South Africa package found:", !!southAfricaPackage);
   }, []);
   
   const handlePackageSelect = (pkg: PackageItem) => {
