@@ -31,6 +31,11 @@ export const PackageCard = ({
                     item.toLowerCase().includes('منتجع'))
     .slice(0, 3);
 
+  // Extract non-hotel details
+  const otherDetails = pkg.description.filter(
+    item => !hotels.includes(item)
+  );
+
   return (
     <motion.div
       whileHover={{ scale: 1.01 }}
@@ -53,13 +58,17 @@ export const PackageCard = ({
             <span className="text-yellow-400">تفاصيل الباقة</span>
           </h4>
           
-          {/* Hotels section */}
+          {/* Hotels section - Enhanced with better styling */}
           {hotels.length > 0 && (
-            <div className="mb-2">
+            <div className="mb-3 bg-white/10 p-2 rounded-md">
+              <h5 className="text-sm font-medium text-yellow-300 mb-1.5 flex items-center gap-1">
+                <Hotel className="h-4 w-4" /> 
+                {isEnglish ? "Accommodations" : "الإقامة"}
+              </h5>
               {hotels.map((hotel, idx) => (
-                <div key={idx} className="flex items-center gap-1 text-xs text-white/80">
-                  <Hotel className="h-3.5 w-3.5 text-[#33C3F0]" />
-                  <span>{hotel}</span>
+                <div key={idx} className="flex items-center gap-1 text-xs text-white mb-1 last:mb-0 bg-white/5 px-2 py-1 rounded">
+                  <span className="text-[#33C3F0] mr-1">•</span>
+                  <span className="text-white/90">{hotel}</span>
                 </div>
               ))}
             </div>
@@ -67,9 +76,7 @@ export const PackageCard = ({
           
           {/* Main package details */}
           <PackageCardDescription 
-            description={pkg.description.filter(
-              item => !hotels.includes(item)
-            )} 
+            description={otherDetails} 
             limit={6} 
             showIcons={true}
             className="text-gray-100 mt-2"
