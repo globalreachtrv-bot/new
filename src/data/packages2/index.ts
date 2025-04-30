@@ -77,6 +77,9 @@ export const packagesData: PackageItem[] = [
   // 11. مجموعة أذربيجان - أضفنا باكج اذربيجان 2 هنا
   ...(caucasusPackages.filter(pkg => pkg.title.includes("باكج اذربيجان"))),
   
+  // إضافة باقة طرابزون تركيا إلى المجموعات المعروضة
+  ...(eastEuropePackages.filter(pkg => pkg.title.includes("باكج طرابزون") || pkg.destinations.includes("طرابزون"))),
+  
   // باقي الباقات التي لم يتم تضمينها في المجموعات أعلاه
   ...(turkishPackages),
   ...(caucasusPackages.filter(pkg => !pkg.title.includes("باكج اذربيجان"))),
