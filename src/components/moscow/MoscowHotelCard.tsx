@@ -71,10 +71,10 @@ export const MoscowHotelCard = ({
       <div className="p-5 flex-grow flex flex-col">
         <div className="flex justify-between items-center mb-2">
           <h3 className="font-bold text-lg text-gray-800">{title}</h3>
-          <HotelRating rating={stars} />
+          <HotelRating stars={stars} />
         </div>
         
-        <HotelFeatures description={description} />
+        <HotelFeatures />
         
         {safePrice && (
           <div className="mt-4 mb-2">
