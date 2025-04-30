@@ -38,6 +38,24 @@ export const balkanPackages: PackageItem[] = [
     ["فندق ملاك ريجنسي", "وجبة فطور", "سيارة من المطار"]
   ),
   createPackage(
+    "باكج البوسنة 3",
+    [
+      "سراييفو - بيهاتش - سراييفو",
+      "10 أيام",
+      "سياره من المطار",
+      "فندق Malak Regency Hotel - (3 Nights)",
+      "فندق Emporium Hotel - (3 Nights)",
+      "فندق Hotel Austria & Bosna - (3 Nights)",
+      "وجبة فطور يومية",
+      "شامل الضريبه"
+    ],
+    "9,325 ريال",
+    "/lovable-uploads/f272bfb2-3f2b-42ab-a40f-3f28eb5a3dba.png",
+    ["سراييفو", "بيهاتش"],
+    "10 أيام",
+    ["شلالات مارتن برود", "فنادق فاخرة", "وجبة فطور", "سيارة من المطار"]
+  ),
+  createPackage(
     "باكج البانيا",
     [
       "7 أيام",
