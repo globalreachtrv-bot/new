@@ -120,5 +120,26 @@ export const caucasusPackages: PackageItem[] = [
     duration: "5 أيام",
     highlights: ["فنادق 4 نجوم", "جولات سياحية", "إفطار يومي", "شرائح إنترنت"],
     features: ["اقتصادي", "رحلة قصيرة"]
+  },
+  {
+    id: 307,
+    title: "باكج اذربيجان 6",
+    description: [
+      "باكو - قبالاا",
+      "4 ايام",
+      "BOULEVARD MARRIOTT HOTEL BAKU *5",
+      "Dinamo Hotel Bak *5",
+      "شامل الاستقبال و التوديع",
+      "شامل الافطار لشخصين",
+      "شامل الجولات السياحية",
+      "شامل شرائح انترنت"
+    ],
+    price: "3,625 ريال",
+    image: "/lovable-uploads/95e57f72-70ae-4eb2-a673-07a1f04c2870.png",
+    destinations: ["باكو", "قبالا"],
+    duration: "4 أيام",
+    highlights: ["فنادق 5 نجوم", "جولات سياحية", "إفطار يومي", "شرائح إنترنت"],
+    features: ["اقتصادي", "رحلة قصيرة"]
   }
 ];
+
