@@ -22,7 +22,7 @@ export const PackagesGridLayout = ({ children }: PackagesGridLayoutProps) => {
       variants={container}
       initial="hidden"
       animate="show"
-      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 max-w-7xl mx-auto"
     >
       {children}
     </motion.div>

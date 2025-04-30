@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { PackageCardDescription } from "./card/PackageCardDescription";
 import { PackageCardImage } from "./card/PackageCardImage";
 import { PackageCardFooter } from "./card/PackageCardFooter";
+import { Check, Hotel, MapPin } from "lucide-react";
 
 interface PackageCardProps {
   package: PackageItem;
@@ -22,28 +23,69 @@ export const PackageCard = ({
 }: PackageCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
 
+  // Extract hotels from description if available
+  const hotels = pkg.description
+    .filter(item => item.toLowerCase().includes('فندق') || 
+                    item.toLowerCase().includes('hotel') ||
+                    item.toLowerCase().includes('resort') ||
+                    item.toLowerCase().includes('منتجع'))
+    .slice(0, 3);
+
   return (
     <motion.div
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
+      whileHover={{ scale: 1.01 }}
+      whileTap={{ scale: 0.99 }}
       transition={{ duration: 0.2 }}
-      onClick={() => onClick(pkg)}
       className={`
         bg-gradient-to-b from-white/10 to-black/30 backdrop-blur-md rounded-lg overflow-hidden shadow-lg cursor-pointer
-        border transition-all
+        border h-full flex flex-col transition-all
         ${isSelected ? "ring-2 ring-[#33C3F0]/80 border-[#33C3F0]/50" : "border-white/20"}
         ${isHighlighted ? "ring-2 ring-yellow-400 border-yellow-500/50" : ""}
         hover:shadow-xl hover:shadow-[#33C3F0]/10
       `}
+      onClick={() => onClick(pkg)}
     >
       <PackageCardImage package={pkg} isHighlighted={isHighlighted} />
       
-      <div className="p-4 backdrop-blur-sm bg-gradient-to-b from-black/20 to-black/40">
-        <PackageCardDescription 
-          description={pkg.description} 
-          limit={4} 
-          className="text-gray-100 my-3"
-        />
+      <div className="p-4 backdrop-blur-sm bg-gradient-to-b from-black/40 to-black/60 flex-grow flex flex-col">
+        <div className="mb-2 pb-2 border-b border-white/10">
+          <h4 className="text-white/90 font-semibold text-sm mb-1 flex items-center gap-1 font-tajawal">
+            <span className="text-yellow-400">تفاصيل الباقة</span>
+          </h4>
+          
+          {/* Hotels section */}
+          {hotels.length > 0 && (
+            <div className="mb-2">
+              {hotels.map((hotel, idx) => (
+                <div key={idx} className="flex items-center gap-1 text-xs text-white/80">
+                  <Hotel className="h-3.5 w-3.5 text-[#33C3F0]" />
+                  <span>{hotel}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          
+          {/* Main package details */}
+          <PackageCardDescription 
+            description={pkg.description.filter(
+              item => !hotels.includes(item)
+            )} 
+            limit={6} 
+            showIcons={true}
+            className="text-gray-100 mt-2"
+          />
+        </div>
+        
+        {/* Additional features as tags */}
+        {pkg.features && pkg.features.length > 0 && (
+          <div className="mb-3 flex flex-wrap gap-1.5">
+            {pkg.features.map((feature, idx) => (
+              <span key={idx} className="text-xs bg-white/20 backdrop-blur-sm rounded-full px-2 py-0.5 text-white font-medium">
+                {feature}
+              </span>
+            ))}
+          </div>
+        )}
         
         <PackageCardFooter 
           price={pkg.price} 
