@@ -1,6 +1,44 @@
-
 import { PackageItem } from "./types";
 
-export const caucasusPackages: PackageItem[] = [];
-
-export default caucasusPackages;
+// Update the Azerbaijan package data to reflect the requested changes
+export const caucasusPackages: PackageItem[] = [
+  {
+    id: 301,
+    title: "باكج اذربيجان 1",
+    description: [
+      "باكو - قبالاا",
+      "استقبال و توديع",
+      "فندق Baku Marriott Hotel Boulevard - 1",
+      "فندق Qafqaz Riverside Hotel - 2",
+      "فندق Baku Marriott Hotel Boulevard - 3",
+      "وجبة فطور يومية",
+      "جولات سياحية",
+      "شراح انترنت",
+      "شامل الضريبه"
+    ],
+    price: "6,450 ريال",
+    image: "/lovable-uploads/c4110423-e10f-4a24-bef0-d158eb12a725.png",
+    destinations: ["باكو", "قبالا"],
+    duration: "7 أيام", 
+    highlights: ["استقبال و توديع", "وجبة فطور يومية", "جولات سياحية", "شامل الضريبه"],
+    features: ["شراح انترنت", "فنادق فاخرة"]
+  },
+  {
+    id: 302,
+    title: "باكج أرمينيا",
+    description: [
+      "٧ أيام، ٦ ليالي",
+      "شامل الاستقبال والتوصيل",
+      "يريفان وبحيرة سيفان",
+      "فنادق ٥ نجوم",
+      "شامل الإفطار",
+      "شامل جولات سياحية",
+      "شامل الضريبة"
+    ],
+    price: "6000 ريال",
+    image: "/lovable-uploads/c38e7230-873f-4dbf-8262-0edfecc49f10.png",
+    destinations: ["يريفان", "سيفان"],
+    duration: "7 أيام",
+    highlights: ["جولات سياحية", "فنادق 5 نجوم", "شامل الضرائب"],
+  },
+];

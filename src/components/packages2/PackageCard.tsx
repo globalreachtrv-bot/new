@@ -23,13 +23,17 @@ export const PackageCard = ({
 }: PackageCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
 
-  // Extract hotels from description if available
+  // Extract hotels from description more effectively
   const hotels = pkg.description
-    .filter(item => item.toLowerCase().includes('فندق') || 
-                    item.toLowerCase().includes('hotel') ||
-                    item.toLowerCase().includes('resort') ||
-                    item.toLowerCase().includes('منتجع'))
-    .slice(0, 3);
+    .filter(item => 
+      item.toLowerCase().includes('فندق') || 
+      item.toLowerCase().includes('hotel') ||
+      item.toLowerCase().includes('resort') ||
+      item.toLowerCase().includes('منتجع') ||
+      (item.toLowerCase().includes('marriott')) ||
+      (item.toLowerCase().includes('qafqaz'))
+    )
+    .slice(0, 5);
 
   // Extract non-hotel details
   const otherDetails = pkg.description.filter(
