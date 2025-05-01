@@ -13,35 +13,35 @@ const NetherlandsTour = () => {
 
   const content = {
     en: {
-      title: "10-Day Netherlands Package",
-      description: "Discover the charm of Amsterdam's canals, Dutch windmills and vibrant tulip fields",
+      title: "8-Day Netherlands Package",
+      description: "Explore the picturesque canals, tulip fields, and historic windmills of the Netherlands",
       features: [
-        "Private airport transfers",
-        "5-star canal-side hotels",
-        "Daily Dutch breakfast",
-        "Tulip garden tours"
+        "Airport pickup service",
+        "4 & 5-star hotels",
+        "Daily breakfast included",
+        "Canal cruises"
       ],
       hotels: [
         {
-          title: "Amsterdam Canal Suites",
-          stars: 5,
-          description: "Luxury suites along Amsterdam's famous canals",
-          price: "$220/night",
+          title: "Package 1",
+          stars: 4,
+          description: "Amsterdam - Rotterdam - Utrecht\nAirport car pickup\nAmsterdam Hotel\nRotterdam Hotel\nUtrecht Hotel\nBreakfast for two",
+          price: "$230/night",
           images: ["/lovable-uploads/0f0ad459-42eb-456f-ac39-49ed4f9cfa5b.png"]
         },
         {
-          title: "Rotterdam Harbor Hotel",
+          title: "Package 2",
           stars: 5,
-          description: "Elegant hotel with views of Europe's largest port",
-          price: "$210/night",
-          images: ["/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png"]
+          description: "Netherlands & Belgium\nAmsterdam - Brussels - Rotterdam\nAirport car pickup\nAmsterdam Hotel\nBrussels Hotel\nRotterdam Hotel\nBreakfast for two",
+          price: "$250/night",
+          images: ["/lovable-uploads/0f0ad459-42eb-456f-ac39-49ed4f9cfa5b.png"]
         },
         {
-          title: "Windmill Valley Resort",
+          title: "Package 3",
           stars: 5,
-          description: "Luxury countryside resort near traditional windmills",
-          price: "$200/night",
-          images: ["/lovable-uploads/0ca16a00-0a99-4a1a-985a-f31a26c8f207.png"]
+          description: "Amsterdam - Keukenhof - Volendam - Giethoorn\nAirport car pickup\nAmsterdam Hotel\nVolendam Hotel\nGiethoorn Hotel\nBreakfast for two",
+          price: "$270/night",
+          images: ["/lovable-uploads/0f0ad459-42eb-456f-ac39-49ed4f9cfa5b.png"]
         }
       ],
       formLabels: {
@@ -54,35 +54,35 @@ const NetherlandsTour = () => {
       }
     },
     ar: {
-      title: "باقة هولندا - 10 أيام",
-      description: "اكتشف سحر قنوات أمستردام، طواحين الهواء الهولندية وحقول التوليب النابضة بالحياة",
+      title: "باقة هولندا - 8 أيام",
+      description: "استكشف القنوات المائية الخلابة، حقول التوليب، وطواحين الهواء التاريخية في هولندا",
       features: [
-        "نقل خاص من المطار",
-        "فنادق 5 نجوم على جانب القناة",
-        "إفطار هولندي يومياً",
-        "جولات في حدائق التوليب"
+        "استلام سياره من المطار",
+        "فنادق 4 و 5 نجوم",
+        "افطار يومي مشمول",
+        "جولات بالقوارب"
       ],
       hotels: [
         {
-          title: "أجنحة أمستردام على القناة",
-          stars: 5,
-          description: "أجنحة فاخرة على طول قنوات أمستردام الشهيرة",
-          price: "$220/ليلة",
+          title: "باكج 1",
+          stars: 4,
+          description: "أمستردام - روتردام - أوتريخت\nسياره من المطار\nفندق أمستردام\nفندق روتردام\nفندق أوتريخت\nافطار لشخصين",
+          price: "7,600 ريال",
           images: ["/lovable-uploads/0f0ad459-42eb-456f-ac39-49ed4f9cfa5b.png"]
         },
         {
-          title: "فندق ميناء روتردام",
+          title: "باكج 2",
           stars: 5,
-          description: "فندق أنيق مع إطلالات على أكبر ميناء في أوروبا",
-          price: "$210/ليلة",
-          images: ["/lovable-uploads/97f8f00e-29ac-482c-8280-8f306d9d7eba.png"]
+          description: "هولندا وبلجيكا\nأمستردام - بروكسل - روتردام\nسياره من المطار\nفندق أمستردام\nفندق بروكسل\nفندق روتردام\nافطار لشخصين",
+          price: "9,200 ريال",
+          images: ["/lovable-uploads/0f0ad459-42eb-456f-ac39-49ed4f9cfa5b.png"]
         },
         {
-          title: "منتجع وادي طواحين الهواء",
+          title: "باكج 3",
           stars: 5,
-          description: "منتجع فاخر في الريف بالقرب من طواحين الهواء التقليدية",
-          price: "$200/ليلة",
-          images: ["/lovable-uploads/0ca16a00-0a99-4a1a-985a-f31a26c8f207.png"]
+          description: "أمستردام - كوكنهوف - فولندام - خيتهورن\nسياره من المطار\nفندق أمستردام\nفندق فولندام\nفندق خيتهورن\nافطار لشخصين",
+          price: "10,400 ريال",
+          images: ["/lovable-uploads/0f0ad459-42eb-456f-ac39-49ed4f9cfa5b.png"]
         }
       ],
       formLabels: {
@@ -103,7 +103,7 @@ const NetherlandsTour = () => {
   const text = isEnglish ? content.en : content.ar;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-orange-900 to-gray-900">
+    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-orange-800 to-gray-900">
       <Navbar />
       
       <div className="relative pt-24 pb-16">

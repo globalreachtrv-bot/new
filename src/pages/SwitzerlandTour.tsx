@@ -2,12 +2,10 @@
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
-import { HotelCard } from "@/components/hotels/HotelCard";
-import { Card } from "@/components/ui/card";
 import { HeroSection } from "@/components/poland-tour/HeroSection";
 import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
-import { BookingForm } from "@/components/poland-tour/BookingForm";
-import { BookingsTable } from "@/components/poland-tour/BookingsTable";
+import { HotelSection } from "@/components/thailand/HotelSection";
+import { BookingSection } from "@/components/thailand/BookingSection";
 
 const SwitzerlandTour = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -16,41 +14,34 @@ const SwitzerlandTour = () => {
   const content = {
     en: {
       title: "10-Day Switzerland Package",
-      description: "Explore the Alpine paradise with breathtaking mountain views and luxury experiences",
+      description: "Experience the breathtaking beauty of Swiss Alps, crystal-clear lakes, and charming villages",
       features: [
-        "Airport car pickup",
-        "5-star mountain resorts",
-        "Gourmet Swiss breakfast",
-        "Tourism program and coordinates"
+        "Airport pickup service",
+        "5-star luxury hotels",
+        "Daily breakfast included",
+        "Mountain excursions"
       ],
       hotels: [
         {
           title: "Package 1",
           stars: 5,
-          description: "Geneva - Lucerne - Interlaken\n\nAirport car pickup\nGeneva Hotel\nLucerne Hotel\nInterlaken Hotel\nBreakfast for two",
-          price: "$270/night",
+          description: "Zurich - Lucerne - Interlaken\nAirport car pickup\nZurich Hotel\nLucerne Hotel\nInterlaken Hotel\nBreakfast for two",
+          price: "$320/night",
           images: ["/lovable-uploads/016c73b4-c99f-467e-95e7-effc8ba8e8fd.png"]
         },
         {
           title: "Package 2",
           stars: 5,
-          description: "Chamonix - Annecy - Lucerne - Interlaken - Geneva\n\nAirport car pickup\nChamonix Hotel\nAnnecy Hotel\nLucerne Hotel\nInterlaken Hotel\nGeneva Hotel\nBreakfast for two",
-          price: "$260/night",
-          images: ["/lovable-uploads/68cceae2-f096-4eaa-b75d-1403b9e9ff0d.png"]
+          description: "Switzerland & France\nZurich - Geneva - Lucerne - Paris\nAirport car pickup\nZurich Hotel\nGeneva Hotel\nLucerne Hotel\nParis Hotel\nBreakfast for two",
+          price: "$350/night",
+          images: ["/lovable-uploads/2896b4ba-5737-4a5d-9776-d876f92e528a.png"]
         },
         {
           title: "Package 3",
           stars: 5,
-          description: "Lucerne - Interlaken - Zermatt - Geneva\n\nAirport car pickup\nLucerne Hotel\nInterlaken Hotel\nZermatt Hotel\nGeneva Hotel\nBreakfast for two",
-          price: "$290/night",
-          images: ["/lovable-uploads/9fdb9e1c-0db0-4cdf-be58-2782849578fa.png"]
-        },
-        {
-          title: "Package 4",
-          stars: 5,
-          description: "Lugano - Interlaken - Heidiland - Como\n\nAirport car pickup\nLugano Hotel\nInterlaken Hotel\nHeidiland Hotel\nComo Hotel\nBreakfast for two",
-          price: "$280/night",
-          images: ["/lovable-uploads/7a3b8859-b2c3-4473-927d-59bf23311771.png"]
+          description: "Swiss Lakes & Alps\nZurich - Zermatt - Lucerne - Interlaken\nAirport car pickup\nZurich Hotel\nZermatt Hotel\nLucerne Hotel\nInterlaken Hotel\nBreakfast for two",
+          price: "$370/night",
+          images: ["/lovable-uploads/cd47224a-4bf4-42ff-9308-b0c215a6e784.png"]
         }
       ],
       formLabels: {
@@ -64,41 +55,34 @@ const SwitzerlandTour = () => {
     },
     ar: {
       title: "باقة سويسرا - 10 أيام",
-      description: "استكشف جنة الألب مع إطلالات جبلية خلابة وتجارب فاخرة",
+      description: "استمتع بجمال جبال الألب السويسرية والبحيرات الصافية والقرى الساحرة",
       features: [
         "استلام سياره من المطار",
-        "منتجعات جبلية 5 نجوم",
-        "إفطار سويسري فاخر",
-        "احدثيات و برنامج سياحي"
+        "فنادق فاخرة 5 نجوم",
+        "افطار يومي مشمول",
+        "برنامج واحدثيات سياحية"
       ],
       hotels: [
         {
           title: "باكج 1",
           stars: 5,
-          description: "جنيف - لوزيرن - انترلكن\n\nسياره من المطار\nفندق جنيف\nفندق لوزيرن\nفندق انترلكن\nافطار لشخصين",
-          price: "$270/ليلة",
+          description: "زيورخ - لوسيرن - انترلاكن\nسياره من المطار\nفندق زيورخ\nفندق لوسيرن\nفندق انترلاكن\nافطار لشخصين",
+          price: "12,100 ريال",
           images: ["/lovable-uploads/016c73b4-c99f-467e-95e7-effc8ba8e8fd.png"]
         },
         {
           title: "باكج 2",
           stars: 5,
-          description: "شامونية - انسي - لوزيرن - انترلكن - جنيف\n\nسياره من المطار\nفندق شمونية\nفندق انسي\nفندق لوزيرن\nفندق انترلكن\nفندق جنيف\nافطار لشخصين",
-          price: "$260/ليلة",
-          images: ["/lovable-uploads/68cceae2-f096-4eaa-b75d-1403b9e9ff0d.png"]
+          description: "سويسرا و فرنسا\nزيورخ - جنيف - لوسيرن - باريس\nسياره من المطار\nفندق زيورخ\nفندق جنيف\nفندق لوسيرن\nفندق باريس\nافطار لشخصين",
+          price: "14,800 ريال",
+          images: ["/lovable-uploads/2896b4ba-5737-4a5d-9776-d876f92e528a.png"]
         },
         {
           title: "باكج 3",
           stars: 5,
-          description: "لوزيرن - انترلكن - زيرمات - جنيف\n\nسياره من المطار\nفندق لوزيرن\nفندق انترلكن\nفندق زيرمات\nفندق جنيف\nافطار لشخصين",
-          price: "$290/ليلة",
-          images: ["/lovable-uploads/9fdb9e1c-0db0-4cdf-be58-2782849578fa.png"]
-        },
-        {
-          title: "باكج 4",
-          stars: 5,
-          description: "لوقانو- انتر لكن- هايدي لاند- كومو\n\nسياره من المطار\nفندق لوقانو\nفندق انتر لاكن\nفندق هيدي لاند\nفندق كومو\nافطار لشخصين",
-          price: "$280/ليلة",
-          images: ["/lovable-uploads/7a3b8859-b2c3-4473-927d-59bf23311771.png"]
+          description: "بحيرات وجبال سويسرا\nزيورخ - زيرمات - لوسيرن - انترلاكن\nسياره من المطار\nفندق زيورخ\nفندق زيرمات\nفندق لوسيرن\nفندق انترلاكن\nافطار لشخصين",
+          price: "16,200 ريال",
+          images: ["/lovable-uploads/cd47224a-4bf4-42ff-9308-b0c215a6e784.png"]
         }
       ],
       formLabels: {
@@ -119,7 +103,7 @@ const SwitzerlandTour = () => {
   const text = isEnglish ? content.en : content.ar;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-indigo-900 to-gray-900">
+    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-blue-800 to-gray-900">
       <Navbar />
       
       <div className="relative pt-24 pb-16">
@@ -128,40 +112,17 @@ const SwitzerlandTour = () => {
           <HeroSection title={text.title} description={text.description} />
           <FeaturesGrid features={text.features} />
 
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl font-bold text-white mb-8 text-center font-tajawal">
-              {isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {text.hotels.map((hotel, index) => (
-                <div key={index} className="h-full">
-                  <HotelCard
-                    title={hotel.title}
-                    stars={hotel.stars}
-                    description={hotel.description}
-                    images={hotel.images}
-                    index={index}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
+          <HotelSection 
+            title={isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
+            hotels={text.hotels}
+            isEnglish={isEnglish}
+          />
 
-          <div className="max-w-lg mx-auto mt-12" id="booking-form">
-            <Card className="p-8 bg-white/5 backdrop-blur-lg border border-white/10">
-              <h3 className="text-2xl font-bold text-white mb-6 text-center font-tajawal">
-                {isEnglish ? "Book Your Trip" : "احجز رحلتك"}
-              </h3>
-              <BookingForm
-                formLabels={text.formLabels}
-                onSubmit={handleSubmit}
-              />
-            </Card>
-          </div>
-
-          <BookingsTable
-            bookings={bookings}
+          <BookingSection 
             formLabels={text.formLabels}
+            bookings={bookings}
+            isEnglish={isEnglish}
+            onSubmit={handleSubmit}
           />
         </div>
       </div>

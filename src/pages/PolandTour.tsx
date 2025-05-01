@@ -2,14 +2,10 @@
 import { useContext, useState } from "react";
 import { LanguageContext } from "../App";
 import { Navbar } from "@/components/Navbar";
-import { HotelGrid } from "@/components/hotels/HotelGrid";
-import { HotelCard } from "@/components/hotels/HotelCard";
-import { Card } from "@/components/ui/card";
-import { Toaster } from "@/components/ui/sonner";
 import { HeroSection } from "@/components/poland-tour/HeroSection";
 import { FeaturesGrid } from "@/components/poland-tour/FeaturesGrid";
-import { BookingForm } from "@/components/poland-tour/BookingForm";
-import { BookingsTable } from "@/components/poland-tour/BookingsTable";
+import { HotelSection } from "@/components/thailand/HotelSection";
+import { BookingSection } from "@/components/thailand/BookingSection";
 
 const PolandTour = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -18,34 +14,34 @@ const PolandTour = () => {
   const content = {
     en: {
       title: "10-Day Poland Package",
-      description: "Luxury travel experience including airport transfers and 5-star accommodations",
+      description: "Discover the rich history, stunning architecture, and natural beauty of Poland",
       features: [
-        "Car rental from airport",
-        "5-star hotels with luxury breakfast",
+        "Airport pickup service",
+        "4 & 5-star hotels",
         "Daily breakfast included",
-        "5-star luxury chalets"
+        "Guided city tours"
       ],
       hotels: [
         {
-          title: "Mercure Warszawa Grand",
-          stars: 5,
-          description: "5-star luxury in the heart of Warsaw",
-          price: "$200/night",
-          images: ["/lovable-uploads/887094b9-7912-41df-b08d-59e7c348b1f2.png"]
+          title: "Package 1",
+          stars: 4,
+          description: "Warsaw - Krakow - Zakopane\nAirport car pickup\nWarsaw Hotel\nKrakow Hotel\nZakopane Chalet\nBreakfast for two",
+          price: "$210/night",
+          images: ["/lovable-uploads/d28a8c3d-c037-41c3-b769-ea082e23a1b9.png"]
         },
         {
-          title: "Metropolitan Boutique Hotel Krakow",
+          title: "Package 2",
           stars: 5,
-          description: "Elegant boutique hotel in the historic district",
-          price: "$180/night",
-          images: ["/lovable-uploads/99d20b17-a61a-45d7-b56b-cbc73cf2302e.png"]
+          description: "Poland & Czech Republic\nWarsaw - Krakow - Prague\nAirport car pickup\nWarsaw Hotel\nKrakow Hotel\nPrague Hotel\nBreakfast for two",
+          price: "$230/night",
+          images: ["/lovable-uploads/c78e91c0-d73e-450b-8e9e-607aea1ea03a.png"]
         },
         {
-          title: "Bambi Chalets",
+          title: "Package 3",
           stars: 5,
-          description: "Authentic wooden chalets with stunning mountain views",
-          price: "$220/night",
-          images: ["/lovable-uploads/a82f1e91-cfe9-4f02-a93d-1cae8fa75df4.png"]
+          description: "Poland & Germany\nWarsaw - Krakow - Berlin\nAirport car pickup\nWarsaw Hotel\nKrakow Hotel\nBerlin Hotel\nBreakfast for two",
+          price: "$250/night",
+          images: ["/lovable-uploads/e7c8472a-a17e-434f-955d-bfb378c40368.png"]
         }
       ],
       formLabels: {
@@ -59,34 +55,34 @@ const PolandTour = () => {
     },
     ar: {
       title: "باقة بولندا - 10 أيام",
-      description: "تجربة سفر فاخرة تشمل النقل من وإلى المطار والإقامة في فنادق 5 نجوم",
+      description: "اكتشف التاريخ الغني والعمارة المذهلة والطبيعة الخلابة في بولندا",
       features: [
-        "سياره ايجار من المطار",
-        "فنادق 5 نجوم مع الافطار فاخرة",
-        "إفطار يومي مشمول",
-        "اكواخ فخمه 5 نجوم"
+        "استلام سياره من المطار",
+        "فنادق 4 و 5 نجوم",
+        "افطار يومي مشمول",
+        "برنامج واحدثيات سياحية"
       ],
       hotels: [
         {
           title: "باكج 1",
-          stars: 5,
-          description: "وارسو - كاركوف - زوكوباني - 10 ايام\n\nسياره من المطار\nفندق وارسو\nفندق كاركوف\nفندق زوكوباني\nافطار لشخصين\n7600 ريال",
-          price: "$200/ليلة",
-          images: ["/lovable-uploads/887094b9-7912-41df-b08d-59e7c348b1f2.png"]
+          stars: 4,
+          description: "وارسو - كراكوف - زاكوباني\nسياره من المطار\nفندق وارسو\nفندق كراكوف\nأكواخ زاكوباني\nافطار لشخصين",
+          price: "6,800 ريال",
+          images: ["/lovable-uploads/d28a8c3d-c037-41c3-b769-ea082e23a1b9.png"]
         },
         {
           title: "باكج 2",
           stars: 5,
-          description: "كاركوف - زوكوباني - بوبوفا دراها - 10 ايام\n\nسياره من المطار\nفندق كاركوف\nفندق زكوباني\nفندق بوبوفا دراها\nافطار لشخصين\n6800 ريال",
-          price: "$180/ليلة",
-          images: ["/lovable-uploads/99d20b17-a61a-45d7-b56b-cbc73cf2302e.png"]
+          description: "بولندا وجمهورية التشيك\nوارسو - كراكوف - براغ\nسياره من المطار\nفندق وارسو\nفندق كراكوف\nفندق براغ\nافطار لشخصين",
+          price: "8,300 ريال",
+          images: ["/lovable-uploads/c78e91c0-d73e-450b-8e9e-607aea1ea03a.png"]
         },
         {
-          title: "باكج 3 فاخر",
+          title: "باكج 3",
           stars: 5,
-          description: "وارسو- زوكوباني - ابراغ- كاركوف - وارسو 12 يوم\n\nسياره من المطار\nفندق وارسو\nفندق زوكوباني\nفندق ابراغ\nفندق كاركوف\nافطار لشخصين\n12600 ريال",
-          price: "$220/ليلة",
-          images: ["/lovable-uploads/a82f1e91-cfe9-4f02-a93d-1cae8fa75df4.png"]
+          description: "بولندا وألمانيا\nوارسو - كراكوف - برلين\nسياره من المطار\nفندق وارسو\nفندق كراكوف\nفندق برلين\nافطار لشخصين",
+          price: "9,400 ريال",
+          images: ["/lovable-uploads/e7c8472a-a17e-434f-955d-bfb378c40368.png"]
         }
       ],
       formLabels: {
@@ -107,49 +103,26 @@ const PolandTour = () => {
   const text = isEnglish ? content.en : content.ar;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-purple-900 to-gray-900">
+    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-blue-900 to-gray-900">
       <Navbar />
-      <Toaster />
       
       <div className="relative pt-24 pb-16">
-        <div className="absolute inset-0 z-0 opacity-20 bg-[url('/lovable-uploads/f345564f-9d8c-40e0-96c3-a5795e6e6e67.png')] bg-cover bg-center"></div>
+        <div className="absolute inset-0 z-0 opacity-20 bg-[url('/lovable-uploads/d28a8c3d-c037-41c3-b769-ea082e23a1b9.png')] bg-cover bg-center"></div>
         <div className="relative z-10 container mx-auto px-4">
           <HeroSection title={text.title} description={text.description} />
           <FeaturesGrid features={text.features} />
 
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-white mb-8 text-center font-tajawal">
-              {isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {text.hotels.map((hotel, index) => (
-                <HotelCard
-                  key={index}
-                  title={hotel.title}
-                  stars={hotel.stars}
-                  description={hotel.description}
-                  images={hotel.images}
-                  index={index}
-                />
-              ))}
-            </div>
-          </div>
+          <HotelSection 
+            title={isEnglish ? "Luxury Accommodations" : "الإقامات الفاخرة"}
+            hotels={text.hotels}
+            isEnglish={isEnglish}
+          />
 
-          <div className="max-w-lg mx-auto mt-12">
-            <Card className="bg-white/5 backdrop-blur-lg border border-white/10 p-6">
-              <h3 className="text-2xl font-bold text-white mb-6 text-center font-tajawal">
-                {isEnglish ? "Book Your Trip" : "احجز رحلتك"}
-              </h3>
-              <BookingForm
-                formLabels={text.formLabels}
-                onSubmit={handleSubmit}
-              />
-            </Card>
-          </div>
-
-          <BookingsTable
-            bookings={bookings}
+          <BookingSection 
             formLabels={text.formLabels}
+            bookings={bookings}
+            isEnglish={isEnglish}
+            onSubmit={handleSubmit}
           />
         </div>
       </div>
