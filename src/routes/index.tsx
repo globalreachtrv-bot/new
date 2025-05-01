@@ -6,7 +6,7 @@ import Visas from "@/pages/Visas";
 import Cars from "@/pages/Cars";
 import CairoHotels from "@/pages/CairoHotels";
 import NotFound from "@/pages/NotFound";
-import ContactUs from "@/pages/ContactUs";
+import Contact from "@/pages/Contact";
 import ParisOffer from "@/pages/ParisOffer";
 import LondonTour from "@/pages/LondonTour";
 import MoscowOffers from "@/pages/MoscowOffers";
@@ -42,7 +42,7 @@ const routes: RouteObject[] = [
   },
   {
     path: "/contact-us",
-    element: <ContactUs />
+    element: <Contact />
   },
   {
     path: "/cairo-hotels",
