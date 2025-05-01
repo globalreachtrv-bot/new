@@ -23,8 +23,18 @@ import { philippinesPackage } from "./packages/philippines";
 import { kyrgyzstanPackage } from "./packages/kyrgyzstan";
 import { uzbekistanPackage } from "./packages/uzbekistan";
 
-// تنظيم الباقات حسب البلد/المنطقة
-export const packagesData: PackageItem[] = [
+// المساعدة في إزالة التكرار من مصفوفات البطاقات
+const removeDuplicates = (packages: PackageItem[]): PackageItem[] => {
+  const seen = new Set();
+  return packages.filter(pkg => {
+    const duplicate = seen.has(pkg.id);
+    seen.add(pkg.id);
+    return !duplicate;
+  });
+};
+
+// تنظيم الباقات حسب البلد/المنطقة (مع إزالة التكرار)
+export const packagesData: PackageItem[] = removeDuplicates([
   // ===== مجموعة تركيا =====
   // باقات إسطنبول
   ...turkishPackages.filter(pkg => pkg.title === "باكج تركيا (إسطنبول - بورصة)"),
@@ -132,7 +142,7 @@ export const packagesData: PackageItem[] = [
   
   // ===== باقي دول آسيا =====
   ...asiaPackages
-];
+]);
 
 // For backward compatibility, export packages as an alias
 export const packages = packagesData;

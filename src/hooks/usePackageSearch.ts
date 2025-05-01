@@ -9,7 +9,9 @@ export function usePackageSearch(packages: PackageItem[], initialQuery: string =
   // Filter packages when search query changes
   useEffect(() => {
     if (!searchQuery.trim()) {
-      setFilteredPackages(packages);
+      // التأكد من عدم وجود تكرار في القائمة الكاملة
+      const uniquePackages = removeDuplicatePackages(packages);
+      setFilteredPackages(uniquePackages);
     } else {
       const query = searchQuery.toLowerCase().trim();
       const filtered = packages.filter(pkg => {
@@ -30,9 +32,24 @@ export function usePackageSearch(packages: PackageItem[], initialQuery: string =
           ))
         );
       });
-      setFilteredPackages(filtered);
+      
+      // إزالة التكرار من نتائج البحث
+      const uniqueFiltered = removeDuplicatePackages(filtered);
+      setFilteredPackages(uniqueFiltered);
     }
   }, [searchQuery, packages]);
+
+  // وظيفة مساعدة لإزالة الباقات المكررة
+  const removeDuplicatePackages = (packagesList: PackageItem[]): PackageItem[] => {
+    const uniqueIds = new Set();
+    return packagesList.filter(pkg => {
+      if (uniqueIds.has(pkg.id)) {
+        return false;
+      }
+      uniqueIds.add(pkg.id);
+      return true;
+    });
+  };
 
   return {
     searchQuery,
