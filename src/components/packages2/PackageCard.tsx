@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { PackageCardDescription } from "./card/PackageCardDescription";
 import { PackageCardImage } from "./card/PackageCardImage";
 import { PackageCardFooter } from "./card/PackageCardFooter";
-import { Check, Hotel, MapPin } from "lucide-react";
+import { Check, Hotel, MapPin, Calendar, Coffee, Plane, Car } from "lucide-react";
 
 interface PackageCardProps {
   package: PackageItem;
@@ -23,21 +23,62 @@ export const PackageCard = ({
 }: PackageCardProps) => {
   const { isEnglish } = useContext(LanguageContext);
 
-  // Extract hotels from description more effectively
+  // استخراج الفنادق من الوصف بشكل أكثر فعالية
   const hotels = pkg.description
     .filter(item => 
       item.toLowerCase().includes('فندق') || 
       item.toLowerCase().includes('hotel') ||
       item.toLowerCase().includes('resort') ||
       item.toLowerCase().includes('منتجع') ||
-      (item.toLowerCase().includes('marriott')) ||
-      (item.toLowerCase().includes('qafqaz'))
+      item.includes('marriott') ||
+      item.includes('qafqaz')
     )
-    .slice(0, 5);
+    .slice(0, 6);
 
-  // Extract non-hotel details
+  // استخراج تفاصيل المدة والوجهة
+  const duration = pkg.description.find(item => 
+    item.includes('أيام') || 
+    item.includes('ليالي') || 
+    item.includes('يوم') ||
+    /\d+\s*(يوم|أيام|ليالي|ليلة)/.test(item)
+  );
+
+  // استخراج تفاصيل الوجهات
+  const destinations = pkg.description.find(item => 
+    item.includes('-') && 
+    !item.includes('فندق') &&
+    !item.includes('منتجع')
+  );
+
+  // استخراج تفاصيل الإفطار
+  const breakfast = pkg.description.find(item => 
+    item.includes('إفطار') || 
+    item.includes('افطار') ||
+    item.includes('وجبة')
+  );
+
+  // استخراج تفاصيل النقل والاستقبال
+  const transport = pkg.description.find(item => 
+    item.includes('استقبال') || 
+    item.includes('توصيل') || 
+    item.includes('توديع')
+  );
+
+  // استخراج تفاصيل الطيران
+  const flights = pkg.description.find(item => 
+    item.includes('طيران') || 
+    item.includes('تذاكر')
+  );
+
+  // استخراج التفاصيل الأخرى
   const otherDetails = pkg.description.filter(
-    item => !hotels.includes(item)
+    item => 
+      !hotels.includes(item) && 
+      item !== duration && 
+      item !== destinations && 
+      item !== breakfast && 
+      item !== transport &&
+      item !== flights
   );
 
   // تأكد من أن السعر موجود وليس undefined
@@ -60,37 +101,84 @@ export const PackageCard = ({
       <PackageCardImage package={pkg} isHighlighted={isHighlighted} />
       
       <div className="p-4 backdrop-blur-sm bg-gradient-to-b from-black/40 to-black/60 flex-grow flex flex-col">
-        <div className="mb-2 pb-2 border-b border-white/10">
-          <h4 className="text-white/90 font-semibold text-sm mb-1 flex items-center gap-1 font-tajawal justify-end">
-            <span className="text-yellow-400">تفاصيل الباقة</span>
-          </h4>
+        {/* Title */}
+        <h3 className="text-lg font-bold text-white mb-2 font-tajawal text-right">
+          {pkg.title}
+        </h3>
+        
+        {/* Important details - مدة الرحلة والوجهات */}
+        <div className="mb-3 space-y-2">
+          {duration && (
+            <div className="flex items-center gap-2 justify-end text-white">
+              <span className="font-medium">{duration}</span>
+              <Calendar className="h-4 w-4 text-yellow-400" />
+            </div>
+          )}
           
-          {/* Hotels section - Enhanced with better styling */}
-          {hotels.length > 0 && (
-            <div className="mb-3 bg-white/10 p-2 rounded-md">
-              <h5 className="text-sm font-medium text-yellow-300 mb-1.5 flex items-center gap-1 justify-end">
-                <span>{isEnglish ? "Accommodations" : "الإقامة"}</span>
-                <Hotel className="h-4 w-4" /> 
-              </h5>
+          {destinations && (
+            <div className="flex items-center gap-2 justify-end text-white">
+              <span className="font-medium">{destinations}</span>
+              <MapPin className="h-4 w-4 text-red-400" />
+            </div>
+          )}
+        </div>
+        
+        {/* قسم الفنادق */}
+        {hotels.length > 0 && (
+          <div className="mb-3 bg-white/10 p-2 rounded-md">
+            <h5 className="text-sm font-medium text-yellow-300 mb-1.5 flex items-center gap-1 justify-end">
+              <span>{isEnglish ? "Hotels" : "الفنادق"}</span>
+              <Hotel className="h-4 w-4" /> 
+            </h5>
+            <div className="space-y-1">
               {hotels.map((hotel, idx) => (
-                <div key={idx} className="flex items-center gap-1 text-xs text-white mb-1 last:mb-0 bg-white/5 px-2 py-1 rounded justify-end">
+                <div key={idx} className="flex items-center gap-1 text-xs text-white justify-end bg-white/5 px-2 py-1 rounded">
                   <span className="text-white/90">{hotel}</span>
                   <span className="text-[#33C3F0] mr-1">•</span>
                 </div>
               ))}
             </div>
-          )}
+          </div>
+        )}
+        
+        {/* المزايا الرئيسية */}
+        <div className="mb-3">
+          <h5 className="text-sm font-medium text-yellow-300 mb-1.5 flex items-center gap-1 justify-end">
+            <span>{isEnglish ? "Package Features" : "مزايا الباقة"}</span>
+          </h5>
           
-          {/* Main package details */}
-          <PackageCardDescription 
-            description={otherDetails} 
-            limit={6} 
-            showIcons={true}
-            className="text-gray-100 mt-2"
-          />
+          <div className="space-y-1 text-sm text-right">
+            {breakfast && (
+              <div className="flex items-center gap-2 justify-end text-gray-100">
+                <span>{breakfast}</span>
+                <Coffee className="h-4 w-4 text-[#33C3F0]" />
+              </div>
+            )}
+            
+            {flights && (
+              <div className="flex items-center gap-2 justify-end text-gray-100">
+                <span>{flights}</span>
+                <Plane className="h-4 w-4 text-[#33C3F0]" />
+              </div>
+            )}
+            
+            {transport && (
+              <div className="flex items-center gap-2 justify-end text-gray-100">
+                <span>{transport}</span>
+                <Car className="h-4 w-4 text-[#33C3F0]" />
+              </div>
+            )}
+            
+            {otherDetails.map((detail, idx) => (
+              <div key={idx} className="flex items-center gap-2 justify-end text-gray-100">
+                <span>{detail}</span>
+                <Check className="h-4 w-4 text-[#33C3F0]" />
+              </div>
+            ))}
+          </div>
         </div>
         
-        {/* Additional features as tags */}
+        {/* عرض المزايا الإضافية كعلامات */}
         {pkg.features && pkg.features.length > 0 && (
           <div className="mb-3 flex flex-wrap gap-1.5 justify-end">
             {pkg.features.map((feature, idx) => (
