@@ -17,7 +17,7 @@ import { georgiaPackage, georgia2Package, georgia3Package } from "./packages/geo
 import { vietnamPackages } from "./packages/vietnam";
 import { japanPackage } from "./packages/japan";
 import { koreaPackage } from "./packages/korea";
-import { singaporePackage } from "./packages/singapore";
+import { singaporePackage, combinedMalaysiaSingaporePackage } from "./packages/singapore";
 import { chinaPackage } from "./packages/china";
 import { philippinesPackage } from "./packages/philippines";
 import { kyrgyzstanPackage } from "./packages/kyrgyzstan";
@@ -91,21 +91,24 @@ export const packagesData: PackageItem[] = removeDuplicates([
     !["فيتنام 1", "باكج فيتنام 2", "باكج فيتنام 3"].includes(pkg.title)
   ),
   
-  // ===== مجموعة ماليزيا =====
+  // ===== مجموعة ماليزيا وسنغافورة =====
   ...malaysiaPackages.filter(pkg => pkg.title === "باكج ماليزيا 1"),
   ...malaysiaPackages.filter(pkg => pkg.title === "باكج ماليزيا 2"),
   ...malaysiaPackages.filter(pkg => pkg.title === "باكج ماليزيا 3"),
+  combinedMalaysiaSingaporePackage,  // إضافة باقة ماليزيا وسنغافورة المشتركة
   ...malaysiaPackages.filter(pkg => 
-    !["باكج ماليزيا 1", "باكج ماليزيا 2", "باكج ماليزيا 3"].includes(pkg.title)
+    !["باكج ماليزيا 1", "باكج ماليزيا 2", "باكج ماليزيا 3", "باكج ماليزيا و سنغفورة"].includes(pkg.title)
   ),
+  
+  // ===== مجموعة سنغافورة =====
+  singaporePackage,
   
   // ===== مجموعة اليابان وكوريا =====
   japanPackage,
   koreaPackage,
   
-  // ===== مجموعة الصين وسنغافورة =====
+  // ===== مجموعة الصين =====
   chinaPackage,
-  singaporePackage,
   
   // ===== مجموعة الفلبين =====
   philippinesPackage,
@@ -169,6 +172,7 @@ export {
   japanPackage,
   koreaPackage,
   singaporePackage,
+  combinedMalaysiaSingaporePackage,
   chinaPackage,
   philippinesPackage,
   kyrgyzstanPackage,

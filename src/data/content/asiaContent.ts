@@ -30,6 +30,15 @@ export const getAsiaPackagesContent = (isEnglish: boolean) => ({
       link: "/malaysia-packages"
     },
     {
+      title: isEnglish ? "Malaysia & Singapore" : "ماليزيا و سنغافورة",
+      price: isEnglish ? "14,860 SAR" : "14,860 ريال",
+      description: isEnglish 
+        ? "13 Days\n5-star hotels\nBreakfast for two\nMeet & Greet\nInternal flights\nAirport transfers" 
+        : "13 يوم\nفنادق 5 نجوم\nالإفطار لشخصين\nخدمة الاستقبال والتوصيل\nتذاكر طيران داخلية و سنغفورا",
+      image: "/lovable-uploads/a2675445-4871-4ac1-8a2b-67a6fe4a4553.png",
+      link: "/malaysia-packages"
+    },
+    {
       title: isEnglish ? "Singapore Discovery" : "سنغافورة",
       price: isEnglish ? "8,900 SAR" : "8,900 ريال",
       description: isEnglish 

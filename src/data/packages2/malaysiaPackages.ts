@@ -83,8 +83,37 @@ export const malaysiaPackage3: PackageItem = {
   ]
 };
 
+export const malaysiaSingaporePackage: PackageItem = {
+  id: 526,
+  title: "باكج ماليزيا و سنغفورة",
+  description: [
+    "سلانغور - سنغافورة - بينانغ - كوالالمبور",
+    "13 يوم",
+    "فنادق 5 نجوم",
+    "فندق ومنتجع صنواي",
+    "فندق أسكوت رافلز بليس سنغافورة",
+    "شانغريلا جولدن ساندس، بينانغ",
+    "فندق ومنتجع بولمان كوالالمبور سيتي سنتر",
+    "الإفطار لشخصين",
+    "خدمة الاستقبال والتوصيل",
+    "تذاكر طيران داخلية و سنغفورا"
+  ],
+  price: "14860 ريال",
+  image: "/lovable-uploads/a2675445-4871-4ac1-8a2b-67a6fe4a4553.png",
+  destinations: ["سلانغور", "سنغافورة", "بينانغ", "كوالالمبور"],
+  duration: "13 يوم",
+  highlights: [
+    "فنادق 5 نجوم",
+    "إفطار لشخصين",
+    "طيران داخلي وبين الدول",
+    "استقبال وتوصيل",
+    "تجربة سياحية مميزة"
+  ]
+};
+
 export const malaysiaPackages = [
   malaysiaPackage,
   malaysiaPackage2,
-  malaysiaPackage3
+  malaysiaPackage3,
+  malaysiaSingaporePackage
 ];
