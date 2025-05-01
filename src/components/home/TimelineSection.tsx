@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { motion } from "framer-motion";
 import { LanguageContext } from "../../App";
@@ -15,103 +16,84 @@ export const TimelineSection = () => {
       color: "from-indigo-500/20 to-sky-500/20",
       description: isEnglish ? "Adventure in the Swiss Alps" : "مغامرة في جبال الألب السويسرية",
       image: "/lovable-uploads/016c73b4-c99f-467e-95e7-effc8ba8e8fd.png",
-      price: "4,875 SAR"
+      price: "4,875 SAR",
+      path: "/switzerland-tour"
     },
     { 
       country: isEnglish ? "Austria" : "النمسا", 
       color: "from-red-500/20 to-pink-500/20",
       description: isEnglish ? "Discover alpine beauty and classical music" : "اكتشف جمال جبال الألب والموسيقى الكلاسيكية",
       image: "/lovable-uploads/0e7cd1a8-a9e7-49f0-a748-55dcb53bcb16.png",
-      price: "4,125 SAR"
+      price: "4,125 SAR",
+      path: "/austria-tour"
     },
     { 
       country: isEnglish ? "Italy" : "إيطاليا", 
       color: "from-green-500/20 to-emerald-500/20",
       description: isEnglish ? "Savor authentic cuisine and art" : "تذوق مُتعة السفر وجمال الطبيعة",
       image: "/lovable-uploads/a983bfde-fee8-417e-9133-e9397d7f2e1a.png",
-      price: "3,750 SAR"
+      price: "3,750 SAR",
+      path: "/italy-tour"
     },
     { 
       country: isEnglish ? "Spain" : "إسبانيا", 
       color: "from-amber-500/20 to-yellow-500/20",
       description: isEnglish ? "Immerse in vibrant culture" : "انغمس في الثقافة النابضة بالحياة",
       image: "/lovable-uploads/6f687ff7-94ec-46da-9bed-a449e768d9db.png",
-      price: "3,560 SAR"
+      price: "3,560 SAR",
+      path: "/spain-tour"
     },
     { 
       country: isEnglish ? "Poland" : "بولندا", 
       color: "from-blue-500/20 to-purple-500/20",
       description: isEnglish ? "Experience the rich history and culture" : "اكتشف التاريخ والثقافة الغنية",
       image: "/lovable-uploads/d28a8c3d-c037-41c3-b769-ea082e23a1b9.png",
-      price: "3,375 SAR"
+      price: "3,375 SAR",
+      path: "/poland-tour"
     },
     { 
       country: isEnglish ? "Russia" : "روسيا",
       color: "from-red-500/20 to-orange-500/20",
       description: isEnglish ? "Discover the rich history and architecture" : "اكتشف التاريخ والعمارة الغنية",
       image: "/lovable-uploads/a987e292-c472-4109-a5ea-4817d46d2f28.png",
-      price: "4,125 SAR"
+      price: "4,125 SAR",
+      path: "/russia-tour"
     },
     { 
       country: isEnglish ? "Czech Republic" : "جمهورية التشيك",
       color: "from-blue-500/20 to-indigo-500/20",
       description: isEnglish ? "Experience medieval charm and modern culture" : "استمتع بالسحر القروسطي والثقافة الحديثة",
       image: "/lovable-uploads/62f9c641-8d83-4e44-8f9f-03d25c8643bd.png",
-      price: "3,375 SAR"
+      price: "3,375 SAR",
+      path: "/czech-tour"
     },
     { 
       country: isEnglish ? "Netherlands" : "هولندا",
       color: "from-orange-500/20 to-yellow-500/20",
       description: isEnglish ? "Explore canals, art, and tulip fields" : "اكتشف القنوات والفن وحقول التوليب",
       image: "/lovable-uploads/0f0ad459-42eb-456f-ac39-49ed4f9cfa5b.png",
-      price: "3,750 SAR"
+      price: "3,750 SAR",
+      path: "/netherlands-tour"
+    },
+    { 
+      country: isEnglish ? "Turkey" : "تركيا",
+      color: "from-red-600/20 to-red-400/20",
+      description: isEnglish ? "Where East meets West" : "حيث يلتقي الشرق بالغرب",
+      image: "/lovable-uploads/6db1617b-d728-44e8-8511-71aca3a47b3e.png",
+      price: "4,845 SAR",
+      path: "/turkey-tour"
     }
   ];
 
   const groupedItems = timelineItems.reduce((acc, item, index) => {
-    const groupIndex = Math.floor(index / 4);
+    const groupIndex = Math.floor(index / 3);
     if (!acc[groupIndex]) acc[groupIndex] = [];
     acc[groupIndex].push(item);
     return acc;
   }, [] as typeof timelineItems[]);
 
-  const handleCountryClick = (country: string) => {
-    switch (country.toLowerCase()) {
-      case 'poland':
-      case 'بولندا':
-        navigate('/poland-tour');
-        break;
-      case 'austria':
-      case 'النمسا':
-        navigate('/austria-tour');
-        break;
-      case 'italy':
-      case 'إيطاليا':
-        navigate('/italy-tour');
-        break;
-      case 'russia':
-      case 'روسيا':
-        navigate('/russia-tour');
-        break;
-      case 'spain':
-      case 'إسبانيا':
-        navigate('/spain-tour');
-        break;
-      case 'switzerland':
-      case 'سويسرا':
-        navigate('/switzerland-tour');
-        break;
-      case 'czech republic':
-      case 'جمهورية التشيك':
-        navigate('/czech-tour');
-        break;
-      case 'netherlands':
-      case 'هولندا':
-        navigate('/netherlands-tour');
-        break;
-      default:
-        navigate('/contact');
-    }
+  const handleCountryClick = (countryPath: string) => {
+    navigate(countryPath);
   };
 
   return (
@@ -123,7 +105,7 @@ export const TimelineSection = () => {
 
         <div className="space-y-8">
           {groupedItems.map((group, groupIndex) => (
-            <div key={groupIndex} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div key={groupIndex} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {group.map((item, index) => (
                 <motion.div
                   key={item.country}
@@ -132,7 +114,7 @@ export const TimelineSection = () => {
                   transition={{ delay: index * 0.1 }}
                   whileHover={{ scale: 1.05 }}
                   className={`bg-gradient-to-br ${item.color} backdrop-blur-md rounded-2xl border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden cursor-pointer flex flex-col relative`}
-                  onClick={() => handleCountryClick(item.country)}
+                  onClick={() => handleCountryClick(item.path)}
                 >
                   <div className="relative h-48 overflow-hidden">
                     <motion.div
@@ -164,7 +146,7 @@ export const TimelineSection = () => {
                       <Button 
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleCountryClick(item.country);
+                          handleCountryClick(item.path);
                         }}
                         className="w-full max-w-[200px] bg-white/10 hover:bg-white/20 text-white font-tajawal"
                       >

@@ -22,6 +22,7 @@ import PolandTour from "@/pages/PolandTour";
 import RussiaTour from "@/pages/RussiaTour";
 import CzechTour from "@/pages/CzechTour";
 import NetherlandsTour from "@/pages/NetherlandsTour";
+import TurkeyTour from "@/pages/TurkeyTour";
 
 const routes: RouteObject[] = [
   {
@@ -107,6 +108,10 @@ const routes: RouteObject[] = [
   {
     path: "/netherlands-tour",
     element: <NetherlandsTour />
+  },
+  {
+    path: "/turkey-tour",
+    element: <TurkeyTour />
   },
   {
     path: "*",
