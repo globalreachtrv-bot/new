@@ -9,7 +9,6 @@ import { packagesData, PackageItem } from "@/data/packages2/index";
 import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
 import { toast } from "react-hot-toast";
 import { usePackageSearch } from "@/hooks/usePackageSearch";
-import { Search } from "lucide-react";
 
 const Packages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -23,36 +22,47 @@ const Packages = () => {
   console.log("Packages page loaded, total packages:", packagesData.length);
   console.log("Filtered packages count:", filteredPackages.length);
   
-  // البحث عن باقات معينة وتمييزها
+  // البحث عن باقة اليونان
   useEffect(() => {
-    // البحث عن باقة البوسنة
-    const bosniaPackage = packagesData.find(pkg => 
-      pkg.title.includes("باكج البوسنة")
+    const greecePackage = packagesData.find(pkg => 
+      pkg.title === "باكج اليونان" || 
+      (pkg.destinations && pkg.destinations.some(d => d.includes("اليونان")))
     );
     
-    // البحث عن باقة أمريكا
-    const americaPackage = packagesData.find(pkg => 
-      pkg.title === "باكج امريكا"
-    );
-    
-    // البحث عن باقة نيويورك أمريكا
-    const newYorkPackage = packagesData.find(pkg => 
-      pkg.title === "باكج نيويورك امريكا"
-    );
-    
-    console.log("Bosnia package found:", !!bosniaPackage);
-    console.log("America package found:", !!americaPackage);
-    console.log("New York package found:", !!newYorkPackage);
-    
-    // إظهار رسالة للمستخدم عن الباقات الموجودة
-    if (bosniaPackage || americaPackage || newYorkPackage) {
-      toast.success("تم تحميل باقات البوسنة وأمريكا");
+    if (greecePackage) {
+      console.log("Greece package found:", greecePackage.title);
+      // تحديد الباقة تلقائياً
+      setSelectedPackage(greecePackage);
+      // عرض رسالة للمستخدم
+      toast.success("تم العثور على باكج اليونان");
+      // التمرير إلى نموذج الحجز بعد لحظة
+      setTimeout(() => {
+        if (bookingFormRef.current) {
+          bookingFormRef.current.scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      }, 800);
+    } else {
+      console.log("No Greece package found");
     }
   }, []);
 
+  // تحقق من وجود باقات السفاري
+  useEffect(() => {
+    // تحقق من وجود باقات السفاري
+    const tanzaniaPackage = packagesData.find(pkg => pkg.title === "باكج تنزانيا سفاري");
+    const kenyaPackage = packagesData.find(pkg => pkg.title === "باكج كينيا سفاري");
+    const southAfricaPackage = packagesData.find(pkg => pkg.title === "باكج جنوب افريقيا");
+    
+    console.log("Tanzania package found:", !!tanzaniaPackage);
+    console.log("Kenya package found:", !!kenyaPackage);
+    console.log("South Africa package found:", !!southAfricaPackage);
+  }, []);
+  
   const handlePackageSelect = (pkg: PackageItem) => {
     setSelectedPackage(pkg);
-    // التمرير إلى نموذج الحجز
+    // Scroll to booking form
     if (bookingFormRef.current) {
       bookingFormRef.current.scrollIntoView({
         behavior: 'smooth'
@@ -80,25 +90,11 @@ const Packages = () => {
             </p>
           </motion.div>
           
-          {/* إضافة حقل البحث */}
-          <div className="mb-8 max-w-md mx-auto">
-            <div className="relative">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={isEnglish ? "Search packages..." : "ابحث عن باقة..."}
-                className="w-full py-3 px-5 pr-12 rounded-full bg-white/10 backdrop-blur-sm text-white placeholder-white/60 border border-white/20 focus:border-[#33C3F0] focus:ring-2 focus:ring-[#33C3F0]/30 transition-all outline-none"
-              />
-              <Search className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white/60 h-5 w-5" />
-            </div>
-          </div>
-          
           <PackagesGrid 
             packages={filteredPackages} 
             onPackageSelect={handlePackageSelect}
-            selectedPackage={selectedPackage}
-            highlightedPackageTitle="باكج البوسنة"
+            selectedPackage={selectedPackage} 
+            highlightedPackageTitle="باكج اليونان"
           />
           
           <div ref={bookingFormRef} className={`${isMobile ? 'mt-8' : 'mt-20'}`}>

@@ -35,12 +35,6 @@ const removeDuplicates = (packages: PackageItem[]): PackageItem[] => {
 
 // تنظيم الباقات حسب البلد/المنطقة (مع إزالة التكرار)
 export const packagesData: PackageItem[] = removeDuplicates([
-  // ===== مجموعة الوجهات المميزة =====
-  // نضع الباقات المهمة في المقدمة
-  ...europePackages.filter(pkg => pkg.title === "باكج اليونان"),
-  ...europePackages.filter(pkg => pkg.title.includes("باكج امريكا") || pkg.title.includes("باكج نيويورك")),
-  ...balkanPackages.filter(pkg => pkg.title.includes("باكج البوسنة")),
-  
   // ===== مجموعة تركيا =====
   // باقات إسطنبول
   ...turkishPackages.filter(pkg => pkg.title === "باكج تركيا (إسطنبول - بورصة)"),
@@ -131,7 +125,7 @@ export const packagesData: PackageItem[] = removeDuplicates([
   
   // ===== مجموعة أوروبا الغربية =====
   ...englandScotlandPackages,
-  ...europePackages.filter(pkg => !pkg.title.includes("باكج اليونان")),
+  ...europePackages,
   
   // ===== مجموعة البلقان الأخرى =====
   ...balkanPackages.filter(pkg => 
