@@ -9,6 +9,7 @@ import { packagesData, PackageItem } from "@/data/packages2/index";
 import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
 import { toast } from "react-hot-toast";
 import { usePackageSearch } from "@/hooks/usePackageSearch";
+import { Search } from "lucide-react";
 
 const Packages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -79,10 +80,25 @@ const Packages = () => {
             </p>
           </motion.div>
           
+          {/* إضافة حقل البحث */}
+          <div className="mb-8 max-w-md mx-auto">
+            <div className="relative">
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={isEnglish ? "Search packages..." : "ابحث عن باقة..."}
+                className="w-full py-3 px-5 pr-12 rounded-full bg-white/10 backdrop-blur-sm text-white placeholder-white/60 border border-white/20 focus:border-[#33C3F0] focus:ring-2 focus:ring-[#33C3F0]/30 transition-all outline-none"
+              />
+              <Search className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white/60 h-5 w-5" />
+            </div>
+          </div>
+          
           <PackagesGrid 
             packages={filteredPackages} 
             onPackageSelect={handlePackageSelect}
-            selectedPackage={selectedPackage} 
+            selectedPackage={selectedPackage}
+            highlightedPackageTitle="باكج البوسنة"
           />
           
           <div ref={bookingFormRef} className={`${isMobile ? 'mt-8' : 'mt-20'}`}>
