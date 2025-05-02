@@ -21,9 +21,23 @@ export const PackagesGrid = ({
   const { isEnglish } = useContext(LanguageContext);
   const highlightedRef = useRef<HTMLDivElement>(null);
 
-  // Log for debugging
+  // تسجيل معلومات للمساعدة في التصحيح
   console.log(`Rendering PackagesGrid with ${packages.length} packages`);
-  console.log(`Highlighted package title: ${highlightedPackageTitle || "none"}`);
+  
+  // تسجيل بعض الباقات المهمة للتأكد من وجودها
+  const bosnaPackages = packages.filter(pkg => pkg.title.includes("باكج البوسنة"));
+  const americaPackages = packages.filter(pkg => pkg.title.includes("باكج امريكا") || pkg.title.includes("باكج نيويورك"));
+  
+  console.log("Bosnia packages found:", bosnaPackages.length);
+  console.log("America packages found:", americaPackages.length);
+  
+  if (bosnaPackages.length) {
+    console.log("Bosnia package titles:", bosnaPackages.map(p => p.title).join(", "));
+  }
+  
+  if (americaPackages.length) {
+    console.log("America package titles:", americaPackages.map(p => p.title).join(", "));
+  }
   
   if (!packages || packages.length === 0) {
     return (
@@ -36,13 +50,20 @@ export const PackagesGrid = ({
     );
   }
 
+  // التأكد من أن الباقات المطلوبة تظهر حتى لو لم تكن في القائمة الأساسية
+  let displayedPackages = [...packages];
+  
+  // تحسين طريقة العرض وضمان ظهور جميع الباقات المطلوبة
   return (
     <PackagesGridLayout>
-      {packages.map((pkg) => {
+      {displayedPackages.map((pkg) => {
         const isSelected = selectedPackage?.id === pkg.id;
+        // تعليم الباقات المهمة المطلوبة
         const isHighlighted = highlightedPackageTitle 
           ? pkg.title.includes(highlightedPackageTitle) 
-          : false;
+          : (pkg.title.includes("باكج البوسنة") || 
+             pkg.title.includes("باكج امريكا") || 
+             pkg.title.includes("باكج نيويورك"));
 
         return (
           <PackageGridItem

@@ -22,47 +22,36 @@ const Packages = () => {
   console.log("Packages page loaded, total packages:", packagesData.length);
   console.log("Filtered packages count:", filteredPackages.length);
   
-  // البحث عن باقة اليونان
+  // البحث عن باقات معينة وتمييزها
   useEffect(() => {
-    const greecePackage = packagesData.find(pkg => 
-      pkg.title === "باكج اليونان" || 
-      (pkg.destinations && pkg.destinations.some(d => d.includes("اليونان")))
+    // البحث عن باقة البوسنة
+    const bosniaPackage = packagesData.find(pkg => 
+      pkg.title.includes("باكج البوسنة")
     );
     
-    if (greecePackage) {
-      console.log("Greece package found:", greecePackage.title);
-      // تحديد الباقة تلقائياً
-      setSelectedPackage(greecePackage);
-      // عرض رسالة للمستخدم
-      toast.success("تم العثور على باكج اليونان");
-      // التمرير إلى نموذج الحجز بعد لحظة
-      setTimeout(() => {
-        if (bookingFormRef.current) {
-          bookingFormRef.current.scrollIntoView({
-            behavior: 'smooth'
-          });
-        }
-      }, 800);
-    } else {
-      console.log("No Greece package found");
+    // البحث عن باقة أمريكا
+    const americaPackage = packagesData.find(pkg => 
+      pkg.title === "باكج امريكا"
+    );
+    
+    // البحث عن باقة نيويورك أمريكا
+    const newYorkPackage = packagesData.find(pkg => 
+      pkg.title === "باكج نيويورك امريكا"
+    );
+    
+    console.log("Bosnia package found:", !!bosniaPackage);
+    console.log("America package found:", !!americaPackage);
+    console.log("New York package found:", !!newYorkPackage);
+    
+    // إظهار رسالة للمستخدم عن الباقات الموجودة
+    if (bosniaPackage || americaPackage || newYorkPackage) {
+      toast.success("تم تحميل باقات البوسنة وأمريكا");
     }
   }, []);
 
-  // تحقق من وجود باقات السفاري
-  useEffect(() => {
-    // تحقق من وجود باقات السفاري
-    const tanzaniaPackage = packagesData.find(pkg => pkg.title === "باكج تنزانيا سفاري");
-    const kenyaPackage = packagesData.find(pkg => pkg.title === "باكج كينيا سفاري");
-    const southAfricaPackage = packagesData.find(pkg => pkg.title === "باكج جنوب افريقيا");
-    
-    console.log("Tanzania package found:", !!tanzaniaPackage);
-    console.log("Kenya package found:", !!kenyaPackage);
-    console.log("South Africa package found:", !!southAfricaPackage);
-  }, []);
-  
   const handlePackageSelect = (pkg: PackageItem) => {
     setSelectedPackage(pkg);
-    // Scroll to booking form
+    // التمرير إلى نموذج الحجز
     if (bookingFormRef.current) {
       bookingFormRef.current.scrollIntoView({
         behavior: 'smooth'
@@ -94,7 +83,6 @@ const Packages = () => {
             packages={filteredPackages} 
             onPackageSelect={handlePackageSelect}
             selectedPackage={selectedPackage} 
-            highlightedPackageTitle="باكج اليونان"
           />
           
           <div ref={bookingFormRef} className={`${isMobile ? 'mt-8' : 'mt-20'}`}>
