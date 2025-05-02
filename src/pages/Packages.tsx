@@ -22,7 +22,7 @@ const Packages = () => {
   console.log("Packages page loaded, total packages:", packagesData.length);
   console.log("Filtered packages count:", filteredPackages.length);
   
-  // البحث عن باقة اليونان
+  // البحث عن باقة اليونان وتحديدها تلقائيًا
   useEffect(() => {
     const greecePackage = packagesData.find(pkg => 
       pkg.title === "باكج اليونان" || 
