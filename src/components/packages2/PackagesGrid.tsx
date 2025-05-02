@@ -4,6 +4,7 @@ import { PackageItem } from "@/data/packages2";
 import { LanguageContext } from "@/App";
 import { PackageGridItem } from "./grid/PackageGridItem";
 import { PackagesGridLayout } from "./grid/PackagesGridLayout";
+import { SectionHeading } from "./grid/SectionHeading";
 
 interface PackagesGridProps {
   packages: PackageItem[];
@@ -16,25 +17,46 @@ interface PackagesGridProps {
 const groupPackagesByRegion = (packages: PackageItem[]): Record<string, PackageItem[]> => {
   const groups: Record<string, PackageItem[]> = {
     "تركيا": [],
-    "البوسنة": [],
-    "أمريكا": [],
+    "البلقان": [],
+    "أذربيجان": [],
     "آسيا": [],
     "أوروبا": [],
     "أفريقيا": [],
+    "أمريكا": [],
     "أخرى": []
   };
   
   packages.forEach(pkg => {
-    if (pkg.title.includes("تركيا") || pkg.title.includes("طرابزون") || (pkg.destinations && pkg.destinations.some(d => d.includes("تركيا")))) {
+    // باقات تركيا
+    if (pkg.title.includes("تركيا") || 
+        pkg.title.includes("طرابزون") || 
+        (pkg.destinations && pkg.destinations.some(d => d.includes("تركيا") || d.includes("اسطنبول") || d.includes("بورصة")))) {
       groups["تركيا"].push(pkg);
-    } else if (pkg.title.includes("البوسنة") || (pkg.destinations && pkg.destinations.some(d => d.includes("البوسنة")))) {
-      groups["البوسنة"].push(pkg);
-    } else if (pkg.title.includes("امريكا") || pkg.title.includes("نيويورك") || (pkg.destinations && pkg.destinations.some(d => d.includes("امريكا")))) {
-      groups["أمريكا"].push(pkg);
-    } else if (
-      pkg.title.includes("تايلاند") || 
+    } 
+    // باقات البلقان
+    else if (pkg.title.includes("البوسنة") || 
+             pkg.title.includes("البانيا") ||
+             pkg.title.includes("البلقان") ||
+             (pkg.destinations && pkg.destinations.some(d => 
+               d.includes("البوسنة") || 
+               d.includes("البانيا") || 
+               d.includes("البلقان") ||
+               d.includes("سراييفو") ||
+               d.includes("موستار")
+             ))) {
+      groups["البلقان"].push(pkg);
+    } 
+    // باقات أذربيجان
+    else if (pkg.title.includes("اذربيجان") || 
+             (pkg.destinations && pkg.destinations.some(d => d.includes("اذربيجان") || d.includes("باكو")))) {
+      groups["أذربيجان"].push(pkg);
+    }
+    // باقات آسيا
+    else if (
       pkg.title.includes("ماليزيا") || 
       pkg.title.includes("سنغافورة") || 
+      pkg.title.includes("سنغفورة") ||
+      pkg.title.includes("تايلاند") || 
       pkg.title.includes("الصين") || 
       pkg.title.includes("اليابان") || 
       pkg.title.includes("كوريا") || 
@@ -43,9 +65,10 @@ const groupPackagesByRegion = (packages: PackageItem[]): Record<string, PackageI
       (pkg.destinations && (
         pkg.destinations.some(d => 
           d.includes("آسيا") || 
-          d.includes("تايلاند") || 
           d.includes("ماليزيا") || 
           d.includes("سنغافورة") ||
+          d.includes("سنغفورة") ||
+          d.includes("تايلاند") || 
           d.includes("الصين") ||
           d.includes("اليابان") ||
           d.includes("كوريا") ||
@@ -55,31 +78,53 @@ const groupPackagesByRegion = (packages: PackageItem[]): Record<string, PackageI
       ))
     ) {
       groups["آسيا"].push(pkg);
-    } else if (
+    } 
+    // باقات أوروبا
+    else if (
       pkg.title.includes("اليونان") || 
       pkg.title.includes("اوروبا") || 
-      pkg.title.includes("بولندا") || 
       pkg.title.includes("روسيا") ||
+      pkg.title.includes("اوكرانيا") ||
+      pkg.title.includes("ايطاليا") ||
+      pkg.title.includes("انجلترا") ||
+      pkg.title.includes("اسكتلندا") ||
+      pkg.title.includes("اسبانيا") ||
+      pkg.title.includes("بولندا") ||
       (pkg.destinations && (
         pkg.destinations.some(d => 
           d.includes("اوروبا") || 
           d.includes("اليونان") || 
-          d.includes("بولندا") || 
-          d.includes("روسيا")
+          d.includes("روسيا") ||
+          d.includes("اوكرانيا") ||
+          d.includes("ايطاليا") ||
+          d.includes("انجلترا") ||
+          d.includes("اسكتلندا") ||
+          d.includes("اسبانيا") ||
+          d.includes("بولندا")
         )
       ))
     ) {
       groups["أوروبا"].push(pkg);
-    } else if (
+    } 
+    // باقات أمريكا
+    else if (pkg.title.includes("امريكا") || 
+             pkg.title.includes("نيويورك") || 
+             (pkg.destinations && pkg.destinations.some(d => d.includes("امريكا") || d.includes("نيويورك")))) {
+      groups["أمريكا"].push(pkg);
+    }
+    // باقات أفريقيا
+    else if (
       pkg.title.includes("المغرب") || 
       pkg.title.includes("مصر") || 
       pkg.title.includes("تونس") || 
       pkg.title.includes("الجزائر") || 
       pkg.title.includes("اثيوبيا") ||
       pkg.title.includes("افريقيا") ||
+      pkg.title.includes("أفريقيا") ||
       (pkg.destinations && (
         pkg.destinations.some(d => 
           d.includes("افريقيا") || 
+          d.includes("أفريقيا") ||
           d.includes("المغرب") || 
           d.includes("مصر") || 
           d.includes("تونس") || 
@@ -89,7 +134,9 @@ const groupPackagesByRegion = (packages: PackageItem[]): Record<string, PackageI
       ))
     ) {
       groups["أفريقيا"].push(pkg);
-    } else {
+    } 
+    // باقات أخرى
+    else {
       groups["أخرى"].push(pkg);
     }
   });
@@ -117,17 +164,6 @@ export const PackagesGrid = ({
   console.log(`Rendering PackagesGrid with ${packages.length} packages`);
   console.log(`Highlighted package title: ${highlightedPackageTitle}`);
   
-  // تسجيل بعض الباقات المهمة للتأكد من وجودها
-  const bosnaPackages = packages.filter(pkg => pkg.title.includes("باكج البوسنة"));
-  const americaPackages = packages.filter(pkg => pkg.title.includes("باكج امريكا") || pkg.title.includes("باكج نيويورك"));
-  const tanzaniaPackages = packages.filter(pkg => pkg.title.includes("تنزانيا"));
-  const kenyaPackages = packages.filter(pkg => pkg.title.includes("كينيا"));
-  
-  console.log("Bosnia package found:", bosnaPackages.length > 0);
-  console.log("America package found:", americaPackages.length > 0);
-  console.log("Tanzania package found:", tanzaniaPackages.length > 0);
-  console.log("Kenya package found:", kenyaPackages.length > 0);
-  
   if (!packages || packages.length === 0) {
     return (
       <div className="text-center p-8 text-gray-300">
@@ -142,39 +178,54 @@ export const PackagesGrid = ({
   // تجميع الباقات حسب المنطقة أو البلد
   const groupedPackages = groupPackagesByRegion(packages);
   
+  // ترتيب المناطق بالترتيب المطلوب
+  const regionOrder = ["تركيا", "البلقان", "أذربيجان", "آسيا", "أوروبا", "أمريكا", "أفريقيا", "أخرى"];
+  const sortedRegions = Object.keys(groupedPackages).sort((a, b) => {
+    return regionOrder.indexOf(a) - regionOrder.indexOf(b);
+  });
+  
   return (
     <div className="space-y-12">
-      {Object.entries(groupedPackages).map(([region, regionPackages]) => (
-        <div key={region} className="region-group">
-          <h2 className="text-2xl font-bold font-tajawal mb-6 text-white relative after:content-[''] after:absolute after:bottom-[-10px] after:left-0 after:h-1 after:w-16 after:bg-[#33C3F0]">
-            <span className="bg-gradient-to-r from-[#33C3F0] to-[#33C3F0]/70 text-transparent bg-clip-text">
-              باقات {region}
-            </span>
-          </h2>
+      {sortedRegions.map((region) => {
+        const regionPackages = groupedPackages[region];
+        // تحديد عدد الأعمدة حسب عدد الباقات في المنطقة
+        const columnsCount = regionPackages.length <= 2 ? 2 : 
+                            regionPackages.length >= 8 ? 4 : 3;
+        
+        return (
+          <div key={region} className="region-group">
+            <SectionHeading title={`باقات ${region}`}>
+              {region === "تركيا" && "استكشف رحلات تركيا المتنوعة بين اسطنبول وطرابزون"}
+              {region === "البلقان" && "اكتشف سحر وجمال البوسنة والهرسك"}
+              {region === "أذربيجان" && "استمتع بجمال باكو وسحر أذربيجان"}
+              {region === "آسيا" && "رحلات متنوعة إلى وجهات آسيا الساحرة"}
+              {region === "أوروبا" && "تجارب استثنائية في أجمل مدن أوروبا"}
+              {region === "أمريكا" && "اكتشف الولايات المتحدة وجمال نيويورك"}
+              {region === "أفريقيا" && "مغامرات لا تنسى في القارة السمراء"}
+            </SectionHeading>
 
-          <PackagesGridLayout>
-            {regionPackages.map((pkg) => {
-              const isSelected = selectedPackage?.id === pkg.id;
-              const isHighlighted = highlightedPackageTitle 
-                ? pkg.title.includes(highlightedPackageTitle) 
-                : (pkg.title.includes("باكج البوسنة") || 
-                   pkg.title.includes("باكج امريكا") || 
-                   pkg.title.includes("باكج نيويورك"));
+            <PackagesGridLayout columns={columnsCount}>
+              {regionPackages.map((pkg) => {
+                const isSelected = selectedPackage?.id === pkg.id;
+                const isHighlighted = highlightedPackageTitle 
+                  ? pkg.title.includes(highlightedPackageTitle) 
+                  : false;
 
-              return (
-                <PackageGridItem
-                  key={pkg.id}
-                  package={pkg}
-                  onClick={onPackageSelect}
-                  isSelected={isSelected}
-                  isHighlighted={isHighlighted}
-                  highlightedRef={isHighlighted ? highlightedRef : null}
-                />
-              );
-            })}
-          </PackagesGridLayout>
-        </div>
-      ))}
+                return (
+                  <PackageGridItem
+                    key={pkg.id}
+                    package={pkg}
+                    onClick={onPackageSelect}
+                    isSelected={isSelected}
+                    isHighlighted={isHighlighted}
+                    highlightedRef={isHighlighted ? highlightedRef : null}
+                  />
+                );
+              })}
+            </PackagesGridLayout>
+          </div>
+        );
+      })}
     </div>
   );
 };
