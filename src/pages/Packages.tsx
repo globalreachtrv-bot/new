@@ -1,5 +1,5 @@
 
-import { useContext, useState, useRef, useEffect, useMemo } from "react";
+import { useContext, useState, useRef, useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { LanguageContext } from "@/App";
 import { motion } from "framer-motion";
@@ -16,16 +16,10 @@ const Packages = () => {
   const bookingFormRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   
-  // Filter out Bosnia packages
-  const packagesWithoutBosnia = useMemo(() => {
-    return packagesData.filter(pkg => !pkg.title.includes("باكج البوسنة"));
-  }, [packagesData]);
-  
-  // إضافة خاصية البحث عن الباقات (using the filtered packages)
-  const { searchQuery, setSearchQuery, filteredPackages } = usePackageSearch(packagesWithoutBosnia);
+  // Use all packages without filtering
+  const { searchQuery, setSearchQuery, filteredPackages } = usePackageSearch(packagesData);
   
   console.log("Packages page loaded, total packages:", packagesData.length);
-  console.log("Packages without Bosnia:", packagesWithoutBosnia.length);
   console.log("Filtered packages count:", filteredPackages.length);
   
   useEffect(() => {
@@ -59,6 +53,23 @@ const Packages = () => {
     console.log("Tanzania package found:", !!tanzaniaPackage);
     console.log("Kenya package found:", !!kenyaPackage);
     console.log("South Africa package found:", !!southAfricaPackage);
+  }, []);
+
+  // Check for specific packages mentioned by the user
+  useEffect(() => {
+    const bosniaPackage = packagesData.find(pkg => pkg.title === "باكج البوسنة والهرسك");
+    const americaPackage = packagesData.find(pkg => pkg.title === "باكج امريكا");
+    const newyorkPackage = packagesData.find(pkg => pkg.title === "باكج نيويورك امريكا");
+    const moroccoPackage = packagesData.find(pkg => pkg.title === "باكج المغرب");
+    const tunisiaPackage = packagesData.find(pkg => pkg.title === "باكج تونس");
+    const algeriaPackage = packagesData.find(pkg => pkg.title === "باكج الجزائر");
+
+    console.log("Bosnia package found:", !!bosniaPackage);
+    console.log("America package found:", !!americaPackage);
+    console.log("New York America package found:", !!newyorkPackage);
+    console.log("Morocco package found:", !!moroccoPackage);
+    console.log("Tunisia package found:", !!tunisiaPackage);
+    console.log("Algeria package found:", !!algeriaPackage);
   }, []);
   
   const handlePackageSelect = (pkg: PackageItem) => {

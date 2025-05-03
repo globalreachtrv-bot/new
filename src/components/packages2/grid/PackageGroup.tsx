@@ -21,8 +21,8 @@ export const PackageGroup: React.FC<PackageGroupProps> = ({
   highlightedPackageTitle,
   highlightedRef
 }) => {
-  // Skip Bosnia packages completely by returning null when the title includes Bosnia
-  if (title.includes("البوسنة") || packages.length === 0) {
+  // Only skip empty package groups
+  if (packages.length === 0) {
     return null;
   }
 
