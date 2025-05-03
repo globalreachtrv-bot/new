@@ -2,7 +2,7 @@
 import { PackageItem } from "./types";
 import { chinaPackage } from "./packages/china";
 import { philippinesPackage } from "./packages/philippines";
-import { uzbekistanPackage } from "./packages/uzbekistan";
+// Removed import for uzbekistanPackage
 import { singaporePackage } from "./packages/singapore";
 import { japanPackage } from "./packages/japan";
 import { koreaPackage } from "./packages/korea";
@@ -13,6 +13,6 @@ export const asiaPackages: PackageItem[] = [
   koreaPackage,  // كوريا
   japanPackage,  // اليابان
   singaporePackage,  // سنغافورة
-  philippinesPackage,
-  uzbekistanPackage
+  philippinesPackage
+  // Removed uzbekistanPackage
 ];

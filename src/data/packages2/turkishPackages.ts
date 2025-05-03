@@ -38,4 +38,5 @@ export const turkishPackages: PackageItem[] = [
     "10 أيام",
     ["دير سوميلا", "بحيرة أوزنجول", "مرتفعات حيدر نبي"]
   )
+  // Note: "باكج تركيا (اسطنبول)" has been removed
 ];

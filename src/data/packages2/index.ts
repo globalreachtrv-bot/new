@@ -21,7 +21,7 @@ import { singaporePackage, combinedMalaysiaSingaporePackage } from "./packages/s
 import { chinaPackage } from "./packages/china";
 import { philippinesPackage } from "./packages/philippines";
 import { kyrgyzstanPackage } from "./packages/kyrgyzstan";
-import { uzbekistanPackage } from "./packages/uzbekistan";
+// Removing the uzbekistanPackage import
 
 // المساعدة في إزالة التكرار من مصفوفات البطاقات
 const removeDuplicates = (packages: PackageItem[]): PackageItem[] => {
@@ -38,7 +38,7 @@ export const packagesData: PackageItem[] = removeDuplicates([
   // ===== مجموعة تركيا =====
   // باقات إسطنبول
   ...turkishPackages.filter(pkg => pkg.title === "باكج تركيا (إسطنبول - بورصة)"),
-  ...turkishPackages.filter(pkg => pkg.title === "باكج تركيا (اسطنبول)"),
+  // Removed ...turkishPackages.filter(pkg => pkg.title === "باكج تركيا (اسطنبول)"),
   ...turkishPackages.filter(pkg => 
     pkg.title.includes("باكج تركيا") && 
     pkg.title !== "باكج تركيا (إسطنبول - بورصة)" && 
@@ -115,7 +115,7 @@ export const packagesData: PackageItem[] = removeDuplicates([
   
   // ===== مجموعة آسيا الوسطى =====
   kyrgyzstanPackage,
-  uzbekistanPackage,
+  // Removed uzbekistanPackage from here
   
   // ===== مجموعة أوروبا الشرقية والقوقاز =====
   ...caucasusPackages.filter(pkg => 
@@ -176,7 +176,7 @@ export {
   chinaPackage,
   philippinesPackage,
   kyrgyzstanPackage,
-  uzbekistanPackage,
+  // Removed uzbekistanPackage export
   georgiaPackage,
   georgia2Package,
   georgia3Package
