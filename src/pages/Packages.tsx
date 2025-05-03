@@ -4,11 +4,11 @@ import { Layout } from "@/components/layout/Layout";
 import { LanguageContext } from "@/App";
 import { motion } from "framer-motion";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { PackagesGrid } from "@/components/packages2/PackagesGrid";
 import { packagesData, PackageItem } from "@/data/packages2/index";
 import { Packages2BookingForm } from "@/components/packages2/Packages2BookingForm";
 import { toast } from "react-hot-toast";
 import { usePackageSearch } from "@/hooks/usePackageSearch";
+import { SimplePackagesGrid } from "@/components/packages2/SimplePackagesGrid";
 
 const Packages = () => {
   const { isEnglish } = useContext(LanguageContext);
@@ -22,7 +22,6 @@ const Packages = () => {
   console.log("Packages page loaded, total packages:", packagesData.length);
   console.log("Filtered packages count:", filteredPackages.length);
   
-  // البحث عن باقة اليونان وتحديدها تلقائيًا
   useEffect(() => {
     const greecePackage = packagesData.find(pkg => 
       pkg.title === "باكج اليونان" || 
@@ -31,11 +30,8 @@ const Packages = () => {
     
     if (greecePackage) {
       console.log("Greece package found:", greecePackage.title);
-      // تحديد الباقة تلقائياً
       setSelectedPackage(greecePackage);
-      // عرض رسالة للمستخدم
       toast.success("تم العثور على باكج اليونان");
-      // التمرير إلى نموذج الحجز بعد لحظة
       setTimeout(() => {
         if (bookingFormRef.current) {
           bookingFormRef.current.scrollIntoView({
@@ -50,7 +46,6 @@ const Packages = () => {
 
   // تحقق من وجود باقات السفاري
   useEffect(() => {
-    // تحقق من وجود باقات السفاري
     const tanzaniaPackage = packagesData.find(pkg => pkg.title === "باكج تنزانيا سفاري");
     const kenyaPackage = packagesData.find(pkg => pkg.title === "باكج كينيا سفاري");
     const southAfricaPackage = packagesData.find(pkg => pkg.title === "باكج جنوب افريقيا");
@@ -74,7 +69,7 @@ const Packages = () => {
     <Layout>
       <div className="min-h-screen bg-gradient-to-b from-[#1A1F2C] to-[#2d3748] text-white">
         <div className={`container mx-auto px-4 ${isMobile ? 'py-6' : 'py-16'}`}>
-          {/* Packages Grid Section */}
+          {/* Packages Header Section */}
           <motion.div 
             initial={{opacity: 0, y: -20}} 
             animate={{opacity: 1, y: 0}} 
@@ -90,7 +85,8 @@ const Packages = () => {
             </p>
           </motion.div>
           
-          <PackagesGrid 
+          {/* عرض جميع البطاقات في شبكة واحدة */}
+          <SimplePackagesGrid 
             packages={filteredPackages} 
             onPackageSelect={handlePackageSelect}
             selectedPackage={selectedPackage} 
