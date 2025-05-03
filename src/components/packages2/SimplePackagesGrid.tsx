@@ -23,20 +23,27 @@ export const SimplePackagesGrid = ({
   const highlightedRef = useRef<HTMLDivElement>(null);
   const [searchText, setSearchText] = useState("");
   
+  // Filter out Bosnia and Herzegovina packages
+  const packagesWithoutBosnia = useMemo(() => {
+    return packages.filter(pkg => !pkg.title.includes("باكج البوسنة"));
+  }, [packages]);
+  
   // تصفية الباقات بناءً على نص البحث
   const filteredPackages = useMemo(() => {
-    if (!searchText) return packages;
+    if (!searchText) return packagesWithoutBosnia;
     
     const lowerSearchText = searchText.toLowerCase();
-    return packages.filter(pkg => 
+    return packagesWithoutBosnia.filter(pkg => 
       pkg.title.toLowerCase().includes(lowerSearchText) || 
       (pkg.destinations && pkg.destinations.some(dest => dest.toLowerCase().includes(lowerSearchText))) ||
       (pkg.description && pkg.description.some(desc => desc.toLowerCase().includes(lowerSearchText)))
     );
-  }, [packages, searchText]);
+  }, [packagesWithoutBosnia, searchText]);
 
   // Log for debugging
   console.log(`Rendering SimplePackagesGrid with ${packages.length} packages`);
+  console.log(`Packages without Bosnia: ${packagesWithoutBosnia.length}`);
+  console.log(`Filtered packages: ${filteredPackages.length}`);
   
   if (!packages || packages.length === 0) {
     return (

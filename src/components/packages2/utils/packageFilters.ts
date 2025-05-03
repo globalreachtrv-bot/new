@@ -9,7 +9,7 @@ export const filterPackagesByTitles = (packages: PackageItem[], titles: string[]
 
 // Hook to get all package groups
 export const usePackageGroups = (packages: PackageItem[]) => {
-  // Bosnia packages
+  // Bosnia packages - kept for reference but will not be displayed
   const bosniaPackages = useMemo(() => {
     return filterPackagesByTitles(packages, [
       "باكج البوسنة والهرسك 1", 
@@ -122,7 +122,7 @@ export const usePackageGroups = (packages: PackageItem[]) => {
   // Calculate other packages that are not categorized
   const otherPackages = useMemo(() => {
     const allFilteredPackages = [
-      ...bosniaPackages,
+      // Note: We exclude bosniaPackages from this array to not include them in otherPackages
       ...turkeyPackages,
       ...georgiaPackages,
       ...azerbaijanMainPackages,
@@ -137,11 +137,16 @@ export const usePackageGroups = (packages: PackageItem[]) => {
     ];
     
     const allFilteredIds = new Set(allFilteredPackages.map(pkg => pkg.id));
-    return packages.filter(pkg => !allFilteredIds.has(pkg.id));
-  }, [packages, bosniaPackages, turkeyPackages, georgiaPackages, azerbaijanMainPackages, azerbaijanAdditionalPackages, malaysiaPackages, thailandPackages, europePackages, americaAndChinaPackages, italySpainPackages, northAfricaPackages, safariPackages]);
+    
+    // Filter out Bosnia packages from otherPackages as well
+    return packages.filter(pkg => {
+      const isBosnia = pkg.title.includes("باكج البوسنة") || pkg.title.includes("باكج البوسنة والهرسك");
+      return !allFilteredIds.has(pkg.id) && !isBosnia;
+    });
+  }, [packages, turkeyPackages, georgiaPackages, azerbaijanMainPackages, azerbaijanAdditionalPackages, malaysiaPackages, thailandPackages, europePackages, americaAndChinaPackages, italySpainPackages, northAfricaPackages, safariPackages]);
 
   return {
-    bosniaPackages,
+    bosniaPackages, // Still return but won't be used
     turkeyPackages,
     georgiaPackages,
     azerbaijanPackages: {

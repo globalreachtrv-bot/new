@@ -1,5 +1,5 @@
 
-import { useContext, useState, useRef, useEffect } from "react";
+import { useContext, useState, useRef, useEffect, useMemo } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { LanguageContext } from "@/App";
 import { motion } from "framer-motion";
@@ -16,10 +16,16 @@ const Packages = () => {
   const bookingFormRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   
-  // إضافة خاصية البحث عن الباقات
-  const { searchQuery, setSearchQuery, filteredPackages } = usePackageSearch(packagesData);
+  // Filter out Bosnia packages
+  const packagesWithoutBosnia = useMemo(() => {
+    return packagesData.filter(pkg => !pkg.title.includes("باكج البوسنة"));
+  }, [packagesData]);
+  
+  // إضافة خاصية البحث عن الباقات (using the filtered packages)
+  const { searchQuery, setSearchQuery, filteredPackages } = usePackageSearch(packagesWithoutBosnia);
   
   console.log("Packages page loaded, total packages:", packagesData.length);
+  console.log("Packages without Bosnia:", packagesWithoutBosnia.length);
   console.log("Filtered packages count:", filteredPackages.length);
   
   useEffect(() => {

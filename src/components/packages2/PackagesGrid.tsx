@@ -57,15 +57,8 @@ export const PackagesGrid = ({
 
   return (
     <>
-      {/* Render all package groups */}
-      <PackageGroup
-        title="باقات البوسنة المميزة"
-        packages={packageGroups.bosniaPackages}
-        onPackageSelect={onPackageSelect}
-        selectedPackage={selectedPackage}
-        highlightedPackageTitle={highlightedPackageTitle}
-        highlightedRef={highlightedRef}
-      />
+      {/* Render all package groups EXCEPT Bosnia packages */}
+      {/* Bosnia packages section removed as requested */}
       
       <PackageGroup
         title="باقات تركيا المميزة"
